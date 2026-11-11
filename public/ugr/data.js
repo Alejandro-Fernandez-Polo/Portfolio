@@ -3637,9 +3637,7 @@ const SUBJECTS = [
           ]
         }
       }
-    ],
-    "aprobada": true,
-    "corresponde": "FMI"
+    ]
   },
   {
     "codigo": "FP",
@@ -3976,9 +3974,7 @@ const SUBJECTS = [
           ]
         }
       }
-    ],
-    "aprobada": true,
-    "corresponde": "DAW"
+    ]
   },
   {
     "codigo": "FS",
@@ -4315,9 +4311,7 @@ const SUBJECTS = [
           ]
         }
       }
-    ],
-    "aprobada": true,
-    "corresponde": "DAW"
+    ]
   },
   {
     "codigo": "ES",
@@ -4604,9 +4598,7 @@ const SUBJECTS = [
           ]
         }
       }
-    ],
-    "aprobada": true,
-    "corresponde": "Estadística"
+    ]
   },
   {
     "codigo": "IES",
@@ -4789,9 +4781,7 @@ const SUBJECTS = [
           "subgrupos": []
         }
       }
-    ],
-    "aprobada": true,
-    "corresponde": "DAW"
+    ]
   },
   {
     "codigo": "LMD",
@@ -5078,9 +5068,7 @@ const SUBJECTS = [
           ]
         }
       }
-    ],
-    "aprobada": true,
-    "corresponde": "Lógica"
+    ]
   },
   {
     "codigo": "MP",
@@ -5417,9 +5405,7 @@ const SUBJECTS = [
           ]
         }
       }
-    ],
-    "aprobada": true,
-    "corresponde": "IC1"
+    ]
   },
   {
     "codigo": "TOC",
@@ -5756,9 +5742,7 @@ const SUBJECTS = [
           ]
         }
       }
-    ],
-    "aprobada": true,
-    "corresponde": "FSD"
+    ]
   },
   {
     "codigo": "EC",
@@ -6049,9 +6033,7 @@ const SUBJECTS = [
           ]
         }
       }
-    ],
-    "aprobada": false,
-    "descripcion": "Asignatura de hardware complicada pero facil gracias a los juegos (tipo tests modo kahoot). La teoria es muy densa y complicada. Imprescindible ir a clase. Recomiendo hacer muchos, muchos tests en swad y buscar apuntes en wuolah. Las practicas veréis ensamblador, también os evaluan con tipo tests."
+    ]
   },
   {
     "codigo": "ED",
@@ -6297,9 +6279,7 @@ const SUBJECTS = [
           ]
         }
       }
-    ],
-    "aprobada": false,
-    "descripcion": "Trata sobre abstracciones de programación (plas, vectores, mapas, hashes) en C++. En la teoría os explicarán como funcionan las estructuras de antes y como implementarlas con lo que sabéis. Para aprobar las prácticas son 3 puntos. Se consiguen 2 con 4 exámenes (4 prácticos y uno test) y el último punto a través de la práctica final."
+    ]
   },
   {
     "codigo": "PDOO",
@@ -6590,9 +6570,7 @@ const SUBJECTS = [
           ]
         }
       }
-    ],
-    "aprobada": true,
-    "corresponde": "POO"
+    ]
   },
   {
     "codigo": "ALG",
@@ -6830,9 +6808,7 @@ const SUBJECTS = [
           ]
         }
       }
-    ],
-    "aprobada": false,
-    "corresponde": "PREDA"
+    ]
   },
   {
     "codigo": "AC",
@@ -7123,9 +7099,7 @@ const SUBJECTS = [
           ]
         }
       }
-    ],
-    "aprobada": true,
-    "corresponde": "IC3"
+    ]
   },
   {
     "codigo": "FBD",
@@ -7443,9 +7417,7 @@ const SUBJECTS = [
           ]
         }
       }
-    ],
-    "aprobada": true,
-    "corresponde": "DAW"
+    ]
   },
   {
     "codigo": "FIS",
@@ -7692,9 +7664,7 @@ const SUBJECTS = [
           ]
         }
       }
-    ],
-    "aprobada": true,
-    "corresponde": "DAW"
+    ]
   },
   {
     "codigo": "FR",
@@ -7959,9 +7929,7 @@ const SUBJECTS = [
           ]
         }
       }
-    ],
-    "aprobada": true,
-    "corresponde": "Redes"
+    ]
   },
   {
     "codigo": "MC",
@@ -8193,9 +8161,7 @@ const SUBJECTS = [
           ]
         }
       }
-    ],
-    "aprobada": true,
-    "corresponde": "AGL"
+    ]
   },
   {
     "codigo": "AA",

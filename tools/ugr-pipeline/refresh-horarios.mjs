@@ -35,6 +35,24 @@ const PLAN_PATH = path.join(ROOT, "tools/ugr-pipeline/sample-docents.json");
 const DECLARACION = "const SUBJECTS = ";
 const HORA_TARDE = 15 * 60;
 
+/**
+ * Campos del **formato viejo** del catálogo que la muestra no lleva: la marca
+ * de aprobada, la equivalencia con otra titulación y la descripción **suelta**
+ * (texto, no el objeto por modalidad del catálogo). Vienen de cuando el dato
+ * vivía en `data.js`; hoy «superada» está en `progress.credits` y las
+ * convalidaciones en su sección de Progreso. Si se quedan, el horario enseña
+ * «Aprobada» en asignaturas que el progreso tiene sin marcar.
+ */
+const CAMPOS_DEL_FORMATO_VIEJO = ["aprobada", "corresponde"];
+
+/** Copia de una asignatura sin esos campos. */
+function sinCamposDelFormatoViejo(subject) {
+  const out = { ...subject };
+  for (const campo of CAMPOS_DEL_FORMATO_VIEJO) delete out[campo];
+  if (typeof out.descripcion === "string") delete out.descripcion;
+  return out;
+}
+
 /** Franjas en forma canónica, para comparar sin que importe el orden. */
 function franjasCanonicas(sesiones) {
   return (Array.isArray(sesiones) ? sesiones : [])
@@ -118,7 +136,7 @@ export function conHorarioOficial({ subjects, grupos, plan = [], guias = [] }) {
     const delHorario = grupos[subject.codigo];
     if (!delHorario) {
       cambios.sinHorario.push(subject.codigo);
-      return subject;
+      return sinCamposDelFormatoViejo(subject);
     }
 
     const anteriores = subject.grupos || [];
@@ -144,7 +162,7 @@ export function conHorarioOficial({ subjects, grupos, plan = [], guias = [] }) {
         if (!ahora.includes(etiqueta)) cambios.subgruposQuitados.push(`${subject.codigo}-${etiqueta}`);
       }
     }
-    return { ...subject, grupos: siguientes };
+    return sinCamposDelFormatoViejo({ ...subject, grupos: siguientes });
   });
 
   const nuevas = [];

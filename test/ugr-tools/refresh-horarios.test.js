@@ -51,6 +51,35 @@ const HORARIO = {
 };
 
 describe("conHorarioOficial", () => {
+  it("quita los campos personales del formato viejo, con horario y sin él", () => {
+    const conHorario = {
+      ...subject("SO", "Sistemas Operativos", [grupo("A", [sesion("lunes", "9:30", "10:30")])]),
+      aprobada: true,
+      corresponde: "FMI",
+      descripcion: "texto suelto del volcado",
+    };
+    const sinHorario = { ...subject("ZZ", "Sin horario publicado", []), aprobada: true };
+    const { subjects } = conHorarioOficial({ subjects: [conHorario, sinHorario], grupos: HORARIO });
+
+    for (const s of subjects) {
+      expect(s).not.toHaveProperty("aprobada");
+      expect(s).not.toHaveProperty("corresponde");
+      expect(s).not.toHaveProperty("descripcion");
+    }
+    // Y lo demás sigue en su sitio.
+    expect(subjects[0].nombre).toBe("Sistemas Operativos");
+  });
+
+  it("la descripción por modalidad del catálogo no se toca", () => {
+    // El formato nuevo es `{teoria, practicas}`: ese no es el resto viejo.
+    const subjectConDescripcion = {
+      ...subject("SO", "Sistemas Operativos", [grupo("A", [sesion("lunes", "9:30", "10:30")])]),
+      descripcion: { teoria: "Una descripción", practicas: "" },
+    };
+    const { subjects } = conHorarioOficial({ subjects: [subjectConDescripcion], grupos: HORARIO });
+    expect(subjects[0].descripcion).toEqual({ teoria: "Una descripción", practicas: "" });
+  });
+
   it("repasa la teoría y las prácticas de las asignaturas que ya están", () => {
     const { subjects, cambios } = conHorarioOficial({
       subjects: [
@@ -135,6 +164,17 @@ describe("data.js y los horarios", () => {
   );
   const { asignaturas } = JSON.parse(readFileSync(GRUPOS_PATH, "utf8"));
   const canon = (lista) => (lista || []).map((s) => `${s.dia} ${s.inicio} ${s.fin}`).sort().join("|");
+
+  it("data.js no lleva las marcas ni las equivalencias del formato viejo", () => {
+    // La marca de «aprobada» que pintaba la lista de asignaturas venía de aquí:
+    // hoy el progreso vive en `progress.credits` y la descripción y las
+    // convalidaciones en sus sitios. Si vuelven, el horario enseña «Aprobada»
+    // en asignaturas que Progreso tiene sin marcar.
+    const conCampos = subjects
+      .filter((s) => "aprobada" in s || "corresponde" in s || "descripcion" in s)
+      .map((s) => s.codigo);
+    expect(conCampos).toEqual([]);
+  });
 
   it("todo grupo del horario está en data.js, con su teoría y sus prácticas", () => {
     const descuadres = [];
