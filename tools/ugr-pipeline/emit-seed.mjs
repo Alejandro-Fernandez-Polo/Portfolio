@@ -30,13 +30,14 @@
  *
  * Qué es «muestra» (decisión del autor): las asignaciones reales de las guías
  * —los nombres de profesor los publica la ETSIIT—, el plan y los perfiles de
- * profesor del fixture. Las **opiniones** de esos perfiles son **inventadas**
- * (`sample-opinions.js`) y el catálogo sale marcado con `meta.sampleOpinions`
- * para que la interfaz lo avise donde se leen; el texto real de la hoja, con sus
- * dificultades y comentarios, vive en `privado/` y viaja cifrado en el paquete
- * que genera `build-package.mjs`. El dataset se marca además con
- * `meta.sampleDocents: true`: significa «los docentes de este catálogo son la
- * muestra pública».
+ * profesor del fixture. Las **opiniones**, la **dificultad y su razón** de esos
+ * perfiles son **inventadas** (`sample-opinions.js` y `sample-difficulties.js`)
+ * y el catálogo sale marcado con `meta.sampleOpinions` y
+ * `meta.sampleDifficulties` para que la interfaz lo avise donde se leen; el
+ * texto real de la hoja, con sus dificultades y comentarios, vive en `privado/`
+ * y viaja cifrado en el paquete que genera `build-package.mjs`. El dataset se
+ * marca además con `meta.sampleDocents: true`: significa «los docentes de este
+ * catálogo son la muestra pública».
  *
  * El hash del dataset cubre `{subjects, docents, profesores, menciones,
  * extraSubjects}` y lo verifica el cliente al descargarlo, así que este script es
@@ -74,10 +75,10 @@ const DOCENTES_HEADER = `/* UGR Horario - Docentes (capa de datos)
  *
  * Las asignaciones son las que publica la ETSIIT en sus guías docentes: las
  * deriva tools/ugr-pipeline/guias.js de guias-docentes.json. Los perfiles son la
- * muestra: con los nombres reales que publican las guías y opiniones
- * **inventadas** (tools/ugr-pipeline/sample-opinions.js), porque el texto que
- * opina nadie sobre ellos viaja cifrado en
- * datasets/ugr/gi/package.enc.json y se superpone al escribir la contraseña.
+ * muestra: con los nombres reales que publican las guías y **opiniones,
+ * dificultades y razones inventadas** (tools/ugr-pipeline/sample-opinions.js y
+ * sample-difficulties.js), porque lo que la hoja dice de cada uno viaja cifrado
+ * en datasets/ugr/gi/package.enc.json y se superpone al escribir la contraseña.
  * Fichero generado: no lo edites a mano; cambia los fixtures y ejecuta
  * tools/ugr-pipeline/emit-seed.mjs.
  */`;
@@ -201,6 +202,9 @@ const dataset = {
     // Las opiniones que trae este catálogo son inventadas: la interfaz lo avisa
     // donde se leen. El texto real viaja solo en el paquete cifrado.
     sampleOpinions: fixture.opinionesFicticias === true,
+    // Y la valoración del profesor —dificultad y razón— también: la muestra no
+    // publica lo que la hoja dice de una persona con nombre real.
+    sampleDifficulties: fixture.dificultadesFicticias === true,
   },
   subjects: catalog.subjects,
   docents: catalog.docents,
@@ -226,6 +230,7 @@ const manifest = {
       sources,
       sampleDocents: true,
       sampleOpinions: fixture.opinionesFicticias === true,
+      sampleDifficulties: fixture.dificultadesFicticias === true,
     },
   ],
 };

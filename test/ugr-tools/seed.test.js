@@ -13,6 +13,7 @@ import { validateCatalogJSON } from "../../public/ugr/src/ingest/schema.js";
 import { buildAsignaciones, rellenoDeLaUGR } from "../../tools/ugr-pipeline/guias.js";
 import { practicasPorAsignatura } from "../../tools/ugr-pipeline/horarios.js";
 import { esOpinionFicticia } from "../../tools/ugr-pipeline/sample-opinions.js";
+import { esRazonFicticia } from "../../tools/ugr-pipeline/sample-difficulties.js";
 
 // Invariantes de los datos de EJEMPLO que siembra `tools/ugr-pipeline/emit-seed.mjs`
 // en su forma nueva. La app consulta dos copias de cada lista —el global
@@ -130,6 +131,18 @@ describe("datos de ejemplo sembrados", () => {
     expect(dataset.meta.sampleOpinions).toBe(true);
     expect(manifest.catalogs[0].sampleOpinions).toBe(true);
     expect(fixture.opinionesFicticias).toBe(true);
+    // Lo mismo con la valoración del profesor: dificultad y razón inventadas.
+    expect(dataset.meta.sampleDifficulties).toBe(true);
+    expect(manifest.catalogs[0].sampleDifficulties).toBe(true);
+    expect(fixture.dificultadesFicticias).toBe(true);
+  });
+
+  it("las valoraciones de la muestra salen del repertorio inventado", () => {
+    const ajenas = [
+      ...dataset.profesores.map((perfil) => perfil.razon),
+      ...fixture.profesores.map((perfil) => perfil.razon),
+    ].filter((texto) => texto && !esRazonFicticia(texto));
+    expect(ajenas).toEqual([]);
   });
 
   it("las opiniones de la muestra salen del repertorio inventado", () => {

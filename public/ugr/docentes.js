@@ -7,10 +7,10 @@
  *
  * Las asignaciones son las que publica la ETSIIT en sus guías docentes: las
  * deriva tools/ugr-pipeline/guias.js de guias-docentes.json. Los perfiles son la
- * muestra: con los nombres reales que publican las guías y opiniones
- * **inventadas** (tools/ugr-pipeline/sample-opinions.js), porque el texto que
- * opina nadie sobre ellos viaja cifrado en
- * datasets/ugr/gi/package.enc.json y se superpone al escribir la contraseña.
+ * muestra: con los nombres reales que publican las guías y **opiniones,
+ * dificultades y razones inventadas** (tools/ugr-pipeline/sample-opinions.js y
+ * sample-difficulties.js), porque lo que la hoja dice de cada uno viaja cifrado
+ * en datasets/ugr/gi/package.enc.json y se superpone al escribir la contraseña.
  * Fichero generado: no lo edites a mano; cambia los fixtures y ejecuta
  * tools/ugr-pipeline/emit-seed.mjs.
  */
@@ -4476,8 +4476,8 @@ const PROFESORES = [
     "subjectCode": "SO",
     "modalidad": "Teoría",
     "asignatura": "SO",
-    "dificultad": "gris",
-    "razon": "Correcto pero menos evidencia pública",
+    "dificultad": "naranja",
+    "razon": "Las prácticas llevan su tiempo si no se empiezan pronto.",
     "opinions": [
       "Responde en tutoría sin problema y con detalle."
     ],
@@ -4490,8 +4490,8 @@ const PROFESORES = [
     "subjectCode": "SO",
     "modalidad": "Prácticas",
     "asignatura": "SO",
-    "dificultad": "gris",
-    "razon": "Correcto pero menos evidencia pública",
+    "dificultad": "naranja",
+    "razon": "Las prácticas llevan su tiempo si no se empiezan pronto.",
     "opinions": [
       "El temario es amplio; lo importante se marca en clase."
     ],
@@ -4504,8 +4504,8 @@ const PROFESORES = [
     "subjectCode": "SO",
     "modalidad": "Teoría",
     "asignatura": "SO",
-    "dificultad": "gris",
-    "razon": "Menos evidencia de docencia en SO",
+    "dificultad": "cyan",
+    "razon": "El examen se parece bastante a lo que se hace en clase.",
     "opinions": [
       "En las prácticas conviene preguntar pronto y no dejarlo todo al final."
     ],
@@ -4518,8 +4518,8 @@ const PROFESORES = [
     "subjectCode": "SO",
     "modalidad": "Prácticas",
     "asignatura": "SO",
-    "dificultad": "gris",
-    "razon": "Menos evidencia de docencia en SO",
+    "dificultad": "cyan",
+    "razon": "El examen se parece bastante a lo que se hace en clase.",
     "opinions": [
       "Da material complementario para quien quiera profundizar."
     ],
@@ -4532,8 +4532,8 @@ const PROFESORES = [
     "subjectCode": "SO",
     "modalidad": "Teoría",
     "asignatura": "SO",
-    "dificultad": "naranja",
-    "razon": "Larga trayectoria en SO, experiencia con Linux",
+    "dificultad": "amarillo",
+    "razon": "Depende mucho de cómo se lleven las prácticas.",
     "opinions": [
       "Se nota la experiencia: resuelve las dudas sin salirse del temario."
     ],
@@ -4546,8 +4546,8 @@ const PROFESORES = [
     "subjectCode": "SO",
     "modalidad": "Prácticas",
     "asignatura": "SO",
-    "dificultad": "naranja",
-    "razon": "Larga trayectoria en SO, experiencia con Linux",
+    "dificultad": "amarillo",
+    "razon": "Depende mucho de cómo se lleven las prácticas.",
     "opinions": [
       "Los exámenes se parecen bastante a lo que se hace en clase."
     ],
@@ -4560,8 +4560,8 @@ const PROFESORES = [
     "subjectCode": "SO",
     "modalidad": "Teoría",
     "asignatura": "SO",
-    "dificultad": "naranja",
-    "razon": "Experiencia directa, vinculación con Linux",
+    "dificultad": "gris",
+    "razon": "Sin valoración formada de este curso.",
     "opinions": [
       "Los grupos pequeños de prácticas funcionan mejor que la clase grande.",
       "Pide participación en clase, pero no obliga a intervenir."
@@ -4575,8 +4575,8 @@ const PROFESORES = [
     "subjectCode": "SO",
     "modalidad": "Prácticas",
     "asignatura": "SO",
-    "dificultad": "naranja",
-    "razon": "Experiencia directa, vinculación con Linux",
+    "dificultad": "gris",
+    "razon": "Sin valoración formada de este curso.",
     "opinions": [
       "Responde en tutoría sin problema y con detalle."
     ],
@@ -4589,8 +4589,8 @@ const PROFESORES = [
     "subjectCode": "SO",
     "modalidad": "Teoría",
     "asignatura": "SO",
-    "dificultad": "naranja",
-    "razon": "Catedrático. Máxima categoría. Experiencia consolidada",
+    "dificultad": "rojo",
+    "razon": "Conviene repasar los temas anteriores antes de empezar.",
     "opinions": [],
     "cruzada": false,
     "comentarios": []
@@ -4601,8 +4601,8 @@ const PROFESORES = [
     "subjectCode": "SO",
     "modalidad": "Prácticas",
     "asignatura": "SO",
-    "dificultad": "naranja",
-    "razon": "Catedrático. Máxima categoría. Experiencia consolidada",
+    "dificultad": "rojo",
+    "razon": "Conviene repasar los temas anteriores antes de empezar.",
     "opinions": [
       "Es exigente con la entrega, pero avisa de las fechas con tiempo.",
       "Si sigues el temario al día, no hace falta estudiar de cero."
@@ -4616,8 +4616,8 @@ const PROFESORES = [
     "subjectCode": "IG",
     "modalidad": "Teoría",
     "asignatura": "IG",
-    "dificultad": "amarillo",
-    "razon": "+20 años en gráficos, OpenGL/GLSL. Enfoque práctico",
+    "dificultad": "rojo",
+    "razon": "El examen pesa mucho y el tiempo aprieta.",
     "opinions": [
       "La asignatura se aprueba con trabajo constante más que con atracones."
     ],
@@ -4630,8 +4630,8 @@ const PROFESORES = [
     "subjectCode": "IG",
     "modalidad": "Prácticas",
     "asignatura": "IG",
-    "dificultad": "amarillo",
-    "razon": "+20 años en gráficos, OpenGL/GLSL. Enfoque práctico",
+    "dificultad": "rojo",
+    "razon": "El examen pesa mucho y el tiempo aprieta.",
     "opinions": [
       "Se nota la experiencia: resuelve las dudas sin salirse del temario."
     ],
@@ -4644,8 +4644,8 @@ const PROFESORES = [
     "subjectCode": "IG",
     "modalidad": "Teoría",
     "asignatura": "IG",
-    "dificultad": "naranja",
-    "razon": "Catedrático, máximo dominio pero enfoque teórico",
+    "dificultad": "amarillo",
+    "razon": "Temario amplio, con partes más densas que otras.",
     "opinions": [
       "Responde en tutoría sin problema y con detalle.",
       "Es exigente con la entrega, pero avisa de las fechas con tiempo."
@@ -4659,8 +4659,8 @@ const PROFESORES = [
     "subjectCode": "IG",
     "modalidad": "Prácticas",
     "asignatura": "IG",
-    "dificultad": "naranja",
-    "razon": "Catedrático, máximo dominio pero enfoque teórico",
+    "dificultad": "amarillo",
+    "razon": "Temario amplio, con partes más densas que otras.",
     "opinions": [
       "Puntual y ordenado: las sesiones empiezan a la hora."
     ],
@@ -4673,8 +4673,8 @@ const PROFESORES = [
     "subjectCode": "IG",
     "modalidad": "Teoría",
     "asignatura": "IG",
-    "dificultad": "cyan",
-    "razon": "Continuidad teoría-prácticas, accesible",
+    "dificultad": "verde",
+    "razon": "Conviene llevar los ejercicios al día, pero no cuesta.",
     "opinions": [
       "Da material complementario para quien quiera profundizar."
     ],
@@ -4687,8 +4687,8 @@ const PROFESORES = [
     "subjectCode": "IG",
     "modalidad": "Prácticas",
     "asignatura": "IG",
-    "dificultad": "cyan",
-    "razon": "Continuidad teoría-prácticas, accesible",
+    "dificultad": "verde",
+    "razon": "Conviene llevar los ejercicios al día, pero no cuesta.",
     "opinions": [
       "Se apoya mucho en la documentación oficial de la asignatura."
     ],
@@ -4702,7 +4702,7 @@ const PROFESORES = [
     "modalidad": "Teoría",
     "asignatura": "IG",
     "dificultad": "naranja",
-    "razon": "Buen perfil técnico pero menos evidencia pública",
+    "razon": "Pide bastante trabajo fuera de clase.",
     "opinions": [
       "Es exigente con la entrega, pero avisa de las fechas con tiempo."
     ],
@@ -4716,7 +4716,7 @@ const PROFESORES = [
     "modalidad": "Prácticas",
     "asignatura": "IG",
     "dificultad": "naranja",
-    "razon": "Buen perfil técnico pero menos evidencia pública",
+    "razon": "Pide bastante trabajo fuera de clase.",
     "opinions": [
       "Conviene llevar los ejercicios hechos antes de la sesión práctica.",
       "Si sigues el temario al día, no hace falta estudiar de cero."
@@ -4730,8 +4730,8 @@ const PROFESORES = [
     "subjectCode": "ISE",
     "modalidad": "Teoría",
     "asignatura": "ISE",
-    "dificultad": "naranja",
-    "razon": "Catedrático, altísimo nivel pero alta exigencia",
+    "dificultad": "amarillo",
+    "razon": "Temario amplio, con partes más densas que otras.",
     "opinions": [
       "Las clases son participativas si el grupo se anima a preguntar.",
       "Los exámenes se parecen bastante a lo que se hace en clase."
@@ -4745,8 +4745,8 @@ const PROFESORES = [
     "subjectCode": "ISE",
     "modalidad": "Prácticas",
     "asignatura": "ISE",
-    "dificultad": "naranja",
-    "razon": "Catedrático, altísimo nivel pero alta exigencia",
+    "dificultad": "amarillo",
+    "razon": "Temario amplio, con partes más densas que otras.",
     "opinions": [
       "Recomienda libros y enlaces, no obliga a comprar nada."
     ],
@@ -4760,7 +4760,7 @@ const PROFESORES = [
     "modalidad": "Teoría",
     "asignatura": "ISE",
     "dificultad": "verde",
-    "razon": "Práctico, cercano al sector, Software Libre",
+    "razon": "Conviene llevar los ejercicios al día, pero no cuesta.",
     "opinions": [
       "En las prácticas conviene preguntar pronto y no dejarlo todo al final."
     ],
@@ -4774,7 +4774,7 @@ const PROFESORES = [
     "modalidad": "Prácticas",
     "asignatura": "ISE",
     "dificultad": "verde",
-    "razon": "Práctico, cercano al sector, Software Libre",
+    "razon": "Conviene llevar los ejercicios al día, pero no cuesta.",
     "opinions": [
       "Si sigues el temario al día, no hace falta estudiar de cero."
     ],
@@ -4787,8 +4787,8 @@ const PROFESORES = [
     "subjectCode": "DDSI",
     "modalidad": "Teoría",
     "asignatura": "DDSI",
-    "dificultad": "gris",
-    "razon": "Enfoque práctico, menos evidencia pública",
+    "dificultad": "cyan",
+    "razon": "El examen se parece bastante a lo que se hace en clase.",
     "opinions": [
       "Las clases son participativas si el grupo se anima a preguntar.",
       "Explica con ejemplos y deja las dudas para el final de la clase."
@@ -4802,8 +4802,8 @@ const PROFESORES = [
     "subjectCode": "DDSI",
     "modalidad": "Prácticas",
     "asignatura": "DDSI",
-    "dificultad": "gris",
-    "razon": "Enfoque práctico, menos evidencia pública",
+    "dificultad": "cyan",
+    "razon": "El examen se parece bastante a lo que se hace en clase.",
     "opinions": [],
     "cruzada": false,
     "comentarios": []
@@ -4814,8 +4814,8 @@ const PROFESORES = [
     "subjectCode": "DDSI",
     "modalidad": "Teoría",
     "asignatura": "DDSI",
-    "dificultad": "verde",
-    "razon": "Trayectoria consolidada en bases de datos y SI",
+    "dificultad": "rojo",
+    "razon": "Requiere base previa y muchas horas de estudio.",
     "opinions": [
       "Se apoya mucho en la documentación oficial de la asignatura."
     ],
@@ -4828,8 +4828,8 @@ const PROFESORES = [
     "subjectCode": "DDSI",
     "modalidad": "Prácticas",
     "asignatura": "DDSI",
-    "dificultad": "verde",
-    "razon": "Trayectoria consolidada en bases de datos y SI",
+    "dificultad": "rojo",
+    "razon": "Requiere base previa y muchas horas de estudio.",
     "opinions": [
       "Los exámenes se parecen bastante a lo que se hace en clase.",
       "El temario es amplio; lo importante se marca en clase."
@@ -4843,8 +4843,8 @@ const PROFESORES = [
     "subjectCode": "DDSI",
     "modalidad": "Teoría",
     "asignatura": "DDSI",
-    "dificultad": "cyan",
-    "razon": "Titular, enfoque multidisciplinar aplicado",
+    "dificultad": "amarillo",
+    "razon": "Depende mucho de cómo se lleven las prácticas.",
     "opinions": [
       "Va al ritmo del grupo y se para cuando alguien pregunta."
     ],
@@ -4857,8 +4857,8 @@ const PROFESORES = [
     "subjectCode": "DDSI",
     "modalidad": "Prácticas",
     "asignatura": "DDSI",
-    "dificultad": "cyan",
-    "razon": "Titular, enfoque multidisciplinar aplicado",
+    "dificultad": "amarillo",
+    "razon": "Depende mucho de cómo se lleven las prácticas.",
     "opinions": [
       "Se apoya mucho en la documentación oficial de la asignatura."
     ],
@@ -4871,8 +4871,8 @@ const PROFESORES = [
     "subjectCode": "DDSI",
     "modalidad": "Teoría",
     "asignatura": "DDSI",
-    "dificultad": "gris",
-    "razon": "Menos información pública verificable",
+    "dificultad": "amarillo",
+    "razon": "Temario amplio, con partes más densas que otras.",
     "opinions": [
       "Corrige con criterio y deja claro de dónde sale cada punto.",
       "Va al ritmo del grupo y se para cuando alguien pregunta."
@@ -4886,8 +4886,8 @@ const PROFESORES = [
     "subjectCode": "DDSI",
     "modalidad": "Prácticas",
     "asignatura": "DDSI",
-    "dificultad": "gris",
-    "razon": "Menos información pública verificable",
+    "dificultad": "amarillo",
+    "razon": "Temario amplio, con partes más densas que otras.",
     "opinions": [
       "Se apoya mucho en la documentación oficial de la asignatura."
     ],
@@ -4900,8 +4900,8 @@ const PROFESORES = [
     "subjectCode": "ALEM",
     "modalidad": "Teoría",
     "asignatura": "ALEM",
-    "dificultad": "naranja",
-    "razon": "Catedrático, +100 artículos, muy teórico y denso",
+    "dificultad": "verde",
+    "razon": "Se sigue bien y las prácticas son asequibles.",
     "opinions": [
       "Es exigente con la entrega, pero avisa de las fechas con tiempo."
     ],
@@ -4914,8 +4914,8 @@ const PROFESORES = [
     "subjectCode": "ALEM",
     "modalidad": "Prácticas",
     "asignatura": "ALEM",
-    "dificultad": "naranja",
-    "razon": "Catedrático, +100 artículos, muy teórico y denso",
+    "dificultad": "verde",
+    "razon": "Se sigue bien y las prácticas son asequibles.",
     "opinions": [],
     "cruzada": false,
     "comentarios": []
@@ -4926,8 +4926,8 @@ const PROFESORES = [
     "subjectCode": "ALEM",
     "modalidad": "Teoría",
     "asignatura": "ALEM",
-    "dificultad": "negro",
-    "razon": "Enseñanza estructurada, pausado y metódico",
+    "dificultad": "cyan",
+    "razon": "El temario es corto y las prácticas acompañan.",
     "opinions": [
       "Va al ritmo del grupo y se para cuando alguien pregunta.",
       "Se apoya mucho en la documentación oficial de la asignatura."
@@ -4941,8 +4941,8 @@ const PROFESORES = [
     "subjectCode": "ALEM",
     "modalidad": "Prácticas",
     "asignatura": "ALEM",
-    "dificultad": "negro",
-    "razon": "Enseñanza estructurada, pausado y metódico",
+    "dificultad": "cyan",
+    "razon": "El temario es corto y las prácticas acompañan.",
     "opinions": [
       "Puntual y ordenado: las sesiones empiezan a la hora.",
       "Los exámenes se parecen bastante a lo que se hace en clase."
@@ -4957,7 +4957,7 @@ const PROFESORES = [
     "modalidad": "Teoría",
     "asignatura": "ALEM",
     "dificultad": "amarillo",
-    "razon": "Veterano, opción intermedia",
+    "razon": "Temario amplio, con partes más densas que otras.",
     "opinions": [
       "El temario es amplio; lo importante se marca en clase.",
       "La asignatura se aprueba con trabajo constante más que con atracones."
@@ -4972,7 +4972,7 @@ const PROFESORES = [
     "modalidad": "Prácticas",
     "asignatura": "ALEM",
     "dificultad": "amarillo",
-    "razon": "Veterano, opción intermedia",
+    "razon": "Temario amplio, con partes más densas que otras.",
     "opinions": [
       "Conviene llevar los ejercicios hechos antes de la sesión práctica."
     ],
@@ -4985,8 +4985,8 @@ const PROFESORES = [
     "subjectCode": "ALEM",
     "modalidad": "Teoría",
     "asignatura": "ALEM",
-    "dificultad": "amarillo",
-    "razon": "Enfoque teórico pero metódico",
+    "dificultad": "gris",
+    "razon": "Sin valoración formada de este curso.",
     "opinions": [
       "Responde en tutoría sin problema y con detalle."
     ],
@@ -4999,8 +4999,8 @@ const PROFESORES = [
     "subjectCode": "ALEM",
     "modalidad": "Prácticas",
     "asignatura": "ALEM",
-    "dificultad": "amarillo",
-    "razon": "Enfoque teórico pero metódico",
+    "dificultad": "gris",
+    "razon": "Sin valoración formada de este curso.",
     "opinions": [
       "En las prácticas conviene preguntar pronto y no dejarlo todo al final."
     ],
@@ -5014,7 +5014,7 @@ const PROFESORES = [
     "modalidad": "Teoría",
     "asignatura": "SCD",
     "dificultad": "amarillo",
-    "razon": "Perfil dual gráficas+concurrencia, menos directo",
+    "razon": "Depende mucho de cómo se lleven las prácticas.",
     "opinions": [
       "Los exámenes se parecen bastante a lo que se hace en clase."
     ],
@@ -5028,7 +5028,7 @@ const PROFESORES = [
     "modalidad": "Prácticas",
     "asignatura": "SCD",
     "dificultad": "amarillo",
-    "razon": "Perfil dual gráficas+concurrencia, menos directo",
+    "razon": "Depende mucho de cómo se lleven las prácticas.",
     "opinions": [
       "Si sigues el temario al día, no hace falta estudiar de cero.",
       "Se nota la experiencia: resuelve las dudas sin salirse del temario."
@@ -5042,8 +5042,8 @@ const PROFESORES = [
     "subjectCode": "SCD",
     "modalidad": "Teoría",
     "asignatura": "SCD",
-    "dificultad": "cyan",
-    "razon": "Titular, +45 publicaciones, especialista en concurrencia",
+    "dificultad": "gris",
+    "razon": "Poca información para opinar todavía.",
     "opinions": [
       "Explica con ejemplos y deja las dudas para el final de la clase."
     ],
@@ -5056,8 +5056,8 @@ const PROFESORES = [
     "subjectCode": "SCD",
     "modalidad": "Prácticas",
     "asignatura": "SCD",
-    "dificultad": "cyan",
-    "razon": "Titular, +45 publicaciones, especialista en concurrencia",
+    "dificultad": "gris",
+    "razon": "Poca información para opinar todavía.",
     "opinions": [
       "Responde en tutoría sin problema y con detalle."
     ],
@@ -5070,8 +5070,8 @@ const PROFESORES = [
     "subjectCode": "SCD",
     "modalidad": "Teoría",
     "asignatura": "SCD",
-    "dificultad": "gris",
-    "razon": "Experiencia consolidada en sistemas distribuidos",
+    "dificultad": "verde",
+    "razon": "Los exámenes van con lo que se trabaja en clase.",
     "opinions": [
       "Puntual y ordenado: las sesiones empiezan a la hora."
     ],
@@ -5084,8 +5084,8 @@ const PROFESORES = [
     "subjectCode": "SCD",
     "modalidad": "Prácticas",
     "asignatura": "SCD",
-    "dificultad": "gris",
-    "razon": "Experiencia consolidada en sistemas distribuidos",
+    "dificultad": "verde",
+    "razon": "Los exámenes van con lo que se trabaja en clase.",
     "opinions": [
       "La asignatura se aprueba con trabajo constante más que con atracones.",
       "Se apoya mucho en la documentación oficial de la asignatura."
@@ -5099,8 +5099,8 @@ const PROFESORES = [
     "subjectCode": "SCD",
     "modalidad": "Teoría",
     "asignatura": "SCD",
-    "dificultad": "amarillo",
-    "razon": "Titular, experiencia continua en SCD",
+    "dificultad": "verde",
+    "razon": "Se sigue bien y las prácticas son asequibles.",
     "opinions": [
       "Ha cambiado algún tema este curso y se nota la preparación."
     ],
@@ -5113,8 +5113,8 @@ const PROFESORES = [
     "subjectCode": "SCD",
     "modalidad": "Prácticas",
     "asignatura": "SCD",
-    "dificultad": "amarillo",
-    "razon": "Titular, experiencia continua en SCD",
+    "dificultad": "verde",
+    "razon": "Se sigue bien y las prácticas son asequibles.",
     "opinions": [
       "Ha cambiado algún tema este curso y se nota la preparación."
     ],
@@ -5127,8 +5127,8 @@ const PROFESORES = [
     "subjectCode": "FFT",
     "modalidad": "Teoría",
     "asignatura": "FFT",
-    "dificultad": "amarillo",
-    "razon": "Bonachón pero explica fatal, bueno corrigiendo",
+    "dificultad": "verde",
+    "razon": "Se sigue bien y las prácticas son asequibles.",
     "opinions": [
       "Corrige con criterio y deja claro de dónde sale cada punto."
     ],
@@ -5141,8 +5141,8 @@ const PROFESORES = [
     "subjectCode": "FFT",
     "modalidad": "Prácticas",
     "asignatura": "FFT",
-    "dificultad": "amarillo",
-    "razon": "Bonachón pero explica fatal, bueno corrigiendo",
+    "dificultad": "verde",
+    "razon": "Se sigue bien y las prácticas son asequibles.",
     "opinions": [
       "Puntual y ordenado: las sesiones empiezan a la hora."
     ],
@@ -5155,8 +5155,8 @@ const PROFESORES = [
     "subjectCode": "FFT",
     "modalidad": "Teoría",
     "asignatura": "FFT",
-    "dificultad": "rojo",
-    "razon": "Explica bien pero muchísimo temario, examen muy duro",
+    "dificultad": "amarillo",
+    "razon": "Ni fácil ni imposible: pide constancia.",
     "opinions": [],
     "cruzada": false,
     "comentarios": []
@@ -5167,8 +5167,8 @@ const PROFESORES = [
     "subjectCode": "FFT",
     "modalidad": "Prácticas",
     "asignatura": "FFT",
-    "dificultad": "rojo",
-    "razon": "Explica bien pero muchísimo temario, examen muy duro",
+    "dificultad": "amarillo",
+    "razon": "Ni fácil ni imposible: pide constancia.",
     "opinions": [
       "La asignatura se aprueba con trabajo constante más que con atracones."
     ],
@@ -5181,8 +5181,8 @@ const PROFESORES = [
     "subjectCode": "FFT",
     "modalidad": "Teoría",
     "asignatura": "FFT",
-    "dificultad": "verde",
-    "razon": "Explica muy bien, muchos ejámplos, recomendado",
+    "dificultad": "negro",
+    "razon": "Densa de principio a fin; quien la lleva bien es por horas.",
     "opinions": [
       "Los grupos pequeños de prácticas funcionan mejor que la clase grande.",
       "Las correcciones de los ejercicios llegan con la siguiente sesión."
@@ -5196,8 +5196,8 @@ const PROFESORES = [
     "subjectCode": "FFT",
     "modalidad": "Prácticas",
     "asignatura": "FFT",
-    "dificultad": "verde",
-    "razon": "Explica muy bien, muchos ejámplos, recomendado",
+    "dificultad": "negro",
+    "razon": "Densa de principio a fin; quien la lleva bien es por horas.",
     "opinions": [
       "Se apoya mucho en la documentación oficial de la asignatura."
     ],
@@ -5210,8 +5210,8 @@ const PROFESORES = [
     "subjectCode": "FFT",
     "modalidad": "Teoría",
     "asignatura": "FFT",
-    "dificultad": "gris",
-    "razon": "Perfil desconocido",
+    "dificultad": "cyan",
+    "razon": "Se aprueba con trabajo constante y sin sobresaltos.",
     "opinions": [
       "La asignatura se aprueba con trabajo constante más que con atracones.",
       "Pide participación en clase, pero no obliga a intervenir."
@@ -5225,8 +5225,8 @@ const PROFESORES = [
     "subjectCode": "FFT",
     "modalidad": "Prácticas",
     "asignatura": "FFT",
-    "dificultad": "gris",
-    "razon": "Perfil desconocido",
+    "dificultad": "cyan",
+    "razon": "Se aprueba con trabajo constante y sin sobresaltos.",
     "opinions": [
       "Pide participación en clase, pero no obliga a intervenir."
     ],
@@ -5239,8 +5239,8 @@ const PROFESORES = [
     "subjectCode": "EC",
     "modalidad": "Teoría",
     "asignatura": "EC",
-    "dificultad": "naranja",
-    "razon": "Estadísticas bajas, material incompleto",
+    "dificultad": "amarillo",
+    "razon": "Temario amplio, con partes más densas que otras.",
     "opinions": [
       "En las prácticas conviene preguntar pronto y no dejarlo todo al final."
     ],
@@ -5253,8 +5253,8 @@ const PROFESORES = [
     "subjectCode": "EC",
     "modalidad": "Prácticas",
     "asignatura": "EC",
-    "dificultad": "naranja",
-    "razon": "Estadísticas bajas, material incompleto",
+    "dificultad": "amarillo",
+    "razon": "Temario amplio, con partes más densas que otras.",
     "opinions": [],
     "cruzada": false,
     "comentarios": []
@@ -5265,8 +5265,8 @@ const PROFESORES = [
     "subjectCode": "EC",
     "modalidad": "Teoría",
     "asignatura": "EC",
-    "dificultad": "verde",
-    "razon": "Creador de SWAD, muy buen recurso",
+    "dificultad": "naranja",
+    "razon": "Conviene no dejarla para el final del cuatrimestre.",
     "opinions": [],
     "cruzada": false,
     "comentarios": []
@@ -5277,8 +5277,8 @@ const PROFESORES = [
     "subjectCode": "EC",
     "modalidad": "Prácticas",
     "asignatura": "EC",
-    "dificultad": "verde",
-    "razon": "Creador de SWAD, muy buen recurso",
+    "dificultad": "naranja",
+    "razon": "Conviene no dejarla para el final del cuatrimestre.",
     "opinions": [
       "Si sigues el temario al día, no hace falta estudiar de cero."
     ],
@@ -5291,8 +5291,8 @@ const PROFESORES = [
     "subjectCode": "ED",
     "modalidad": "Teoría",
     "asignatura": "ED",
-    "dificultad": "naranja",
-    "razon": "Estricto corrigiendo, buena persona",
+    "dificultad": "verde",
+    "razon": "Se sigue bien y las prácticas son asequibles.",
     "opinions": [],
     "cruzada": false,
     "comentarios": []
@@ -5303,8 +5303,8 @@ const PROFESORES = [
     "subjectCode": "ED",
     "modalidad": "Prácticas",
     "asignatura": "ED",
-    "dificultad": "naranja",
-    "razon": "Estricto corrigiendo, buena persona",
+    "dificultad": "verde",
+    "razon": "Se sigue bien y las prácticas son asequibles.",
     "opinions": [
       "Las transparencias siguen el temario y se entienden bien."
     ],
@@ -5317,8 +5317,8 @@ const PROFESORES = [
     "subjectCode": "ED",
     "modalidad": "Teoría",
     "asignatura": "ED",
-    "dificultad": "verde",
-    "razon": "100% recomendable, el mejor de ED",
+    "dificultad": "naranja",
+    "razon": "Conviene no dejarla para el final del cuatrimestre.",
     "opinions": [
       "Conviene llevar los ejercicios hechos antes de la sesión práctica."
     ],
@@ -5331,8 +5331,8 @@ const PROFESORES = [
     "subjectCode": "ED",
     "modalidad": "Prácticas",
     "asignatura": "ED",
-    "dificultad": "verde",
-    "razon": "100% recomendable, el mejor de ED",
+    "dificultad": "naranja",
+    "razon": "Conviene no dejarla para el final del cuatrimestre.",
     "opinions": [
       "Avisa del nivel de dificultad desde el primer día."
     ],
@@ -5345,8 +5345,8 @@ const PROFESORES = [
     "subjectCode": "ED",
     "modalidad": "Teoría",
     "asignatura": "ED",
-    "dificultad": "rojo",
-    "razon": "Organización deficiente, exámenes duros",
+    "dificultad": "cyan",
+    "razon": "El temario es corto y las prácticas acompañan.",
     "opinions": [
       "Avisa del nivel de dificultad desde el primer día.",
       "Las correcciones de los ejercicios llegan con la siguiente sesión."
@@ -5360,8 +5360,8 @@ const PROFESORES = [
     "subjectCode": "ED",
     "modalidad": "Prácticas",
     "asignatura": "ED",
-    "dificultad": "rojo",
-    "razon": "Organización deficiente, exámenes duros",
+    "dificultad": "cyan",
+    "razon": "El temario es corto y las prácticas acompañan.",
     "opinions": [
       "Los exámenes se parecen bastante a lo que se hace en clase.",
       "Ha cambiado algún tema este curso y se nota la preparación."
@@ -5375,8 +5375,8 @@ const PROFESORES = [
     "subjectCode": "ED",
     "modalidad": "Teoría",
     "asignatura": "ED",
-    "dificultad": "verde",
-    "razon": "Explicaciones desde 0, muy completa",
+    "dificultad": "naranja",
+    "razon": "Las prácticas llevan su tiempo si no se empiezan pronto.",
     "opinions": [
       "Responde en tutoría sin problema y con detalle.",
       "En las prácticas conviene preguntar pronto y no dejarlo todo al final."
@@ -5390,8 +5390,8 @@ const PROFESORES = [
     "subjectCode": "ED",
     "modalidad": "Prácticas",
     "asignatura": "ED",
-    "dificultad": "verde",
-    "razon": "Explicaciones desde 0, muy completa",
+    "dificultad": "naranja",
+    "razon": "Las prácticas llevan su tiempo si no se empiezan pronto.",
     "opinions": [],
     "cruzada": false,
     "comentarios": []

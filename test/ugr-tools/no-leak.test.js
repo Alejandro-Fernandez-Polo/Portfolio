@@ -4,15 +4,18 @@ import path from "node:path";
 import { describe, it, expect } from "vitest";
 
 import { esOpinionFicticia } from "../../tools/ugr-pipeline/sample-opinions.js";
+import { esRazonFicticia } from "../../tools/ugr-pipeline/sample-difficulties.js";
 
 // Guarda contra fugas del maestro privado: el repositorio puede llevar los
 // **nombres** de los profesores de la muestra —los publica la ETSIIT y la app
-// los enseña sin contraseña— y el **paquete cifrado**, pero no el texto que
-// opina nadie sobre ellos: ni opiniones ni comentarios del volcado en claro.
+// los enseña sin contraseña— y el **paquete cifrado**, pero no lo que la hoja
+// dice de ellos: ni opiniones, ni comentarios, ni la valoración (dificultad y
+// razón) del volcado en claro.
 //
-// Las opiniones que la muestra enseña son **inventadas** (`sample-opinions.js`),
-// así que no hay nada publicado a propósito que dispensar: si una opinión real
-// aparece en `public/`, es una fuga.
+// Las opiniones y las valoraciones que la muestra enseña son **inventadas**
+// (`sample-opinions.js` y `sample-difficulties.js`), así que no hay nada
+// publicado a propósito que dispensar: si un texto real aparece en `public/`,
+// es una fuga.
 //
 // Cómo funciona: si existe `privado/` (el maestro del autor), recoge esos textos
 // y comprueba que no aparezcan en ningún fichero de `public/`. Se limita a los
@@ -100,6 +103,47 @@ describe("las opiniones de la muestra son inventadas", () => {
       .filter((nombre) => nombres.has(nombre));
     expect(nombres.size).toBeGreaterThan(0);
     expect(deLasGuias.length).toBeGreaterThan(0);
+  });
+});
+
+/**
+ * La valoración de un profesor (dificultad y razón) es de la hoja, no del
+ * catálogo público: la muestra la lleva inventada y lo declara. La guarda fija
+ * las dos mitades: que el fixture y el dataset lo digan y que ninguna razón
+ * venga de fuera del repertorio de ejemplo.
+ */
+describe("las dificultades de la muestra son inventadas", () => {
+  const fixture = JSON.parse(readFileSync(FIXTURE_PATH, "utf8"));
+  const dataset = JSON.parse(readFileSync(DATASET_PATH, "utf8"));
+
+  it("el fixture lo declara y todas sus razones salen del repertorio", () => {
+    expect(fixture.dificultadesFicticias).toBe(true);
+    const ajenas = (fixture.profesores || [])
+      .map((perfil) => perfil.razon)
+      .filter((texto) => texto && !esRazonFicticia(texto));
+    expect(ajenas).toEqual([]);
+    expect((fixture.profesores || []).every((perfil) => !!perfil.dificultad)).toBe(true);
+  });
+
+  it("teoría y prácticas de la misma persona y asignatura concuerdan", () => {
+    const porPersona = new Map();
+    for (const perfil of fixture.profesores || []) {
+      const clave = `${perfil.subjectCode}|${perfil.name}`;
+      if (!porPersona.has(clave)) porPersona.set(clave, new Set());
+      porPersona.get(clave).add(perfil.dificultad);
+    }
+    const descuadres = [...porPersona.entries()]
+      .filter(([, colores]) => colores.size > 1)
+      .map(([clave]) => clave);
+    expect(descuadres).toEqual([]);
+  });
+
+  it("el catálogo que se sirve lleva la marca y las mismas razones", () => {
+    expect(dataset.meta.sampleDifficulties).toBe(true);
+    const ajenas = (dataset.profesores || [])
+      .map((perfil) => perfil.razon)
+      .filter((texto) => texto && !esRazonFicticia(texto));
+    expect(ajenas).toEqual([]);
   });
 });
 

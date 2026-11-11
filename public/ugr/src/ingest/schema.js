@@ -238,6 +238,10 @@ export const CATALOG_SCHEMA = {
         // `profesores[].opinions` son inventados (la muestra), para que la
         // interfaz lo avise donde se leen. El catálogo del paquete no la lleva.
         sampleOpinions: { type: "boolean" },
+        // Y la de la valoración del profesor: `true` cuando `dificultad` y
+        // `razon` de los perfiles son inventadas. La muestra no publica lo que
+        // la hoja dice de una persona con nombre real.
+        sampleDifficulties: { type: "boolean" },
         updatedAt: { type: "string" },
         // Cómo se obtuvieron los datos, línea a línea: fuentes, scripts,
         // correcciones aplicadas y huecos conocidos. Lo lleva el maestro del

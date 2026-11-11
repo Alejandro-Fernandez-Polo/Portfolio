@@ -137,9 +137,14 @@ function nowIso() {
 
 function buildLegacyCatalog(legacy, docentes, profesores) {
   // El catálogo en memoria sale de `data.js` + `docentes.js`, que es la muestra:
-  // los nombres de profesor son reales (los publica la ETSIIT) y las opiniones
-  // son inventadas. Se marca para que la interfaz lo avise donde se leen.
-  const built = fromLegacySubjects(legacy, { sampleDocents: true, sampleOpinions: true });
+  // los nombres de profesor son reales (los publica la ETSIIT) y las opiniones y
+  // la valoración de cada uno son inventadas. Se marca para que la interfaz lo
+  // avise donde se leen.
+  const built = fromLegacySubjects(legacy, {
+    sampleDocents: true,
+    sampleOpinions: true,
+    sampleDifficulties: true,
+  });
   attachDocents(built, docentes);
   attachPlan(built, { profesores });
   return built;
@@ -254,6 +259,18 @@ function getActiveCatalogKey() {
  */
 function isSampleOpinions() {
   return catalog && catalog.meta ? catalog.meta.sampleOpinions === true : false;
+}
+
+/**
+ * ¿La **valoración** de los perfiles del catálogo activo es inventada? Igual que
+ * las opiniones, la muestra no publica la dificultad real de una persona con
+ * nombre: la marca es lo que hace que la ficha avise. El catálogo del paquete
+ * no la trae.
+ *
+ * @returns {boolean}
+ */
+function isSampleDifficulties() {
+  return catalog && catalog.meta ? catalog.meta.sampleDifficulties === true : false;
 }
 
 async function listCatalogs() {
@@ -462,6 +479,7 @@ export function registerCatalog() {
       setActiveCatalogKey,
       activateCatalogForScope,
       isSampleOpinions,
+      isSampleDifficulties,
       saveCatalog,
       deleteCatalog,
       getCatalogById,
