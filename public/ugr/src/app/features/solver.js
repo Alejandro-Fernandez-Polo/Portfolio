@@ -17,6 +17,7 @@
  */
 
 import { blockedEmptySubjects, buildProblem, feasibilitySignature } from "../domain/problem.js";
+import { SUBSET_CAP, buildSubsets, mergeResults } from "../domain/subconjuntos.js";
 
 /** Estrategias del generador: etiqueta y pesos que recibe el motor. */
 const STRATEGIES = {
@@ -45,6 +46,8 @@ const TURNO_OPTIONS = [
 const FILTERS_KEY = "ugr-solver-filters";
 /** Clave de `localStorage` de la estrategia. */
 const STRATEGY_KEY = "ugr-solver-strategy";
+/** Clave de `localStorage` del máximo de asignaturas por horario (0 = sin tope). */
+const MAX_SUBJECTS_KEY = "ugr-solver-max-subjects";
 
 /**
  * @param {Object} deps dependencias del monolito.
@@ -132,6 +135,30 @@ export function createSolverView({
     window.localStorage.setItem(STRATEGY_KEY, strategy);
   };
 
+  /**
+   * Máximo de asignaturas por horario: 0 = sin tope (entran todas las
+   * seleccionadas). Se guarda con las preferencias del panel porque es eso, una
+   * preferencia de la generación, y sobrevive al reload como los filtros.
+   */
+  function leerMaxSubjects() {
+    try {
+      const n = parseInt(window.localStorage.getItem(MAX_SUBJECTS_KEY) || "0", 10);
+      return Number.isFinite(n) && n > 0 ? Math.min(30, n) : 0;
+    } catch {
+      return 0;
+    }
+  }
+
+  function guardarMaxSubjects(valor) {
+    const n = Math.max(0, Math.min(30, parseInt(valor, 10) || 0));
+    try {
+      window.localStorage.setItem(MAX_SUBJECTS_KEY, String(n));
+    } catch {
+      /* modo degradado: sin almacenamiento se queda en memoria */
+    }
+    return n;
+  }
+
   function setFilter(type, value) {
     filters = filters.filter((f) => f.type !== type);
     if (value !== null && value !== undefined && value !== "") {
@@ -202,6 +229,14 @@ export function createSolverView({
 
   async function runFeasibilityCheck() {
     feasibilityTimer = null;
+    // Con tope de asignaturas no se comprueba la selección entera: el horario
+    // que se busca es el de un subconjunto, y decir «no hay» mirando el conjunto
+    // completo bloquearía casos que sí tienen solución. La tanda lo dirá.
+    if (leerMaxSubjects() > 0) {
+      setFeasibilityMessage("", false);
+      feasibilityKey = "";
+      return;
+    }
     const bridge = window.__ugrSolver;
     let problem;
     try {
@@ -266,12 +301,25 @@ export function createSolverView({
     if (!fill || !stats) return;
     const pct = Math.min(95, ((stats.nodes || 0) / 20000) * 100);
     fill.style.width = pct + "%";
-    setStatus(`${stats.found || 0} soluciones · ${stats.nodes || 0} nodos`);
+    // Con tope de asignaturas hay una pasada por subconjunto: el contador dice
+    // por cuál va, que si no parece que se ha quedado parado.
+    const prefijo = stats.total ? `(${stats.subset}/${stats.total}) ` : "";
+    setStatus(`${prefijo}${stats.found || 0} soluciones · ${stats.nodes || 0} nodos`);
   }
 
-  function toConfig(item, index) {
+  /**
+   * Resultado del motor como configuración de la tabla. Con tope de asignaturas
+   * se apunta también **qué se quedó fuera**: es lo que distingue dos horarios
+   * de 5 asignaturas entre sí, y sin eso la fila no se explica.
+   *
+   * @param {Object} item resultado del motor.
+   * @param {number} index posición en la tanda.
+   * @param {string[]|null} [codes] selección completa cuando hay tope.
+   * @returns {Object} configuración para la tabla.
+   */
+  function toConfig(item, index, codes = null) {
     const elegida = STRATEGIES[strategy] ? strategy : "balanced";
-    return {
+    const config = {
       id: idSeq++,
       name: `Generado ${index + 1} · ${STRATEGIES[elegida].label}`,
       selectedSubjects: { ...item.selectedSubjects },
@@ -283,6 +331,11 @@ export function createSolverView({
       cost: item.cost,
       deadHours: item.costBreakdown ? item.costBreakdown.deadHours : null,
     };
+    if (Array.isArray(codes)) {
+      const fuera = codes.filter((code) => !item.selectedSubjects[code]);
+      if (fuera.length) config.excluded = fuera;
+    }
+    return config;
   }
 
   async function run() {
@@ -306,27 +359,83 @@ export function createSolverView({
     }
     const kInput = el("solver-topk");
     const k = Math.max(1, Math.min(500, parseInt(kInput?.value || "200", 10) || 200));
+
+    // Tope de asignaturas: el motor asigna todas las del problema, así que «de
+    // estas 7 quiero 5» se resuelve pidiéndole una pasada por cada subconjunto y
+    // juntando los resultados. Con el tope igual o mayor que la selección no hay
+    // nada que elegir y se genera como siempre.
+    const maxSubjects = leerMaxSubjects();
+    const plan = maxSubjects > 0
+      ? buildSubsets(problem.subjects, maxSubjects)
+      : { reason: "sin-tope", subsets: [], total: 0, cap: SUBSET_CAP };
+    if (plan.reason === "demasiadas") {
+      setStatus(
+        `Con ${maxSubjects} asignaturas salen ${plan.total} combinaciones y el tope es ${plan.cap}. ` +
+        "Quita alguna asignatura de la selección o sube el máximo.",
+      );
+      return;
+    }
+
+    const weights = (STRATEGIES[strategy] || STRATEGIES.balanced).weights;
     const runId = ++runSeq;
     results = [];
     onResultsCleared();
     setBusy(true);
     setStatus("Generando…");
-    const weights = (STRATEGIES[strategy] || STRATEGIES.balanced).weights;
     try {
-      const result = await bridge.solveTopK(problem, {
-        k,
-        weights,
-        apellido: getState().apellido,
-        onProgress: (stats) => {
-          if (runId === runSeq) setProgress(stats);
-        },
-      });
-      if (runId !== runSeq) return;
-      results = result.items.map(toConfig);
+      let items = [];
+      let approximate = false;
+      let fromCache = false;
+      if (plan.subsets.length) {
+        fromCache = true;
+        for (let i = 0; i < plan.subsets.length; i++) {
+          if (runId !== runSeq) return; // cancelado entre subconjunto y subconjunto
+          setStatus(`Generando… (${i + 1}/${plan.subsets.length} combinaciones de ${maxSubjects})`);
+          const subProblem = { ...problem, subjects: plan.subsets[i] };
+          const result = await bridge.solveTopK(subProblem, {
+            k,
+            weights,
+            apellido: getState().apellido,
+            onProgress: (stats) => {
+              if (runId === runSeq) setProgress({ ...stats, subset: i + 1, total: plan.subsets.length });
+            },
+          });
+          if (runId !== runSeq) return;
+          items.push(...(result.items || []));
+          approximate = approximate || !!result.stats.approximate;
+          fromCache = fromCache && !!result.fromCache;
+        }
+        items = mergeResults(items, k);
+      } else {
+        const result = await bridge.solveTopK(problem, {
+          k,
+          weights,
+          apellido: getState().apellido,
+          onProgress: (stats) => {
+            if (runId === runSeq) setProgress(stats);
+          },
+        });
+        if (runId !== runSeq) return;
+        items = result.items || [];
+        approximate = !!result.stats.approximate;
+        fromCache = !!result.fromCache;
+      }
+
+      results = items.map((item, index) => toConfig(item, index, plan.subsets.length ? problem.subjects : null));
       onResultsReady();
-      const approx = result.stats.approximate ? " (aprox.)" : "";
+      const approx = approximate ? " (aprox.)" : "";
       const omitted = problem.excludedPassed.length ? ` · ${problem.excludedPassed.length} superadas omitidas` : "";
-      setStatus(`${results.length} horarios generados${approx}${result.fromCache ? " · caché" : ""}${omitted}`);
+      const tanda = plan.subsets.length
+        ? ` · ${plan.subsets.length} combinaciones de ${maxSubjects} asignaturas`
+        : "";
+      if (!results.length && plan.subsets.length) {
+        setStatus(
+          `Ninguna de las ${plan.subsets.length} combinaciones de ${maxSubjects} asignaturas tiene horario ` +
+          "con estos filtros. Prueba con menos asignaturas o quita filtros.",
+        );
+      } else {
+        setStatus(`${results.length} horarios generados${approx}${tanda}${fromCache ? " · caché" : ""}${omitted}`);
+      }
     } catch (err) {
       if (runId === runSeq) setStatus("Error: " + (err && err.message ? err.message : err));
     } finally {
@@ -602,6 +711,18 @@ export function createSolverView({
     const cancelar = el("btn-solver-cancel");
     if (gen) gen.addEventListener("click", run);
     if (cancelar) cancelar.addEventListener("click", cancel);
+
+    // El tope de asignaturas se guarda con las preferencias del panel y, al
+    // cambiarlo, la comprobación de viabilidad deja de aplicar: con tope no se
+    // mira la selección entera.
+    const maxInput = el("solver-max-subjects");
+    if (maxInput) {
+      maxInput.value = String(leerMaxSubjects());
+      maxInput.addEventListener("change", () => {
+        maxInput.value = String(guardarMaxSubjects(maxInput.value));
+        scheduleFeasibility();
+      });
+    }
   }
 
   return {

@@ -1036,6 +1036,15 @@ main {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+/* Qué asignaturas deja fuera un horario generado con tope: va bajo el nombre,
+   en la misma celda, para poder comparar dos filas de un vistazo. */
+.config-excluded {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--muted);
+  margin-top: 0.15rem;
+}
 .col-count, .col-manana, .col-tarde, .col-prof {
   text-align: center;
   font-variant-numeric: tabular-nums;
@@ -2216,7 +2225,8 @@ footer {
   font-size: 0.9rem;
   color: var(--muted);
 }
-#solver-panel #solver-topk {
+#solver-panel #solver-topk,
+#solver-panel #solver-max-subjects {
   width: 5rem;
   padding: 0.35rem 0.5rem;
   border: 1px solid var(--border);

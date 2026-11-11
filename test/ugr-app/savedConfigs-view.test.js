@@ -217,6 +217,30 @@ describe("vista de configuraciones (unidad)", () => {
     expect(celda.querySelector("img")).toBeNull();
   });
 
+  it("un horario generado con tope enseña en su fila qué asignaturas deja fuera", () => {
+    const { view } = makeView({
+      persisted: [
+        config({
+          id: 9,
+          name: "Generado 1 · Equilibrado",
+          selectedSubjects: { SO: true, ED: true },
+          groupChoices: { SO: { teoria: "A", practica: "A1" }, ED: { teoria: "A", practica: "A1" } },
+          solver: true,
+          excluded: ["ALG", "FBD"],
+        }),
+      ],
+    });
+    view.render();
+
+    const fuera = document.querySelector("#saved-configs-list .config-excluded");
+    expect(fuera).not.toBeNull();
+    expect(fuera.textContent).toBe("Fuera: ALG, FBD");
+    // Y una configuración normal no lleva la línea.
+    const normal = makeView({ persisted: [config({ id: 1 })] });
+    normal.view.render();
+    expect(document.querySelector("#saved-configs-list .config-excluded")).toBeNull();
+  });
+
   it("la puntuación de profesor se pinta sobre el techo de la escala, derivado del dominio", () => {    const { view } = makeView({ persisted: [config({ id: 1 })] });
     // Un doble que puntúa: la escala del dominio da 6 como máximo.
     const conProfes = createSavedConfigsView({

@@ -95,6 +95,10 @@
           <div class="solver-actions">
             <label for="solver-topk">Nº de horarios</label>
             <input type="number" id="solver-topk" min="1" max="500" value="200">
+            <!-- 0 = sin tope: entran todas las seleccionadas. Con un tope N, el
+                 generador busca el mejor horario de N de ellas. -->
+            <label for="solver-max-subjects">Máx. asignaturas</label>
+            <input type="number" id="solver-max-subjects" min="0" max="30" value="0" title="0 = entran todas las seleccionadas">
             <button id="btn-solver-generate" class="btn btn-primary">Generar horarios</button>
             <button id="btn-solver-cancel" class="btn btn-danger" style="display:none;">Cancelar</button>
           </div>

@@ -576,3 +576,129 @@ describe("el panel del generador (monolito real, motor doblado)", () => {
     expect(doble.llamadas.generar).toHaveLength(0);
   });
 });
+
+// Tope de asignaturas por horario: el motor asigna **todas** las que recibe, así
+// que «de estas 3 quiero 2» se resuelve pidiendo una pasada por subconjunto y
+// juntando los resultados. Aquí se fija el contrato de la vista: cuántas
+// pasadas, con qué asignaturas, cómo se juntan y qué se queda fuera.
+describe("tope de asignaturas por horario", () => {
+  const crear = (codigo) => ({
+    codigo,
+    nombre: `Asignatura ${codigo}`,
+    curso: 1,
+    cuatrimestre: 1,
+    creditos: 6,
+    grupos: [
+      {
+        letra: "A",
+        turno: "mañana",
+        teoria: [{ dia: "lunes", inicio: "09:00", fin: "10:00" }],
+        practicas: { subgrupos: [] },
+      },
+    ],
+  });
+
+  /** Motor que anota las asignaturas de cada pasada y devuelve un horario. */
+  function motorConTope({ devolver = true } = {}) {
+    const llamadas = [];
+    return {
+      llamadas,
+      checkFeasible: async () => ({ feasible: true }),
+      solveTopK: async (problem) => {
+        const subjects = problem.subjects.slice();
+        llamadas.push(subjects);
+        return {
+          items: devolver
+            ? [
+                {
+                  selectedSubjects: Object.fromEntries(subjects.map((c) => [c, true])),
+                  groupChoices: Object.fromEntries(subjects.map((c) => [c, { teoria: "A", practica: null }])),
+                  // Cada pasada un poco más cara: el orden final es el de las llamadas.
+                  cost: llamadas.length,
+                  costBreakdown: { deadHours: 0 },
+                },
+              ]
+            : [],
+          stats: { approximate: false },
+          fromCache: false,
+        };
+      },
+      cancel: () => {},
+    };
+  }
+
+  async function bootConTope({ codigos = ["X", "Y", "Z"], tope = 2, k = 200, motor, storage } = {}) {
+    const doble = motor || motorConTope();
+    const app = await bootUgrApp({ subjects: codigos.map(crear), solver: doble, storage });
+    codigos.forEach((codigo) => clickSubject(codigo));
+    await flush();
+    const max = document.getElementById("solver-max-subjects");
+    max.value = String(tope);
+    max.dispatchEvent(new Event("change"));
+    document.getElementById("solver-topk").value = String(k);
+    await waitFor(() => !document.getElementById("btn-solver-generate").disabled, { timeout: 3000 });
+    document.getElementById("btn-solver-generate").click();
+    return { app, doble };
+  }
+
+  it("con tope 2 de 3 hace una pasada por subconjunto y junta los resultados", async () => {
+    const { doble } = await bootConTope();
+    await waitFor(() => filas().length === 3);
+
+    // C(3,2) = 3 pasadas, todas de 2 asignaturas distintas.
+    expect(doble.llamadas).toHaveLength(3);
+    for (const subjects of doble.llamadas) {
+      expect(subjects).toHaveLength(2);
+      expect(new Set(subjects).size).toBe(2);
+    }
+    expect(new Set(doble.llamadas.flat())).toEqual(new Set(["X", "Y", "Z"]));
+
+    // Un horario por subconjunto, y cada uno dice quién se quedó fuera.
+    expect(filas()).toHaveLength(3);
+    const fuera = [...document.querySelectorAll("#saved-configs-list .config-excluded")].map((el) => el.textContent);
+    expect(fuera).toHaveLength(3);
+    expect(fuera.every((texto) => /^Fuera: [XYZ]$/.test(texto))).toBe(true);
+    expect(textOf("#solver-status")).toContain("3 combinaciones de 2");
+
+    // La tabla enseña el reparto de cada fila: el primero es la pasada más barata.
+    expect(filas()[0].querySelector(".config-excluded").textContent).toBe("Fuera: Z");
+  });
+
+  it("sin tope (0) hay una sola pasada con toda la selección", async () => {
+    const { doble } = await bootConTope({ tope: 0 });
+    await waitFor(() => filas().length === 1);
+
+    expect(doble.llamadas).toHaveLength(1);
+    expect(doble.llamadas[0]).toEqual(["X", "Y", "Z"]);
+    expect(document.querySelectorAll("#saved-configs-list .config-excluded")).toHaveLength(0);
+  });
+
+  it("el tope se guarda y se recupera al arrancar", async () => {
+    const { app } = await bootConTope();
+    await waitFor(() => filas().length === 3);
+    expect(app.storage.getItem("ugr-solver-max-subjects")).toBe("2");
+
+    await bootUgrApp({ subjects: ["X", "Y", "Z"].map(crear), solver: motorConTope(), storage: { "ugr-solver-max-subjects": "2" } });
+    expect(document.getElementById("solver-max-subjects").value).toBe("2");
+  });
+
+  it("con más combinaciones que el tope no genera y dice cuántas hay", async () => {
+    // 11 de 5 son 462, por encima del tope de 200 del dominio.
+    const codigos = "ABCDEFGHIJK".split("");
+    const { doble, app } = await bootConTope({ codigos, tope: 5 });
+    await flush();
+
+    expect(doble.llamadas).toHaveLength(0);
+    expect(textOf("#solver-status")).toContain("462");
+    expect(textOf("#solver-status")).toContain("tope es 200");
+  });
+
+  it("si ningún subconjunto tiene horario lo dice, en vez de dejarlo vacío", async () => {
+    const { doble } = await bootConTope({ motor: motorConTope({ devolver: false }) });
+    await waitFor(() => textOf("#solver-status").includes("Ninguna de las"));
+
+    expect(doble.llamadas).toHaveLength(3);
+    expect(filas()).toHaveLength(0);
+    expect(textOf("#solver-status")).toContain("combinaciones de 2 asignaturas");
+  });
+});

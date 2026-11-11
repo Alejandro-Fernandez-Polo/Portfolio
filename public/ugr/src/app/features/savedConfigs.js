@@ -402,7 +402,12 @@ export function createSavedConfigsView({
     const comparing = getCompareIds().includes(config.id);
     let html = "<tr>";
     html += `<td class="col-fav"><button class="btn-fav ${favorited ? "active" : ""}" data-action="favorite" data-id="${config.id}">${favorited ? "\u2605" : "\u2606"}</button></td>`;
-    html += `<td class="col-name">${escape(config.name)}</td>`;
+    // Los horarios generados con tope de asignaturas dicen qué se quedó fuera:
+    // es lo que distingue una fila de otra cuando las dos son de N materias.
+    const fuera = Array.isArray(config.excluded) && config.excluded.length
+      ? `<span class="config-excluded">Fuera: ${escape(config.excluded.join(", "))}</span>`
+      : "";
+    html += `<td class="col-name">${escape(config.name)}${fuera}</td>`;
     html += `<td class="col-count">${count}</td>`;
     html += `<td class="col-turno">${config.turnoPreferente}</td>`;
     html += `<td class="col-manana">${dayCounts.manana}</td>`;
