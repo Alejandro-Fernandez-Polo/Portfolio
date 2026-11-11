@@ -203,6 +203,22 @@ describe('calculateConfigMetrics', () => {
     expect(m.profCount).toBe(1);
   });
 
+  it('cuenta también al profesor de prácticas: suma y entrada en el denominador aparte', () => {
+    const subjects = makeSubjects();
+    const m = calculateConfigMetrics(
+      { MAT: true },
+      { MAT: { teoria: 'A', practica: 'A1' } },
+      {
+        subjects,
+        // MAT-A (teoría) pesa 4 y MAT-A1 (prácticas) 2: dos entradas, no una.
+        dificultad: (codigo, letra) => (codigo === 'MAT' && letra === 'A' ? 'amarillo' : 'rojo'),
+        difficultyScore: (d) => (d === 'amarillo' ? 4 : 2),
+      }
+    );
+    expect(m.profScore).toBe(6);
+    expect(m.profCount).toBe(2);
+  });
+
   it('sin `difficultyScore` inyectado no hay puntuación (el defecto no inventa un 3)', () => {
     const subjects = makeSubjects();
     const m = calculateConfigMetrics(

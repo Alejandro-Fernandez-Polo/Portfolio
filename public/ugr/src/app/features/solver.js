@@ -361,22 +361,33 @@ export function createSolverView({
 
   function professorOptions() {
     const byName = new Map();
+    const add = (name, key, code, dificultad) => {
+      if (!name) return;
+      if (!byName.has(name)) {
+        byName.set(name, { name, dificultad: dificultad || null, keys: [], subjects: new Set() });
+      }
+      const entry = byName.get(name);
+      entry.keys.push(key);
+      entry.subjects.add(code);
+      // La insignia del panel es la primera valoración que se conozca: da igual
+      // si viene de una teoría o de unas prácticas.
+      if (!entry.dificultad && dificultad) entry.dificultad = dificultad;
+    };
     getSubjects().forEach((s) => {
       (s.grupos || []).forEach((g) => {
         const key = `${s.codigo}-${g.letra}`;
         const info = getDocentInfo(key);
         if (!info || !info.name) return;
-        if (!byName.has(info.name)) {
-          byName.set(info.name, {
-            name: info.name,
-            dificultad: (getProfesorInfo(s.codigo, g.letra) || {}).dificultad || null,
-            keys: [],
-            subjects: new Set(),
-          });
-        }
-        const entry = byName.get(info.name);
-        entry.keys.push(key);
-        entry.subjects.add(s.codigo);
+        add(info.name, key, s.codigo, (getProfesorInfo(s.codigo, g.letra) || {}).dificultad);
+        // Los subgrupos de prácticas también son asignaciones: un profesor que
+        // solo da prácticas tiene que poder bloquearse y contar en el coste.
+        const subgrupos = (g.practicas && Array.isArray(g.practicas.subgrupos)) ? g.practicas.subgrupos : [];
+        subgrupos.forEach((subgrupo) => {
+          const clave = `${s.codigo}-${subgrupo}`;
+          const infoSub = getDocentInfo(clave);
+          if (!infoSub || !infoSub.name) return;
+          add(infoSub.name, clave, s.codigo, (getProfesorInfo(s.codigo, subgrupo) || {}).dificultad);
+        });
       });
     });
     return [...byName.values()].sort((a, b) => a.name.localeCompare(b.name));

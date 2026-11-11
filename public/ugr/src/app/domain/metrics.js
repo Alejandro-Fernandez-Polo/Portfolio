@@ -23,7 +23,8 @@ import { timeToMinutes, timesOverlap } from './schedule.js';
  * @param {Object} ctx dependencias inyectadas por el llamante.
  * @param {Array} ctx.subjects catálogo de materias (`SUBJECTS` en producción).
  * @param {(codigo: string, letra: string) => string|null} [ctx.dificultad]
- *   lookup de dificultad del profesor; por defecto `null` (sin puntuación).
+ *   lookup de dificultad del profesor de un grupo **o subgrupo**; por defecto
+ *   `null` (sin puntuación).
  * @param {(d: string) => number|null} [ctx.difficultyScore] peso de una
  *   dificultad; por defecto `null` (sin puntuación). Un `null` —o una
  *   dificultad «Desconocida», que es lo que devuelve el catálogo— no suma ni
@@ -63,16 +64,22 @@ export function calculateConfigMetrics(
       sumHours(group.practicas[choice.practica]);
     }
 
-    // «Desconocido» no puntúa: sin puntuación no hay
-    // ni suma ni entrada en el denominador, de modo que la columna «Prof» no
-    // se ensucia con profesores de los que no se sabe nada. Si nada puntúa,
-    // `profCount` queda a 0 y el llamante pinta el hueco.
-    const d = dificultad(codigo, group.letra);
-    const score = d ? difficultyScore(d) : null;
-    if (score != null) {
+    // «Desconocido» no puntúa: sin puntuación no hay ni suma ni entrada en el
+    // denominador, de modo que la columna «Prof» no se ensucia con profesores
+    // de los que no se sabe nada. Si nada puntúa, `profCount` queda a 0 y el
+    // llamante pinta el hueco.
+    //
+    // Cuentan las dos modalidades: el grupo tiene un profesor de teoría y cada
+    // subgrupo el suyo de prácticas, y son asignaturas distintas para valorar.
+    const puntuar = (letra) => {
+      const d = dificultad(codigo, letra);
+      const score = d ? difficultyScore(d) : null;
+      if (score == null) return;
       profScore += score;
       profCount++;
-    }
+    };
+    puntuar(group.letra);
+    if (choice.practica) puntuar(choice.practica);
 
     if (!cursoGrupos[subject.curso]) cursoGrupos[subject.curso] = new Set();
     cursoGrupos[subject.curso].add(group.letra);

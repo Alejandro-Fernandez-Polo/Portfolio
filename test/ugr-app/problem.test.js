@@ -67,8 +67,32 @@ describe('buildDocentScores', () => {
     expect(scores).toEqual({ 'MAT-A': 3 });
   });
 
-  it('sin ningún dato de dificultad devuelve un mapa vacío', () => {
-    const scores = buildDocentScores(
+  it('puntúa también los subgrupos de prácticas (la clave es el subgrupo)', () => {
+    const catalog = [
+      {
+        codigo: 'MAT',
+        cuatrimestre: 1,
+        grupos: [
+          {
+            letra: 'A',
+            turno: 'mañana',
+            teoria: [],
+            practicas: { subgrupos: ['A1', 'A2'] },
+          },
+        ],
+      },
+    ];
+    // La teoría y el primer subgrupo se saben; el segundo, no.
+    const dificultad = (codigo, letra) => {
+      if (codigo === 'MAT' && letra === 'A') return 'amarillo';
+      if (codigo === 'MAT' && letra === 'A1') return 'verde';
+      return null;
+    };
+    const scores = buildDocentScores(['MAT'], catalog, dificultad, difficultyScore);
+    expect(scores).toEqual({ 'MAT-A': 4, 'MAT-A1': 5 });
+  });
+
+  it('sin ningún dato de dificultad devuelve un mapa vacío', () => {    const scores = buildDocentScores(
       ['FIS'],
       makeCatalog(),
       () => null,

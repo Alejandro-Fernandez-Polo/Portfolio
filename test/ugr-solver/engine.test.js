@@ -291,6 +291,30 @@ describe("professor optimization", () => {
   const profCatalog = fromLegacySubjects(PROF_SUBJECTS);
   const professorHeavy = { professor: 1000, deadHours: 0, days: 0, afternoons: 0, mornings: 0, earlyStart: 0, loadVariance: 0, filters: 0 };
 
+  // Un grupo de teoría con dos subgrupos de prácticas: cada uno con su profesor.
+  const PRACTICE_SUBJECTS = [
+    {
+      codigo: "X",
+      nombre: "X",
+      curso: 1,
+      cuatrimestre: 1,
+      creditos: 6,
+      grupos: [
+        {
+          letra: "A",
+          turno: "mañana",
+          teoria: [{ dia: "lunes", inicio: "9:00", fin: "10:00" }],
+          practicas: {
+            subgrupos: ["A1", "A2"],
+            A1: [{ dia: "martes", inicio: "9:00", fin: "10:00" }],
+            A2: [{ dia: "jueves", inicio: "9:00", fin: "10:00" }],
+          },
+        },
+      ],
+    },
+  ];
+  const practiceCatalog = fromLegacySubjects(PRACTICE_SUBJECTS);
+
   it("picks the best professor when its weight dominates", () => {
     const { items } = solve(
       { subjects: ["X"], filters: [], catalogVersion: "prof", docentScores: { "X-A": 1, "X-B": 6 } },
@@ -318,6 +342,43 @@ describe("professor optimization", () => {
       { k: 10, weights: { ...professorHeavy, professor: 1000 } },
     );
     expect(items[0].groupChoices.X.teoria).toBe("A");
+  });
+
+  it("the practice professor counts: the value takes the mean of both slots", () => {
+    const { domains } = buildDomains(
+      { subjects: ["X"], filters: [], catalogVersion: "prof", docentScores: { "X-A": 6, "X-A1": 2 } },
+      practiceCatalog,
+    );
+    const porSubgrupo = Object.fromEntries(domains[0].values.map((v) => [v.practica, v.profScore]));
+    expect(porSubgrupo.A1).toBe(4); // (6 + 2) / 2
+    expect(porSubgrupo.A2).toBe(6); // solo se sabe la teoría: no cambia nada
+  });
+
+  it("picks the practice subgroup with the better teacher", () => {
+    const { items } = solve(
+      {
+        subjects: ["X"],
+        filters: [],
+        catalogVersion: "prof-practicas",
+        docentScores: { "X-A": 6, "X-A1": 1, "X-A2": 6 },
+      },
+      practiceCatalog,
+      { k: 10, weights: professorHeavy },
+    );
+    expect(items[0].groupChoices.X.practica).toBe("A2");
+  });
+
+  it("blocks a practice subgroup without touching the rest of its theory group", () => {
+    const { items } = solve(
+      { subjects: ["X"], filters: [{ type: "blockGroups", value: ["X-A1"] }], catalogVersion: "prof-practicas" },
+      practiceCatalog,
+      { k: Number.MAX_SAFE_INTEGER },
+    );
+    expect(items.length).toBeGreaterThan(0);
+    for (const item of items) {
+      expect(item.groupChoices.X.teoria).toBe("A");
+      expect(item.groupChoices.X.practica).toBe("A2");
+    }
   });
 });
 

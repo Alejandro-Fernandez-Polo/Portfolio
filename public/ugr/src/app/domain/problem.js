@@ -14,15 +14,21 @@
  */
 
 /**
- * Puntuación por grupo (`CODE-LETRA` → peso) de la parte del profesor del
- * coste. Solo entran las dificultades **con** puntuación: un `null` —lo que
- * devuelve el catálogo para `gris` y para cualquier valor desconocido— se
- * omite, y el motor trata la ausencia de clave como penalización 0.
+ * Puntuación por grupo (`CODE-LETRA`) y por subgrupo de prácticas
+ * (`CODE-A1`) de la parte del profesor del coste. Solo entran las dificultades
+ * **con** puntuación: un `null` —lo que devuelve el catálogo para `gris` y para
+ * cualquier valor desconocido— se omite, y el motor trata la ausencia de clave
+ * como penalización 0.
+ *
+ * Las dos modalidades cuentan: la teoría de un grupo la da una persona y las
+ * prácticas de un subgrupo, otra, así que saber de la segunda cambia el reparto
+ * que conviene. La clave de prácticas es el subgrupo (`A1`), que es como el
+ * catálogo guarda esa valoración y como lo resuelve el índice de docentes.
  *
  * @param {string[]} codes códigos de asignatura ya filtrados (los del dominio).
  * @param {Array} catalog catálogo activo (`SUBJECTS` en producción).
  * @param {(codigo: string, letra: string) => string|null} dificultadOf
- *   lookup de dificultad de un grupo.
+ *   lookup de dificultad de un grupo **o subgrupo**.
  * @param {(d: string|null) => number|null} scoreOf peso de una dificultad;
  *   `null` (o el resultado `null` de la función) = sin puntuación.
  * @returns {Record<string, number>} mapa de puntuaciones; `{}` si no hay
@@ -35,8 +41,14 @@ export function buildDocentScores(codes, catalog, dificultadOf, scoreOf) {
     const subject = byCode.get(code);
     if (!subject) continue;
     for (const group of subject.grupos || []) {
-      const score = scoreOf(dificultadOf(code, group.letra));
-      if (score != null) scores[`${code}-${group.letra}`] = score;
+      const teoria = scoreOf(dificultadOf(code, group.letra));
+      if (teoria != null) scores[`${code}-${group.letra}`] = teoria;
+      const subgrupos =
+        (group.practicas && Array.isArray(group.practicas.subgrupos) ? group.practicas.subgrupos : []);
+      for (const subgrupo of subgrupos) {
+        const practicas = scoreOf(dificultadOf(code, subgrupo));
+        if (practicas != null) scores[`${code}-${subgrupo}`] = practicas;
+      }
     }
   }
   return scores;

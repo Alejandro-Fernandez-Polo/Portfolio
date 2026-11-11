@@ -201,6 +201,25 @@ describe("time and group pruning", () => {
     expect(domains[1].values.map((v) => v.teoria)).toEqual(["C"]);
   });
 
+  it("blockGroups also targets a practice subgroup, not only the theory letter", () => {
+    const domains = [
+      {
+        code: "X",
+        values: [mkVal("A", "A1", []), mkVal("A", "A2", []), mkVal("B", "B1", [])],
+      },
+    ];
+    // Bloquear un subgrupo deja el resto de su grupo de teoría en pie.
+    pruneDomains(domains, [{ type: "blockGroups", value: ["X-A1"] }], {});
+    expect(domains[0].values.map((v) => `${v.teoria}${v.practica}`)).toEqual(["AA2", "BB1"]);
+
+    // Y la letra sigue bloqueando todos sus subgrupos.
+    const otras = [
+      { code: "X", values: [mkVal("A", "A1", []), mkVal("A", "A2", []), mkVal("B", "B1", [])] },
+    ];
+    pruneDomains(otras, [{ type: "blockGroups", value: ["X-A"] }], {});
+    expect(otras[0].values.map((v) => `${v.teoria}${v.practica}`)).toEqual(["BB1"]);
+  });
+
   it("combines blockGroups with the apellido rule", () => {
     const values = [
       mkVal("A", "A1", []),

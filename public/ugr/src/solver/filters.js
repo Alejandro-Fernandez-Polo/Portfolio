@@ -232,7 +232,13 @@ export function pruneDomains(domains, hardFilters = [], ctx = {}) {
         if (!Number.isNaN(limit)) values = values.filter((v) => !valueEndsAfter(v, limit));
       } else if (f.type === "blockGroups") {
         const blocked = new Set(Array.isArray(f.value) ? f.value : [f.value]);
-        values = values.filter((v) => !blocked.has(`${domain.code}-${v.teoria}`));
+        // Una clave es una letra (`SO-A`: todo el grupo, con sus subgrupos) o un
+        // subgrupo (`SO-A1`: solo ese reparto de prácticas).
+        values = values.filter(
+          (v) =>
+            !blocked.has(`${domain.code}-${v.teoria}`) &&
+            !(v.practica && blocked.has(`${domain.code}-${v.practica}`)),
+        );
       } else if (f.type === "preferTurno") {
         // Solo llega aquí el valor duro («solo-mañana»/«solo-tarde»): los
         // «preferente» van por la lista blanda y no recortan dominios.

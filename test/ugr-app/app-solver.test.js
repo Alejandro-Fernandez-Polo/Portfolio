@@ -208,12 +208,12 @@ function motorQueEspera() {
 }
 
 /** Arranca con el catálogo de dos grupos, sus docentes y el motor pedido. */
-async function bootPanel({ motor, storage, progress } = {}) {
+async function bootPanel({ motor, storage, progress, docentes, profesores } = {}) {
   const doble = motor || motorDoble();
   const app = await bootUgrApp({
     subjects: [FFT2],
-    docentes: DOCENTES,
-    profesores: PROFESORES,
+    docentes: docentes || DOCENTES,
+    profesores: profesores || PROFESORES,
     solver: doble,
     storage,
     progress,
@@ -349,8 +349,33 @@ describe("el panel del generador (monolito real, motor doblado)", () => {
     expect(document.getElementById("btn-toggle-solver-profs").textContent).toBe("Bloquear profesores");
   });
 
-  it("la búsqueda esconde los profesores que no encajan", async () => {
-    await bootPanel();
+  it("un profesor que solo da prácticas aparece y se bloquea por subgrupo", async () => {
+    const { app } = await bootPanel({
+      docentes: [
+        ...DOCENTES,
+        { key: "FFT-A1", name: "Marta Gómez", subjectCode: "FFT", groupLetter: "A1", modalidad: "Prácticas" },
+      ],
+      profesores: [
+        ...PROFESORES,
+        { key: "FFT|Prácticas|Marta Gómez", name: "Marta Gómez", subjectCode: "FFT", modalidad: "Prácticas", dificultad: "naranja" },
+      ],
+    });
+    await flush();
+
+    document.getElementById("btn-toggle-solver-profs").click();
+    await flush();
+
+    const marta = document.querySelector('[data-prof-name="Marta Gómez"]');
+    expect(marta).not.toBeNull();
+    marta.checked = true;
+    marta.dispatchEvent(new Event("change"));
+    await flush();
+
+    // Se bloquea el subgrupo, no la letra entera: la teoría de FFT-A sigue.
+    expect(filtro(app, "blockGroups").value).toEqual(["FFT-A1"]);
+  });
+
+  it("la búsqueda esconde los profesores que no encajan", async () => {    await bootPanel();
     await flush();
 
     const items = () => [...document.querySelectorAll(".solver-prof-item")];

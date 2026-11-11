@@ -1,4 +1,4 @@
-import { getSubject } from "./catalog.js";
+import { getSubject, MAX_DIFFICULTY_SCORE } from "./catalog.js";
 import { createGrid, maskForSession, collides, apply, undo } from "./grid.js";
 import { CostAccumulator, DEFAULT_WEIGHTS } from "./cost.js";
 import { validateFilters, splitHardSoft, pruneDomains, hardLimits, courseConstraints } from "./filters.js";
@@ -152,13 +152,21 @@ export function buildDomains(problem, catalog) {
         }
         const masks = entries.map(maskForSession).filter(Boolean);
         if (hasInternalConflict(masks)) continue;
-        const score = scores[`${code}-${group.letra}`];
+        // La valoración de una combinación es la media de las personas que la
+        // dan: teoría y prácticas. Sin ninguna puntuación queda `null` («no se
+        // sabe»), y la media mantiene la escala 0–6 del coste aunque ahora
+        // cuenten las dos modalidades.
+        const puntuaciones = [scores[`${code}-${group.letra}`], p ? scores[`${code}-${p}`] : null]
+          .filter((n) => typeof n === "number");
+        const profScore = puntuaciones.length
+          ? puntuaciones.reduce((suma, n) => suma + n, 0) / puntuaciones.length
+          : null;
         values.push({
           teoria: group.letra,
           practica: p,
           entries,
           masks,
-          profScore: typeof score === "number" ? score : null,
+          profScore,
         });
       }
     }
@@ -221,7 +229,7 @@ function beamSearch(domains, softFilters, weights, heap, stats, constraints = {}
         for (const m of value.masks) apply(grid, m);
         const acc = beam.acc.clone();
         for (const e of value.entries) acc.add(e);
-        const penalty = value.profScore != null ? 6 - value.profScore : 0;
+        const penalty = value.profScore != null ? MAX_DIFFICULTY_SCORE - value.profScore : 0;
         let courseChoice = beam.courseChoice;
         if (fit === 1) {
           courseChoice = new Map(beam.courseChoice);
@@ -385,7 +393,7 @@ export function solve(problem, catalog, opts = {}) {
 
       for (const m of value.masks) apply(grid, m);
       for (const e of value.entries) acc.add(e);
-      const penalty = value.profScore != null ? 6 - value.profScore : 0;
+      const penalty = value.profScore != null ? MAX_DIFFICULTY_SCORE - value.profScore : 0;
       profPenalty += penalty;
 
       if (
