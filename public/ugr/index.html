@@ -275,6 +275,10 @@
       <section class="panel" id="progress-dashboard">
         <div class="panel-header">
           <h2>Progreso académico</h2>
+          <!-- Vaciar el progreso: solo se enseña con los datos de muestra
+               (src/ui/progress-dashboard.js decide), para poder empezar de cero
+               sin tocar los datos personales. -->
+          <button type="button" id="btn-reset-progress" class="btn btn-sm btn-danger" hidden>Vaciar el progreso</button>
         </div>
         <div id="progress-summary"></div>
         <p class="empty-state" id="progress-empty" hidden>No hay asignaturas en el catálogo activo. Importa un catálogo (pestaña Asignaturas) o restaura tus datos para empezar a marcar tu progreso.</p>

@@ -1,7 +1,8 @@
 import { getModule } from "../kernel/registry.js";
 import { filterSubjectsByMention, mencionOptions, tipoClave, tipoDeAsignatura } from "../app/domain/plan.js";
-import { subscribe, flush } from "../store/commands.js";
+import { subscribe, flush, getActiveScope } from "../store/commands.js";
 import { getProgress } from "../store/selectors.js";
+import { SCOPE_SAMPLE } from "../store/scope.js";
 import { escapeHtml } from "../app/domain/text.js";
 import {
   STATUS,
@@ -302,6 +303,28 @@ export function setupProgressDashboard() {
   // Una sola vez, junto al resto del dashboard: si el bloque no está en el
   // HTML, setupBackupBlock se sale sin enganchar nada.
   setupBackupBlock();
+
+  // ─── Vaciar el progreso (solo en los datos de muestra) ──────
+  // En el mundo personal no se ofrece: borrar el progreso de un curso entero no
+  // es un botón de un clic. En la muestra sí, que es donde se prueba la app y
+  // donde volver a «sin marcar» tiene que costar uno.
+  const btnReset = document.getElementById("btn-reset-progress");
+  function renderResetButton() {
+    if (!btnReset) return;
+    btnReset.hidden = getActiveScope() !== SCOPE_SAMPLE;
+    btnReset.disabled = !getProgressApi();
+  }
+  if (btnReset) {
+    btnReset.addEventListener("click", () => {
+      const api = getProgressApi();
+      if (!api || typeof api.resetProgress !== "function") return;
+      const aviso =
+        "¿Vaciar el progreso? Se borran las marcas de todas las asignaturas, " +
+        "los suspensos y las convalidaciones. La mención elegida se conserva.";
+      if (typeof window !== "undefined" && window.confirm && !window.confirm(aviso)) return;
+      api.resetProgress();
+    });
+  }
 
   // ─── Sección de convalidaciones ──────────────────────────────
   // Vive dentro de Progreso y se despliega con su botón. Los IDs los pide el
@@ -932,6 +955,7 @@ export function setupProgressDashboard() {
     const key = JSON.stringify([progress, subjects.length, version]);
     if (!force && key === lastKey) return;
     lastKey = key;
+    renderResetButton();
 
     const focusId = captureFocus();
     const credits = progress.credits;

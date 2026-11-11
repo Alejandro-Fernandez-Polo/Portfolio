@@ -100,6 +100,19 @@ function getFails() {
 }
 
 /**
+ * Vacía el progreso: deja todas las asignaturas **sin marcar** y borra los
+ * suspensos y las convalidaciones (una convalidación aprobada también cuenta
+ * como superada, así que no se puede vaciar «a medias»). La mención elegida se
+ * conserva: es una preferencia del plan, no una marca.
+ *
+ * @returns {boolean} `true` si el comando salió hacia el store.
+ */
+function resetProgress() {
+  dispatch({ type: "progress/reset" });
+  return true;
+}
+
+/**
  * start: reemite `progress:changed` en el bus cuando cambia la porción de
  * progreso del estado. `subscribe()` dispara en CUALQUIER cambio del store;
  * comparar la snapshot evita eventos espurios por cambios ajenos (y bucles
@@ -133,6 +146,7 @@ export function registerProgress() {
       setEstadoConvalidacion,
       setFails,
       getFails,
+      resetProgress,
     },
     requires: ["store@^1"],
     publishes: ["progress:changed"],

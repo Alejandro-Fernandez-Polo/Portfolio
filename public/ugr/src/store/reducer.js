@@ -310,6 +310,27 @@ export function reduceProgress(state, cmd) {
       ns.progress.updatedAt = new Date().toISOString();
       return nextRev(ns);
     }
+    case "progress/reset": {
+      // Vaciar el progreso: marcas, suspensos y convalidaciones. La mención
+      // elegida es una preferencia del plan, no una marca, así que se conserva;
+      // y `plan` es estructura del título, no dato del usuario.
+      const p = state.progress;
+      const vacio =
+        Object.keys(p.credits || {}).length === 0 &&
+        (p.equivalences || []).length === 0 &&
+        Object.keys(p.fails || {}).length === 0;
+      if (vacio) return state;
+      const ns = clone(state);
+      ns.progress = {
+        credits: {},
+        equivalences: [],
+        plan: { ...p.plan },
+        mencion: p.mencion,
+        fails: {},
+        updatedAt: new Date().toISOString(),
+      };
+      return nextRev(ns);
+    }
     case "progress/setAll": {
       const p = cmd.payload;
       if (!p || typeof p !== "object") return state;
@@ -354,7 +375,7 @@ const KNOWN_COMMANDS = new Set([
   "filters/add", "filters/remove", "filters/setWeight", "filters/setAll",
   "blocks/add", "blocks/remove", "blocks/setAll",
   "ui/setView", "ui/setCompareIds", "ui/toggleFavorite", "ui/setIgnoreDocents",
-  "progress/setStatus", "progress/setCredit", "progress/setMencion", "progress/setConvalidaciones", "progress/setEstadoConvalidacion", "progress/setFails", "progress/setAll",
+  "progress/setStatus", "progress/setCredit", "progress/setMencion", "progress/setConvalidaciones", "progress/setEstadoConvalidacion", "progress/setFails", "progress/setAll", "progress/reset",
   "configs/save",
 ]);
 

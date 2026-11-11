@@ -109,8 +109,46 @@ describe('reducer: progress/setAll', () => {
   });
 });
 
-describe('reducer: convalidaciones y suspensos', () => {
-  // Convalidación canónica mínima: origen + destino. Se usa como base en los casos.
+describe('reducer: progress/reset', () => {
+  function conDatos() {
+    let s = reducer(null, setStatus('FFT', 'pass'));
+    s = reducer(s, setStatus('SO', 'pending'));
+    s = reducer(s, { type: 'progress/setFails', payload: { code: 'ED', count: 2 } });
+    s = reducer(s, {
+      type: 'progress/setConvalidaciones',
+      payload: {
+        items: [
+          {
+            origenes: [{ nombre: 'Cálculo I (UNED)' }],
+            destinos: [{ codigo: 'CA' }],
+            estado: 'aprobada',
+          },
+        ],
+      },
+    });
+    return reducer(s, { type: 'progress/setMencion', payload: { mencion: 'CSI' } });
+  }
+
+  it('deja todas las asignaturas sin marcar y borra suspensos y convalidaciones', () => {
+    const antes = conDatos();
+    const despues = reducer(antes, { type: 'progress/reset' });
+
+    expect(despues.progress.credits).toEqual({});
+    expect(despues.progress.fails).toEqual({});
+    expect(despues.progress.equivalences).toEqual([]);
+    expect(despues.progress.updatedAt).toBeTruthy();
+    expect(despues.rev).toBeGreaterThan(antes.rev);
+    // La mención es una preferencia del plan, no una marca: se conserva.
+    expect(despues.progress.mencion).toBe('CSI');
+  });
+
+  it('sin nada que borrar no toca el estado (no sube rev)', () => {
+    const s0 = reducer(null, { type: 'progress/setMencion', payload: { mencion: 'TI' } });
+    expect(reducer(s0, { type: 'progress/reset' })).toBe(s0);
+  });
+});
+
+describe('reducer: convalidaciones y suspensos', () => {  // Convalidación canónica mínima: origen + destino. Se usa como base en los casos.
   const convalidacion = (extra = {}) => ({
     origenes: [{ nombre: 'Cálculo I (UNED)' }],
     destinos: [{ codigo: 'CA' }],
