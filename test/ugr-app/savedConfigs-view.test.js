@@ -20,6 +20,54 @@ const SUBJECTS = [
   },
 ];
 
+/** Catálogo con subgrupos de prácticas, para la generación de combinaciones. */
+const SUBJECTS_CON_PRACTICAS = [
+  {
+    codigo: "SO",
+    nombre: "Sistemas Operativos",
+    curso: 2,
+    cuatrimestre: 1,
+    grupos: [
+      {
+        letra: "A",
+        turno: "mañana",
+        teoria: [{ dia: "lunes", inicio: "09:00", fin: "10:00" }],
+        practicas: {
+          subgrupos: ["A1", "A2"],
+          A1: [{ dia: "martes", inicio: "09:00", fin: "10:00" }],
+          A2: [{ dia: "jueves", inicio: "09:00", fin: "10:00" }],
+        },
+      },
+    ],
+  },
+  {
+    codigo: "ED",
+    nombre: "Estructuras de Datos",
+    curso: 2,
+    cuatrimestre: 1,
+    grupos: [
+      {
+        letra: "A",
+        turno: "mañana",
+        teoria: [{ dia: "miércoles", inicio: "10:00", fin: "11:00" }],
+        practicas: {
+          subgrupos: ["A1", "A2"],
+          A1: [{ dia: "martes", inicio: "09:00", fin: "10:00" }],
+          A2: [{ dia: "viernes", inicio: "11:00", fin: "12:00" }],
+        },
+      },
+    ],
+  },
+];
+
+const ESTADO_CON_PRACTICAS = {
+  selectedSubjects: { SO: true, ED: true },
+  groupChoices: { SO: { teoria: "A", practica: "A1" }, ED: { teoria: "A", practica: "A1" } },
+  apellido: "",
+  turnoPreferente: "mañana",
+  cuatrimestreActivo: 1,
+};
+
 function config(overrides) {
   return {
     id: 1,
@@ -32,22 +80,26 @@ function config(overrides) {
 }
 
 /** Vista con dobles de todo lo que el monolito inyecta. */
-function makeView({ persisted = [], extra = [] } = {}) {
+function makeView({ persisted = [], extra = [], subjects = SUBJECTS, state = null } = {}) {
   const saved = [...persisted];
-  const calls = { notify: [], downloaded: [], loaded: 0, confirmed: true };
+  const calls = { notify: [], downloaded: [], loaded: 0, confirmed: true, confirmations: [] };
   const view = createSavedConfigsView({
     document: globalThis.document,
-    getState: () => ({ selectedSubjects: { FFT: true }, groupChoices: { FFT: { teoria: "A" } }, apellido: "Ruiz", turnoPreferente: "tarde" }),
+    getState: () =>
+      state || { selectedSubjects: { FFT: true }, groupChoices: { FFT: { teoria: "A" } }, apellido: "Ruiz", turnoPreferente: "tarde" },
     persistence: {
       loadSavedConfigs: () => [...saved],
       saveAllConfigs: (list) => { saved.length = 0; saved.push(...list); },
     },
     notify: (mensaje, tipo) => calls.notify.push({ mensaje, tipo }),
-    confirmFn: () => calls.confirmed,
+    confirmFn: (mensaje) => {
+      calls.confirmations.push(mensaje);
+      return calls.confirmed;
+    },
     onConfigLoaded: () => { calls.loaded++; },
     download: (data, filename) => calls.downloaded.push({ data, filename }),
     escape: (texto) => String(texto).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]),
-    getSubjects: () => SUBJECTS,
+    getSubjects: () => subjects,
     getExtraConfigs: () => extra,
     weekdays: ["lunes", "martes", "miercoles", "jueves", "viernes"],
     getBlocks: () => [],
@@ -165,8 +217,7 @@ describe("vista de configuraciones (unidad)", () => {
     expect(celda.querySelector("img")).toBeNull();
   });
 
-  it("la puntuación de profesor se pinta sobre el techo de la escala, derivado del dominio", () => {
-    const { view } = makeView({ persisted: [config({ id: 1 })] });
+  it("la puntuación de profesor se pinta sobre el techo de la escala, derivado del dominio", () => {    const { view } = makeView({ persisted: [config({ id: 1 })] });
     // Un doble que puntúa: la escala del dominio da 6 como máximo.
     const conProfes = createSavedConfigsView({
       document: globalThis.document,
@@ -193,5 +244,100 @@ describe("vista de configuraciones (unidad)", () => {
 
     expect(document.querySelector("#saved-configs-list .col-prof").textContent).toBe("6/6");
     expect(view).toBeTruthy();
+  });
+});
+
+// La generación de combinaciones vive en la vista porque es donde se ven y se
+// pulsan: un botón en la barra (selección activa) y una acción por fila (una
+// configuración guardada). El dominio ya está probado aparte; aquí se fija lo
+// que toca a la interfaz: dónde está, qué guarda y qué avisa.
+describe("combinaciones de prácticas desde la vista", () => {
+  it("la barra se pinta sin configuraciones guardadas y ofrece generar", () => {
+    const { view } = makeView();
+    view.render();
+
+    expect(document.getElementById("btn-generar-combinaciones")).not.toBeNull();
+    expect(document.getElementById("saved-configs-list").textContent).toContain("No hay configuraciones guardadas");
+  });
+
+  it("cada fila guardada lleva su acción de combinaciones", () => {
+    const { view } = makeView({ persisted: [config({ id: 1, name: "Guardada" })] });
+    view.render();
+
+    expect(filas()[0].querySelector('[data-action="combinations"]')).not.toBeNull();
+  });
+
+  it("guardar una configuración por reparto que no se solapa, con nombre derivado", () => {
+    const { view, saved, calls } = makeView({ subjects: SUBJECTS_CON_PRACTICAS, state: ESTADO_CON_PRACTICAS });
+    view.render();
+    document.getElementById("btn-generar-combinaciones").click();
+
+    // 2 × 2 repartos, uno se pisa (SO-A1 con ED-A1 en martes 9:00).
+    expect(saved).toHaveLength(3);
+    expect(saved.map((c) => c.name).sort()).toEqual(["ED-A1 · SO-A2", "ED-A2 · SO-A1", "ED-A2 · SO-A2"]);
+    // La configuración guardada conserva la selección y la teoría.
+    expect(saved[0].selectedSubjects).toEqual({ SO: true, ED: true });
+    expect(saved[0].groupChoices.SO.teoria).toBe("A");
+    expect(calls.notify.at(-1).mensaje).toContain("guardada");
+    // La confirmación dice cuántos repartos hay y cuántos caen.
+    expect(calls.confirmations[0]).toContain("3 configuración");
+    expect(calls.confirmations[0]).toContain("1 descartado");
+  });
+
+  it("si se cancela la confirmación no se guarda nada", () => {
+    const { view, saved, calls } = makeView({ subjects: SUBJECTS_CON_PRACTICAS, state: ESTADO_CON_PRACTICAS });
+    calls.confirmed = false;
+    view.render();
+    view.generate();
+
+    expect(saved).toHaveLength(0);
+    expect(calls.confirmations).toHaveLength(1);
+  });
+
+  it("pulsar dos veces no duplica: la segunda tanda no encuentra nada nuevo", () => {
+    const { view, saved, calls } = makeView({ subjects: SUBJECTS_CON_PRACTICAS, state: ESTADO_CON_PRACTICAS });
+    view.render();
+    view.generate();
+    expect(saved).toHaveLength(3);
+
+    view.generate();
+    expect(saved).toHaveLength(3);
+    expect(calls.confirmations).toHaveLength(1); // la segunda ni pregunta
+    expect(calls.notify.at(-1).mensaje).toContain("ya están guardad");
+  });
+
+  it("la acción de una fila parte de esa configuración, no de la selección activa", () => {
+    const { view, saved, calls } = makeView({
+      persisted: [
+        config({
+          id: 7,
+          name: "Dos",
+          selectedSubjects: { SO: true, ED: true },
+          groupChoices: ESTADO_CON_PRACTICAS.groupChoices,
+        }),
+      ],
+      subjects: SUBJECTS_CON_PRACTICAS,
+      state: ESTADO_CON_PRACTICAS,
+    });
+    calls.confirmed = true;
+    view.render();
+
+    // La selección activa es otra (SO+ED con prácticas); la fila es "Dos".
+    filas()[0].querySelector('[data-action="combinations"]').click();
+    expect(saved.length).toBeGreaterThan(1);
+    expect(calls.confirmations[0]).toContain("configuración");
+    // Las nuevas no sustituyen a la de origen: se añaden.
+    expect(saved[0].name).toBe("Dos");
+  });
+
+  it("sin subgrupos de prácticas lo dice en vez de guardar nada", () => {
+    const { view, saved, calls } = makeView(); // FFT no tiene prácticas
+    view.render();
+    view.generate();
+
+    expect(saved).toHaveLength(0);
+    expect(calls.confirmations).toHaveLength(0);
+    expect(calls.notify.at(-1).mensaje).toContain("prácticas");
+    expect(calls.notify.at(-1).tipo).toBe("error");
   });
 });

@@ -34,6 +34,11 @@ import {
   removeConfigById,
   selectVisibleConfigs,
 } from "../domain/configs.js";
+import {
+  COMBINATION_CAP,
+  buildPracticeCombinations,
+  configSignature,
+} from "../domain/combinaciones.js";
 import { MAX_DIFFICULTY_SCORE } from "../../solver/catalog.js";
 
 /** Configuraciones por página (legacy `CONFIG_PAGE_SIZE`). */
@@ -70,8 +75,8 @@ const PAGE_SIZE = 50;
  * @param {(id: number) => void} deps.onExport exportar una configuración.
  * @param {(id: number) => void} deps.onCompare añadir/quitar de la comparación.
  * @returns {Object} la vista y sus operaciones: `render`, `resetPage`, `getAll`,
- *   `loadFromStorage`, `replaceAll`, `append`, `saveCurrent`, `remove`,
- *   `toggleFavorite`, `load`, `exportOne` y `exportAll`.
+ *   `loadFromStorage`, `replaceAll`, `append`, `saveCurrent`, `generate`,
+ *   `remove`, `toggleFavorite`, `load`, `exportOne` y `exportAll`.
  */
 export function createSavedConfigsView({
   document,
@@ -188,6 +193,106 @@ export function createSavedConfigsView({
     notify(`"${name}" guardada`, "success");
   }
 
+  /**
+   * Cuatrimestre de una configuración: el suyo si todas sus asignaturas son del
+   * mismo, y el activo si mezcla los dos (una configuración guardada no recuerda
+   * el cuatrimestre en el que se hizo).
+   */
+  function termOf(selectedSubjects, subjects, fallback) {
+    const terms = new Set();
+    Object.keys(selectedSubjects || {}).forEach((code) => {
+      if (!selectedSubjects[code]) return;
+      const subject = subjects.find((s) => s.codigo === code);
+      if (subject) terms.add(Number(subject.cuatrimestre));
+    });
+    return terms.size === 1 ? [...terms][0] : fallback;
+  }
+
+  /**
+   * Genera las combinaciones de subgrupos de prácticas que no se solapan, o de
+   * la configuración guardada `sourceId`, o de la selección activa.
+   *
+   * La tanda se guarda como configuraciones normales: el nombre sale del reparto
+   * (`SO-A1 · ED-B2`), así que se leen en la tabla y se comparan con la métrica
+   * de siempre. Antes de escribir se pide confirmación con el recuento, y se
+   * saltan las que ya están guardadas: pulsar dos veces no duplica nada.
+   *
+   * @param {number|null} [sourceId] configuración de la que partir; sin id, la
+   *   selección activa.
+   * @returns {Object|null} el resultado del dominio, o `null` si no se genera.
+   */
+  function generate(sourceId = null) {
+    const state = getState();
+    const config = sourceId != null ? configs.find((c) => c.id === sourceId) : null;
+    if (sourceId != null && !config) return null;
+
+    const subjects = getSubjects();
+    const selectedSubjects = config ? config.selectedSubjects : state.selectedSubjects;
+    const groupChoices = config ? config.groupChoices : state.groupChoices;
+    const activeTerm = Number(state.cuatrimestreActivo) || 1;
+    const resultado = buildPracticeCombinations({
+      selectedSubjects,
+      groupChoices,
+      subjects,
+      cuatrimestre: termOf(selectedSubjects, subjects, activeTerm),
+      apellido: config ? config.apellido : state.apellido,
+      existing: displayedConfigs().map(configSignature),
+    });
+
+    if (!resultado.ok) {
+      notify(
+        resultado.reason === "sin-practicas"
+          ? "Ninguna asignatura de la selección tiene subgrupos de prácticas"
+          : `No hay asignaturas del ${resultado.cuatrimestre}º cuatrimestre en la selección`,
+        "error",
+      );
+      return resultado;
+    }
+
+    // Sin ninguna combinación viva no hay nada que confirmar: se dice por qué.
+    if (resultado.combinations.length === 0) {
+      const motivo = resultado.discarded.overlap === resultado.total
+        ? "Los grupos de teoría de esta configuración ya se solapan entre sí"
+        : "Todos los repartos de prácticas se solapan o ya están guardados";
+      notify(`${motivo} (${resultado.discarded.overlap} con solapes, ${resultado.discarded.duplicate} ya en la lista)`, "info");
+      return resultado;
+    }
+
+    const { combinations, discarded, total } = resultado;
+    const aviso = [
+      `De ${total} reparto(s) posible(s), ${combinations.length} no se solapan`,
+      discarded.overlap ? `${discarded.overlap} descartado(s) por solapes` : "",
+      discarded.duplicate ? `${discarded.duplicate} ya estaban guardados` : "",
+      resultado.truncated ? `tope de ${COMBINATION_CAP}: hay más` : "",
+    ].filter(Boolean);
+    if (!confirmFn(`Se guardarán ${combinations.length} configuración(es). ${aviso.join(" · ")}. ¿Seguir?`)) {
+      return resultado;
+    }
+
+    // Los ids de una tanda se separan del reloj: guardar a mano después usa
+    // `Date.now()`, y una tanda de 100 con ids correlativos chocaría con ese
+    // valor (y `load`/`delete` buscan por id).
+    const stamp = Date.now() * 1000;
+    append(
+      combinations.map((combination, index) => ({
+        id: stamp + index,
+        name: combination.name,
+        selectedSubjects: { ...selectedSubjects },
+        groupChoices: combination.groupChoices,
+        apellido: config ? config.apellido : state.apellido,
+        turnoPreferente: config ? config.turnoPreferente : state.turnoPreferente,
+      })),
+    );
+    document.dispatchEvent(new Event("ugr:configSaved"));
+    resetPage();
+    render();
+    notify(
+      `${combinations.length} configuración(es) guardada(s)${resultado.truncated ? " (hay más repartos)" : ""}`,
+      "success",
+    );
+    return resultado;
+  }
+
   /** Borra una configuración, con confirmación. */
   function remove(id) {
     const config = configs.find(c => c.id === id);
@@ -250,6 +355,7 @@ export function createSavedConfigsView({
   function toolbarHtml() {
     return '<div class="saved-configs-toolbar">'
       + `<button class="btn btn-sm ${showFavoritesOnly ? "btn-primary" : "btn-secondary"}" id="btn-toggle-favorites">\u2605 Favoritos${showFavoritesOnly ? " (activado)" : ""}</button>`
+      + '<button class="btn btn-sm btn-secondary" id="btn-generar-combinaciones" title="Con los grupos de teoría de la selección, guarda todos los repartos de subgrupos de prácticas que no se solapan">Generar combinaciones</button>'
       + "</div>";
   }
 
@@ -315,6 +421,7 @@ export function createSavedConfigsView({
     html += `<td class="col-group ${metrics.sameGroupPerYear ? "group-ok" : "group-warn"}">${metrics.sameGroupPerYear ? "\u2713 Uniforme" : "\u2717 Mixtos"}</td>`;
     html += '<td class="col-actions">';
     html += `<button class="btn btn-sm btn-secondary" data-action="load" data-id="${config.id}">Cargar</button>`;
+    html += `<button class="btn btn-sm btn-secondary" data-action="combinations" data-id="${config.id}" title="Todos los repartos de subgrupos de prácticas con esta teoría">Combin.</button>`;
     html += `<button class="btn btn-sm ${comparing ? "btn-danger" : "btn-secondary"}" data-action="compare" data-id="${config.id}">${comparing ? "Quitar" : "Comparar"}</button>`;
     html += `<button class="btn btn-sm btn-secondary" data-action="export-config" data-id="${config.id}">Exportar</button>`;
     if (config.solver) {
@@ -362,18 +469,22 @@ export function createSavedConfigsView({
         else if (btn.dataset.action === "export-config") onExport(id);
         else if (btn.dataset.action === "compare") onCompare(id);
         else if (btn.dataset.action === "favorite") toggleFavorite(id);
+        else if (btn.dataset.action === "combinations") generate(id);
       });
     });
   }
 
   function bindToolbar(container) {
     const toggleFavBtn = container.querySelector("#btn-toggle-favorites");
-    if (!toggleFavBtn) return;
-    toggleFavBtn.addEventListener("click", () => {
-      showFavoritesOnly = !showFavoritesOnly;
-      page = 1;
-      render();
-    });
+    if (toggleFavBtn) {
+      toggleFavBtn.addEventListener("click", () => {
+        showFavoritesOnly = !showFavoritesOnly;
+        page = 1;
+        render();
+      });
+    }
+    const generarBtn = container.querySelector("#btn-generar-combinaciones");
+    if (generarBtn) generarBtn.addEventListener("click", () => generate());
   }
 
   function bindPagination(container) {
@@ -387,8 +498,12 @@ export function createSavedConfigsView({
     const container = document.getElementById("saved-configs-list");
     if (!container) return;
     const displayConfigs = displayedConfigs();
+    const toolbar = toolbarHtml();
     if (displayConfigs.length === 0) {
-      container.innerHTML = '<p class="empty-state">No hay configuraciones guardadas.</p>';
+      // La barra se pinta también sin configuraciones: «Generar combinaciones»
+      // trabaja sobre la selección activa y es la forma de empezar desde cero.
+      container.innerHTML = toolbar + '<p class="empty-state">No hay configuraciones guardadas.</p>';
+      bindToolbar(container);
       return;
     }
 
@@ -413,7 +528,6 @@ export function createSavedConfigsView({
       difficultyScore,
     });
 
-    const toolbar = toolbarHtml();
     if (filtered.length === 0) {
       container.innerHTML = toolbar + '<p class="empty-state">No hay resultados con los filtros actuales.</p>';
       bindToolbar(container);
@@ -443,6 +557,7 @@ export function createSavedConfigsView({
     replaceAll,
     append,
     saveCurrent,
+    generate,
     remove,
     toggleFavorite,
     load,
