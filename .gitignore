@@ -34,6 +34,11 @@ privado/
 # src/assets/images/; estos originales solo sirven para re-generarlos.
 originales/
 
+# Guías docentes descargadas para consultarlas (local only): son PDFs de la
+# ETSIIT y de la UNED, no forman parte del producto. Lo que la app usa está
+# procesado en tools/ugr-pipeline/*.json.
+/guias/
+
 # Configuración de agentes (local only)
 .agents/
 skills-lock.json
