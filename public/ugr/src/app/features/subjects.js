@@ -219,7 +219,6 @@ export function createSubjectsView({
       courseSubjects.forEach(s => {
         const isSelected = state.selectedSubjects[s.codigo];
         const hasConflict = conflictsList.some(c => c.codigo1 === s.codigo || c.codigo2 === s.codigo);
-        const isAprobada = !!s.aprobada;
         // La mención va en la clase (color de la tarjeta) y en una etiqueta con
         // su código: el color solo no basta para leerlo.
         const mencion = mencionClave(s);
@@ -227,14 +226,10 @@ export function createSubjectsView({
           'subject-card',
           `mencion-${mencion}`,
           isSelected ? 'selected' : '',
-          hasConflict ? 'has-conflict' : '',
-          isAprobada ? 'aprobada' : ''
+          hasConflict ? 'has-conflict' : ''
         ].filter(Boolean).join(' ');
 
         html += `<div class="${cls}" data-codigo="${s.codigo}">`;
-        if (isAprobada) {
-          html += `<span class="badge-aprobada">Aprobada</span>`;
-        }
         html += `<div class="check-indicator ${isSelected ? 'checked' : 'unchecked'}">${isSelected ? '✓' : ''}</div>`;
         // El tipo va primero (qué es la asignatura) y la mención después.
         const etiquetas = [];
@@ -245,9 +240,6 @@ export function createSubjectsView({
         html += `<div class="subject-name">${s.nombre}</div>`;
         const diff = subjectDiffHtml(s);
         if (diff) html += diff;
-        if (isAprobada && s.corresponde) {
-          html += `<div class="subject-corresponde">Convalida ${s.corresponde}</div>`;
-        }
         html += `<div class="subject-credits">${s.creditos} ECTS</div>`;
         html += `</div>`;
       });

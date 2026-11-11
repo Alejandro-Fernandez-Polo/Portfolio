@@ -352,43 +352,6 @@ main {
   background: var(--border);
 }
 
-/* ─── Aprobada ──────────────────────────────────────────────── */
-.subject-card.aprobada {
-  opacity: 0.85;
-  border-style: dashed;
-  background: #f8fff8;
-}
-.subject-card.aprobada.selected {
-  opacity: 1;
-  border-style: solid;
-}
-.badge-aprobada {
-  display: inline-block;
-  background: var(--success);
-  color: var(--text-inverse);
-  font-size: 0.65rem;
-  font-weight: 700;
-  padding: 0.1rem 0.35rem;
-  border-radius: var(--radius-sm);
-  margin-bottom: 0.3rem;
-  letter-spacing: 0.03em;
-}
-.badge-pendiente {
-  display: inline-block;
-  background: #e2e3e5;
-  color: #383d41;
-  font-size: 0.65rem;
-  font-weight: 600;
-  padding: 0.1rem 0.35rem;
-  border-radius: var(--radius-sm);
-}
-.subject-corresponde {
-  font-size: 0.7rem;
-  color: var(--success);
-  font-weight: 600;
-  margin-bottom: 0.2rem;
-}
-
 /* ─── Calendar header row ─────────────────────────────────── */
 .calendar-header-row {
   display: flex;

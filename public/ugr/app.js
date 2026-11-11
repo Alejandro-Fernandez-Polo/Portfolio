@@ -1173,7 +1173,16 @@
 
   // ─── Catálogo activo ───────────────────────────────────────
   const LEGACY_CATALOG_ID = 'UGR/GI/legacy-1';
-  const LEGACY_SUBJECT_FIELDS = ['aprobada', 'corresponde', 'descripcion'];
+
+  /**
+   * Campos del formato viejo del catálogo que ya no existen en el modelo: la
+   * marca de aprobada y la equivalencia con otra titulación. Se quitan al traer
+   * un catálogo para que un registro guardado de antes no los resucite: hoy
+   * «superada» vive en `progress.credits` y las convalidaciones en su sección de
+   * Progreso. La `descripcion` **no** entra aquí: sigue siendo del catálogo
+   * (por modalidad) y la trae el volcado.
+   */
+  const CAMPOS_DEL_FORMATO_VIEJO = ['aprobada', 'corresponde'];
 
   /** Menciones del catálogo activo (con su nombre largo), si las trae. */
   function catalogMenciones() {
@@ -1222,18 +1231,15 @@
     if (!catalog || !Array.isArray(catalog.subjects)) return null;
 
     const prevCodes = new Set(SUBJECTS.map(s => s.codigo));
-    let carriedFields = false;
+    let limpiado = false;
     const incoming = catalog.subjects.map(s => {
       const clone = cloneCatalogValue(s);
-      const prev = SUBJECTS.find(p => p.codigo === clone.codigo);
-      if (prev) {
-        LEGACY_SUBJECT_FIELDS.forEach(field => {
-          if (clone[field] === undefined && prev[field] !== undefined) {
-            clone[field] = cloneCatalogValue(prev[field]);
-            carriedFields = true;
-          }
-        });
-      }
+      CAMPOS_DEL_FORMATO_VIEJO.forEach(field => {
+        if (clone[field] !== undefined) {
+          delete clone[field];
+          limpiado = true;
+        }
+      });
       return clone;
     });
 
@@ -1252,7 +1258,9 @@
     const nextCodes = new Set(SUBJECTS.map(s => s.codigo));
     return {
       codesChanged: [...prevCodes].some(code => !nextCodes.has(code)),
-      carriedFields,
+      // Si el registro guardado traía los campos viejos, se reescribe sin ellos:
+      // así lo personal de la hoja no se queda en IndexedDB para siempre.
+      cleaned: limpiado,
     };
   }
 
@@ -1303,10 +1311,9 @@
     } catch (e) { /* modo degradado */ }
   }
 
-  // El normalizador del catálogo no guarda `aprobada`/`corresponde`/`descripcion`:
-  // si el bridge los ha tenido que recuperar del subject legacy, se consolidan en
-  // el store para que sobrevivan a cambios de catálogo dentro de la sesión.
-  async function persistLegacySubjectFields(api) {
+  // Un catálogo guardado de antes puede traer los campos del formato viejo: se
+  // reescribe limpio para que no queden en el almacén (y no vuelvan al exportar).
+  async function persistCleanedSubjects(api) {
     const catalog = api.getCatalog();
     if (!catalog) return;
     try {
@@ -1331,7 +1338,7 @@
     }
     await adoptLegacySubjects(api, storeList);
     const sync = syncFromActiveCatalog();
-    if (sync && sync.carriedFields) await persistLegacySubjectFields(api);
+    if (sync && sync.cleaned) await persistCleanedSubjects(api);
     return sync ? sync.codesChanged : false;
   }
 
@@ -1339,7 +1346,7 @@
     const api = getCatalogApi();
     const sync = syncFromActiveCatalog();
     if (sync) {
-      if (sync.carriedFields && api) persistLegacySubjectFields(api);
+      if (sync.cleaned && api) persistCleanedSubjects(api);
       if (sync.codesChanged && pruneSelectionsToActiveCatalog()) saveState();
     }
     const solverView = getSolverView();

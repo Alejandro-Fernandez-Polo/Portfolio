@@ -181,3 +181,68 @@ describe("catálogo activo y paquete cifrado (monolito real)", () => {
     expect(textOf("#package-status")).toContain("Importación cancelada");
   });
 });
+
+// La marca de «aprobada» y la equivalencia con otra titulación venían del formato
+// viejo del catálogo, y un registro guardado las conservaba: el horario enseñaba
+// «Aprobada» en asignaturas que Progreso tenía sin marcar. El monolito las quita
+// al traer el catálogo y reescribe el registro sin ellas.
+describe("las marcas del formato viejo no vuelven", () => {
+  const CATALOGO = {
+    id: "UGR/GI/2026-1",
+    subjects: [
+      {
+        codigo: "FFT",
+        nombre: "Fundamentos Físicos y Tecnológicos",
+        curso: 1,
+        cuatrimestre: 1,
+        creditos: 6,
+        grupos: [{ letra: "A", turno: "mañana", teoria: [], practicas: { subgrupos: [] } }],
+        aprobada: true,
+        corresponde: "FMI",
+      },
+    ],
+    docentes: [],
+    profesores: [],
+  };
+
+  function catalogoConMarcas() {
+    const llamadas = { save: [] };
+    return {
+      llamadas,
+      listCatalogs: async () => [{ id: CATALOGO.id, subjectCount: 1 }],
+      getActiveCatalogKey: () => CATALOGO.id,
+      getCatalog: () => CATALOGO,
+      getDocents: () => [],
+      getProfesores: () => [],
+      isSampleOpinions: () => true,
+      isSampleDifficulties: () => true,
+      saveCatalog: async (catalog, opts) => {
+        llamadas.save.push({ catalog, opts });
+        return { ok: true, id: opts?.id || CATALOGO.id };
+      },
+      setActiveCatalogKey: async (id) => ({ ok: true, id }),
+    };
+  }
+
+  it("se sirven sin la marca, sin insignia en la tarjeta y con el registro limpio", async () => {
+    const catalog = catalogoConMarcas();
+    await bootUgrApp({ subjects: CATALOGO.subjects, catalog });
+    await flush();
+
+    const asignatura = globalThis.SUBJECTS.find((s) => s.codigo === "FFT");
+    expect(asignatura).toBeTruthy();
+    expect(asignatura.nombre).toBe("Fundamentos Físicos y Tecnológicos");
+    expect(asignatura).not.toHaveProperty("aprobada");
+    expect(asignatura).not.toHaveProperty("corresponde");
+
+    // Ni insignia ni tarjeta marcada: la lista solo enseña lo que marca Progreso.
+    expect(document.querySelector(".badge-aprobada")).toBeNull();
+    expect(document.querySelector(".subject-card.aprobada")).toBeNull();
+
+    // Y el registro guardado se reescribe sin los campos, no solo en memoria.
+    expect(catalog.llamadas.save).toHaveLength(1);
+    const guardado = catalog.llamadas.save[0].catalog.subjects[0];
+    expect(guardado).not.toHaveProperty("aprobada");
+    expect(guardado).not.toHaveProperty("corresponde");
+  });
+});

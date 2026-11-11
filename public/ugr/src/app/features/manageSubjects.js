@@ -138,8 +138,6 @@ export function createManageSubjectsView({
     byId("modal-curso").value = "1";
     byId("modal-cuatrimestre").value = "1";
     byId("modal-creditos").value = "6";
-    byId("modal-aprobada").checked = false;
-    byId("modal-corresponde").value = "";
     byId("modal-codigo").disabled = false;
 
     modalGroups = [];
@@ -159,8 +157,6 @@ export function createManageSubjectsView({
     byId("modal-curso").value = subject.curso;
     byId("modal-cuatrimestre").value = subject.cuatrimestre;
     byId("modal-creditos").value = subject.creditos;
-    byId("modal-aprobada").checked = !!subject.aprobada;
-    byId("modal-corresponde").value = subject.corresponde || "";
     byId("modal-codigo").disabled = true;
 
     modalGroups = JSON.parse(JSON.stringify(subject.grupos));
@@ -213,14 +209,9 @@ export function createManageSubjectsView({
       return { letra: g.letra, turno: g.turno, teoria: g.teoria || [], practicas };
     });
 
-    const aprobada = byId("modal-aprobada").checked;
-    const corresponde = byId("modal-corresponde").value.trim();
-
+    // Marcas y equivalencias no viven aquí: «superada» está en Progreso
+    // (`progress.credits`) y las convalidaciones en su sección del mismo sitio.
     const subjectData = { codigo, nombre, curso, cuatrimestre, creditos, grupos };
-    if (aprobada) {
-      subjectData.aprobada = true;
-      if (corresponde) subjectData.corresponde = corresponde;
-    }
 
     const state = getState();
     if (isNew) {
