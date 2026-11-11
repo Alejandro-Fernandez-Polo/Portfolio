@@ -1193,6 +1193,16 @@
     return (typeof window !== 'undefined' && window.__ugrCatalog) ? window.__ugrCatalog : null;
   }
 
+  /**
+   * ¿El catálogo activo marca esa parte como inventada? («Opino de ejemplo» y
+   * «valoración de ejemplo» viajan como dos marcas distintas en el catálogo; la
+   * ficha del profesor las pregunta por su nombre.)
+   */
+  function marcaDeMuestra(metodo) {
+    const api = getCatalogApi();
+    return !!(api && typeof api[metodo] === 'function' && api[metodo]());
+  }
+
   function cloneCatalogValue(value) {
     return JSON.parse(JSON.stringify(value));
   }
@@ -1921,12 +1931,10 @@
             onToggleIgnoreDocents: setIgnoreDocents,
             syncIgnoreDocentsInputs,
             dificultadBadgeHtml,
-            // Las opiniones de la muestra son inventadas: el catálogo lo dice y
-            // la ficha del profesor lo avisa donde se leen.
-            isSampleOpinions: () => {
-              const api = getCatalogApi();
-              return !!(api && typeof api.isSampleOpinions === 'function' && api.isSampleOpinions());
-            },
+            // Las opiniones y la valoración de la muestra son inventadas: el
+            // catálogo lo dice y la ficha del profesor lo avisa donde se leen.
+            isSampleOpinions: () => marcaDeMuestra('isSampleOpinions'),
+            isSampleDifficulties: () => marcaDeMuestra('isSampleDifficulties'),
             escape: escapeCatalogText,
             download: downloadJSON,
             confirmFn: (mensaje) => confirm(mensaje),

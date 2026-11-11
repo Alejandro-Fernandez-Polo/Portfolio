@@ -39,6 +39,8 @@ import {
  * @param {(d: ?) => string} deps.dificultadBadgeHtml insignia de dificultad (la comparte la ficha de asignatura).
  * @param {() => boolean} [deps.isSampleOpinions] ¿las opiniones del catálogo son
  *   inventadas? Entonces la ficha lo avisa.
+ * @param {() => boolean} [deps.isSampleDifficulties] ¿la dificultad y la razón
+ *   de los perfiles son inventadas? Se avisa igual, en el mismo sitio.
  * @param {(texto: string) => string} deps.escape escapador de HTML.
  * @param {(data: Object, filename: string) => void} deps.download descarga JSON.
  * @param {(mensaje: string) => boolean} deps.confirmFn confirmación (borrado).
@@ -58,6 +60,7 @@ export function createProfesoresView({
   syncIgnoreDocentsInputs,
   dificultadBadgeHtml,
   isSampleOpinions,
+  isSampleDifficulties,
   escape,
   download,
   confirmFn,
@@ -147,18 +150,26 @@ export function createProfesoresView({
    * listado de profesores no hay foco: no se resalta ninguna asignatura.
    */
   /**
-   * Aviso de que las opiniones que se van a leer son de ejemplo. Va dentro de la
-   * ficha, encima de las entradas, porque es ahí donde se leen: el aviso de la
-   * muestra dice que los datos son de ejemplo, y este dice qué parte está
-   * inventada.
+   * Aviso de que lo que se va a leer es de ejemplo. Va dentro de la ficha,
+   * encima de las entradas, porque es ahí donde se leen la valoración y las
+   * opiniones: el aviso de la muestra dice que los datos son de ejemplo, y este
+   * dice qué parte está inventada.
    */
-  function avisoOpinionesHtml() {
-    const muestra = typeof isSampleOpinions === "function" && isSampleOpinions();
-    if (!muestra) return "";
+  function avisoMuestraHtml() {
+    const inventadas = [];
+    if (typeof isSampleDifficulties === "function" && isSampleDifficulties()) {
+      inventadas.push("las dificultades");
+    }
+    if (typeof isSampleOpinions === "function" && isSampleOpinions()) {
+      inventadas.push("las opiniones");
+    }
+    if (!inventadas.length) return "";
+    const sujeto =
+      inventadas.length === 1 ? inventadas[0] : `${inventadas[0]} y ${inventadas[1]}`;
     return (
       '<p class="profesor-ficha-aviso" role="note">' +
-      "<strong>Opiniones de ejemplo.</strong> Las que trae la muestra son ficticias: " +
-      "el texto real de la hoja se importa con la contraseña del paquete." +
+      `<strong>Datos de ejemplo.</strong> En la muestra ${sujeto} son ficticias: ` +
+      "los datos reales de la hoja se importan con la contraseña del paquete." +
       "</p>"
     );
   }
@@ -169,7 +180,7 @@ export function createProfesoresView({
     const ficha = buildProfesorFicha(getProfesores(), getSubjects(), name, focus || null);
     if (!ficha.entries.length) return;
     els.title.textContent = ficha.name;
-    els.body.innerHTML = `<div class="profesor-ficha">${avisoOpinionesHtml()}${ficha.entries.map(fichaEntryHtml).join("")}</div>`;
+    els.body.innerHTML = `<div class="profesor-ficha">${avisoMuestraHtml()}${ficha.entries.map(fichaEntryHtml).join("")}</div>`;
     fichaOpener = {
       name,
       subjectCode: (focus && focus.subjectCode) || "",

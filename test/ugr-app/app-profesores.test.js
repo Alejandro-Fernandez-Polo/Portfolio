@@ -57,10 +57,11 @@ const DOCENTES = [
 /**
  * El claustro sale del **catálogo activo**, no del global: se dobla la frontera
  * con las asignaturas, las asignaciones y los perfiles dentro, que es de donde
- * el monolito rehace sus índices. `sampleOpinions` imita al catálogo de la
- * muestra, que avisa de que sus opiniones son inventadas.
+ * el monolito rehace sus índices. `sampleOpinions` y `sampleDifficulties` imitan
+ * al catálogo de la muestra, que avisa de que las opiniones y las valoraciones
+ * son inventadas.
  */
-function fakeCatalog({ sinPerfiles = false, sampleOpinions = false } = {}) {
+function fakeCatalog({ sinPerfiles = false, sampleOpinions = false, sampleDifficulties = false } = {}) {
   const catalogo = { id: "UGR/GI/2026-1", subjects: [FFT, CA], docentes: DOCENTES, profesores: PROFESORES };
   return {
     listCatalogs: async () => [{ id: catalogo.id, subjectCount: 2 }],
@@ -69,6 +70,7 @@ function fakeCatalog({ sinPerfiles = false, sampleOpinions = false } = {}) {
     getDocents: () => DOCENTES,
     getProfesores: () => (sinPerfiles ? [] : PROFESORES),
     isSampleOpinions: () => sampleOpinions,
+    isSampleDifficulties: () => sampleDifficulties,
     saveCatalog: async () => ({ ok: true, id: catalogo.id }),
     setActiveCatalogKey: async () => ({ ok: true }),
     exportCatalog: async () => ({ meta: {}, subjects: [] }),
@@ -159,6 +161,31 @@ describe("la pestaña de profesores (monolito real, store de reseñas doblado)",
     expect(aviso).not.toBeNull();
     expect(aviso.getAttribute("role")).toBe("note");
     expect(textOf("#profesor-modal-body")).toMatch(/ficticias/i);
+  });
+
+  it("también avisa de la dificultad inventada, aunque no haya opiniones", async () => {
+    await bootProfesores({ catalog: fakeCatalog({ sampleDifficulties: true }) });
+
+    document.querySelector('.prof-name-btn[data-prof-name="Ana Ruiz"]').click();
+    await flush();
+
+    const aviso = document.querySelector("#profesor-modal-body .profesor-ficha-aviso");
+    expect(aviso).not.toBeNull();
+    expect(aviso.textContent).toContain("dificultades");
+    expect(aviso.textContent).not.toContain("opiniones");
+  });
+
+  it("con las dos marcas el aviso nombra dificultades y opiniones", async () => {
+    await bootProfesores({
+      catalog: fakeCatalog({ sampleOpinions: true, sampleDifficulties: true }),
+    });
+
+    document.querySelector('.prof-name-btn[data-prof-name="Ana Ruiz"]').click();
+    await flush();
+
+    const aviso = document.querySelector("#profesor-modal-body .profesor-ficha-aviso");
+    expect(aviso.textContent).toContain("dificultades");
+    expect(aviso.textContent).toContain("opiniones");
   });
 
   it("con un catálogo de verdad (sin marca) no aparece el aviso de ejemplo", async () => {
