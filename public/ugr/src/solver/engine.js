@@ -1,4 +1,4 @@
-import { getSubject, MAX_DIFFICULTY_SCORE } from "./catalog.js";
+import { getSubject, MAX_DIFFICULTY_SCORE, UNKNOWN_DIFFICULTY_SCORE } from "./catalog.js";
 import { createGrid, maskForSession, collides, apply, undo } from "./grid.js";
 import { CostAccumulator, DEFAULT_WEIGHTS } from "./cost.js";
 import { validateFilters, splitHardSoft, pruneDomains, hardLimits, courseConstraints } from "./filters.js";
@@ -132,6 +132,16 @@ export function buildDomains(problem, catalog) {
   const domains = [];
   const missing = [];
   const scores = problem.docentScores || {};
+  // Sin mapa de puntuaciones el término del profesor está apagado («Ignorar
+  // profesores»): nada puntúa. Con mapa, una plaza que falte no es un hueco
+  // gratis: puntúa `UNKNOWN_DIFFICULTY_SCORE`, igual que «Difícil».
+  const hayDatos = Object.keys(scores).length > 0;
+  const valorDe = (clave) => {
+    if (!clave) return null;
+    const valor = scores[clave];
+    if (typeof valor === "number") return valor;
+    return hayDatos ? UNKNOWN_DIFFICULTY_SCORE : null;
+  };
   for (const code of problem.subjects || []) {
     const subject = getSubject(catalog, code);
     if (!subject) {
@@ -153,11 +163,13 @@ export function buildDomains(problem, catalog) {
         const masks = entries.map(maskForSession).filter(Boolean);
         if (hasInternalConflict(masks)) continue;
         // La valoración de una combinación es la media de las personas que la
-        // dan: teoría y prácticas. Sin ninguna puntuación queda `null` («no se
-        // sabe»), y la media mantiene la escala 0–6 del coste aunque ahora
-        // cuenten las dos modalidades.
-        const puntuaciones = [scores[`${code}-${group.letra}`], p ? scores[`${code}-${p}`] : null]
-          .filter((n) => typeof n === "number");
+        // dan: teoría y prácticas. Una plaza sin valoración cuenta como
+        // «Difícil» —así no sale gratis ni infla la media de la otra—, y la
+        // media mantiene la escala 0–6 del coste.
+        const puntuaciones = [
+          valorDe(`${code}-${group.letra}`),
+          valorDe(p ? `${code}-${p}` : ""),
+        ].filter((n) => typeof n === "number");
         const profScore = puntuaciones.length
           ? puntuaciones.reduce((suma, n) => suma + n, 0) / puntuaciones.length
           : null;

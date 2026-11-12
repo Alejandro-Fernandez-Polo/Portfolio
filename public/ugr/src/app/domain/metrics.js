@@ -9,6 +9,10 @@
  */
 
 import { timeToMinutes, timesOverlap } from './schedule.js';
+import { UNKNOWN_DIFFICULTY_SCORE } from '../../solver/catalog.js';
+
+// `UNKNOWN_DIFFICULTY_SCORE` —lo que puntúa una plaza sin valoración— vive en el
+// catálogo, junto a la escala: aquí solo se usa.
 
 /**
  * Métricas de una configuración: horas por turno, puntuación de profesores y
@@ -26,13 +30,16 @@ import { timeToMinutes, timesOverlap } from './schedule.js';
  *   lookup de dificultad del profesor de un grupo **o subgrupo**; por defecto
  *   `null` (sin puntuación).
  * @param {(d: string) => number|null} [ctx.difficultyScore] peso de una
- *   dificultad; por defecto `null` (sin puntuación). Un `null` —o una
- *   dificultad «Desconocida», que es lo que devuelve el catálogo— no suma ni
- *   cuenta: el profesor se ignora en lugar de puntuar como «Difícil».
+ *   dificultad; por defecto `null` (sin puntuación). Cuando no hay peso —una
+ *   dificultad «Desconocida», o un catálogo sin valoración— el profesor puntúa
+ *   `UNKNOWN_DIFFICULTY_SCORE`: ver la nota de `puntuar`.
  * @returns {{manana: number, tarde: number, profScore: number,
  *   profCount: number, sameGroupPerYear: boolean}} horas redondeadas a 1
- *   decimal; `profScore`/`profCount` enteros sin redondear. `profCount === 0`
- *   significa «no hay nada que puntuar» y el llamante lo pinta como hueco.
+ *   decimal; `profScore`/`profCount` enteros sin redondear. `profCount` cuenta
+ *   **todas** las plazas de profesor de la configuración (teoría y prácticas
+ *   elegidas), tenga o no valoración, así que el máximo de la columna es el
+ *   mismo para cualquier reparto de la misma selección. `profCount === 0` solo
+ *   cuando no hay ninguna asignatura con grupo elegido.
  */
 export function calculateConfigMetrics(
   selectedSubjects,
@@ -64,18 +71,18 @@ export function calculateConfigMetrics(
       sumHours(group.practicas[choice.practica]);
     }
 
-    // «Desconocido» no puntúa: sin puntuación no hay ni suma ni entrada en el
-    // denominador, de modo que la columna «Prof» no se ensucia con profesores
-    // de los que no se sabe nada. Si nada puntúa, `profCount` queda a 0 y el
-    // llamante pinta el hueco.
+    // Todas las plazas cuentan, tengan valoración o no: si el denominador
+    // dependiera de cuántos profesores están valorados, dos horarios de las
+    // mismas asignaturas enseñarían máximos distintos (`18/30` frente a
+    // `24/36`) y no se podrían comparar. Un profesor sin valoración —o con
+    // «Desconocida»— puntúa lo mismo que «Difícil», que es la regla de siempre.
     //
     // Cuentan las dos modalidades: el grupo tiene un profesor de teoría y cada
     // subgrupo el suyo de prácticas, y son asignaturas distintas para valorar.
     const puntuar = (letra) => {
       const d = dificultad(codigo, letra);
       const score = d ? difficultyScore(d) : null;
-      if (score == null) return;
-      profScore += score;
+      profScore += score == null ? UNKNOWN_DIFFICULTY_SCORE : score;
       profCount++;
     };
     puntuar(group.letra);

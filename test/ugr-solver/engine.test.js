@@ -325,6 +325,18 @@ describe("professor optimization", () => {
     expect(items[0].costBreakdown.professorPenalty).toBe(0);
   });
 
+  it("una plaza sin dato no gana a la mejor valorada: pesa como «Difícil»", () => {
+    // X-A está valorada al máximo (6, penalización 0) y de X-B no hay dato: si
+    // el hueco contara como 0, el motor elegiría B. Ahora empata con «Difícil».
+    const { items } = solve(
+      { subjects: ["X"], filters: [], catalogVersion: "prof", docentScores: { "X-A": 6 } },
+      profCatalog,
+      { k: 10, weights: professorHeavy },
+    );
+    expect(items[0].groupChoices.X.teoria).toBe("A");
+    expect(items[0].costBreakdown.professorPenalty).toBe(0);
+  });
+
   it("treats subjects without docent data as neutral", () => {
     const { items } = solve(
       { subjects: ["X"], filters: [], catalogVersion: "prof", docentScores: {} },
@@ -351,7 +363,8 @@ describe("professor optimization", () => {
     );
     const porSubgrupo = Object.fromEntries(domains[0].values.map((v) => [v.practica, v.profScore]));
     expect(porSubgrupo.A1).toBe(4); // (6 + 2) / 2
-    expect(porSubgrupo.A2).toBe(6); // solo se sabe la teoría: no cambia nada
+    // Del subgrupo A2 no hay dato: cuenta como «Difícil» (3), no se descarta.
+    expect(porSubgrupo.A2).toBe(4.5); // (6 + 3) / 2
   });
 
   it("picks the practice subgroup with the better teacher", () => {

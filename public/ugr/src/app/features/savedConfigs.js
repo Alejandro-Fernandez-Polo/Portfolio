@@ -419,9 +419,9 @@ export function createSavedConfigsView({
       ? config.deadHours
       : calculateConfigDeadHours(config.selectedSubjects, config.groupChoices, { subjects });
     html += `<td class="col-deadhours">${dead}</td>`;
-    // Sin nada que puntuar (`profCount === 0`) se pinta un hueco, no «0/0»: es
-    // el caso normal cuando no hay dificultades, cuando todas son «Desconocidas»
-    // y cuando el modo profesores está activo.
+    // El máximo es el mismo para cualquier reparto de la misma selección: las
+    // plazas sin valoración cuentan (como «Difícil»), no se descuentan. El hueco
+    // queda solo para una configuración sin ninguna asignatura con grupo.
     html += `<td class="col-prof">${metrics.profCount ? `${metrics.profScore}/${metrics.profCount * MAX_DIFFICULTY_SCORE}` : "\u2014"}</td>`;
     html += `<td class="col-group ${metrics.sameGroupPerYear ? "group-ok" : "group-warn"}">${metrics.sameGroupPerYear ? "\u2713 Uniforme" : "\u2717 Mixtos"}</td>`;
     html += '<td class="col-actions">';

@@ -2,9 +2,9 @@
  * Construcción del problema que recibe el solver.
  *
  * Extraído del monolito `public/ugr/app.js` sin cambio de comportamiento y
- * ampliado con dos decisiones de producto: la dificultad «Desconocido» no
- * puntúa (`difficultyScore` devuelve `null`) y el **modo profesores** deja a los
- * docentes fuera de la generación.
+ * ampliado con dos decisiones de producto: una plaza de profesor **sin
+ * valoración** puntúa como «Difícil» —así el coste no premia a quien no se
+ * conoce— y el **modo profesores** deja a los docentes fuera de la generación.
  *
  * Funciones puras —sin DOM, sin globals, sin estado—: el catálogo, el estado
  * de selección y los lookups de dificultad llegan por parámetro. El monolito
@@ -13,12 +13,14 @@
  * un global nuevo.
  */
 
+import { UNKNOWN_DIFFICULTY_SCORE } from "../../solver/catalog.js";
+
 /**
  * Puntuación por grupo (`CODE-LETRA`) y por subgrupo de prácticas
- * (`CODE-A1`) de la parte del profesor del coste. Solo entran las dificultades
- * **con** puntuación: un `null` —lo que devuelve el catálogo para `gris` y para
- * cualquier valor desconocido— se omite, y el motor trata la ausencia de clave
- * como penalización 0.
+ * (`CODE-A1`) de la parte del profesor del coste. **Toda** plaza entra, tenga
+ * valoración o no: la que no la tiene puntúa `UNKNOWN_DIFFICULTY_SCORE`, el peso
+ * de «Difícil». Es la misma regla que la columna «Prof» de las configuraciones,
+ * y la que evita que un profesor sin datos salga gratis en el coste.
  *
  * Las dos modalidades cuentan: la teoría de un grupo la da una persona y las
  * prácticas de un subgrupo, otra, así que saber de la segunda cambia el reparto
@@ -42,12 +44,12 @@ export function buildDocentScores(codes, catalog, dificultadOf, scoreOf) {
     if (!subject) continue;
     for (const group of subject.grupos || []) {
       const teoria = scoreOf(dificultadOf(code, group.letra));
-      if (teoria != null) scores[`${code}-${group.letra}`] = teoria;
+      scores[`${code}-${group.letra}`] = teoria == null ? UNKNOWN_DIFFICULTY_SCORE : teoria;
       const subgrupos =
         (group.practicas && Array.isArray(group.practicas.subgrupos) ? group.practicas.subgrupos : []);
       for (const subgrupo of subgrupos) {
         const practicas = scoreOf(dificultadOf(code, subgrupo));
-        if (practicas != null) scores[`${code}-${subgrupo}`] = practicas;
+        scores[`${code}-${subgrupo}`] = practicas == null ? UNKNOWN_DIFFICULTY_SCORE : practicas;
       }
     }
   }

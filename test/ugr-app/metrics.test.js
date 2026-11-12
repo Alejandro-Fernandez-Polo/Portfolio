@@ -169,8 +169,11 @@ describe('calculateConfigMetrics', () => {
     // FIS-B (tarde): 16:30-18:30 = 2 h.
     expect(m.manana).toBe(3.5);
     expect(m.tarde).toBe(2);
-    expect(m.profScore).toBe(0);
-    expect(m.profCount).toBe(0);
+    // Sin valoración, cada plaza puntúa como «Difícil» (3): MAT teoría, MAT-A1
+    // y FIS teoría son tres plazas, y el máximo no depende de cuántas estén
+    // valoradas.
+    expect(m.profScore).toBe(9);
+    expect(m.profCount).toBe(3);
     // MAT A + FIS B en el mismo curso → letras distintas → false.
     expect(m.sameGroupPerYear).toBe(false);
   });
@@ -199,8 +202,9 @@ describe('calculateConfigMetrics', () => {
         difficultyScore: (d) => (d === 'naranja' ? 5 : 3),
       }
     );
-    expect(m.profScore).toBe(5);
-    expect(m.profCount).toBe(1);
+    // MAT pesa 5; FIS no tiene valoración y puntúa como «Difícil» (3).
+    expect(m.profScore).toBe(8);
+    expect(m.profCount).toBe(2);
   });
 
   it('cuenta también al profesor de prácticas: suma y entrada en el denominador aparte', () => {
@@ -226,11 +230,11 @@ describe('calculateConfigMetrics', () => {
       { MAT: { teoria: 'A', practica: null }, FIS: { teoria: 'A', practica: null } },
       { subjects, dificultad: () => 'verde' }
     );
-    expect(m.profScore).toBe(0);
-    expect(m.profCount).toBe(0);
+    expect(m.profScore).toBe(6);
+    expect(m.profCount).toBe(2);
   });
 
-  it('«Desconocida» (`gris`) no puntúa ni entra en el denominador', () => {
+  it('«Desconocida» (`gris`) puntúa como «Difícil» y cuenta en el denominador', () => {
     const subjects = makeSubjects();
     const m = calculateConfigMetrics(
       { MAT: true, FIS: true },
@@ -241,20 +245,38 @@ describe('calculateConfigMetrics', () => {
         difficultyScore: realDifficultyScore,
       }
     );
-    // MAT-A pesa 3 (naranja) y FIS-A se ignora: ni suma ni cuenta.
-    expect(m.profScore).toBe(3);
-    expect(m.profCount).toBe(1);
+    // MAT-A pesa 3 (naranja) y FIS-A, sin valoración, también 3.
+    expect(m.profScore).toBe(6);
+    expect(m.profCount).toBe(2);
   });
 
-  it('todo «Desconocido» deja la columna en hueco (`profCount === 0`)', () => {
+  it('con todo «Desconocido» la columna se pinta igual: la mitad de la escala', () => {
     const subjects = makeSubjects();
     const m = calculateConfigMetrics(
       { MAT: true, FIS: true },
       { MAT: { teoria: 'A', practica: null }, FIS: { teoria: 'A', practica: null } },
       { subjects, dificultad: () => 'gris', difficultyScore: realDifficultyScore }
     );
-    expect(m.profScore).toBe(0);
-    expect(m.profCount).toBe(0);
+    expect(m.profScore).toBe(6);
+    expect(m.profCount).toBe(2);
+  });
+
+  // La razón de que las plazas sin valoración cuenten: si no, dos repartos de
+  // las mismas asignaturas enseñan máximos distintos y no se pueden comparar.
+  it('el denominador es el mismo en dos repartos distintos de la misma selección', () => {
+    const subjects = makeSubjects();
+    const uno = calculateConfigMetrics(
+      { MAT: true, FIS: true },
+      { MAT: { teoria: 'A', practica: 'A1' }, FIS: { teoria: 'A', practica: null } },
+      { subjects, dificultad: () => 'verde', difficultyScore: realDifficultyScore }
+    );
+    const otro = calculateConfigMetrics(
+      { MAT: true, FIS: true },
+      { MAT: { teoria: 'B', practica: 'A1' }, FIS: { teoria: 'B', practica: null } },
+      { subjects, dificultad: (codigo) => (codigo === 'FIS' ? 'gris' : null), difficultyScore: realDifficultyScore }
+    );
+    expect(uno.profCount).toBe(3);
+    expect(otro.profCount).toBe(3);
   });
 
   it('redondea las horas a 1 decimal (1.25 h → 1.3)', () => {

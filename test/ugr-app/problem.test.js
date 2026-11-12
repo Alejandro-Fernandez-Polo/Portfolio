@@ -57,14 +57,17 @@ const FILTERS = [
 ];
 
 describe('buildDocentScores', () => {
-  it('solo puntúa las dificultades conocidas (`gris` y el hueco se omiten)', () => {
+  it('toda plaza puntúa: las conocidas con su peso y las demás como «Difícil»', () => {
     const scores = buildDocentScores(
       ['MAT', 'FIS'],
       makeCatalog(),
       makeDificultad(),
       difficultyScore
     );
-    expect(scores).toEqual({ 'MAT-A': 3 });
+    // MAT-A es «Difícil» (3); MAT-B es «Desconocido» y FIS no tiene dato: las
+    // tres cuentan 3, porque una plaza sin valoración pesa lo mismo que
+    // «Difícil» y no cambia el máximo de la configuración.
+    expect(scores).toEqual({ 'MAT-A': 3, 'MAT-B': 3, 'FIS-A': 3, 'FIS-B': 3 });
   });
 
   it('puntúa también los subgrupos de prácticas (la clave es el subgrupo)', () => {
@@ -89,16 +92,18 @@ describe('buildDocentScores', () => {
       return null;
     };
     const scores = buildDocentScores(['MAT'], catalog, dificultad, difficultyScore);
-    expect(scores).toEqual({ 'MAT-A': 4, 'MAT-A1': 5 });
+    // El subgrupo que no se sabe puntúa 3, como «Difícil».
+    expect(scores).toEqual({ 'MAT-A': 4, 'MAT-A1': 5, 'MAT-A2': 3 });
   });
 
-  it('sin ningún dato de dificultad devuelve un mapa vacío', () => {    const scores = buildDocentScores(
+  it('sin ningún dato de dificultad, todas las plazas puntúan «Difícil»', () => {
+    const scores = buildDocentScores(
       ['FIS'],
       makeCatalog(),
       () => null,
       difficultyScore
     );
-    expect(scores).toEqual({});
+    expect(scores).toEqual({ 'FIS-A': 3, 'FIS-B': 3 });
   });
 
   it('ignora códigos que no están en el catálogo y termina de recorrer grupos', () => {
@@ -152,7 +157,7 @@ describe('buildProblem', () => {
       difficultyScore,
     });
     expect(problem.filters).toEqual(FILTERS);
-    expect(problem.docentScores).toEqual({ 'MAT-A': 3 });
+    expect(problem.docentScores).toEqual({ 'MAT-A': 3, 'MAT-B': 3, 'FIS-A': 3, 'FIS-B': 3 });
   });
 
   it('con el modo profesores encendido vacía las puntuaciones y retira `blockGroups`', () => {

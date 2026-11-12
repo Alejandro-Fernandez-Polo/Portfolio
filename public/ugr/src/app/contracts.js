@@ -56,7 +56,8 @@
  *   dificultad?: Function, difficultyScore?: Function}) => {manana: number,
  *   tarde: number, profScore: number, profCount: number, sameGroupPerYear: boolean}}
  *   calculateConfigMetrics Horas por turno, puntuación de profesores y grupo
- *   repetido por curso (horas a 1 decimal).
+ *   repetido por curso (horas a 1 decimal). `profCount` cuenta todas las plazas
+ *   de profesor de la configuración, con valoración o sin ella.
  * @property {(selectedSubjects: Object, groupChoices: Object,
  *   ctx: {subjects: Array}) => number} calculateConfigDeadHours Horas muertas
  *   por día y turno (mañana < 14:00 / tarde ≥ 14:00), a 1 decimal.
