@@ -14,6 +14,7 @@ import { setupImportWizard } from "./ui/import-wizard.js";
 import { setupProgressDashboard } from "./ui/progress-dashboard.js";
 import { setupStickyHeaders } from "./ui/sticky-headers.js";
 import { setupScopeMode } from "./ui/scope-mode.js";
+import { createThemeToggle } from "./ui/theme.js";
 import { createTutorial } from "./ui/tutorial.js";
 import { count } from "./monitoring/index.js";
 
@@ -144,6 +145,11 @@ async function bootstrap() {
     reload: () => window.location.reload(),
     tutorial: createTutorial(),
   });
+
+  // Tema claro/oscuro. El atributo `data-theme` ya viene fijado por el script
+  // del <head>; aquí solo se pinta el botón y se atiende el clic, antes del
+  // monolito para que la cabecera esté completa desde el primer momento.
+  createThemeToggle({ document, storage: window.localStorage }).bind();
 
   await startLegacyApp();
   recordBootTiming("legacy_started");

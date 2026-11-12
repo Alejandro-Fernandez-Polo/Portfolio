@@ -3,50 +3,187 @@
    ═══════════════════════════════════════════════════════════════ */
 
 :root {
-  /* Design tokens: base (tema) + semánticos (superficies, texto, estados,
-     foco, radios/sombras/capas) y paleta --diff-* de dificultad de profesores
-     (compartida con index.html/app.js). /ugr es solo claro: no hay dark mode. */
-  --primary: #003366;
-  --primary-light: #004d99;
-  --primary-dark: #001a33;
-  --accent: #0066cc;
-  --bg: #f0f2f5;
-  --card-bg: #ffffff;
-  --text: #1a1a2e;
-  --text-light: #555;
-  --border: #ddd;
-  --success: #28a745;
-  --danger: #dc3545;
-  --warning: #ffc107;
-  --shadow: 0 2px 8px rgba(0,0,0,0.1);
-  --radius: 8px;
-  --transition: 0.2s ease;
+  /* Design tokens. El tema OSCURO es el de por defecto (`:root`), y el claro
+     se activa con `data-theme="light"` en <html>: el script del <head> lo fija
+     antes del primer pintado, así que no hay parpadeo al cargar.
 
-  --bg-alt: #f8f9fa;
-  --surface: var(--card-bg);
-  --surface-hover: var(--bg-alt);
-  --surface-muted: var(--bg);
-  --text-inverse: #ffffff;
+     El acento tiene dos papeles y no son intercambiables: `--accent` es el que
+     se lee sobre la superficie (texto, filetes, barras) y `--accent-bg` es el
+     relleno sólido, que siempre lleva `--on-accent` encima. En oscuro los dos
+     valen lo mismo (lima); en claro el de texto baja a oliva, porque el lima
+     sobre papel no llega a 1,5:1. */
+  /* `color-scheme` pinta los controles nativos (checkbox, radio, relojes de
+     hora, barra de desplazamiento) en el tema correcto; sin él, en oscuro
+     salen blancos. */
+  color-scheme: dark;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* Superficies */
+  --bg: #0e1015;
+  --card-bg: #171a21;
+  --bg-alt: #1d212a;
+  --border: #2a3038;
+  --dots: rgba(255, 255, 255, 0.035);
+
+  /* Texto */
+  --text: #e9ecf2;
+  --text-light: #98a1b3;
+  --text-inverse: #12160b;
   --muted: var(--text-light);
-  --success-tint: #f0fff4;
-  --danger-tint: #fff5f5;
-  --warning-tint: #fff3cd;
-  --diff-cyan: #00e5ff;
-  --diff-verde: #28a745;
-  --diff-amarillo: #ffc107;
-  --diff-naranja: #fd7e14;
-  --diff-rojo: #dc3545;
-  --diff-negro: #1a1a1a;
-  --diff-gris: #6c757d;
-  --focus-ring: var(--accent);
-  --focus-halo: 0 0 0 3px rgba(0,102,204,0.15);
-  --accent-dark: #0055aa;
+
+  /* Acento */
+  --accent: #c8f169;
+  --accent-bg: #c8f169;
+  --accent-bg-hover: #d4f77f;
+  --accent-dark: #a8d94b;
+  --on-accent: #12160b;
+  --violet: #a78bfa;
+
+  /* Estados */
+  --success: #86efac;
+  --danger: #ff7b72;
+  --warning: #fde68a;
+  --success-tint: rgba(134, 239, 172, 0.12);
+  --danger-tint: rgba(255, 123, 114, 0.12);
+  --warning-tint: rgba(253, 230, 138, 0.12);
+
+  /* Dificultad (compartida con index.html/app.js) */
+  --diff-cyan: #22d3ee;
+  --diff-verde: #4ade80;
+  --diff-amarillo: #facc15;
+  --diff-naranja: #fb923c;
+  --diff-rojo: #f87171;
+  --diff-negro: #e9ecf2;
+  --diff-gris: #98a1b3;
+
+  /* Tono «vivo»: el de las formas (los puntos), que a 10 px necesitan más
+     saturación que el del texto. En oscuro coinciden. */
+  --diff-cyan-vivo: #22d3ee;
+  --diff-verde-vivo: #4ade80;
+  --diff-amarillo-vivo: #facc15;
+  --diff-naranja-vivo: #fb923c;
+  --diff-rojo-vivo: #f87171;
+  --diff-negro-vivo: #e9ecf2;
+  --diff-gris-vivo: #98a1b3;
+
+  /* Menciones */
+  --mencion-comun: #98a1b3;
+  --mencion-csi: #c4a6ff;
+  --mencion-is: #7fb2ff;
+  --mencion-ti: #5fd6c2;
+  --mencion-si: #e0b357;
+  --mencion-ic: #f58aa4;
+
+  /* Tipo de asignatura: tintes translúcidos, para que el texto del tema se
+     lea encima sin tener que fijar un color de letra por celda. */
+  --tipo-comun-basica: rgba(152, 161, 179, 0.10);
+  --tipo-comun-obligatoria: rgba(152, 161, 179, 0.16);
+  --tipo-comun-optativa: rgba(152, 161, 179, 0.06);
+  --tipo-comun-tfg: rgba(152, 161, 179, 0.13);
+  --tipo-csi-optativa: rgba(196, 166, 255, 0.10);
+  --tipo-csi-obligatoria: rgba(196, 166, 255, 0.20);
+  --tipo-is-optativa: rgba(127, 178, 255, 0.10);
+  --tipo-is-obligatoria: rgba(127, 178, 255, 0.20);
+  --tipo-ti-optativa: rgba(95, 214, 194, 0.10);
+  --tipo-ti-obligatoria: rgba(95, 214, 194, 0.20);
+  --tipo-si-optativa: rgba(224, 179, 87, 0.10);
+  --tipo-si-obligatoria: rgba(224, 179, 87, 0.20);
+  --tipo-ic-optativa: rgba(245, 138, 164, 0.10);
+  --tipo-ic-obligatoria: rgba(245, 138, 164, 0.20);
+
+  /* Foco, radios, sombras y capas */
+  --focus-ring: var(--violet);
+  --focus-halo: 0 0 0 3px rgba(167, 139, 250, 0.28);
+  --radius: 6px;
   --radius-sm: 4px;
   --radius-md: 6px;
-  --shadow-lg: 0 4px 12px rgba(0,0,0,0.3);
+  --radius-marca: 3px;
+  --radius-pill: 999px;
+  --shadow: none;
+  --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.55);
+  --transition: 0.2s ease;
   --z-tooltip: 1000;
   --z-toast: 2000;
   --z-modal: 3000;
+
+  /* Alias heredados: había reglas viejas que ya usaban estos nombres, y
+     apuntarlos al acento evita que quede azul suelto por la interfaz. */
+  --primary: var(--accent);
+  --primary-light: var(--accent-dark);
+  --primary-dark: var(--bg);
+  --surface: var(--card-bg);
+  --surface-hover: var(--bg-alt);
+  --surface-muted: var(--bg);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f6f6f1;
+  --card-bg: #ffffff;
+  --bg-alt: #eff1ea;
+  --border: #d5d8ce;
+  --dots: rgba(20, 22, 26, 0.07);
+
+  --text: #14161a;
+  --text-light: #5d6572;
+  --text-inverse: #12160b;
+
+  --accent: #4c7a00;
+  --accent-bg: #c8f169;
+  --accent-bg-hover: #d9f790;
+  --accent-dark: #3f6600;
+  --violet: #5b39c4;
+
+  --success: #166534;
+  --danger: #b3261e;
+  --warning: #8a5a00;
+  --success-tint: #edf7ee;
+  --danger-tint: #fbeceb;
+  --warning-tint: #fdf6e0;
+
+  --diff-cyan: #0b6478;
+  --diff-verde: #166534;
+  --diff-amarillo: #7a4f00;
+  --diff-naranja: #9a3412;
+  --diff-rojo: #b3261e;
+  --diff-negro: #14161a;
+  --diff-gris: #5d6572;
+
+  /* Sobre papel el punto necesita color, no oscuridad: estos son los tonos
+     que se ven a 10 px, y el texto de la insignia sigue en los de arriba. */
+  --diff-cyan-vivo: #0891b2;
+  --diff-verde-vivo: #15803d;
+  --diff-amarillo-vivo: #b3730a;
+  --diff-naranja-vivo: #ea580c;
+  --diff-rojo-vivo: #dc2626;
+  --diff-negro-vivo: #14161a;
+  --diff-gris-vivo: #6b7280;
+
+  --mencion-comun: #5f6b7a;
+  --mencion-csi: #6d3f9c;
+  --mencion-is: #245f9e;
+  --mencion-ti: #1f6b60;
+  --mencion-si: #8a5a00;
+  --mencion-ic: #9c2f4a;
+
+  --tipo-comun-basica: #eceff1;
+  --tipo-comun-obligatoria: #e0e0e0;
+  --tipo-comun-optativa: #f5f5f5;
+  --tipo-comun-tfg: #eceff4;
+  --tipo-csi-optativa: #f3e5f5;
+  --tipo-csi-obligatoria: #e1bee7;
+  --tipo-is-optativa: #e3f2fd;
+  --tipo-is-obligatoria: #bbdefb;
+  --tipo-ti-optativa: #e0f2f1;
+  --tipo-ti-obligatoria: #b2dfdb;
+  --tipo-si-optativa: #fff8e1;
+  --tipo-si-obligatoria: #ffecb3;
+  --tipo-ic-optativa: #fce4ec;
+  --tipo-ic-obligatoria: #f8bbd0;
+
+  --focus-halo: 0 0 0 3px rgba(91, 57, 196, 0.18);
+  --shadow-lg: 0 12px 40px rgba(20, 22, 26, 0.18);
 }
 
 :focus-visible {
@@ -1345,14 +1482,6 @@ main {
 /* Un color por mención: una franja a la izquierda de la tarjeta y una etiqueta
    con el código. El color solo no basta (no se lee), así que la etiqueta lo
    dice; la franja del núcleo común va en gris para que las menciones destaquen. */
-:root {
-  --mencion-comun: #5f6b7a;
-  --mencion-csi: #7a4fa3;
-  --mencion-is: #2f6ca8;
-  --mencion-ti: #2b7d72;
-  --mencion-si: #a06d16;
-  --mencion-ic: #a83e58;
-}
 .subject-card { overflow: hidden; }
 .subject-card::before {
   content: "";
@@ -1422,22 +1551,6 @@ main {
    y otro más oscuro para sus obligatorias (que en el plan son «Obligatoria de
    Rama»). El núcleo común —básicas y obligatorias de todos— va en gris, para
    que las menciones se distingan de un vistazo. */
-:root {
-  --tipo-comun-basica: #eceff1;
-  --tipo-comun-obligatoria: #e0e0e0;
-  --tipo-comun-optativa: #f5f5f5;
-  --tipo-comun-tfg: #eceff4;
-  --tipo-csi-optativa: #f3e5f5;
-  --tipo-csi-obligatoria: #e1bee7;
-  --tipo-is-optativa: #e3f2fd;
-  --tipo-is-obligatoria: #bbdefb;
-  --tipo-ti-optativa: #e0f2f1;
-  --tipo-ti-obligatoria: #b2dfdb;
-  --tipo-si-optativa: #fff8e1;
-  --tipo-si-obligatoria: #ffecb3;
-  --tipo-ic-optativa: #fce4ec;
-  --tipo-ic-obligatoria: #f8bbd0;
-}
 .manage-subjects-actions {
   display: flex;
   align-items: center;
@@ -3139,5 +3252,4736 @@ footer {
      que se está escribiendo en el origen. */
   .convalidaciones-anadir {
     flex-wrap: wrap;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   REDISEÑO · capas de vista
+   A partir de aquí manda el diseño nuevo. Lo de arriba se queda como
+   historia: si una capa no toca un componente, sigue viéndose lo de antes
+   con los tokens nuevos, que ya es otra piel.
+
+   Este tramo se genera con `pruebas/fusionar-capas.mjs` a partir de las
+   capas de `planes/rediseno/`: no se edita a mano.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── tanda-base.css · capa base: lienzo, cabecera, navegación y controles ── */
+
+/* ═══════════════════════════════════════════════════════════════
+   /ugr · capa base del rediseño (tema oscuro ⇄ claro)
+
+   Se carga después de los estilos heredados y antes de las capas de vista.
+   Aquí viven las superficies, la tipografía y los controles que comparten las
+   tres pantallas; las capas de vista (calendario, datos, progreso, modales)
+   solo añaden lo suyo. Todo el color entra por tokens: si un token cambia de
+   tema, esta capa no se entera.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ─── Lienzo ──────────────────────────────────────────────── */
+body {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.5;
+  background-color: var(--bg);
+  /* Trama de puntos muy tenue: da textura de papel técnico sin costar una
+     imagen, y en los dos temas sale del token --dots. */
+  background-image: radial-gradient(var(--dots) 1px, transparent 1.4px);
+  background-size: 18px 18px;
+  color: var(--text);
+}
+
+::selection {
+  background: var(--accent-bg);
+  color: var(--on-accent);
+}
+
+/* ─── Cabecera ────────────────────────────────────────────── */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  padding: 11px 24px;
+  text-align: left;
+  background: var(--card-bg);
+  background-image: none;
+  color: var(--text);
+  border-bottom: 1px solid var(--border);
+  box-shadow: none;
+  /* Deliberadamente no es `sticky`: las tablas largas pegan su cabecera a la
+     ventana, y una barra fija encima se la comería. */
+}
+
+header h1 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: 0;
+}
+
+/* La marca es un cuadrado de acento con la inicial: decorativa, así que va en
+   un span con aria-hidden (no en un ::before, que sí se anuncia). */
+header .brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-bg);
+  color: var(--on-accent);
+  font: 800 14px/1 var(--font-sans);
+}
+
+header p {
+  margin: 2px 0 0;
+  font-size: 11px;
+  color: var(--text-light);
+  opacity: 1;
+}
+
+.header-world {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+
+.world-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  font: 700 10px/1.4 var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  color: var(--text-light);
+}
+
+.world-badge[data-scope="sample"] {
+  background: var(--accent-bg);
+  border-color: var(--accent-bg);
+  color: var(--on-accent);
+}
+
+.theme-toggle { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-width: 96px; }
+.theme-toggle .theme-ico { font-size: 14px; line-height: 1; }
+
+/* ─── Navegación ──────────────────────────────────────────── */
+#main-nav {
+  display: flex;
+  justify-content: flex-start;
+  gap: 2px;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 20px;
+  background: transparent;
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-tab {
+  flex: 0 0 auto;
+  margin-bottom: -1px;
+  padding: 10px 12px;
+  min-height: 38px;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  font: 700 10px/1.4 var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  cursor: pointer;
+}
+
+.nav-tab:hover { color: var(--text); }
+
+.nav-tab.active {
+  color: var(--text);
+  border-bottom-color: var(--accent);
+  background: transparent;
+}
+
+/* ─── Avisos de mundo ─────────────────────────────────────── */
+.sample-banner {
+  max-width: 1440px;
+  margin: 12px auto 0;
+  padding: 8px 12px;
+  background: var(--warning-tint);
+  border: 1px solid var(--warning);
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  color: var(--text);
+}
+
+.sample-banner strong { color: var(--text); }
+
+.world-status {
+  max-width: 1440px;
+  margin: 8px auto 0;
+  padding: 0 20px;
+  font: 10px/1.5 var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+/* ─── Lienzo de contenido ─────────────────────────────────── */
+main {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 14px 20px 24px;
+}
+
+.panel {
+  padding: 14px;
+  margin-bottom: 14px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: none;
+}
+
+/* Título de panel: micro-etiqueta monoespaciada con su cuadradito de acento.
+   Es el mismo gesto en las tres pantallas, y el que da el aire de consola. */
+.panel h2 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 12px;
+  padding: 0;
+  border: 0;
+  font: 700 10px/1.4 var(--font-mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+.panel h2::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-marca);
+  background: var(--accent);
+}
+
+.panel h3 {
+  margin: 0 0 8px;
+  font: 700 10px/1.4 var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.panel-header h2 { margin: 0; }
+
+/* ─── Controles ───────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 6px 12px;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font: 600 12px/1.2 var(--font-sans);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background var(--transition), border-color var(--transition), color var(--transition);
+}
+
+.btn:hover:not(:disabled) { background: var(--bg-alt); border-color: var(--text-light); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.btn.btn-primary {
+  background: var(--accent-bg);
+  border-color: var(--accent-bg);
+  color: var(--on-accent);
+  font-weight: 700;
+}
+.btn.btn-primary:hover:not(:disabled) {
+  background: var(--accent-bg-hover);
+  border-color: var(--accent-bg-hover);
+  color: var(--on-accent);
+}
+
+.btn.btn-secondary { background: transparent; border-color: var(--border); color: var(--text); }
+.btn.btn-secondary:hover:not(:disabled) { background: var(--bg-alt); border-color: var(--text-light); }
+
+/* Peligro: filete y texto en rojo, relleno solo al pasar por encima. Un bloque
+   rojo sólido en una herramienta de estudio pide sangre donde no la hay. */
+.btn.btn-danger { background: transparent; border-color: var(--danger); color: var(--danger); }
+.btn.btn-danger:hover:not(:disabled) { background: var(--danger-tint); border-color: var(--danger); }
+
+.btn.btn-sm { min-height: 28px; padding: 4px 10px; font-size: 11px; }
+
+/* El JS esconde botones con el atributo `hidden`, y un `display` de autor lo
+   anula: sin esta regla, «Vaciar el progreso» o el filtro de mención se verían
+   siempre. Va con dos clases para ganar a `.btn` sin recurrir a `!important`. */
+.btn[hidden] { display: none; }
+
+input[type="text"],
+input[type="search"],
+input[type="number"],
+input[type="password"],
+input[type="email"],
+input[type="url"],
+select,
+textarea {
+  min-height: 32px;
+  padding: 6px 8px;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font: 13px/1.4 var(--font-sans);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+/* El anillo de foco lo pone la regla global `:focus-visible`; aquí solo se
+   tiñe el filete del campo, sin quitar ningún indicador. */
+input[type="text"]:focus,
+input[type="search"]:focus,
+input[type="number"]:focus,
+input[type="password"]:focus,
+input[type="email"]:focus,
+input[type="url"]:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--focus-ring);
+}
+
+input::placeholder,
+textarea::placeholder { color: var(--text-light); }
+
+input[type="checkbox"],
+input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px; }
+
+.filter-select { min-height: 32px; font-size: 12px; }
+
+/* Campos etiquetados de la configuración y de los formularios. */
+.config-row { display: flex; flex-wrap: wrap; gap: 14px; }
+
+.config-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
+.config-field label,
+.form-field label {
+  font: 700 10px/1.4 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+.config-field small,
+.form-hint {
+  font-size: 11px;
+  color: var(--text-light);
+}
+
+.config-field input,
+.config-field select { width: 100%; }
+
+/* ─── Pestañas (cuatrimestres y similares) ────────────────── */
+.tabs {
+  display: flex;
+  gap: 2px;
+  width: 100%;
+  border-bottom: 1px solid var(--border);
+}
+
+.tab {
+  margin-bottom: -1px;
+  padding: 8px 12px;
+  min-height: 34px;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  font: 700 10px/1.4 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  cursor: pointer;
+}
+
+.tab:hover { color: var(--text); }
+
+.tab.active {
+  color: var(--text);
+  border-bottom-color: var(--accent);
+  background: transparent;
+}
+
+/* ─── Estados vacíos y utilidades ─────────────────────────── */
+.empty-state {
+  margin: 0;
+  padding: 10px 0;
+  font-size: 12px;
+  color: var(--text-light);
+}
+
+.text-muted { color: var(--text-light); }
+
+/* ─── Movimiento reducido ─────────────────────────────────── */
+/* El calendario marca los conflictos con un pulso infinito y los toasts entran
+   deslizándose. Con `prefers-reduced-motion` se quedan quietos: es la excepción
+   justificada al `!important`, porque hay que ganar a duraciones arbitrarias. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ─── Pantallas estrechas ─────────────────────────────────── */
+@media (max-width: 768px) {
+  header { padding: 10px 14px; }
+  header h1 { font-size: 14px; }
+  #main-nav { padding: 0 12px; overflow-x: auto; }
+  main { padding: 12px 12px 20px; }
+  .panel { padding: 12px; }
+}
+
+/* ── tanda-calendario.css · vista Horario: asignaturas, generador, calendario y guardadas ── */
+
+/* ═══════════════════════════════════════════════════════════════
+   /ugr · capa de la vista Horario
+
+   Solo los componentes de esta pantalla: selección de asignaturas, panel del
+   generador, calendario, configuración de grupos, acciones y configuraciones
+   guardadas. Se carga la última: estilos heredados → tokens → capa base →
+   esta. Todo el color entra por tokens; aquí no hay ni un literal de color.
+
+   Regla que explica media hoja: superficie plana, filete de 1 px, mono en las
+   cifras y en las micro-etiquetas, acento lima solo para la acción principal,
+   lo seleccionado y el estado activo. Radios: 6 superficies, 4 controles,
+   3 marcas, 999 únicamente en píldoras de estado.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ─── Selección de asignaturas ─────────────────────────────── */
+
+.course-group {
+  margin-bottom: 18px;
+}
+
+.course-group-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 6px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.course-group-header h3 {
+  margin: 0;
+  color: var(--text-light);
+}
+
+/* Botón sin clase `.btn` en el marcado: se viste aquí entero. */
+.course-group-header .btn-select-all {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 5px 10px;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font: 600 11px/1.2 var(--font-sans);
+  cursor: pointer;
+  transition: background var(--transition), border-color var(--transition), color var(--transition);
+}
+
+.course-group-header .btn-select-all:hover {
+  background: var(--bg-alt);
+  border-color: var(--text-light);
+}
+
+.course-group-header .btn-select-all:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.subjects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 8px;
+  align-items: stretch;
+}
+
+/* ─── Tarjeta de asignatura ────────────────────────────────── */
+/* Se lee como fila de panel: fondo, filete de 1 px y una franja de mención a
+   la izquierda (::before, más abajo). El estado no se pinta con relleno a
+   pantalla completa: borde y marca, que no cansan al recorrer 90 tarjetas. */
+.subject-card {
+  position: relative;
+  overflow: hidden;
+  padding: 10px 12px 10px 16px;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color var(--transition), background var(--transition);
+}
+
+.subject-card:hover {
+  border-color: var(--text-light);
+}
+
+.subject-card.selected {
+  background: var(--card-bg);
+  border-color: var(--accent);
+}
+
+/* El conflicto manda sobre lo seleccionado: conviene verlo aunque la materia
+   esté marcada. */
+.subject-card.has-conflict {
+  border-color: var(--danger);
+}
+
+.subject-card:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Franja de mención: 4 px pegados al borde izquierdo, con los radios de la
+   tarjeta para que no asome por la esquina redondeada. */
+.subject-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--mencion-comun);
+  border-radius: var(--radius) 0 0 var(--radius);
+}
+
+.subject-card.mencion-csi::before { background: var(--mencion-csi); }
+.subject-card.mencion-is::before { background: var(--mencion-is); }
+.subject-card.mencion-ti::before { background: var(--mencion-ti); }
+.subject-card.mencion-si::before { background: var(--mencion-si); }
+.subject-card.mencion-ic::before { background: var(--mencion-ic); }
+
+.subject-card .subject-code {
+  font: 600 11px/1.3 var(--font-mono);
+  letter-spacing: 0.06em;
+  color: var(--text);
+}
+
+.subject-card .subject-name {
+  margin: 2px 0 4px;
+  font: 13px/1.35 var(--font-sans);
+  color: var(--text);
+}
+
+.subject-card .subject-credits {
+  font: 600 10px/1.4 var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+.subject-etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 6px;
+  /* El indicador de seleccionado vive arriba a la derecha. */
+  padding-right: 22px;
+}
+
+.subject-tipo {
+  display: inline-flex;
+  align-items: center;
+  min-height: 18px;
+  padding: 0 7px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  font: 600 9px/1.4 var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+.subject-mencion {
+  display: inline-flex;
+  align-items: center;
+  min-height: 18px;
+  padding: 0 7px;
+  border-radius: var(--radius-pill);
+  font: 700 9px/1.4 var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  /* Los tokens de mención ya se invierten con el tema, así que la etiqueta
+     lleva el color de la superficie, no un blanco ni un negro fijos. */
+  background: var(--mencion-comun);
+  color: var(--bg);
+}
+
+.subject-card.mencion-csi .subject-mencion { background: var(--mencion-csi); }
+.subject-card.mencion-is .subject-mencion { background: var(--mencion-is); }
+.subject-card.mencion-ti .subject-mencion { background: var(--mencion-ti); }
+.subject-card.mencion-si .subject-mencion { background: var(--mencion-si); }
+.subject-card.mencion-ic .subject-mencion { background: var(--mencion-ic); }
+
+/* Cifras y códigos de dificultad de la asignatura (T / P). Es un botón que
+   abre la ficha: se lee como dato, pero conserva el alto táctil. */
+.subject-card .subject-diff {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 32px;
+  padding: 4px 0;
+  background: none;
+  border: 0;
+  color: var(--text-light);
+  font: 700 10px/1.4 var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.subject-card .subject-diff:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.subject-diff-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  color: var(--text-light);
+}
+
+.subject-diff-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-pill);
+}
+
+/* Marca de selección: cuadrado pequeño; lleno de acento solo al marcar. */
+.subject-card .check-indicator {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-marca);
+  background: transparent;
+  color: var(--text-light);
+  font: 700 10px/1 var(--font-mono);
+}
+
+.subject-card .check-indicator.checked {
+  background: var(--accent-bg);
+  border-color: var(--accent-bg);
+  color: var(--on-accent);
+}
+
+/* Escala de dificultad: el punto lleva el tono vivo (el que se ve a 10 px),
+   y la regla nombra solo los puntos: la insignia tiene su propio par de
+   color y texto, y con un selector tan ancho se quedaba sin letra legible. */
+#view-horario .legend-dot.diff-cyan,
+#view-horario .subject-diff-dot.diff-cyan,
+#calendar .event-diff-dot.diff-cyan { background-color: var(--diff-cyan-vivo); }
+#view-horario .legend-dot.diff-verde,
+#view-horario .subject-diff-dot.diff-verde,
+#calendar .event-diff-dot.diff-verde { background-color: var(--diff-verde-vivo); }
+#view-horario .legend-dot.diff-amarillo,
+#view-horario .subject-diff-dot.diff-amarillo,
+#calendar .event-diff-dot.diff-amarillo { background-color: var(--diff-amarillo-vivo); }
+#view-horario .legend-dot.diff-naranja,
+#view-horario .subject-diff-dot.diff-naranja,
+#calendar .event-diff-dot.diff-naranja { background-color: var(--diff-naranja-vivo); }
+#view-horario .legend-dot.diff-rojo,
+#view-horario .subject-diff-dot.diff-rojo,
+#calendar .event-diff-dot.diff-rojo { background-color: var(--diff-rojo-vivo); }
+#view-horario .legend-dot.diff-negro,
+#view-horario .subject-diff-dot.diff-negro,
+#calendar .event-diff-dot.diff-negro { background-color: var(--diff-negro-vivo); }
+#view-horario .legend-dot.diff-gris,
+#view-horario .subject-diff-dot.diff-gris,
+#calendar .event-diff-dot.diff-gris { background-color: var(--diff-gris-vivo); }
+
+/* ─── Panel del generador: cabecera y contadores ───────────── */
+
+.control-panel-header {
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.summary-bar {
+  font: 600 10px/1.5 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  font-variant-numeric: tabular-nums;
+}
+
+.summary-bar #selected-count,
+.summary-bar #total-subjects,
+.summary-bar #total-credits {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.credit-meta {
+  color: var(--success);
+  font-weight: 700;
+}
+
+.credit-meta.over {
+  color: var(--danger);
+}
+
+/* Sin `display`: el JS lo esconde con el atributo `hidden`. */
+.control-panel-empty {
+  padding: 12px;
+  background: transparent;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-sm);
+  font: 11px/1.5 var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--text-light);
+}
+
+/* ─── Panel del generador: barra de herramientas ───────────── */
+
+.control-panel-solver {
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+/* #solver-panel es el contenedor de los filtros, las acciones y el progreso. */
+#solver-panel .solver-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 10px 0;
+  padding: 8px 10px;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+#solver-panel .solver-actions label {
+  font: 700 10px/1.4 var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+#solver-panel #solver-topk,
+#solver-panel #solver-max-subjects {
+  width: 5rem;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.solver-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-bottom: 8px;
+}
+
+.solver-filter-row label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  font: 11px/1.4 var(--font-mono);
+  letter-spacing: 0.04em;
+  color: var(--text-light);
+}
+
+.solver-filter-row input[type="number"] {
+  width: 4rem;
+  text-align: center;
+  font-family: var(--font-mono);
+}
+
+.solver-filter-label {
+  font: 700 10px/1.4 var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+.solver-day-check {
+  font: 11px/1.4 var(--font-sans);
+  color: var(--text);
+}
+
+/* Cambia qué se genera y qué se muestra, así que pesa más que el resto de
+   filtros sin salirse del vocabulario (mono, mayúsculas). */
+.solver-ignore-docents {
+  font-weight: 700;
+  color: var(--text);
+}
+
+.solver-same-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  font: 11px/1.4 var(--font-sans);
+  color: var(--text);
+}
+
+.solver-filter-row .solver-same-group {
+  flex-basis: 100%;
+}
+
+.solver-same-group:has(input:disabled) {
+  color: var(--text-light);
+}
+
+.solver-progress {
+  height: 6px;
+  margin-bottom: 8px;
+  background: var(--border);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+
+#solver-progress-fill {
+  height: 100%;
+  width: 0;
+  background: var(--accent-bg);
+  transition: width 0.15s linear;
+}
+
+.solver-status,
+.solver-feasibility {
+  margin: 0;
+  font: 11px/1.5 var(--font-mono);
+  letter-spacing: 0.04em;
+  color: var(--text-light);
+  font-variant-numeric: tabular-nums;
+}
+
+.solver-feasibility.is-blocking {
+  padding: 6px 8px;
+  background: var(--danger-tint);
+  border: 1px solid var(--danger);
+  border-radius: var(--radius-sm);
+  color: var(--danger);
+}
+
+/* Bloqueo de profesores: un cajón más dentro de la barra de filtros. */
+.solver-prof-block {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.solver-prof-body {
+  margin-top: 8px;
+  padding: 8px;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+#solver-prof-search {
+  width: 100%;
+  margin-bottom: 8px;
+  font-size: 12px;
+}
+
+.solver-prof-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.solver-prof-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  padding: 4px 6px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.solver-prof-item:hover {
+  background: var(--card-bg);
+}
+
+.solver-prof-diff {
+  flex: 0 0 auto;
+  width: 9px;
+  height: 9px;
+  border-radius: var(--radius-pill);
+}
+
+.solver-prof-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.solver-prof-meta {
+  flex: 0 0 auto;
+  font: 10px/1.4 var(--font-mono);
+  letter-spacing: 0.06em;
+  color: var(--text-light);
+  white-space: nowrap;
+}
+
+/* ─── Conflictos y resumen ─────────────────────────────────── */
+
+.control-panel-block {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+#conflicts-panel.has-conflicts h3 {
+  color: var(--danger);
+}
+
+.conflict-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 6px;
+  padding: 8px 10px;
+  background: var(--danger-tint);
+  border: 1px solid var(--border);
+  border-left: 2px solid var(--danger);
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--text);
+}
+
+.conflict-item:last-child {
+  margin-bottom: 0;
+}
+
+.conflict-icon {
+  flex: 0 0 auto;
+  color: var(--danger);
+  font: 700 12px/1.5 var(--font-mono);
+}
+
+.conflict-details {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.conflict-details strong {
+  color: var(--text);
+  font-weight: 700;
+}
+
+#conflicts-list .conflict-details span {
+  font: 10px/1.5 var(--font-mono);
+  letter-spacing: 0.06em;
+  color: var(--text-light);
+}
+
+#summary-content {
+  font-size: 12px;
+  color: var(--text);
+}
+
+/* Rejilla de datos: los huecos se rellenan con el color del filete, así las
+   cifras quedan separadas por líneas y no por sombras. */
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 1px;
+  margin-bottom: 12px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.summary-stat {
+  padding: 10px 12px;
+  background: var(--bg-alt);
+}
+
+.summary-stat .stat-value {
+  font: 600 18px/1.2 var(--font-mono);
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.summary-stat .stat-label {
+  margin-top: 2px;
+  font: 700 10px/1.4 var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+.turno-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  padding: 2px 10px;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  font: 700 10px/1.4 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+.turno-badge.mixed {
+  border-color: var(--warning);
+  color: var(--warning);
+}
+
+.summary-subjects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.summary-subject-tag {
+  padding: 2px 6px;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-marca);
+  font: 700 10px/1.4 var(--font-mono);
+  letter-spacing: 0.08em;
+  color: var(--text-light);
+}
+
+/* ─── Cabecera del calendario y controles de vista ─────────── */
+
+.calendar-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.calendar-header-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Control segmentado: un solo marco y filetes interiores. */
+.cal-view-toggle {
+  display: inline-flex;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.btn-view {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 6px 12px;
+  background: transparent;
+  border: 0;
+  color: var(--text-light);
+  font: 700 10px/1.4 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition);
+}
+
+.btn-view + .btn-view {
+  border-left: 1px solid var(--border);
+}
+
+.btn-view:hover {
+  background: var(--bg-alt);
+  color: var(--text);
+}
+
+.btn-view[aria-pressed="true"] {
+  background: var(--accent-bg);
+  color: var(--on-accent);
+}
+
+.btn-view:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+}
+
+/* El botón de compactar va suelto, fuera del grupo segmentado. */
+#btn-view-compact {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-light);
+}
+
+#btn-view-compact:hover {
+  background: var(--bg-alt);
+  color: var(--text);
+}
+
+#btn-view-compact[aria-pressed="true"] {
+  background: var(--accent-bg);
+  border-color: var(--accent-bg);
+  color: var(--on-accent);
+}
+
+/* El JS lo esconde con el atributo `hidden`; sin este guardia, el
+   `display: inline-flex` de arriba se lo comería. */
+#btn-view-compact[hidden] {
+  display: none;
+}
+
+.btn-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 6px 12px;
+  background: transparent;
+  border: 1px solid var(--violet);
+  border-radius: var(--radius-sm);
+  color: var(--violet);
+  font: 700 10px/1.4 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition);
+}
+
+.btn-toggle:hover {
+  background: var(--bg-alt);
+}
+
+.btn-toggle.open {
+  background: var(--bg-alt);
+}
+
+.btn-toggle:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.btn-toggle .toggle-icon {
+  font-size: 9px;
+  line-height: 1;
+}
+
+/* ─── Configuración de grupos ──────────────────────────────── */
+
+#group-config {
+  margin-bottom: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.group-config-hint {
+  margin: 0 0 10px;
+  padding-left: 8px;
+  border-left: 2px solid var(--border);
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--text-light);
+}
+
+.group-config-grid {
+  display: flex;
+  gap: 8px;
+  padding-bottom: 4px;
+  overflow-x: auto;
+}
+
+.group-config-item {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 8px;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.group-config-item h3 {
+  margin: 0 0 6px;
+  font: 700 11px/1.4 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.group-config-columns {
+  display: flex;
+  gap: 8px;
+}
+
+.group-config-col {
+  flex: 1;
+  min-width: 0;
+}
+
+.group-config-col-label {
+  margin-bottom: 4px;
+  font: 700 9px/1.4 var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+.group-option {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  margin-bottom: 3px;
+  padding: 4px 6px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color var(--transition), background var(--transition);
+}
+
+.group-option:hover {
+  border-color: var(--text-light);
+}
+
+.group-option.selected {
+  background: var(--bg-alt);
+  border-color: var(--accent);
+}
+
+/* Turno preferente y subgrupo que toca por apellido: marcas de estado, cada
+   una con su token de estado. */
+.group-option.preferred {
+  border-left: 2px solid var(--success);
+}
+
+.group-option.preferred-practica {
+  border-left: 2px solid var(--warning);
+}
+
+.group-option .group-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.group-option .group-label {
+  font: 600 11px/1.3 var(--font-mono);
+  letter-spacing: 0.04em;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.group-option .group-schedule {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin-top: 2px;
+}
+
+.group-option .group-schedule .session {
+  display: inline-block;
+  padding: 1px 4px;
+  background: var(--bg);
+  border-radius: var(--radius-marca);
+  font: 600 9px/1.4 var(--font-mono);
+  letter-spacing: 0.04em;
+  color: var(--text-light);
+  white-space: nowrap;
+}
+
+.group-option .group-schedule .session.practice {
+  color: var(--violet);
+}
+
+.group-profesor {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  padding-top: 4px;
+  border-top: 1px solid var(--border);
+}
+
+.group-profesor .prof-name {
+  font-size: 11px;
+  color: var(--text);
+}
+
+/* Abre la ficha: se lee como texto enlazado, con alto táctil de control. */
+.group-profesor .prof-name-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-bottom: 1px dotted var(--border);
+  color: var(--text);
+  font: 500 11px/1.4 var(--font-sans);
+  text-align: left;
+  cursor: pointer;
+}
+
+.group-profesor .prof-name-btn:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.group-profesor .prof-name-btn:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Insignia de dificultad: el fondo lo pone el token `--diff-*` (que ya se
+   invierte con el tema), así que la letra lleva el color de superficie. */
+#group-config .dificultad-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 18px;
+  padding: 0 7px;
+  border-radius: var(--radius-pill);
+  color: var(--bg);
+  font: 700 9px/1.4 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ─── Leyenda del calendario ───────────────────────────────── */
+
+.dificultad-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 0 0 10px;
+  padding: 8px 10px;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font: 10px/1.5 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+.legend-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dificultad-legend .legend-dot {
+  border: 0;
+  border-radius: var(--radius-pill);
+}
+
+.legend-dot {
+  flex: 0 0 auto;
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-pill);
+}
+
+.legend-conflict-swatch {
+  flex: 0 0 auto;
+  width: 14px;
+  height: 10px;
+  background: var(--danger-tint);
+  border: 1px solid var(--danger);
+  border-radius: var(--radius-marca);
+}
+
+/* ─── Rejilla semanal ──────────────────────────────────────── */
+
+#calendar-wrapper {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Rejilla de datos: 6 columnas fijas (hora + 5 días). Los eventos se colocan
+   con `position: absolute` sobre su celda, así que la celda es el sistema de
+   referencia y la rejilla no se altera al pintarlos. */
+#calendar {
+  display: grid;
+  grid-template-columns: 64px repeat(5, 1fr);
+  min-width: 720px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+/* El JS alterna semana/lista con el atributo `hidden`: sin este guardia, el
+   `display: grid` se lo comería. */
+#calendar[hidden],
+#calendar-list[hidden] {
+  display: none;
+}
+
+#calendar .cal-header {
+  padding: 8px 6px;
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--text);
+  font: 700 10px/1.4 var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--text-light);
+}
+
+#calendar .cal-time {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 4px;
+  background: var(--bg-alt);
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  font: 600 10px/1.4 var(--font-mono);
+  letter-spacing: 0.04em;
+  color: var(--text-light);
+  font-variant-numeric: tabular-nums;
+}
+
+#calendar .cal-cell {
+  position: relative;
+  min-height: 44px;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+/* El marco del contenedor ya cierra la rejilla: sin esto, la última columna y
+   la última fila llevarían doble filete. */
+#calendar > :nth-child(6n) {
+  border-right: 0;
+}
+
+#calendar > :nth-last-child(-n + 6) {
+  border-bottom: 0;
+}
+
+/* «Compactar huecos»: el JS solo alterna la clase, y las filas vacías se
+   retiran aquí. Las celdas siguen en el DOM, así que los eventos colocados no
+   cambian de sitio. */
+#calendar.is-compact .cal-hour-empty {
+  display: none;
+}
+
+/* Evento: bloque sobre `--bg-alt` con filete izquierdo de 2 px. El color del
+   filete marca la teoría (acento); el conflicto lo pasa a rojo y lo tiñe. Va
+   con el id delante porque el marcado lleva `data-subject` y los estilos
+   heredados pintaban un color distinto por asignatura: aquí manda el tema. */
+#calendar .cal-event {
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 4px;
+  min-height: 18px;
+  padding: 2px 5px;
+  overflow: hidden;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-left: 2px solid var(--accent);
+  border-radius: var(--radius-marca);
+  color: var(--text);
+  font-size: 11px;
+  line-height: 1.15;
+  cursor: pointer;
+  transition: opacity var(--transition);
+}
+
+#calendar .cal-event:hover {
+  opacity: 0.9;
+  z-index: 10;
+}
+
+#calendar .cal-event:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 1px;
+  z-index: 20;
+}
+
+#calendar .cal-event .event-label {
+  font: 700 11px/1.2 var(--font-mono);
+  letter-spacing: 0.04em;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#calendar .cal-event .event-type {
+  font: 10px/1.2 var(--font-mono);
+  color: var(--text-light);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#calendar .event-diff-dot {
+  flex: 0 0 auto;
+  width: 9px;
+  height: 9px;
+  border-radius: var(--radius-pill);
+}
+
+#calendar .cal-event.conflict {
+  background: var(--danger-tint);
+  border-color: var(--danger);
+  border-left-color: var(--danger);
+  outline: 2px solid var(--danger);
+  outline-offset: -1px;
+  animation: cal-conflicto 1.6s ease-in-out infinite;
+}
+
+/* Pulso del conflicto: la leyenda lo anuncia como «borde rojo pulsante». */
+@keyframes cal-conflicto {
+  0%, 100% { outline-color: var(--danger); }
+  50% { outline-color: var(--bg-alt); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cal-event.conflict {
+    animation: none;
+  }
+}
+
+/* ─── Vista lista del calendario ───────────────────────────── */
+
+.cal-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cal-list-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  color: var(--text);
+}
+
+.cal-list-table caption {
+  padding: 0 0 6px;
+  border-bottom: 1px solid var(--text);
+  font: 700 10px/1.5 var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-align: left;
+  color: var(--text-light);
+}
+
+.cal-list-table thead th {
+  padding: 7px 8px;
+  border-bottom: 1px solid var(--text);
+  font: 700 10px/1.4 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-align: left;
+  color: var(--text-light);
+}
+
+.cal-list-table th,
+.cal-list-table td {
+  padding: 7px 8px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.cal-list-table tbody th[scope="row"] {
+  background: var(--bg-alt);
+  font: 600 11px/1.4 var(--font-mono);
+  color: var(--text);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.cal-list-time {
+  white-space: nowrap;
+}
+
+.cal-list-code {
+  margin-right: 6px;
+  font: 700 11px/1.4 var(--font-mono);
+  letter-spacing: 0.04em;
+  color: var(--text);
+}
+
+.cal-list-name {
+  color: var(--text-light);
+}
+
+.cal-list-tag {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 6px;
+  padding: 0 6px;
+  background: var(--danger-tint);
+  border: 1px solid var(--danger);
+  border-radius: var(--radius-marca);
+  font: 700 9px/1.6 var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--danger);
+}
+
+.cal-list-table tr.is-conflict {
+  background: var(--danger-tint);
+}
+
+.cal-list-table .cal-list-empty td {
+  font: 11px/1.5 var(--font-mono);
+  letter-spacing: 0.04em;
+  color: var(--text-light);
+}
+
+/* ─── Tooltip del evento ───────────────────────────────────── */
+/* El posicionamiento y el `display` los pone otro sitio (el JS mueve
+   `left`/`top` y alterna `style.display`): aquí solo el vestido. */
+.tooltip {
+  max-width: 300px;
+  padding: 8px 10px;
+  background: var(--card-bg);
+  border: 1px solid var(--text);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font: 11px/1.5 var(--font-mono);
+}
+
+.tooltip .tt-title {
+  margin-bottom: 4px;
+  font: 700 12px/1.4 var(--font-sans);
+  color: var(--text);
+}
+
+.tooltip .tt-prof,
+.tooltip .tt-type {
+  margin-top: 2px;
+  font-size: 10px;
+  color: var(--text-light);
+}
+
+/* ─── Acciones ─────────────────────────────────────────────── */
+
+#actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ─── Configuraciones guardadas ────────────────────────────── */
+
+.saved-configs-header-actions {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* Los botones de esta sección llegan como `.btn-sm` (28 px en la capa base):
+   aquí se les devuelve el alto táctil. */
+#saved-configs .btn {
+  min-height: 32px;
+}
+
+.save-config-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.save-config-row input {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+.saved-configs-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.saved-configs-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  color: var(--text);
+}
+
+/* Cabecera pegajosa: `src/ui/sticky-headers.js` marca la tabla larga
+   (`is-tall`) midiéndola, y la cabecera se pega a la ventana. El fondo tiene
+   que ser opaco para que las filas no se vean por debajo. */
+.saved-configs-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 8px 10px;
+  background: var(--bg-alt);
+  border-bottom: 1px solid var(--text);
+  font: 700 10px/1.4 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-align: left;
+  color: var(--text-light);
+  white-space: nowrap;
+  user-select: none;
+}
+
+.saved-configs-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: middle;
+  font-variant-numeric: tabular-nums;
+}
+
+.saved-configs-table tbody tr:hover {
+  background: var(--bg-alt);
+}
+
+.saved-configs-table th.sortable {
+  cursor: pointer;
+  transition: color var(--transition);
+}
+
+.saved-configs-table th.sortable:hover {
+  color: var(--text);
+}
+
+.saved-configs-table th.sort-active {
+  color: var(--accent);
+}
+
+.col-name {
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 600;
+}
+
+.config-excluded {
+  display: block;
+  margin-top: 2px;
+  font: 10px/1.5 var(--font-mono);
+  letter-spacing: 0.06em;
+  color: var(--text-light);
+}
+
+.col-count,
+.col-manana,
+.col-tarde,
+.col-prof,
+.col-deadhours,
+.col-freedays,
+.col-group {
+  text-align: center;
+  white-space: nowrap;
+}
+
+.col-manana { color: var(--warning); }
+.col-tarde { color: var(--violet); }
+.col-prof { color: var(--success); }
+.col-freedays { color: var(--text-light); }
+.col-turno { font-family: var(--font-mono); font-size: 11px; }
+
+.group-ok { color: var(--success); font-weight: 600; }
+.group-warn { color: var(--danger); font-weight: 600; }
+
+.col-actions-head {
+  text-align: right;
+}
+
+.col-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.col-fav-head {
+  width: 40px;
+  text-align: center;
+}
+
+.col-fav {
+  text-align: center;
+}
+
+.btn-fav {
+  display: inline-grid;
+  place-items: center;
+  min-width: 32px;
+  min-height: 32px;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--text-light);
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  transition: color var(--transition);
+}
+
+.btn-fav:hover {
+  color: var(--text);
+}
+
+.btn-fav.active {
+  color: var(--accent);
+}
+
+.btn-fav:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 10px 0;
+  font: 11px/1.5 var(--font-mono);
+  letter-spacing: 0.06em;
+  color: var(--text-light);
+}
+
+.page-info {
+  color: var(--text-light);
+}
+
+/* ─── Bloqueos ─────────────────────────────────────────────── */
+
+.block-filters-container {
+  margin-bottom: 10px;
+}
+
+.block-filters-body {
+  margin-top: 8px;
+  padding: 10px;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.block-filters-active {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.block-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 0 0 9px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font: 11px/1.4 var(--font-mono);
+  letter-spacing: 0.04em;
+  color: var(--text);
+}
+
+/* La × ocupa todo el alto del chip, así que el objetivo táctil es el chip
+   entero y no un carácter suelto. */
+.block-chip-remove {
+  align-self: stretch;
+  min-width: 26px;
+  padding: 0 6px;
+  background: transparent;
+  border: 0;
+  border-left: 1px solid var(--border);
+  color: var(--danger);
+  font: 700 13px/1 var(--font-mono);
+  cursor: pointer;
+}
+
+.block-chip-remove:hover {
+  background: var(--danger-tint);
+}
+
+.block-chip-remove:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+}
+
+.block-filters-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.block-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.block-filter-label {
+  min-width: 76px;
+  font: 700 10px/1.4 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+.block-filter-select {
+  font-size: 11px;
+}
+
+.block-filter-input {
+  width: 56px;
+  text-align: center;
+  font: 11px/1.4 var(--font-mono);
+}
+
+.day-filter-label {
+  font: 11px/1.4 var(--font-mono);
+  letter-spacing: 0.04em;
+  color: var(--text-light);
+}
+
+/* ─── Pantallas estrechas ──────────────────────────────────── */
+
+@media (max-width: 1100px) {
+  .subjects-grid {
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  }
+
+  .summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #calendar {
+    grid-template-columns: 52px repeat(5, 1fr);
+  }
+
+  .saved-configs-table {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 768px) {
+  .subjects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .calendar-header-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .calendar-header-actions {
+    justify-content: flex-start;
+  }
+
+  /* El grupo se apila: en una columna, la tira horizontal obligaría a
+     arrastrar para leer la tercera asignatura. */
+  .group-config-grid {
+    flex-direction: column;
+    overflow-x: visible;
+  }
+
+  .summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .summary-stat {
+    padding: 8px 10px;
+  }
+
+  .summary-stat .stat-value {
+    font-size: 16px;
+  }
+
+  #calendar {
+    grid-template-columns: 44px repeat(5, 1fr);
+    min-width: 600px;
+  }
+
+  .cal-event {
+    font-size: 10px;
+    padding: 2px 4px;
+  }
+
+  .cal-event .event-label {
+    font-size: 10px;
+  }
+
+  .cal-list-table {
+    font-size: 11px;
+  }
+
+  .cal-list-table th,
+  .cal-list-table td {
+    padding: 6px;
+  }
+
+  .block-filter-label {
+    min-width: 0;
+  }
+
+  .solver-filter-row {
+    gap: 6px 10px;
+  }
+}
+
+/* ── tanda-datos.css · vista Datos: catálogo, tablas de gestión y claustro ── */
+
+/**
+ * Capa de componentes de la vista **Datos** de `/ugr`.
+ *
+ * Se carga DESPUÉS de la capa de tokens y del chrome base (panel, botones,
+ * controles y tablas genéricas): aquí solo se afina lo que es de esta vista
+ * (catálogo, tabla de asignaturas, claustro y las dos fichas). Lenguaje:
+ * consola editorial en oscuro, superficies planas, filetes de 1 px y acento
+ * lima reservado a acción principal, selección y estado activo.
+ *
+ * Nada de esta capa cambia el comportamiento: sin `!important`, sin tocar
+ * `display`/`overflow` de lo que el JS enseña u oculta, y sin interferir con
+ * la mecánica `is-tall` / `is-tall-scroll` de las cabeceras pegajosas.
+ */
+
+/* ─── Panel de catálogo y paquete cifrado ──────────────────── */
+
+.catalog-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.catalog-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1 1 320px;
+  min-width: 240px;
+}
+
+/* Micro-etiqueta: monoespaciada, mayúsculas y muy espaciada, como un rótulo
+   de consola. */
+.catalog-field label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+.catalog-field small {
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--text-light);
+}
+
+.package-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 16px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.package-row .catalog-field {
+  flex-basis: 340px;
+}
+
+.package-status {
+  margin: 12px 0 0;
+  min-height: 1.2em;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-light);
+}
+
+/* El estado no se pinta vacío: sin mensaje no hay fila muerta. */
+#package-status:empty,
+#profesores-status:empty {
+  display: none;
+}
+
+.package-status.error {
+  color: var(--danger);
+}
+
+.package-status.ok {
+  color: var(--success);
+}
+
+.data-actions {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+/* ─── Toolbars y acciones ──────────────────────────────────── */
+
+.catalog-actions,
+.data-actions,
+.profesores-actions,
+.manage-subjects-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.manage-subjects-actions {
+  margin-left: auto;
+}
+
+.profesores-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin-bottom: 10px;
+}
+
+/* Separador vertical fino entre acciones: filete de 1 px, sin cajas ni
+   sombras. Se mantiene al envolver, que es lo que pide el diseño. */
+.catalog-actions > * + *,
+.data-actions > * + *,
+.profesores-actions > * + *,
+.manage-subjects-actions > * + *,
+.profesores-toolbar > * + * {
+  padding-left: 8px;
+  border-left: 1px solid var(--border);
+}
+
+/* Objetivo táctil mínimo de 32 px en cualquier control de esta vista. */
+.catalog-actions .btn,
+.data-actions .btn,
+.profesores-actions .btn,
+.manage-subjects-actions .btn {
+  min-height: 32px;
+  border-radius: var(--radius-sm);
+}
+
+/* La plantilla CSV es un enlace con clase de botón: centrado para que el
+   objetivo de 32 px sea real. */
+.catalog-actions a.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+}
+
+.profesores-ignore {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  font-size: 12px;
+  color: var(--text-light);
+  cursor: pointer;
+}
+
+.profesores-ignore input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent-bg);
+}
+
+/* ─── Buscador y filtros ───────────────────────────────────── */
+
+#catalog-select,
+#package-password,
+#profesores-search,
+#manage-subjects-mencion {
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--card-bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1;
+}
+
+#catalog-select:disabled {
+  color: var(--text-light);
+}
+
+#package-password::placeholder,
+#profesores-search::placeholder {
+  color: var(--text-light);
+}
+
+#profesores-search {
+  width: 260px;
+  max-width: 100%;
+}
+
+/* Foco violeta, el del sistema de la app. */
+#catalog-select:focus-visible,
+#package-password:focus-visible,
+#profesores-search:focus-visible,
+#manage-subjects-mencion:focus-visible,
+.catalog-actions .btn:focus-visible,
+.data-actions .btn:focus-visible,
+.profesores-actions .btn:focus-visible,
+.manage-subjects-actions .btn:focus-visible,
+.manage-table .btn:focus-visible,
+.prof-row-actions .btn:focus-visible,
+.ficha-name-btn:focus-visible,
+.prof-name-btn:focus-visible,
+.profesores-ignore input:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* ─── Tabla de gestión (asignaturas y claustro) ───────────── */
+
+/* Superficie plana con borde. No se toca `overflow` ni `max-height`: de eso
+   se encargan la capa base y sticky-headers.js (`is-tall` / `is-tall-scroll`). */
+.manage-table-wrapper {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: none;
+}
+
+.manage-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  background: var(--card-bg);
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Cabecera: rótulo monoespaciado sobre filete fuerte. Fondo opaco porque la
+   cabecera se queda pegada y las filas pasan por debajo. */
+/* Cabecera de fila (`th[scope="row"]`): la hoja vieja le daba el fondo sólido
+   de la cabecera de tabla, y ahí el texto del tema se queda ilegible. Va sobre
+   la superficie normal y se separa con el mismo filete que las celdas. */
+.manage-table tbody th {
+  padding: 8px 12px;
+  background: transparent;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.manage-table thead th {
+  padding: 10px 12px;
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--text);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-align: left;
+  white-space: nowrap;
+  color: var(--text-light);
+}
+
+.manage-table tbody td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.manage-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.manage-table tbody tr:hover td {
+  background: var(--bg-alt);
+}
+
+/* Códigos y cifras en monoespaciada. */
+.td-codigo,
+.profesor-ficha-code {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* El tinte de tipo es del token y cambia con el tema; la letra no se fija
+   clara para que siga leyéndose en los dos. */
+.td-tipo {
+  color: var(--text);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.td-tipo-comun-basica { background: var(--tipo-comun-basica); }
+.td-tipo-comun-obligatoria { background: var(--tipo-comun-obligatoria); }
+.td-tipo-comun-optativa { background: var(--tipo-comun-optativa); }
+.td-tipo-comun-tfg { background: var(--tipo-comun-tfg); }
+.td-tipo-csi-optativa { background: var(--tipo-csi-optativa); }
+.td-tipo-csi-obligatoria { background: var(--tipo-csi-obligatoria); }
+.td-tipo-is-optativa { background: var(--tipo-is-optativa); }
+.td-tipo-is-obligatoria { background: var(--tipo-is-obligatoria); }
+.td-tipo-ti-optativa { background: var(--tipo-ti-optativa); }
+.td-tipo-ti-obligatoria { background: var(--tipo-ti-obligatoria); }
+.td-tipo-si-optativa { background: var(--tipo-si-optativa); }
+.td-tipo-si-obligatoria { background: var(--tipo-si-obligatoria); }
+.td-tipo-ic-optativa { background: var(--tipo-ic-optativa); }
+.td-tipo-ic-obligatoria { background: var(--tipo-ic-obligatoria); }
+
+.td-tipo-vacio {
+  color: var(--text-light);
+}
+
+/* Marca pequeña, no píldora: radio de 3. */
+.td-solo-plan {
+  display: inline-block;
+  padding: 1px 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-marca);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--text-light);
+}
+
+.td-actions {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.td-actions .btn,
+.prof-row-actions .btn {
+  min-height: 32px;
+  padding: 0 8px;
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  vertical-align: middle;
+}
+
+.td-actions .btn + .btn {
+  margin-left: 4px;
+}
+
+/* El nombre de la fila es un botón que abre la ficha: se lee como texto, pero
+   conserva el objetivo táctil y el foco. */
+.ficha-name-btn,
+.prof-name-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ficha-name-btn:hover,
+.prof-name-btn:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ─── Listado de profesores ───────────────────────────────── */
+
+.profesores-hint {
+  margin: 0 0 10px;
+  padding: 10px 12px;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-light);
+}
+
+.profesores-hint strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.profesores-status {
+  margin: 0 0 10px;
+  font-size: 12px;
+  color: var(--text-light);
+}
+
+.profesores-status.is-error {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.profesores-vacio {
+  margin: 0;
+  padding: 20px 12px;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  font-size: 12px;
+  text-align: center;
+  color: var(--text-light);
+}
+
+.profesores-asignaturas {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-light);
+}
+
+/* Acciones de una valoración propia: una por destino, sin salirse de la
+   columna. */
+.prof-row-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Píldora de estado (única excepción al radio grande). */
+.prof-own-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-bg);
+  color: var(--on-accent);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+/* ─── Insignia de dificultad ──────────────────────────────── */
+
+/* Píldora con tinte: el tono de la escala va en la letra y, al 15 %, en el
+   fondo (sobre transparente, para que sirva igual sobre tabla y sobre ficha). */
+.dificultad-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  font-weight: 700;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.5;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.dificultad-badge.diff-cyan {
+  color: var(--diff-cyan);
+  background: color-mix(in srgb, var(--diff-cyan-vivo) 18%, transparent);
+  border-color: var(--diff-cyan);
+}
+
+.dificultad-badge.diff-verde {
+  color: var(--diff-verde);
+  background: color-mix(in srgb, var(--diff-verde-vivo) 18%, transparent);
+  border-color: var(--diff-verde);
+}
+
+.dificultad-badge.diff-amarillo {
+  color: var(--diff-amarillo);
+  background: color-mix(in srgb, var(--diff-amarillo-vivo) 18%, transparent);
+  border-color: var(--diff-amarillo);
+}
+
+.dificultad-badge.diff-naranja {
+  color: var(--diff-naranja);
+  background: color-mix(in srgb, var(--diff-naranja-vivo) 18%, transparent);
+  border-color: var(--diff-naranja);
+}
+
+.dificultad-badge.diff-rojo {
+  color: var(--diff-rojo);
+  background: color-mix(in srgb, var(--diff-rojo-vivo) 18%, transparent);
+  border-color: var(--diff-rojo);
+}
+
+.dificultad-badge.diff-negro {
+  color: var(--diff-negro);
+  background: color-mix(in srgb, var(--diff-negro-vivo) 18%, transparent);
+  border-color: var(--diff-negro);
+}
+
+.dificultad-badge.diff-gris {
+  color: var(--diff-gris);
+  background: color-mix(in srgb, var(--diff-gris-vivo) 18%, transparent);
+  border-color: var(--diff-gris);
+}
+
+/* ─── Ficha de profesor (modal) ────────────────────────────── */
+
+.profesor-ficha {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--text);
+}
+
+.profesor-ficha-entry {
+  padding: 12px 14px;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--border);
+  border-radius: var(--radius);
+}
+
+/* La entrada que abrió la ficha es la seleccionada: acento en el filete. */
+.profesor-ficha-entry.is-focus {
+  border-left-color: var(--accent);
+}
+
+.profesor-ficha-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+}
+
+.profesor-ficha-code {
+  padding: 1px 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-marca);
+  background: var(--card-bg);
+  font-size: 11px;
+  color: var(--text);
+}
+
+.profesor-ficha-subject {
+  font-size: 13px;
+  color: var(--text);
+}
+
+.profesor-ficha-modalidad,
+.asignatura-ficha-modalidad {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+.profesor-ficha-flag {
+  padding: 1px 5px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-marca);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+.profesor-ficha-plan {
+  margin-top: 6px;
+  font-size: 11px;
+  color: var(--text-light);
+}
+
+.profesor-ficha-razon,
+.profesor-ficha-opinion,
+.profesor-ficha-vacio {
+  margin: 8px 0 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.profesor-ficha-razon {
+  font-style: italic;
+  color: var(--text-light);
+}
+
+.profesor-ficha-opinion {
+  padding-left: 10px;
+  border-left: 2px solid var(--border);
+  color: var(--text);
+}
+
+.profesor-ficha-vacio {
+  color: var(--text-light);
+}
+
+.profesor-ficha-aviso {
+  margin: 0;
+  padding: 10px 12px;
+  background: var(--warning-tint);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--warning);
+  border-radius: var(--radius);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.profesor-ficha-aviso strong {
+  color: var(--text);
+}
+
+.profesor-ficha-comentarios {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.profesor-ficha-comentarios li + li {
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+}
+
+.profesor-ficha-comentario-meta {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+.profesor-ficha-comentario-texto {
+  font-size: 12.5px;
+  color: var(--text);
+}
+
+/* ─── Ficha de asignatura (modal) ─────────────────────────── */
+
+.asignatura-ficha {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--text);
+}
+
+.asignatura-ficha-meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--text-light);
+}
+
+.asignatura-ficha-plan {
+  font-size: 11px;
+  color: var(--text-light);
+}
+
+/* Rótulo de sección con filete inferior. */
+.asignatura-ficha-sub {
+  margin-top: 10px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+.asignatura-ficha-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.asignatura-ficha-row.is-block {
+  display: block;
+}
+
+.asignatura-ficha-texto {
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--text);
+}
+
+.asignatura-ficha-vacio {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--text-light);
+}
+
+/* ─── Responsive ──────────────────────────────────────────── */
+
+@media (max-width: 1100px) {
+  .manage-table thead th,
+  .manage-table tbody td {
+    padding: 8px 10px;
+  }
+
+  .manage-table thead th {
+    letter-spacing: 0.1em;
+  }
+
+  #profesores-search {
+    width: 220px;
+  }
+
+  .td-actions .btn,
+  .prof-row-actions .btn {
+    padding: 0 6px;
+  }
+}
+
+@media (max-width: 768px) {
+  .catalog-row,
+  .package-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .catalog-field,
+  .package-row .catalog-field {
+    flex: 0 0 auto;
+    min-width: 0;
+  }
+
+  .catalog-actions,
+  .data-actions,
+  .manage-subjects-actions,
+  .profesores-actions {
+    justify-content: flex-start;
+  }
+
+  .profesores-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  /* Al apilar, el separador vertical deja de tener sentido. */
+  .profesores-toolbar > * + * {
+    padding-top: 8px;
+    padding-left: 0;
+    border-top: 1px solid var(--border);
+    border-left: 0;
+  }
+
+  .catalog-actions .btn,
+  .data-actions .btn {
+    flex: 1 1 auto;
+    justify-content: center;
+    text-align: center;
+  }
+
+  #profesores-search {
+    width: 100%;
+  }
+
+  .td-actions {
+    white-space: normal;
+  }
+
+  .td-actions .btn,
+  .prof-row-actions .btn {
+    margin-top: 2px;
+  }
+
+  .profesor-ficha,
+  .asignatura-ficha {
+    font-size: 12.5px;
+  }
+}
+
+/* ── tanda-progreso.css · vista Progreso: créditos, barras, tabla y convalidaciones ── */
+
+/* ═══════════════════════════════════════════════════════════════
+   /ugr · capa de vista: Progreso
+   Solo lo propio de esta pantalla (resumen, barras, tabla, convalidaciones
+   y backup). Se carga después de los tokens y de la capa base, y todo el
+   color entra por tokens: superficies planas de 1 px, sin sombras.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ─── Resumen (KPIs) ──────────────────────────────────────── */
+/* Una sola franja con separadores de 1 px: las cifras mandan y no hay
+   cuatro tarjetitas compitiendo. El borde exterior lo dibuja el contenedor
+   y los interiores los ponen las celdas, así que en las columnas laterales
+   no se duplica la línea. */
+.progress-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 6px 0 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.progress-kpi {
+  min-width: 0;
+  padding: 12px 14px;
+}
+
+.progress-kpi + .progress-kpi {
+  border-left: 1px solid var(--border);
+}
+
+/* Cifra en monoespaciada y con cifras de ancho fijo: al cambiar de valor no
+   baila el ancho de la columna. Solo el primero va en acento, que es el dato
+   que se mira. */
+.progress-kpi-value {
+  display: block;
+  font: 500 28px/1.1 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+
+.progress-kpi:first-child .progress-kpi-value {
+  color: var(--accent);
+}
+
+.progress-kpi-label {
+  display: block;
+  margin-top: 5px;
+  font: 700 10px/1.4 var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+/* ─── Textos de apoyo ─────────────────────────────────────── */
+.progress-hint {
+  margin: 6px 0 10px;
+  font-size: 12px;
+  color: var(--text-light);
+}
+
+.progress-hint strong {
+  color: var(--text);
+}
+
+/* Aviso de solo lectura: filete y tinte de aviso, nunca un bloque de color
+   saturado, que en esta pantalla pediría más atención que los datos. */
+.progress-hint-warning {
+  margin: 8px 0 10px;
+  padding: 8px 10px;
+  background: var(--warning-tint);
+  border: 1px solid var(--warning);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+}
+
+/* Proyección y criterios: una cita al margen, no una caja. */
+.progress-projection-text {
+  margin: 4px 0 10px;
+  padding-left: 10px;
+  border-left: 2px solid var(--accent);
+  font-size: 13px;
+  color: var(--text);
+}
+
+.progress-criterios {
+  margin: 10px 0 0;
+  padding: 8px 0 0;
+  border-top: 1px dotted var(--border);
+}
+
+/* ─── Barras por curso ────────────────────────────────────── */
+.progress-bar-row {
+  margin-bottom: 12px;
+}
+
+.progress-bar-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin-bottom: 4px;
+}
+
+.progress-bar-title {
+  font: 600 12px/1.4 var(--font-sans);
+  color: var(--text);
+}
+
+/* Las cifras a la derecha, apiladas: primero lo superado y debajo lo que
+   suma lo que se está cursando, que no puede competir con el primer dato. */
+.progress-bar-metas {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex: 0 0 auto;
+  gap: 1px;
+}
+
+.progress-bar-meta {
+  font: 12px/1.4 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-light);
+  white-space: nowrap;
+}
+
+.progress-bar-meta-enrolled {
+  color: var(--violet);
+}
+
+/* Pista fina: es un dato de referencia, no un adorno. El relleno y el tramo
+   en curso llevan la anchura en línea desde el JS, así que aquí solo se
+   pinta el color: nada de anchos ni de `!important`. */
+.progress-bar-track {
+  display: flex;
+  height: 8px;
+  background: var(--border);
+  border-radius: var(--radius-marca);
+}
+
+/* El alto no se declara: la pista es flex y el tramo se estira con ella. Así
+   este fichero no toca ni el ancho (que va en línea) ni el alto de la barra. */
+.progress-bar-fill {
+  display: block;
+  flex: 0 0 auto;
+  background: var(--accent);
+  border-radius: var(--radius-marca);
+  transition: width 0.2s linear;
+}
+
+/* Lo matriculado va rayado además de en violeta: el color no es la única
+   señal, y la trama deja ver la pista por debajo. */
+.progress-bar-fill-enrolled {
+  display: block;
+  flex: 0 0 auto;
+  background: repeating-linear-gradient(45deg, var(--violet) 0 2px, transparent 2px 6px);
+  transition: width 0.2s linear;
+}
+
+/* Con dos tramos, cada uno redondea solo su borde exterior y el de dentro
+   queda recto: así se tocan sin el hueco que dejarían dos esquinas curvas. */
+.progress-bar-track.is-segmented .progress-bar-fill {
+  border-radius: var(--radius-marca) 0 0 var(--radius-marca);
+}
+
+.progress-bar-track.is-segmented .progress-bar-fill-enrolled {
+  border-radius: 0 var(--radius-marca) var(--radius-marca) 0;
+}
+
+/* Total del grado: se separa de los cursos con un filete y su título va en
+   acento, porque no es un curso más. */
+.progress-bar-row.is-plan {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.progress-bar-row.is-plan .progress-bar-title {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* ─── Menciones y filtro de la lista ──────────────────────── */
+/* Sin `display` propio a propósito: el contenedor del filtro y el propio
+   desplegable usan el atributo `hidden`, y una regla de layout lo anularía. */
+.progress-mencion-picker {
+  margin: 10px 0;
+}
+
+.progress-mencion-picker label {
+  display: block;
+  margin-bottom: 5px;
+  font: 700 10px/1.4 var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+.progress-mencion-picker select {
+  width: 100%;
+  max-width: 420px;
+}
+
+.progress-mencion-nombre {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--text-light);
+}
+
+/* Marca «elegida» y estado «obtenida»: la primera va rellena en acento
+   (con su `--on-accent` encima); la segunda, en verde y en mono. */
+.progress-mencion-elegida {
+  display: inline-block;
+  margin-left: 5px;
+  padding: 0 5px;
+  border-radius: var(--radius-marca);
+  background: var(--accent-bg);
+  color: var(--on-accent);
+  font: 700 9px/1.7 var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.progress-mencion-ok {
+  font: 700 11px/1.4 var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--success);
+}
+
+/* ─── Tabla de asignaturas ────────────────────────────────── */
+/* Las clases `td-codigo` y `td-tipo-*` son compartidas con la vista de
+   datos y viven en su capa: aquí no se tocan. */
+.progress-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.progress-table thead th {
+  padding: 7px 8px;
+  border-bottom: 1px solid var(--text);
+  background: var(--card-bg);
+  font: 700 10px/1.4 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-align: left;
+  white-space: nowrap;
+  color: var(--text-light);
+}
+
+.progress-table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+  color: var(--text);
+}
+
+.progress-table tbody th[scope="row"] {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--border);
+  font: 600 12px/1.4 var(--font-sans);
+  text-align: left;
+  color: var(--text);
+}
+
+.progress-table tbody tr:hover:not(.progress-course-sep) td,
+.progress-table tbody tr:hover:not(.progress-course-sep) th {
+  background: var(--bg-alt);
+}
+
+/* Separador de curso: la fila es una banda con su propio fondo, así que se
+   distingue del cuerpo aunque la tabla sea larga. */
+.progress-table .progress-course-sep th {
+  padding: 6px 8px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-alt);
+  font: 700 10px/1.5 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-align: left;
+  color: var(--text);
+}
+
+/* ─── Estado y suspensos ──────────────────────────────────── */
+.progress-status-cell {
+  white-space: nowrap;
+}
+
+.progress-status-select {
+  min-height: 32px;
+  max-width: 100%;
+  padding: 4px 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-alt);
+  color: var(--text);
+  font: 12px/1.3 var(--font-sans);
+}
+
+.progress-status-select:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.progress-status-select:disabled {
+  color: var(--text-light);
+  cursor: not-allowed;
+}
+
+/* El contador de suspensos es un número pequeño y mono: se lee como un dato
+   anotado al margen del estado, no como un campo más del formulario. */
+.progress-fails {
+  width: 4rem;
+  min-height: 32px;
+  margin-left: 6px;
+  padding: 4px 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-alt);
+  color: var(--text);
+  font: 12px/1.3 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.progress-fails:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.progress-fails:disabled {
+  color: var(--text-light);
+  cursor: not-allowed;
+}
+
+/* «convalidada»: marca pequeña, no botón. Va con el texto en `--text` y el
+   filete en violeta para no bajar el contraste de la etiqueta. */
+.progress-convalidada {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 5px;
+  border: 1px solid var(--violet);
+  border-radius: var(--radius-marca);
+  background: transparent;
+  color: var(--text);
+  font: 700 9px/1.8 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+/* ─── Convalidaciones: sección y formulario ───────────────── */
+.progress-convalidaciones {
+  margin-top: 20px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.progress-convalidaciones-panel {
+  margin-top: 12px;
+}
+
+/* Dos columnas para los campos; el botón de envío va debajo, a lo ancho de
+   las dos, para que no se lea como el campo de al lado. */
+.convalidaciones-campos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 18px;
+  align-items: start;
+}
+
+.convalidaciones-campo {
+  min-width: 0;
+}
+
+.convalidaciones-campos label {
+  display: block;
+  margin-bottom: 5px;
+  font: 700 10px/1.4 var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+.convalidaciones-campos input,
+.convalidaciones-campos select {
+  width: 100%;
+  min-height: 32px;
+}
+
+/* Créditos calculados por la app: el campo se lee como un resultado, no como
+   algo que se pueda escribir. Al salir de solo lectura (con «Créditos
+   libres» en la lista) recupera el aspecto normal del control. */
+.convalidaciones-campos input[readonly] {
+  border-style: dashed;
+  color: var(--text-light);
+  cursor: default;
+}
+
+.convalidaciones-campo .progress-hint {
+  margin: 5px 0 0;
+  font-size: 11px;
+}
+
+/* Control + botón «Añadir» forman una unidad: el control cede ancho y el
+   botón conserva su texto en una línea. */
+.convalidaciones-anadir {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+}
+
+.convalidaciones-anadir input,
+.convalidaciones-anadir select {
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+}
+
+.convalidaciones-anadir .btn {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.convalidaciones-campos > button[type="submit"] {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+
+/* ─── Convalidaciones: chips de orígenes y destinos ──────── */
+.convalidaciones-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 0;
+  list-style: none;
+}
+
+/* Vacía no ocupa ni pinta nada: el formulario no sale con huecos. */
+.convalidaciones-chips:empty {
+  display: none;
+}
+
+.convalidaciones-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  padding: 1px 2px 1px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-alt);
+  font-size: 12px;
+  color: var(--text);
+}
+
+.convalidaciones-chip-texto {
+  overflow-wrap: anywhere;
+}
+
+/* La ✕ hereda el tamaño del chip como diana: 24 px dentro de una fila de
+   ~26, así que el dedo acierta el botón y no el chip entero. */
+.convalidaciones-chip-quitar {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-marca);
+  background: transparent;
+  color: var(--text-light);
+  font: 400 15px/1 var(--font-sans);
+  cursor: pointer;
+}
+
+.convalidaciones-chip-quitar:hover {
+  background: var(--danger-tint);
+  color: var(--danger);
+}
+
+.convalidaciones-chip-quitar:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* «Créditos libres» no es una asignatura: filete discontinuo en violeta y
+   texto en el mismo tono, para no confundirlo con un destino del catálogo. */
+.convalidaciones-chip.is-libre {
+  border-style: dashed;
+  border-color: var(--violet);
+}
+
+.convalidaciones-chip.is-libre .convalidaciones-chip-texto {
+  color: var(--violet);
+}
+
+/* ─── Convalidaciones: grupos y filas ────────────────────── */
+.convalidaciones-grupo {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.convalidaciones-grupo h3 {
+  margin: 0 0 8px;
+  font: 700 10px/1.4 var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+.convalidaciones-fila {
+  margin-bottom: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-alt);
+}
+
+.convalidaciones-fila-main {
+  display: grid;
+  gap: 3px;
+  font-size: 12px;
+  color: var(--text);
+}
+
+/* Los rótulos («Origen:», «Destinos:», «Créditos:») son micro-etiquetas: en
+   mono y mayúsculas se separan del contenido sin necesidad de negrita. */
+.convalidaciones-fila-main strong {
+  font: 700 10px/1.5 var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+.convalidaciones-fila-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dotted var(--border);
+}
+
+/* Botones de estado de la fila: más bajos que los de la barra, pero sin
+   bajar de 32 px de alto, y con el estado actual marcado por tinte y filete
+   del tono (además de `aria-pressed`, así que el color no va solo). */
+.convalidaciones-fila-actions .btn-small {
+  min-height: 32px;
+  padding: 4px 10px;
+  font-size: 11px;
+}
+
+.convalidaciones-fila-actions .btn-small.is-activo {
+  font-weight: 700;
+}
+
+.convalidaciones-fila-actions .btn-small[data-estado="aprobada"].is-activo {
+  background: var(--success-tint);
+  border-color: var(--success);
+  color: var(--success);
+}
+
+.convalidaciones-fila-actions .btn-small[data-estado="rechazada"].is-activo {
+  background: var(--danger-tint);
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.convalidaciones-fila-actions .btn-small[data-estado="pendiente"].is-activo {
+  background: var(--warning-tint);
+  border-color: var(--warning);
+  color: var(--text);
+}
+
+/* Destino que ya no está en el catálogo activo: atenuado y con filete
+   discontinuo, que se lee como «esto no se puede contrastar». */
+.convalidaciones-destino.is-fuera {
+  padding: 0 4px;
+  border: 1px dashed var(--danger);
+  border-radius: var(--radius-marca);
+  color: var(--text-light);
+}
+
+/* ─── Insignias de estado ─────────────────────────────────── */
+/* El marcado actual de Progreso no emite estas insignias —los botones de
+   estado de cada fila son su sustituto—, pero siguen en el CSS heredado y
+   otras vistas las pueden reutilizar: se reestilan con tokens para que no
+   se quede ningún color azul viejo. */
+.badge-estado {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 1px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--bg-alt);
+  font: 700 10px/1.6 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.badge-estado.pendiente,
+.badge-estado.solicitada {
+  background: var(--warning-tint);
+  border-color: var(--warning);
+  color: var(--warning);
+}
+
+.badge-estado.aprobada,
+.badge-estado.concedida {
+  background: var(--success-tint);
+  border-color: var(--success);
+  color: var(--success);
+}
+
+.badge-estado.rechazada,
+.badge-estado.denegada {
+  background: var(--danger-tint);
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.badge-estado.sin {
+  border-style: dashed;
+  color: var(--text-light);
+}
+
+/* Origen del estudio: el tono va en el filete y en el texto, nunca en un
+   relleno sólido, para que las tres variantes se lean en los dos temas. */
+.badge-origen {
+  display: inline-block;
+  padding: 1px 7px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  font: 700 10px/1.6 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+.badge-origen.uned {
+  border-color: var(--mencion-is);
+  color: var(--mencion-is);
+}
+
+.badge-origen.gs {
+  border-color: var(--mencion-csi);
+  color: var(--mencion-csi);
+}
+
+.badge-origen.sin {
+  border-style: dashed;
+  color: var(--mencion-comun);
+}
+
+/* Dificultad simulada: la misma escala de cuatro pasos, con los tonos de
+   estado y `--text-light` para el caso sin dato. */
+.sim-badge {
+  display: inline-block;
+  min-width: 36px;
+  padding: 1px 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--bg-alt);
+  font: 700 11px/1.5 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  color: var(--text-light);
+}
+
+.sim-badge.high {
+  background: var(--success-tint);
+  border-color: var(--success);
+  color: var(--success);
+}
+
+.sim-badge.mid {
+  background: var(--warning-tint);
+  border-color: var(--warning);
+  color: var(--warning);
+}
+
+.sim-badge.low {
+  background: var(--danger-tint);
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.sim-badge.none {
+  border-style: dashed;
+  color: var(--text-light);
+}
+
+/* ─── Backup ──────────────────────────────────────────────── */
+/* Bloque secundario: se separa con un filete discontinuo para que no se
+   confunda con la tabla ni con la sección de convalidaciones. */
+.progress-backup {
+  margin-top: 22px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--border);
+}
+
+.progress-backup h3 {
+  margin: 0 0 6px;
+  font: 700 10px/1.4 var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+.progress-backup .progress-hint {
+  font-size: 12px;
+  color: var(--text-light);
+}
+
+.progress-backup-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+}
+
+/* La etiqueta y el desplegable se leen como un solo control. */
+.progress-backup-sections {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 700 10px/1.4 var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+.progress-backup-sections .filter-select {
+  min-height: 32px;
+}
+
+/* Altura reservada: sin ella, cada mensaje de estado empuja la tabla. */
+#progress-backup-status {
+  min-height: 1.2em;
+}
+
+/* ─── Accesibilidad ───────────────────────────────────────── */
+/* Etiquetas de las tablas, de cada <select> de estado y del contador: se
+   ocultan a la vista sin quitarlas del árbol de accesibilidad. */
+.progress-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* El estado de la vista se gobierna con el atributo `hidden` (el botón de
+   vaciar, el filtro de mención, el panel de convalidaciones). Cualquier regla
+   de layout de otra capa con más alcance —`.btn` es `inline-flex`— deja el
+   atributo sin efecto, así que aquí se restablece: sin esto, elementos que el
+   JS oculta se verían. */
+#progress-dashboard [hidden] {
+  display: none;
+}
+
+/* ─── Pantallas medianas ──────────────────────────────────── */
+@media (max-width: 1100px) {
+  /* Cuatro cifras en 2 × 2: la franja se pliega pero conserva los filetes. */
+  .progress-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .progress-kpi:nth-child(odd) {
+    border-left: 0;
+  }
+
+  .progress-kpi:nth-child(n + 3) {
+    border-top: 1px solid var(--border);
+  }
+
+  /* El formulario de convalidaciones se apila: dos columnas estrechas
+     rompen las etiquetas largas. */
+  .convalidaciones-campos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ─── Pantallas estrechas ─────────────────────────────────── */
+@media (max-width: 768px) {
+  .progress-kpi {
+    padding: 10px 12px;
+  }
+
+  .progress-kpi-value {
+    font-size: 24px;
+  }
+
+  /* Una cifra por fila, separadas horizontalmente. */
+  .progress-kpis {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .progress-kpi + .progress-kpi {
+    border-left: 0;
+    border-top: 1px solid var(--border);
+  }
+
+  /* Título y cifras en dos líneas: con la columna estrecha no caben al lado. */
+  .progress-bar-metas {
+    align-items: flex-start;
+  }
+
+  .progress-bar-meta {
+    white-space: normal;
+  }
+
+  /* El botón «Añadir» cae debajo del control: en una línea no cabe lo que se
+     está escribiendo. */
+  .convalidaciones-anadir {
+    flex-wrap: wrap;
+  }
+
+  .convalidaciones-anadir .btn {
+    flex: 1 1 auto;
+  }
+
+  .progress-backup-sections {
+    flex: 1 1 100%;
+  }
+}
+
+/* ── tanda-modales.css · ventanas, asistente, avisos y pie ── */
+
+/* ══════════════════════════════════════════════════════════════
+   Tanda de modales, asistente de importación, avisos y pie (/ugr).
+   Se carga después de la capa de tokens y de la base: aquí solo hay
+   superficies, filetes y tipografía de esta capa. Nada cambia de
+   comportamiento: no se toca `display` de overlays ni de nada que el
+   JS gobierne con `style.display` o `[hidden]`, ni `position` de
+   tooltip, toasts y botón flotante.
+   ══════════════════════════════════════════════════════════════ */
+
+/* ─── Velo y ventana ─────────────────────────────────────────── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.modal {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 700px;
+  max-height: 90vh;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Los dos modales de foto fija del HTML tienen su ancho declarado en el
+   marcado o en una clase propia; se respeta y no se redecide aquí. */
+#import-wizard-modal .modal { max-width: 780px; }
+#share-modal .modal { max-width: 480px; }
+.profesor-modal { max-width: 620px; }
+.asignatura-modal { max-width: 560px; }
+.profesor-form-modal { max-width: 520px; }
+.profesor-prompt-modal { max-width: 720px; }
+
+/* ─── Cabecera, cuerpo y pie de la ventana ───────────────────── */
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-shrink: 0;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Título de ventana: sans (no mono) con marca cuadrada de acento. El
+   `::before` es decorativo, así que va fuera del flujo del texto. */
+.modal-header h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+.modal-header h2::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  background: var(--accent);
+  border-radius: var(--radius-marca);
+}
+
+.modal-close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-light);
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition),
+    border-color var(--transition);
+}
+.modal-close-btn:hover {
+  background: var(--bg-alt);
+  border-color: var(--text-light);
+  color: var(--text);
+}
+.modal-close-btn:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.modal-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 16px;
+  overflow-y: auto;
+}
+
+.modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-shrink: 0;
+  padding: 12px 16px;
+  border-top: 1px solid var(--border);
+  background: var(--card-bg);
+}
+
+/* ─── Formularios dentro de las ventanas ─────────────────────── */
+.form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.form-field {
+  display: flex;
+  flex: 1 1 140px;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 140px;
+}
+
+/* Micro-etiqueta: la misma voz en mayúsculas mono que el resto del panel. */
+.form-field label,
+.form-section-header h3 {
+  margin: 0;
+  color: var(--text-light);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.form-hint {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: none;
+}
+
+.form-field input:not([type="checkbox"]):not([type="radio"]),
+.form-field select,
+.form-field textarea {
+  width: 100%;
+  min-height: 34px;
+  padding: 6px 10px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.4;
+  transition: border-color var(--transition), background var(--transition);
+}
+.form-field input:not([type="checkbox"]):not([type="radio"]),
+.form-field select {
+  padding: 0 10px;
+}
+.form-field textarea {
+  min-height: 72px;
+  resize: vertical;
+}
+.form-field input:not([type="checkbox"]):not([type="radio"]):focus-visible,
+.form-field select:focus-visible,
+.form-field textarea:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+.form-field input[type="checkbox"],
+.form-field input[type="radio"] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--accent-dark);
+}
+
+.form-section {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.form-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.form-error {
+  margin-top: 10px;
+  padding: 8px 10px;
+  background: var(--danger-tint);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--danger);
+  border-radius: var(--radius-sm);
+  color: var(--danger);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+/* Acciones que viven dentro del cuerpo (modales sin pie propio). */
+.modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}
+.modal-actions > .btn-danger {
+  margin-right: auto;
+}
+
+/* ─── Grupos del editor de asignatura ────────────────────────── */
+.modal-group-item,
+.modal-subgroup {
+  margin-bottom: 10px;
+  padding: 10px 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.modal-group-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.modal-group-title,
+.modal-subgroup-header {
+  color: var(--text-light);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.modal-sessions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.modal-session-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-light);
+  font-size: 12px;
+}
+.modal-session-row select,
+.modal-session-row input[type="time"] {
+  min-height: 32px;
+  padding: 0 8px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 12px;
+}
+.modal-session-row select:focus-visible,
+.modal-session-row input[type="time"]:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* ─── Enlace cifrado (compartir) ─────────────────────────────── */
+.share-form {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.share-desc {
+  margin: 0 0 12px;
+  color: var(--text-light);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.share-hint {
+  margin-top: 10px;
+  padding: 8px 10px;
+  background: var(--warning-tint);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--warning);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.share-error {
+  margin-top: 10px;
+  padding: 8px 10px;
+  background: var(--danger-tint);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--danger);
+  border-radius: var(--radius-sm);
+  color: var(--danger);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.share-result {
+  margin-top: 12px;
+}
+
+#share-link,
+#share-passphrase {
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+#share-link {
+  background: var(--bg-alt);
+}
+#share-passphrase[aria-invalid="true"] {
+  border-color: var(--danger);
+}
+
+/* ─── Asistente de importación ───────────────────────────────── */
+/* Barra de pasos: números en mono, cada paso separado por un filete. */
+.wizard-steps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0;
+  margin: 0;
+  padding: 0 16px;
+  list-style: none;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.wizard-step-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 12px;
+  border-right: 1px solid var(--border);
+  color: var(--text-light);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.wizard-step-indicator:last-child {
+  border-right: none;
+}
+
+.wizard-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-marca);
+  color: var(--text-light);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.wizard-step-indicator.active {
+  color: var(--accent);
+}
+.wizard-step-indicator.active .wizard-step-num {
+  background: var(--accent-bg);
+  border-color: var(--accent-bg);
+  color: var(--on-accent);
+}
+
+.wizard-step-indicator.done {
+  color: var(--success);
+}
+.wizard-step-indicator.done .wizard-step-num {
+  background: var(--success-tint);
+  border-color: var(--success);
+  color: var(--success);
+}
+
+.wizard-step-indicator.skipped {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.wizard-panel {
+  font-size: 13px;
+}
+
+.wizard-hint {
+  margin: 0 0 10px;
+  color: var(--text-light);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.wizard-req {
+  color: var(--danger);
+  font-weight: 700;
+}
+
+.wizard-source-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+}
+
+.wizard-source-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  min-height: 44px;
+  padding: 10px 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: border-color var(--transition), background var(--transition);
+}
+.wizard-source-option:hover,
+.wizard-source-option:focus-within {
+  border-color: var(--accent);
+}
+.wizard-source-option.selected {
+  background: var(--bg-alt);
+  border-color: var(--accent);
+}
+.wizard-source-option:focus-within {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+.wizard-source-option input {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 2px 0 0;
+  accent-color: var(--accent-dark);
+}
+
+.wizard-source-title {
+  display: block;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.wizard-source-option small {
+  display: block;
+  margin-top: 2px;
+  color: var(--text-light);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.wizard-dropzone {
+  margin-bottom: 12px;
+  padding: 18px 16px;
+  background: var(--bg);
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  text-align: center;
+  transition: border-color var(--transition), background var(--transition);
+}
+.wizard-dropzone:hover,
+.wizard-dropzone:focus-within,
+.wizard-dropzone.dragover {
+  background: var(--bg-alt);
+  border-color: var(--accent);
+}
+
+.wizard-dropzone p {
+  margin: 0 0 8px;
+  color: var(--text-light);
+  font-size: 12px;
+}
+
+.wizard-dropzone input[type="file"] {
+  max-width: 100%;
+  color: var(--text-light);
+  font-family: var(--font-sans);
+  font-size: 12px;
+}
+.wizard-dropzone input[type="file"]:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* CSV y JSON pegados a mano: mono, que es dato, no prosa. */
+.wizard-panel textarea {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.5;
+}
+.wizard-panel textarea:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.wizard-mapping-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px;
+}
+
+.wizard-map-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.wizard-map-field label {
+  color: var(--text-light);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.wizard-map-field select {
+  min-height: 34px;
+  padding: 0 8px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 13px;
+}
+.wizard-map-field select:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Avisos que no bloquean y errores que sí: tinte + filete de 3 px. */
+.wizard-warnings {
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  background: var(--warning-tint);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--warning);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.wizard-warnings strong {
+  color: var(--warning);
+  font-weight: 600;
+}
+.wizard-warnings ul {
+  margin: 6px 0 0 18px;
+  padding: 0;
+}
+.wizard-warnings li {
+  margin-bottom: 2px;
+}
+
+.wizard-errors {
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  background: var(--danger-tint);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--danger);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.wizard-errors h3 {
+  margin: 0 0 6px;
+  color: var(--danger);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.wizard-errors table {
+  width: 100%;
+  margin: 8px 0;
+  border-collapse: collapse;
+  font-size: 11px;
+}
+.wizard-errors th,
+.wizard-errors td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+.wizard-errors th {
+  color: var(--text-light);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.wizard-sample {
+  margin-bottom: 14px;
+  overflow-x: auto;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.wizard-sample-table {
+  width: 100%;
+  margin-bottom: 0;
+  border-collapse: collapse;
+  font-size: 11px;
+}
+.wizard-sample-table th,
+.wizard-sample-table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  white-space: nowrap;
+}
+.wizard-sample-table th {
+  background: var(--bg-alt);
+  color: var(--text-light);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.wizard-sample .wizard-hint {
+  margin: 0;
+  padding: 8px 10px;
+}
+
+.wizard-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.wizard-stat {
+  padding: 4px 8px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-light);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+.wizard-stat strong {
+  color: var(--text);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.wizard-preview-title {
+  margin: 0 0 8px;
+  color: var(--text-light);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.wizard-preview-subject {
+  margin-bottom: 8px;
+  padding: 10px 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.wizard-preview-subject-head {
+  margin-bottom: 6px;
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.wizard-preview-meta {
+  margin-left: 6px;
+  color: var(--text-light);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.wizard-preview-group {
+  margin-bottom: 6px;
+  padding: 2px 0 2px 8px;
+  border-left: 2px solid var(--accent);
+}
+.wizard-preview-group:last-child {
+  margin-bottom: 0;
+}
+
+.wizard-preview-group-title {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.wizard-preview-group div {
+  color: var(--text-light);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.wizard-success {
+  margin: 0;
+  padding: 8px 10px;
+  background: var(--success-tint);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--success);
+  border-radius: var(--radius-sm);
+  color: var(--success);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+/* Ocupa el hueco izquierdo del pie del asistente, junto a Atrás/Siguiente. */
+#wizard-step-error {
+  max-width: 55%;
+  margin: 0 auto 0 0;
+  align-self: center;
+  color: var(--danger);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+/* ─── Comparador de horarios ─────────────────────────────────── */
+.compare-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+  padding: 12px;
+}
+
+.compare-side {
+  overflow-x: auto;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.compare-label {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 8px 10px;
+  background: var(--bg-alt);
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.compare-calendar-wrap {
+  overflow-x: auto;
+}
+
+.mini-calendar {
+  display: grid;
+  grid-template-columns: 46px repeat(5, 1fr);
+  min-width: 520px;
+  background: var(--card-bg);
+}
+
+.mini-calendar .cal-header,
+.mini-calendar .cal-time {
+  padding: 4px 2px;
+  color: var(--text-light);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-align: center;
+  text-transform: uppercase;
+}
+.mini-calendar .cal-header {
+  border-bottom: 1px solid var(--border);
+}
+
+.mini-calendar .cal-cell {
+  min-height: 26px;
+  border-top: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+}
+
+/* En la miniatura el color de la asignatura no cabe: filete de acento y
+   texto neutro, que lo que importa aquí es el hueco, no la materia. */
+.mini-calendar .cal-event {
+  padding: 1px 3px;
+  background: var(--bg-alt);
+  border-left: 2px solid var(--accent);
+  border-radius: var(--radius-marca);
+  color: var(--text);
+  font-size: 8px;
+  line-height: 1.2;
+  overflow: hidden;
+}
+.mini-calendar .cal-event:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 1px;
+}
+
+.mini-calendar .event-label {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.mini-calendar .event-type {
+  font-size: 7px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Botón flotante: el JS decide cuándo se enseña y dónde se ancla. */
+#btn-compare-floating {
+  align-items: center;
+  justify-content: center;
+  padding: 0 14px;
+  min-height: 36px;
+  background: var(--accent-bg);
+  border: 1px solid var(--accent-dark);
+  border-radius: var(--radius-sm);
+  color: var(--on-accent);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+#btn-compare-floating:hover {
+  background: var(--accent-bg-hover);
+}
+#btn-compare-floating:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* ─── Avisos (toasts) ────────────────────────────────────────── */
+/* Sin tocar `position`: los coloca su contenedor. El tipo se lee por el
+   filete izquierdo, no por un fondo de color a toda la caja. */
+#toast-container {
+  gap: 8px;
+}
+
+.toast {
+  max-width: 360px;
+  padding: 10px 14px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-lg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.45;
+}
+.toast.success {
+  border-left-color: var(--success);
+}
+.toast.error {
+  border-left-color: var(--danger);
+}
+.toast.info {
+  border-left-color: var(--violet);
+}
+
+/* ─── Tooltip del calendario ─────────────────────────────────── */
+/* `position`, `z-index` y `pointer-events` siguen siendo de la capa base:
+   aquí solo la superficie, el borde y la tipografía. */
+.tooltip {
+  max-width: 300px;
+  padding: 8px 10px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-lg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.tooltip .tt-title {
+  margin-bottom: 4px;
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.tooltip .tt-prof {
+  margin-top: 4px;
+  color: var(--text-light);
+  font-size: 11px;
+}
+
+.tooltip .tt-type {
+  color: var(--text-light);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* ─── Pie ────────────────────────────────────────────────────── */
+footer {
+  padding: 20px 16px;
+  border-top: 1px solid var(--border);
+  color: var(--text-light);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+footer p {
+  margin: 0;
+}
+
+/* ─── Responsive ─────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .modal-overlay {
+    padding: 8px;
+  }
+  .modal {
+    max-width: none;
+    max-height: 96vh;
+  }
+  .modal-header,
+  .modal-body,
+  .modal-footer {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+  .modal-footer {
+    flex-wrap: wrap;
+  }
+  .form-row {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .form-field {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .wizard-steps {
+    padding: 0;
+    overflow-x: auto;
+  }
+  .wizard-step-indicator {
+    padding: 9px 10px;
+  }
+  .wizard-source-grid,
+  .wizard-mapping-grid {
+    grid-template-columns: 1fr;
+  }
+  .wizard-dropzone {
+    padding: 14px 12px;
+  }
+  #wizard-step-error {
+    max-width: 100%;
+    margin-right: 0;
+  }
+  .compare-grid {
+    grid-template-columns: 1fr;
+    padding: 10px;
+  }
+  .mini-calendar {
+    min-width: 460px;
+  }
+  .toast {
+    max-width: calc(100vw - 32px);
   }
 }

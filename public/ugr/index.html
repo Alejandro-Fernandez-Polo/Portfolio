@@ -6,6 +6,20 @@
   <title>UGR Horario - Planificador de Horarios</title>
   <link rel="stylesheet" href="/ugr/vendor/driver.css">
   <link rel="stylesheet" href="/ugr/styles.css">
+  <script>
+    // Tema antes del primer pintado: sin esto, el documento aparece con el tema
+    // por defecto y salta al guardado en cuanto arranca el módulo. Clave propia
+    // (`ugr-theme`): el portfolio usa `theme` y no tienen por qué coincidir.
+    (function () {
+      var theme = "dark";
+      try {
+        if (localStorage.getItem("ugr-theme") === "light") theme = "light";
+      } catch (e) {
+        /* almacén bloqueado: se queda el oscuro */
+      }
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
 </head>
 <body>
   <header>
@@ -17,6 +31,10 @@
       <span id="world-badge" class="world-badge" aria-live="polite"></span>
       <button id="btn-world-switch" class="btn btn-sm btn-secondary" type="button">Cambiar a mis datos</button>
       <button id="btn-help" class="btn btn-sm btn-secondary" type="button" aria-label="Ayuda y recorrido guiado">Ayuda</button>
+      <button id="btn-theme" class="btn btn-sm btn-secondary theme-toggle" type="button"
+              aria-label="Tema oscuro activo, cambiar a tema claro" title="Cambiar a tema claro">
+        <span class="theme-ico" aria-hidden="true">☾</span><span class="theme-lbl">Oscuro</span>
+      </button>
     </div>
   </header>
 
