@@ -144,6 +144,16 @@ export const DIFFICULTY_SCORES = {
 export const MAX_DIFFICULTY_SCORE = Math.max(...Object.values(DIFFICULTY_SCORES));
 
 /**
+ * Lo que puntúa una plaza de profesor **sin valoración** —«Desconocido» o un
+ * catálogo que no trae el dato—: el peso de «Difícil». Se cuenta como una más,
+ * porque si no, el máximo de la puntuación de una configuración cambiaría según
+ * cuántos profesores estén valorados y dos horarios de las mismas asignaturas no
+ * se podrían comparar. El generador aplica la misma regla: una plaza sin dato
+ * penaliza lo mismo que «Difícil», ni más ni menos.
+ */
+export const UNKNOWN_DIFFICULTY_SCORE = DIFFICULTY_SCORES.naranja;
+
+/**
  * Etiquetas con las que la app **enseña** la dificultad. Son distintas de las de
  * la hoja (`DIFFICULTY_BY_LABEL`, que es la que se parsea al importar): el
  * «Extremo» de la pantalla es «Extremo (3% aprobados)» en la hoja, y el color
@@ -234,7 +244,13 @@ const MODALITY_KEYS = { "Teoría": "teoria", "Prácticas": "practicas" };
  * la misma modalidad). Devuelve `null` si no hay nada que guardar, para no
  * llenar de objetos vacíos las asignaturas que no traen esta información.
  *
- * @param {Object} value mapa con claves «Teoría»/«Prácticas».
+ * El catálogo guarda las claves **en minúscula** (`{teoria, practicas}`), que es
+ * como las lee la ficha de la asignatura; se siguen aceptando las capitalizadas
+ * del volcado (`{Teoría, Prácticas}`) porque algún fichero antiguo las trae así.
+ * Leer solo las capitalizadas era lo que hacía que la dificultad se perdiera al
+ * normalizar el catálogo.
+ *
+ * @param {Object} value mapa con claves «teoria»/«practicas».
  * @param {(v: any) => any} map valor de cada modalidad.
  * @returns {{teoria?: any, practicas?: any}|null}
  */
@@ -242,9 +258,10 @@ function normalizeByModality(value, map) {
   if (!value || typeof value !== "object") return null;
   const out = {};
   for (const modalidad of MODALIDADES) {
-    const raw = value[modalidad];
+    const clave = MODALITY_KEYS[modalidad];
+    const raw = value[clave] !== undefined && value[clave] !== null ? value[clave] : value[modalidad];
     const mapped = raw === undefined || raw === null ? null : map(raw);
-    if (mapped !== null && mapped !== "") out[MODALITY_KEYS[modalidad]] = mapped;
+    if (mapped !== null && mapped !== "") out[clave] = mapped;
   }
   return Object.keys(out).length ? out : null;
 }

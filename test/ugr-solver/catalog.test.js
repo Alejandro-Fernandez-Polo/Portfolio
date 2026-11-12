@@ -138,6 +138,42 @@ describe("fromLegacySubjects", () => {
   it("throws on non-array input", () => {
     expect(() => fromLegacySubjects(null)).toThrow(TypeError);
   });
+
+  // El catálogo guarda la dificultad y la descripción por modalidad con las
+  // claves en minúscula; si al normalizar se leen solo las capitalizadas, los
+  // dos datos desaparecen sin avisar y la ficha de la asignatura sale vacía.
+  it("conserva la dificultad y la descripción por modalidad", () => {
+    const catalog = fromLegacySubjects([
+      {
+        codigo: "X",
+        nombre: "Asignatura",
+        curso: 1,
+        cuatrimestre: 1,
+        creditos: 6,
+        grupos: [],
+        dificultad: { teoria: "verde", practicas: "rojo" },
+        descripcion: { teoria: "Con clase", practicas: "En laboratorio" },
+      },
+    ]);
+    const subject = getSubject(catalog, "X");
+    expect(subject.dificultad).toEqual({ teoria: "verde", practicas: "rojo" });
+    expect(subject.descripcion).toEqual({ teoria: "Con clase", practicas: "En laboratorio" });
+  });
+
+  it("acepta también las claves capitalizadas del volcado viejo", () => {
+    const catalog = fromLegacySubjects([
+      {
+        codigo: "Y",
+        nombre: "Otra",
+        curso: 1,
+        cuatrimestre: 1,
+        creditos: 6,
+        grupos: [],
+        dificultad: { "Teoría": "cyan", "Prácticas": "negro" },
+      },
+    ]);
+    expect(getSubject(catalog, "Y").dificultad).toEqual({ teoria: "cyan", practicas: "negro" });
+  });
 });
 
 describe("catalogVersion", () => {
