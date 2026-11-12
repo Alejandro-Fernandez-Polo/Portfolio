@@ -7,8 +7,8 @@
       "plan": "2022",
       "version": "2026-1",
       "url": "/ugr/datasets/ugr/gi/2026-1.json",
-      "hash": "sha256-bb30cb345c42720e9c43f89c51ba9e137e3ca3f296f517bf030f9d55bb11779b",
-      "updatedAt": "2026-11-11T18:21:00.822Z",
+      "hash": "sha256-3de0810313c846074aa1a13a1261a5a05d5bf9826d0e576b0edcdb5a0c35c8b6",
+      "updatedAt": "2026-11-12T21:10:38.242Z",
       "sources": [
         "legacy",
         "muestra"

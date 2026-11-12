@@ -4471,55 +4471,13 @@ const DOCENTES = [
 
 const PROFESORES = [
   {
-    "key": "SO|Teoría|Miguel Lastra Leidinger",
-    "name": "Miguel Lastra Leidinger",
-    "subjectCode": "SO",
-    "modalidad": "Teoría",
-    "asignatura": "SO",
-    "dificultad": "naranja",
-    "razon": "Las prácticas llevan su tiempo si no se empiezan pronto.",
-    "opinions": [
-      "Responde en tutoría sin problema y con detalle."
-    ],
-    "cruzada": false,
-    "comentarios": []
-  },
-  {
-    "key": "SO|Prácticas|Miguel Lastra Leidinger",
-    "name": "Miguel Lastra Leidinger",
-    "subjectCode": "SO",
+    "key": "AA|Prácticas|Manuel Pegalajar Cuéllar",
+    "name": "Manuel Pegalajar Cuéllar",
+    "subjectCode": "AA",
     "modalidad": "Prácticas",
-    "asignatura": "SO",
-    "dificultad": "naranja",
-    "razon": "Las prácticas llevan su tiempo si no se empiezan pronto.",
-    "opinions": [
-      "El temario es amplio; lo importante se marca en clase."
-    ],
-    "cruzada": false,
-    "comentarios": []
-  },
-  {
-    "key": "SO|Teoría|Pablo Antonio Pico Valencia",
-    "name": "Pablo Antonio Pico Valencia",
-    "subjectCode": "SO",
-    "modalidad": "Teoría",
-    "asignatura": "SO",
-    "dificultad": "cyan",
-    "razon": "El examen se parece bastante a lo que se hace en clase.",
-    "opinions": [
-      "En las prácticas conviene preguntar pronto y no dejarlo todo al final."
-    ],
-    "cruzada": false,
-    "comentarios": []
-  },
-  {
-    "key": "SO|Prácticas|Pablo Antonio Pico Valencia",
-    "name": "Pablo Antonio Pico Valencia",
-    "subjectCode": "SO",
-    "modalidad": "Prácticas",
-    "asignatura": "SO",
-    "dificultad": "cyan",
-    "razon": "El examen se parece bastante a lo que se hace en clase.",
+    "asignatura": "AA",
+    "dificultad": "amarillo",
+    "razon": "Ni fácil ni imposible: pide constancia.",
     "opinions": [
       "Da material complementario para quien quiera profundizar."
     ],
@@ -4527,226 +4485,13 @@ const PROFESORES = [
     "comentarios": []
   },
   {
-    "key": "SO|Teoría|Patricia Paderewski Rodríguez",
-    "name": "Patricia Paderewski Rodríguez",
-    "subjectCode": "SO",
-    "modalidad": "Teoría",
-    "asignatura": "SO",
+    "key": "AA|Prácticas|Salvador López Joya",
+    "name": "Salvador López Joya",
+    "subjectCode": "AA",
+    "modalidad": "Prácticas",
+    "asignatura": "AA",
     "dificultad": "amarillo",
-    "razon": "Depende mucho de cómo se lleven las prácticas.",
-    "opinions": [
-      "Se nota la experiencia: resuelve las dudas sin salirse del temario."
-    ],
-    "cruzada": false,
-    "comentarios": []
-  },
-  {
-    "key": "SO|Prácticas|Patricia Paderewski Rodríguez",
-    "name": "Patricia Paderewski Rodríguez",
-    "subjectCode": "SO",
-    "modalidad": "Prácticas",
-    "asignatura": "SO",
-    "dificultad": "amarillo",
-    "razon": "Depende mucho de cómo se lleven las prácticas.",
-    "opinions": [
-      "Los exámenes se parecen bastante a lo que se hace en clase."
-    ],
-    "cruzada": false,
-    "comentarios": []
-  },
-  {
-    "key": "SO|Teoría|Alejandro José León Salas",
-    "name": "Alejandro José León Salas",
-    "subjectCode": "SO",
-    "modalidad": "Teoría",
-    "asignatura": "SO",
-    "dificultad": "gris",
-    "razon": "Sin valoración formada de este curso.",
-    "opinions": [
-      "Los grupos pequeños de prácticas funcionan mejor que la clase grande.",
-      "Pide participación en clase, pero no obliga a intervenir."
-    ],
-    "cruzada": false,
-    "comentarios": []
-  },
-  {
-    "key": "SO|Prácticas|Alejandro José León Salas",
-    "name": "Alejandro José León Salas",
-    "subjectCode": "SO",
-    "modalidad": "Prácticas",
-    "asignatura": "SO",
-    "dificultad": "gris",
-    "razon": "Sin valoración formada de este curso.",
-    "opinions": [
-      "Responde en tutoría sin problema y con detalle."
-    ],
-    "cruzada": false,
-    "comentarios": []
-  },
-  {
-    "key": "SO|Teoría|José Luis Garrido Bullejos",
-    "name": "José Luis Garrido Bullejos",
-    "subjectCode": "SO",
-    "modalidad": "Teoría",
-    "asignatura": "SO",
-    "dificultad": "rojo",
-    "razon": "Conviene repasar los temas anteriores antes de empezar.",
-    "opinions": [],
-    "cruzada": false,
-    "comentarios": []
-  },
-  {
-    "key": "SO|Prácticas|José Luis Garrido Bullejos",
-    "name": "José Luis Garrido Bullejos",
-    "subjectCode": "SO",
-    "modalidad": "Prácticas",
-    "asignatura": "SO",
-    "dificultad": "rojo",
-    "razon": "Conviene repasar los temas anteriores antes de empezar.",
-    "opinions": [
-      "Es exigente con la entrega, pero avisa de las fechas con tiempo.",
-      "Si sigues el temario al día, no hace falta estudiar de cero."
-    ],
-    "cruzada": false,
-    "comentarios": []
-  },
-  {
-    "key": "IG|Teoría|Germán Arroyo Moreno",
-    "name": "Germán Arroyo Moreno",
-    "subjectCode": "IG",
-    "modalidad": "Teoría",
-    "asignatura": "IG",
-    "dificultad": "rojo",
-    "razon": "El examen pesa mucho y el tiempo aprieta.",
-    "opinions": [
-      "La asignatura se aprueba con trabajo constante más que con atracones."
-    ],
-    "cruzada": false,
-    "comentarios": []
-  },
-  {
-    "key": "IG|Prácticas|Germán Arroyo Moreno",
-    "name": "Germán Arroyo Moreno",
-    "subjectCode": "IG",
-    "modalidad": "Prácticas",
-    "asignatura": "IG",
-    "dificultad": "rojo",
-    "razon": "El examen pesa mucho y el tiempo aprieta.",
-    "opinions": [
-      "Se nota la experiencia: resuelve las dudas sin salirse del temario."
-    ],
-    "cruzada": false,
-    "comentarios": []
-  },
-  {
-    "key": "IG|Teoría|Juan Carlos Torres Cantero",
-    "name": "Juan Carlos Torres Cantero",
-    "subjectCode": "IG",
-    "modalidad": "Teoría",
-    "asignatura": "IG",
-    "dificultad": "amarillo",
-    "razon": "Temario amplio, con partes más densas que otras.",
-    "opinions": [
-      "Responde en tutoría sin problema y con detalle.",
-      "Es exigente con la entrega, pero avisa de las fechas con tiempo."
-    ],
-    "cruzada": false,
-    "comentarios": []
-  },
-  {
-    "key": "IG|Prácticas|Juan Carlos Torres Cantero",
-    "name": "Juan Carlos Torres Cantero",
-    "subjectCode": "IG",
-    "modalidad": "Prácticas",
-    "asignatura": "IG",
-    "dificultad": "amarillo",
-    "razon": "Temario amplio, con partes más densas que otras.",
-    "opinions": [
-      "Puntual y ordenado: las sesiones empiezan a la hora."
-    ],
-    "cruzada": false,
-    "comentarios": []
-  },
-  {
-    "key": "IG|Teoría|Antonio López Fernández",
-    "name": "Antonio López Fernández",
-    "subjectCode": "IG",
-    "modalidad": "Teoría",
-    "asignatura": "IG",
-    "dificultad": "verde",
-    "razon": "Conviene llevar los ejercicios al día, pero no cuesta.",
-    "opinions": [
-      "Da material complementario para quien quiera profundizar."
-    ],
-    "cruzada": false,
-    "comentarios": []
-  },
-  {
-    "key": "IG|Prácticas|Antonio López Fernández",
-    "name": "Antonio López Fernández",
-    "subjectCode": "IG",
-    "modalidad": "Prácticas",
-    "asignatura": "IG",
-    "dificultad": "verde",
-    "razon": "Conviene llevar los ejercicios al día, pero no cuesta.",
-    "opinions": [
-      "Se apoya mucho en la documentación oficial de la asignatura."
-    ],
-    "cruzada": false,
-    "comentarios": []
-  },
-  {
-    "key": "IG|Teoría|Domingo Martín Perandrés",
-    "name": "Domingo Martín Perandrés",
-    "subjectCode": "IG",
-    "modalidad": "Teoría",
-    "asignatura": "IG",
-    "dificultad": "naranja",
-    "razon": "Pide bastante trabajo fuera de clase.",
-    "opinions": [
-      "Es exigente con la entrega, pero avisa de las fechas con tiempo."
-    ],
-    "cruzada": false,
-    "comentarios": []
-  },
-  {
-    "key": "IG|Prácticas|Domingo Martín Perandrés",
-    "name": "Domingo Martín Perandrés",
-    "subjectCode": "IG",
-    "modalidad": "Prácticas",
-    "asignatura": "IG",
-    "dificultad": "naranja",
-    "razon": "Pide bastante trabajo fuera de clase.",
-    "opinions": [
-      "Conviene llevar los ejercicios hechos antes de la sesión práctica.",
-      "Si sigues el temario al día, no hace falta estudiar de cero."
-    ],
-    "cruzada": false,
-    "comentarios": []
-  },
-  {
-    "key": "ISE|Teoría|Héctor Emilio Pomares Cintas",
-    "name": "Héctor Emilio Pomares Cintas",
-    "subjectCode": "ISE",
-    "modalidad": "Teoría",
-    "asignatura": "ISE",
-    "dificultad": "amarillo",
-    "razon": "Temario amplio, con partes más densas que otras.",
-    "opinions": [
-      "Las clases son participativas si el grupo se anima a preguntar.",
-      "Los exámenes se parecen bastante a lo que se hace en clase."
-    ],
-    "cruzada": false,
-    "comentarios": []
-  },
-  {
-    "key": "ISE|Prácticas|Héctor Emilio Pomares Cintas",
-    "name": "Héctor Emilio Pomares Cintas",
-    "subjectCode": "ISE",
-    "modalidad": "Prácticas",
-    "asignatura": "ISE",
-    "dificultad": "amarillo",
-    "razon": "Temario amplio, con partes más densas que otras.",
+    "razon": "Ni fácil ni imposible: pide constancia.",
     "opinions": [
       "Recomienda libros y enlaces, no obliga a comprar nada."
     ],
@@ -4754,13 +4499,110 @@ const PROFESORES = [
     "comentarios": []
   },
   {
-    "key": "ISE|Teoría|Pablo García Sánchez",
-    "name": "Pablo García Sánchez",
-    "subjectCode": "ISE",
+    "key": "AA|Teoría|Francisco Herrera Triguero",
+    "name": "Francisco Herrera Triguero",
+    "subjectCode": "AA",
     "modalidad": "Teoría",
-    "asignatura": "ISE",
+    "asignatura": "AA",
+    "dificultad": "naranja",
+    "razon": "Pide bastante trabajo fuera de clase.",
+    "opinions": [
+      "Ha cambiado algún tema este curso y se nota la preparación."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "AA|Teoría|Salvador García López",
+    "name": "Salvador García López",
+    "subjectCode": "AA",
+    "modalidad": "Teoría",
+    "asignatura": "AA",
+    "dificultad": "naranja",
+    "razon": "Las prácticas llevan su tiempo si no se empiezan pronto.",
+    "opinions": [],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "ABD|Prácticas|David Criado Ramón",
+    "name": "David Criado Ramón",
+    "subjectCode": "ABD",
+    "modalidad": "Prácticas",
+    "asignatura": "ABD",
     "dificultad": "verde",
-    "razon": "Conviene llevar los ejercicios al día, pero no cuesta.",
+    "razon": "Se sigue bien y las prácticas son asequibles.",
+    "opinions": [],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "ABD|Prácticas|Ignacio José Blanco Medina",
+    "name": "Ignacio José Blanco Medina",
+    "subjectCode": "ABD",
+    "modalidad": "Prácticas",
+    "asignatura": "ABD",
+    "dificultad": "naranja",
+    "razon": "Pide bastante trabajo fuera de clase.",
+    "opinions": [
+      "Se apoya mucho en la documentación oficial de la asignatura."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "ABD|Teoría|Ignacio José Blanco Medina",
+    "name": "Ignacio José Blanco Medina",
+    "subjectCode": "ABD",
+    "modalidad": "Teoría",
+    "asignatura": "ABD",
+    "dificultad": "naranja",
+    "razon": "Pide bastante trabajo fuera de clase.",
+    "opinions": [
+      "Responde en tutoría sin problema y con detalle.",
+      "Los grupos pequeños de prácticas funcionan mejor que la clase grande."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "AC|Prácticas|Álvaro González Redondo",
+    "name": "Álvaro González Redondo",
+    "subjectCode": "AC",
+    "modalidad": "Prácticas",
+    "asignatura": "AC",
+    "dificultad": "rojo",
+    "razon": "Conviene repasar los temas anteriores antes de empezar.",
+    "opinions": [
+      "Corrige con criterio y deja claro de dónde sale cada punto.",
+      "Se nota la experiencia: resuelve las dudas sin salirse del temario."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "AC|Prácticas|Aurora Polo Rodríguez",
+    "name": "Aurora Polo Rodríguez",
+    "subjectCode": "AC",
+    "modalidad": "Prácticas",
+    "asignatura": "AC",
+    "dificultad": "gris",
+    "razon": "Sin valoración formada de este curso.",
+    "opinions": [
+      "El temario es amplio; lo importante se marca en clase.",
+      "Conviene llevar los ejercicios hechos antes de la sesión práctica."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "AC|Prácticas|Javier Ubago Rodríguez",
+    "name": "Javier Ubago Rodríguez",
+    "subjectCode": "AC",
+    "modalidad": "Prácticas",
+    "asignatura": "AC",
+    "dificultad": "negro",
+    "razon": "Se puede, pero hay que organizarla desde el primer día.",
     "opinions": [
       "En las prácticas conviene preguntar pronto y no dejarlo todo al final."
     ],
@@ -4768,142 +4610,155 @@ const PROFESORES = [
     "comentarios": []
   },
   {
-    "key": "ISE|Prácticas|Pablo García Sánchez",
-    "name": "Pablo García Sánchez",
-    "subjectCode": "ISE",
+    "key": "AC|Prácticas|Mancia Anguita López",
+    "name": "Mancia Anguita López",
+    "subjectCode": "AC",
     "modalidad": "Prácticas",
-    "asignatura": "ISE",
-    "dificultad": "verde",
-    "razon": "Conviene llevar los ejercicios al día, pero no cuesta.",
+    "asignatura": "AC",
+    "dificultad": "negro",
+    "razon": "Se puede, pero hay que organizarla desde el primer día.",
     "opinions": [
-      "Si sigues el temario al día, no hace falta estudiar de cero."
-    ],
-    "cruzada": false,
-    "comentarios": []
-  },
-  {
-    "key": "DDSI|Teoría|Carlos Jesús Fernández Basso",
-    "name": "Carlos Jesús Fernández Basso",
-    "subjectCode": "DDSI",
-    "modalidad": "Teoría",
-    "asignatura": "DDSI",
-    "dificultad": "cyan",
-    "razon": "El examen se parece bastante a lo que se hace en clase.",
-    "opinions": [
-      "Las clases son participativas si el grupo se anima a preguntar.",
-      "Explica con ejemplos y deja las dudas para el final de la clase."
-    ],
-    "cruzada": false,
-    "comentarios": []
-  },
-  {
-    "key": "DDSI|Prácticas|Carlos Jesús Fernández Basso",
-    "name": "Carlos Jesús Fernández Basso",
-    "subjectCode": "DDSI",
-    "modalidad": "Prácticas",
-    "asignatura": "DDSI",
-    "dificultad": "cyan",
-    "razon": "El examen se parece bastante a lo que se hace en clase.",
-    "opinions": [],
-    "cruzada": false,
-    "comentarios": []
-  },
-  {
-    "key": "DDSI|Teoría|Ignacio José Blanco Medina",
-    "name": "Ignacio José Blanco Medina",
-    "subjectCode": "DDSI",
-    "modalidad": "Teoría",
-    "asignatura": "DDSI",
-    "dificultad": "rojo",
-    "razon": "Requiere base previa y muchas horas de estudio.",
-    "opinions": [
-      "Se apoya mucho en la documentación oficial de la asignatura."
-    ],
-    "cruzada": false,
-    "comentarios": []
-  },
-  {
-    "key": "DDSI|Prácticas|Ignacio José Blanco Medina",
-    "name": "Ignacio José Blanco Medina",
-    "subjectCode": "DDSI",
-    "modalidad": "Prácticas",
-    "asignatura": "DDSI",
-    "dificultad": "rojo",
-    "razon": "Requiere base previa y muchas horas de estudio.",
-    "opinions": [
-      "Los exámenes se parecen bastante a lo que se hace en clase.",
       "El temario es amplio; lo importante se marca en clase."
     ],
     "cruzada": false,
     "comentarios": []
   },
   {
-    "key": "DDSI|Teoría|Carlos Alberto Cruz Corona",
-    "name": "Carlos Alberto Cruz Corona",
-    "subjectCode": "DDSI",
-    "modalidad": "Teoría",
-    "asignatura": "DDSI",
-    "dificultad": "amarillo",
-    "razon": "Depende mucho de cómo se lleven las prácticas.",
-    "opinions": [
-      "Va al ritmo del grupo y se para cuando alguien pregunta."
-    ],
-    "cruzada": false,
-    "comentarios": []
-  },
-  {
-    "key": "DDSI|Prácticas|Carlos Alberto Cruz Corona",
-    "name": "Carlos Alberto Cruz Corona",
-    "subjectCode": "DDSI",
+    "key": "AC|Prácticas|Míriam Mengíbar Rodríguez",
+    "name": "Míriam Mengíbar Rodríguez",
+    "subjectCode": "AC",
     "modalidad": "Prácticas",
-    "asignatura": "DDSI",
-    "dificultad": "amarillo",
-    "razon": "Depende mucho de cómo se lleven las prácticas.",
+    "asignatura": "AC",
+    "dificultad": "cyan",
+    "razon": "El examen se parece bastante a lo que se hace en clase.",
     "opinions": [
-      "Se apoya mucho en la documentación oficial de la asignatura."
+      "La asignatura se aprueba con trabajo constante más que con atracones.",
+      "Puntual y ordenado: las sesiones empiezan a la hora."
     ],
     "cruzada": false,
     "comentarios": []
   },
   {
-    "key": "DDSI|Teoría|David Criado Ramón",
-    "name": "David Criado Ramón",
-    "subjectCode": "DDSI",
-    "modalidad": "Teoría",
-    "asignatura": "DDSI",
-    "dificultad": "amarillo",
-    "razon": "Temario amplio, con partes más densas que otras.",
-    "opinions": [
-      "Corrige con criterio y deja claro de dónde sale cada punto.",
-      "Va al ritmo del grupo y se para cuando alguien pregunta."
-    ],
-    "cruzada": false,
-    "comentarios": []
-  },
-  {
-    "key": "DDSI|Prácticas|David Criado Ramón",
-    "name": "David Criado Ramón",
-    "subjectCode": "DDSI",
+    "key": "AC|Prácticas|Víctor Vázquez Rodríguez",
+    "name": "Víctor Vázquez Rodríguez",
+    "subjectCode": "AC",
     "modalidad": "Prácticas",
-    "asignatura": "DDSI",
-    "dificultad": "amarillo",
-    "razon": "Temario amplio, con partes más densas que otras.",
+    "asignatura": "AC",
+    "dificultad": "gris",
+    "razon": "Poca información para opinar todavía.",
     "opinions": [
-      "Se apoya mucho en la documentación oficial de la asignatura."
+      "Puntual y ordenado: las sesiones empiezan a la hora."
     ],
     "cruzada": false,
     "comentarios": []
   },
   {
-    "key": "ALEM|Teoría|José Carlos Rosales González",
-    "name": "José Carlos Rosales González",
+    "key": "AC|Teoría|Christian Agustín Morillas Gutiérrez",
+    "name": "Christian Agustín Morillas Gutiérrez",
+    "subjectCode": "AC",
+    "modalidad": "Teoría",
+    "asignatura": "AC",
+    "dificultad": "naranja",
+    "razon": "Las prácticas llevan su tiempo si no se empiezan pronto.",
+    "opinions": [
+      "Corrige con criterio y deja claro de dónde sale cada punto."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "AC|Teoría|Mancia Anguita López",
+    "name": "Mancia Anguita López",
+    "subjectCode": "AC",
+    "modalidad": "Teoría",
+    "asignatura": "AC",
+    "dificultad": "negro",
+    "razon": "Se puede, pero hay que organizarla desde el primer día.",
+    "opinions": [
+      "Las correcciones de los ejercicios llegan con la siguiente sesión."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "AC|Teoría|María Isabel García Arenas",
+    "name": "María Isabel García Arenas",
+    "subjectCode": "AC",
+    "modalidad": "Teoría",
+    "asignatura": "AC",
+    "dificultad": "rojo",
+    "razon": "El examen pesa mucho y el tiempo aprieta.",
+    "opinions": [],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "ACAP|Prácticas|Víctor Vázquez Rodríguez",
+    "name": "Víctor Vázquez Rodríguez",
+    "subjectCode": "ACAP",
+    "modalidad": "Prácticas",
+    "asignatura": "ACAP",
+    "dificultad": "rojo",
+    "razon": "Conviene repasar los temas anteriores antes de empezar.",
+    "opinions": [
+      "Avisa del nivel de dificultad desde el primer día."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "ACAP|Teoría|Víctor Vázquez Rodríguez",
+    "name": "Víctor Vázquez Rodríguez",
+    "subjectCode": "ACAP",
+    "modalidad": "Teoría",
+    "asignatura": "ACAP",
+    "dificultad": "rojo",
+    "razon": "Conviene repasar los temas anteriores antes de empezar.",
+    "opinions": [
+      "Ha cambiado algún tema este curso y se nota la preparación."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "ALEM|Prácticas|Celia Cordovilla Sánchez",
+    "name": "Celia Cordovilla Sánchez",
     "subjectCode": "ALEM",
-    "modalidad": "Teoría",
+    "modalidad": "Prácticas",
     "asignatura": "ALEM",
-    "dificultad": "verde",
-    "razon": "Se sigue bien y las prácticas son asequibles.",
+    "dificultad": "amarillo",
+    "razon": "Temario amplio, con partes más densas que otras.",
     "opinions": [
-      "Es exigente con la entrega, pero avisa de las fechas con tiempo."
+      "La asignatura se aprueba con trabajo constante más que con atracones.",
+      "Las transparencias siguen el temario y se entienden bien."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "ALEM|Prácticas|Jesús García Miranda",
+    "name": "Jesús García Miranda",
+    "subjectCode": "ALEM",
+    "modalidad": "Prácticas",
+    "asignatura": "ALEM",
+    "dificultad": "amarillo",
+    "razon": "Temario amplio, con partes más densas que otras.",
+    "opinions": [
+      "Conviene llevar los ejercicios hechos antes de la sesión práctica."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "ALEM|Prácticas|José Antonio Jiménez Madrid",
+    "name": "José Antonio Jiménez Madrid",
+    "subjectCode": "ALEM",
+    "modalidad": "Prácticas",
+    "asignatura": "ALEM",
+    "dificultad": "gris",
+    "razon": "Sin valoración formada de este curso.",
+    "opinions": [
+      "En las prácticas conviene preguntar pronto y no dejarlo todo al final."
     ],
     "cruzada": false,
     "comentarios": []
@@ -4917,21 +4772,6 @@ const PROFESORES = [
     "dificultad": "verde",
     "razon": "Se sigue bien y las prácticas son asequibles.",
     "opinions": [],
-    "cruzada": false,
-    "comentarios": []
-  },
-  {
-    "key": "ALEM|Teoría|Juan Manuel Urbano Blanco",
-    "name": "Juan Manuel Urbano Blanco",
-    "subjectCode": "ALEM",
-    "modalidad": "Teoría",
-    "asignatura": "ALEM",
-    "dificultad": "cyan",
-    "razon": "El temario es corto y las prácticas acompañan.",
-    "opinions": [
-      "Va al ritmo del grupo y se para cuando alguien pregunta.",
-      "Se apoya mucho en la documentación oficial de la asignatura."
-    ],
     "cruzada": false,
     "comentarios": []
   },
@@ -4966,20 +4806,6 @@ const PROFESORES = [
     "comentarios": []
   },
   {
-    "key": "ALEM|Prácticas|Jesús García Miranda",
-    "name": "Jesús García Miranda",
-    "subjectCode": "ALEM",
-    "modalidad": "Prácticas",
-    "asignatura": "ALEM",
-    "dificultad": "amarillo",
-    "razon": "Temario amplio, con partes más densas que otras.",
-    "opinions": [
-      "Conviene llevar los ejercicios hechos antes de la sesión práctica."
-    ],
-    "cruzada": false,
-    "comentarios": []
-  },
-  {
     "key": "ALEM|Teoría|José Antonio Jiménez Madrid",
     "name": "José Antonio Jiménez Madrid",
     "subjectCode": "ALEM",
@@ -4994,139 +4820,40 @@ const PROFESORES = [
     "comentarios": []
   },
   {
-    "key": "ALEM|Prácticas|José Antonio Jiménez Madrid",
-    "name": "José Antonio Jiménez Madrid",
+    "key": "ALEM|Teoría|José Carlos Rosales González",
+    "name": "José Carlos Rosales González",
     "subjectCode": "ALEM",
-    "modalidad": "Prácticas",
+    "modalidad": "Teoría",
     "asignatura": "ALEM",
-    "dificultad": "gris",
-    "razon": "Sin valoración formada de este curso.",
-    "opinions": [
-      "En las prácticas conviene preguntar pronto y no dejarlo todo al final."
-    ],
-    "cruzada": false,
-    "comentarios": []
-  },
-  {
-    "key": "SCD|Teoría|Carlos Ureña Almagro",
-    "name": "Carlos Ureña Almagro",
-    "subjectCode": "SCD",
-    "modalidad": "Teoría",
-    "asignatura": "SCD",
-    "dificultad": "amarillo",
-    "razon": "Depende mucho de cómo se lleven las prácticas.",
-    "opinions": [
-      "Los exámenes se parecen bastante a lo que se hace en clase."
-    ],
-    "cruzada": false,
-    "comentarios": []
-  },
-  {
-    "key": "SCD|Prácticas|Carlos Ureña Almagro",
-    "name": "Carlos Ureña Almagro",
-    "subjectCode": "SCD",
-    "modalidad": "Prácticas",
-    "asignatura": "SCD",
-    "dificultad": "amarillo",
-    "razon": "Depende mucho de cómo se lleven las prácticas.",
-    "opinions": [
-      "Si sigues el temario al día, no hace falta estudiar de cero.",
-      "Se nota la experiencia: resuelve las dudas sin salirse del temario."
-    ],
-    "cruzada": false,
-    "comentarios": []
-  },
-  {
-    "key": "SCD|Teoría|Luis Gonzaga Baca Ruiz",
-    "name": "Luis Gonzaga Baca Ruiz",
-    "subjectCode": "SCD",
-    "modalidad": "Teoría",
-    "asignatura": "SCD",
-    "dificultad": "gris",
-    "razon": "Poca información para opinar todavía.",
-    "opinions": [
-      "Explica con ejemplos y deja las dudas para el final de la clase."
-    ],
-    "cruzada": false,
-    "comentarios": []
-  },
-  {
-    "key": "SCD|Prácticas|Luis Gonzaga Baca Ruiz",
-    "name": "Luis Gonzaga Baca Ruiz",
-    "subjectCode": "SCD",
-    "modalidad": "Prácticas",
-    "asignatura": "SCD",
-    "dificultad": "gris",
-    "razon": "Poca información para opinar todavía.",
-    "opinions": [
-      "Responde en tutoría sin problema y con detalle."
-    ],
-    "cruzada": false,
-    "comentarios": []
-  },
-  {
-    "key": "SCD|Teoría|José Ángel Segura Muros",
-    "name": "José Ángel Segura Muros",
-    "subjectCode": "SCD",
-    "modalidad": "Teoría",
-    "asignatura": "SCD",
     "dificultad": "verde",
-    "razon": "Los exámenes van con lo que se trabaja en clase.",
+    "razon": "Se sigue bien y las prácticas son asequibles.",
     "opinions": [
-      "Puntual y ordenado: las sesiones empiezan a la hora."
+      "Es exigente con la entrega, pero avisa de las fechas con tiempo."
     ],
     "cruzada": false,
     "comentarios": []
   },
   {
-    "key": "SCD|Prácticas|José Ángel Segura Muros",
-    "name": "José Ángel Segura Muros",
-    "subjectCode": "SCD",
-    "modalidad": "Prácticas",
-    "asignatura": "SCD",
-    "dificultad": "verde",
-    "razon": "Los exámenes van con lo que se trabaja en clase.",
+    "key": "ALEM|Teoría|Juan Manuel Urbano Blanco",
+    "name": "Juan Manuel Urbano Blanco",
+    "subjectCode": "ALEM",
+    "modalidad": "Teoría",
+    "asignatura": "ALEM",
+    "dificultad": "cyan",
+    "razon": "El temario es corto y las prácticas acompañan.",
     "opinions": [
-      "La asignatura se aprueba con trabajo constante más que con atracones.",
+      "Va al ritmo del grupo y se para cuando alguien pregunta.",
       "Se apoya mucho en la documentación oficial de la asignatura."
     ],
     "cruzada": false,
     "comentarios": []
   },
   {
-    "key": "SCD|Teoría|Pedro Villar Castro",
-    "name": "Pedro Villar Castro",
-    "subjectCode": "SCD",
-    "modalidad": "Teoría",
-    "asignatura": "SCD",
-    "dificultad": "verde",
-    "razon": "Se sigue bien y las prácticas son asequibles.",
-    "opinions": [
-      "Ha cambiado algún tema este curso y se nota la preparación."
-    ],
-    "cruzada": false,
-    "comentarios": []
-  },
-  {
-    "key": "SCD|Prácticas|Pedro Villar Castro",
-    "name": "Pedro Villar Castro",
-    "subjectCode": "SCD",
+    "key": "ALG|Prácticas|Antonio Bautista Bailón Morillas",
+    "name": "Antonio Bautista Bailón Morillas",
+    "subjectCode": "ALG",
     "modalidad": "Prácticas",
-    "asignatura": "SCD",
-    "dificultad": "verde",
-    "razon": "Se sigue bien y las prácticas son asequibles.",
-    "opinions": [
-      "Ha cambiado algún tema este curso y se nota la preparación."
-    ],
-    "cruzada": false,
-    "comentarios": []
-  },
-  {
-    "key": "FFT|Teoría|Pedro Cartujo Cassinello",
-    "name": "Pedro Cartujo Cassinello",
-    "subjectCode": "FFT",
-    "modalidad": "Teoría",
-    "asignatura": "FFT",
+    "asignatura": "ALG",
     "dificultad": "verde",
     "razon": "Se sigue bien y las prácticas son asequibles.",
     "opinions": [
@@ -5136,13 +4863,338 @@ const PROFESORES = [
     "comentarios": []
   },
   {
-    "key": "FFT|Prácticas|Pedro Cartujo Cassinello",
-    "name": "Pedro Cartujo Cassinello",
-    "subjectCode": "FFT",
+    "key": "ALG|Prácticas|Antonio Manjavacas Lucas",
+    "name": "Antonio Manjavacas Lucas",
+    "subjectCode": "ALG",
     "modalidad": "Prácticas",
-    "asignatura": "FFT",
+    "asignatura": "ALG",
+    "dificultad": "amarillo",
+    "razon": "Temario amplio, con partes más densas que otras.",
+    "opinions": [
+      "Es exigente con la entrega, pero avisa de las fechas con tiempo."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "ALG|Prácticas|María Isabel Abellán Benítez",
+    "name": "María Isabel Abellán Benítez",
+    "subjectCode": "ALG",
+    "modalidad": "Prácticas",
+    "asignatura": "ALG",
+    "dificultad": "amarillo",
+    "razon": "Ni fácil ni imposible: pide constancia.",
+    "opinions": [
+      "El temario es amplio; lo importante se marca en clase."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "ALG|Prácticas|Miguel López Pérez",
+    "name": "Miguel López Pérez",
+    "subjectCode": "ALG",
+    "modalidad": "Prácticas",
+    "asignatura": "ALG",
+    "dificultad": "gris",
+    "razon": "Sin valoración formada de este curso.",
+    "opinions": [
+      "Las clases son participativas si el grupo se anima a preguntar."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "ALG|Prácticas|Salvador López Joya",
+    "name": "Salvador López Joya",
+    "subjectCode": "ALG",
+    "modalidad": "Prácticas",
+    "asignatura": "ALG",
     "dificultad": "verde",
     "razon": "Se sigue bien y las prácticas son asequibles.",
+    "opinions": [
+      "Se nota la experiencia: resuelve las dudas sin salirse del temario.",
+      "Corrige con criterio y deja claro de dónde sale cada punto."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "ALG|Teoría|Francisco Javier Abad Ortega",
+    "name": "Francisco Javier Abad Ortega",
+    "subjectCode": "ALG",
+    "modalidad": "Teoría",
+    "asignatura": "ALG",
+    "dificultad": "amarillo",
+    "razon": "Depende mucho de cómo se lleven las prácticas.",
+    "opinions": [
+      "Los grupos pequeños de prácticas funcionan mejor que la clase grande.",
+      "Conviene llevar los ejercicios hechos antes de la sesión práctica."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "ALG|Teoría|Juan Francisco Huete Guadix",
+    "name": "Juan Francisco Huete Guadix",
+    "subjectCode": "ALG",
+    "modalidad": "Teoría",
+    "asignatura": "ALG",
+    "dificultad": "rojo",
+    "razon": "El examen pesa mucho y el tiempo aprieta.",
+    "opinions": [
+      "Si sigues el temario al día, no hace falta estudiar de cero."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "ALG|Teoría|Miguel García Silvente",
+    "name": "Miguel García Silvente",
+    "subjectCode": "ALG",
+    "modalidad": "Teoría",
+    "asignatura": "ALG",
+    "dificultad": "negro",
+    "razon": "Se puede, pero hay que organizarla desde el primer día.",
+    "opinions": [
+      "Explica con ejemplos y deja las dudas para el final de la clase.",
+      "Usa ejemplos actuales, se agradece para verle sentido al temario."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "ALG|Teoría|Miguel López Pérez",
+    "name": "Miguel López Pérez",
+    "subjectCode": "ALG",
+    "modalidad": "Teoría",
+    "asignatura": "ALG",
+    "dificultad": "gris",
+    "razon": "Sin valoración formada de este curso.",
+    "opinions": [
+      "Avisa del nivel de dificultad desde el primer día.",
+      "Va al ritmo del grupo y se para cuando alguien pregunta."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "AO|Teoría|Santiago Carbó García",
+    "name": "Santiago Carbó García",
+    "subjectCode": "AO",
+    "modalidad": "Teoría",
+    "asignatura": "AO",
+    "dificultad": "amarillo",
+    "razon": "Depende mucho de cómo se lleven las prácticas.",
+    "opinions": [
+      "Las transparencias siguen el temario y se entienden bien."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "AS|Prácticas|Gustavo Romero López",
+    "name": "Gustavo Romero López",
+    "subjectCode": "AS",
+    "modalidad": "Prácticas",
+    "asignatura": "AS",
+    "dificultad": "naranja",
+    "razon": "Pide bastante trabajo fuera de clase.",
+    "opinions": [
+      "Las correcciones de los ejercicios llegan con la siguiente sesión."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "AS|Teoría|Gustavo Romero López",
+    "name": "Gustavo Romero López",
+    "subjectCode": "AS",
+    "modalidad": "Teoría",
+    "asignatura": "AS",
+    "dificultad": "naranja",
+    "razon": "Pide bastante trabajo fuera de clase.",
+    "opinions": [
+      "Es exigente con la entrega, pero avisa de las fechas con tiempo."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "BDD|Prácticas|Cecilia Delgado Negrete",
+    "name": "Cecilia Delgado Negrete",
+    "subjectCode": "BDD",
+    "modalidad": "Prácticas",
+    "asignatura": "BDD",
+    "dificultad": "verde",
+    "razon": "Conviene llevar los ejercicios al día, pero no cuesta.",
+    "opinions": [
+      "Usa ejemplos actuales, se agradece para verle sentido al temario."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "BDD|Teoría|Cecilia Delgado Negrete",
+    "name": "Cecilia Delgado Negrete",
+    "subjectCode": "BDD",
+    "modalidad": "Teoría",
+    "asignatura": "BDD",
+    "dificultad": "verde",
+    "razon": "Conviene llevar los ejercicios al día, pero no cuesta.",
+    "opinions": [
+      "Las correcciones de los ejercicios llegan con la siguiente sesión.",
+      "Explica con ejemplos y deja las dudas para el final de la clase."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "CA|Prácticas|Abraham Rueda Zoca",
+    "name": "Abraham Rueda Zoca",
+    "subjectCode": "CA",
+    "modalidad": "Prácticas",
+    "asignatura": "CA",
+    "dificultad": "cyan",
+    "razon": "Se aprueba con trabajo constante y sin sobresaltos.",
+    "opinions": [
+      "Se nota la experiencia: resuelve las dudas sin salirse del temario."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "CA|Prácticas|Esteban Martínez Vañó",
+    "name": "Esteban Martínez Vañó",
+    "subjectCode": "CA",
+    "modalidad": "Prácticas",
+    "asignatura": "CA",
+    "dificultad": "rojo",
+    "razon": "Conviene repasar los temas anteriores antes de empezar.",
+    "opinions": [
+      "Se apoya mucho en la documentación oficial de la asignatura.",
+      "Conviene llevar los ejercicios hechos antes de la sesión práctica."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "CA|Prácticas|Gerardo Martín Escolano",
+    "name": "Gerardo Martín Escolano",
+    "subjectCode": "CA",
+    "modalidad": "Prácticas",
+    "asignatura": "CA",
+    "dificultad": "verde",
+    "razon": "Conviene llevar los ejercicios al día, pero no cuesta.",
+    "opinions": [
+      "Las correcciones de los ejercicios llegan con la siguiente sesión.",
+      "El temario es amplio; lo importante se marca en clase."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "CA|Prácticas|Jerónimo Alaminos Prats",
+    "name": "Jerónimo Alaminos Prats",
+    "subjectCode": "CA",
+    "modalidad": "Prácticas",
+    "asignatura": "CA",
+    "dificultad": "verde",
+    "razon": "Se sigue bien y las prácticas son asequibles.",
+    "opinions": [
+      "Las correcciones de los ejercicios llegan con la siguiente sesión."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "CA|Prácticas|Miguel Martínez Teruel",
+    "name": "Miguel Martínez Teruel",
+    "subjectCode": "CA",
+    "modalidad": "Prácticas",
+    "asignatura": "CA",
+    "dificultad": "verde",
+    "razon": "Los exámenes van con lo que se trabaja en clase.",
+    "opinions": [],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "CA|Teoría|Abraham Rueda Zoca",
+    "name": "Abraham Rueda Zoca",
+    "subjectCode": "CA",
+    "modalidad": "Teoría",
+    "asignatura": "CA",
+    "dificultad": "cyan",
+    "razon": "Se aprueba con trabajo constante y sin sobresaltos.",
+    "opinions": [
+      "Si sigues el temario al día, no hace falta estudiar de cero."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "CA|Teoría|Gerardo Martín Escolano",
+    "name": "Gerardo Martín Escolano",
+    "subjectCode": "CA",
+    "modalidad": "Teoría",
+    "asignatura": "CA",
+    "dificultad": "verde",
+    "razon": "Conviene llevar los ejercicios al día, pero no cuesta.",
+    "opinions": [
+      "Se nota la experiencia: resuelve las dudas sin salirse del temario."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "CA|Teoría|Jerónimo Alaminos Prats",
+    "name": "Jerónimo Alaminos Prats",
+    "subjectCode": "CA",
+    "modalidad": "Teoría",
+    "asignatura": "CA",
+    "dificultad": "verde",
+    "razon": "Se sigue bien y las prácticas son asequibles.",
+    "opinions": [
+      "Los exámenes se parecen bastante a lo que se hace en clase."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "CA|Teoría|Miguel Martínez Teruel",
+    "name": "Miguel Martínez Teruel",
+    "subjectCode": "CA",
+    "modalidad": "Teoría",
+    "asignatura": "CA",
+    "dificultad": "verde",
+    "razon": "Los exámenes van con lo que se trabaja en clase.",
+    "opinions": [
+      "El temario es amplio; lo importante se marca en clase."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "CEGE|Teoría|Francisco Juan López Martín",
+    "name": "Francisco Juan López Martín",
+    "subjectCode": "CEGE",
+    "modalidad": "Teoría",
+    "asignatura": "CEGE",
+    "dificultad": "naranja",
+    "razon": "Las prácticas llevan su tiempo si no se empiezan pronto.",
+    "opinions": [],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "CII|Teoría|Manuel Caño García",
+    "name": "Manuel Caño García",
+    "subjectCode": "CII",
+    "modalidad": "Teoría",
+    "asignatura": "CII",
+    "dificultad": "rojo",
+    "razon": "El examen pesa mucho y el tiempo aprieta.",
     "opinions": [
       "Puntual y ordenado: las sesiones empiezan a la hora."
     ],
@@ -5150,54 +5202,140 @@ const PROFESORES = [
     "comentarios": []
   },
   {
-    "key": "FFT|Teoría|José Luis Padilla De la Torre",
-    "name": "José Luis Padilla De la Torre",
-    "subjectCode": "FFT",
+    "key": "CPD|Teoría|Antonio Francisco Díaz García",
+    "name": "Antonio Francisco Díaz García",
+    "subjectCode": "CPD",
     "modalidad": "Teoría",
-    "asignatura": "FFT",
-    "dificultad": "amarillo",
-    "razon": "Ni fácil ni imposible: pide constancia.",
-    "opinions": [],
-    "cruzada": false,
-    "comentarios": []
-  },
-  {
-    "key": "FFT|Prácticas|José Luis Padilla De la Torre",
-    "name": "José Luis Padilla De la Torre",
-    "subjectCode": "FFT",
-    "modalidad": "Prácticas",
-    "asignatura": "FFT",
-    "dificultad": "amarillo",
-    "razon": "Ni fácil ni imposible: pide constancia.",
+    "asignatura": "CPD",
+    "dificultad": "verde",
+    "razon": "Los exámenes van con lo que se trabaja en clase.",
     "opinions": [
-      "La asignatura se aprueba con trabajo constante más que con atracones."
+      "Las clases son participativas si el grupo se anima a preguntar."
     ],
     "cruzada": false,
     "comentarios": []
   },
   {
-    "key": "FFT|Teoría|Ignacio Melchor Ferrer",
-    "name": "Ignacio Melchor Ferrer",
-    "subjectCode": "FFT",
+    "key": "CRIM|Teoría|Rafael Molina Soriano",
+    "name": "Rafael Molina Soriano",
+    "subjectCode": "CRIM",
     "modalidad": "Teoría",
-    "asignatura": "FFT",
-    "dificultad": "negro",
-    "razon": "Densa de principio a fin; quien la lleva bien es por horas.",
+    "asignatura": "CRIM",
+    "dificultad": "naranja",
+    "razon": "Las prácticas llevan su tiempo si no se empiezan pronto.",
     "opinions": [
-      "Los grupos pequeños de prácticas funcionan mejor que la clase grande.",
+      "Es exigente con la entrega, pero avisa de las fechas con tiempo.",
+      "Pide participación en clase, pero no obliga a intervenir."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "CRIP|Teoría|Gabriel Navarro Garulo",
+    "name": "Gabriel Navarro Garulo",
+    "subjectCode": "CRIP",
+    "modalidad": "Teoría",
+    "asignatura": "CRIP",
+    "dificultad": "naranja",
+    "razon": "Pide bastante trabajo fuera de clase.",
+    "opinions": [],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "CUIA|Prácticas|Antonio Bautista Bailón Morillas",
+    "name": "Antonio Bautista Bailón Morillas",
+    "subjectCode": "CUIA",
+    "modalidad": "Prácticas",
+    "asignatura": "CUIA",
+    "dificultad": "naranja",
+    "razon": "Pide bastante trabajo fuera de clase.",
+    "opinions": [
+      "El temario es amplio; lo importante se marca en clase.",
+      "En las prácticas conviene preguntar pronto y no dejarlo todo al final."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "CUIA|Teoría|Antonio Bautista Bailón Morillas",
+    "name": "Antonio Bautista Bailón Morillas",
+    "subjectCode": "CUIA",
+    "modalidad": "Teoría",
+    "asignatura": "CUIA",
+    "dificultad": "naranja",
+    "razon": "Pide bastante trabajo fuera de clase.",
+    "opinions": [
       "Las correcciones de los ejercicios llegan con la siguiente sesión."
     ],
     "cruzada": false,
     "comentarios": []
   },
   {
-    "key": "FFT|Prácticas|Ignacio Melchor Ferrer",
-    "name": "Ignacio Melchor Ferrer",
-    "subjectCode": "FFT",
+    "key": "DAI|Prácticas|José María Guirao Miras",
+    "name": "José María Guirao Miras",
+    "subjectCode": "DAI",
     "modalidad": "Prácticas",
-    "asignatura": "FFT",
+    "asignatura": "DAI",
+    "dificultad": "rojo",
+    "razon": "Conviene repasar los temas anteriores antes de empezar.",
+    "opinions": [
+      "Da material complementario para quien quiera profundizar."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "DAI|Teoría|José María Guirao Miras",
+    "name": "José María Guirao Miras",
+    "subjectCode": "DAI",
+    "modalidad": "Teoría",
+    "asignatura": "DAI",
+    "dificultad": "rojo",
+    "razon": "Conviene repasar los temas anteriores antes de empezar.",
+    "opinions": [
+      "En las prácticas conviene preguntar pronto y no dejarlo todo al final.",
+      "Pide participación en clase, pero no obliga a intervenir."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "DBA|Prácticas|Manuel Jesús Cobo Martín",
+    "name": "Manuel Jesús Cobo Martín",
+    "subjectCode": "DBA",
+    "modalidad": "Prácticas",
+    "asignatura": "DBA",
     "dificultad": "negro",
     "razon": "Densa de principio a fin; quien la lleva bien es por horas.",
+    "opinions": [
+      "Ha cambiado algún tema este curso y se nota la preparación."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "DBA|Teoría|Manuel Jesús Cobo Martín",
+    "name": "Manuel Jesús Cobo Martín",
+    "subjectCode": "DBA",
+    "modalidad": "Teoría",
+    "asignatura": "DBA",
+    "dificultad": "negro",
+    "razon": "Densa de principio a fin; quien la lleva bien es por horas.",
+    "opinions": [
+      "Las correcciones de los ejercicios llegan con la siguiente sesión."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "DDSI|Prácticas|Carlos Alberto Cruz Corona",
+    "name": "Carlos Alberto Cruz Corona",
+    "subjectCode": "DDSI",
+    "modalidad": "Prácticas",
+    "asignatura": "DDSI",
+    "dificultad": "amarillo",
+    "razon": "Depende mucho de cómo se lleven las prácticas.",
     "opinions": [
       "Se apoya mucho en la documentación oficial de la asignatura."
     ],
@@ -5205,69 +5343,457 @@ const PROFESORES = [
     "comentarios": []
   },
   {
-    "key": "FFT|Teoría|Pedro García Fernández",
-    "name": "Pedro García Fernández",
-    "subjectCode": "FFT",
-    "modalidad": "Teoría",
-    "asignatura": "FFT",
-    "dificultad": "cyan",
-    "razon": "Se aprueba con trabajo constante y sin sobresaltos.",
-    "opinions": [
-      "La asignatura se aprueba con trabajo constante más que con atracones.",
-      "Pide participación en clase, pero no obliga a intervenir."
-    ],
-    "cruzada": false,
-    "comentarios": []
-  },
-  {
-    "key": "FFT|Prácticas|Pedro García Fernández",
-    "name": "Pedro García Fernández",
-    "subjectCode": "FFT",
+    "key": "DDSI|Prácticas|Daniel Peralta Cámara",
+    "name": "Daniel Peralta Cámara",
+    "subjectCode": "DDSI",
     "modalidad": "Prácticas",
-    "asignatura": "FFT",
-    "dificultad": "cyan",
-    "razon": "Se aprueba con trabajo constante y sin sobresaltos.",
+    "asignatura": "DDSI",
+    "dificultad": "verde",
+    "razon": "Conviene llevar los ejercicios al día, pero no cuesta.",
     "opinions": [
-      "Pide participación en clase, pero no obliga a intervenir."
+      "El temario es amplio; lo importante se marca en clase."
     ],
     "cruzada": false,
     "comentarios": []
   },
   {
-    "key": "EC|Teoría|Francisco Javier Fernández Baldomero",
-    "name": "Francisco Javier Fernández Baldomero",
-    "subjectCode": "EC",
-    "modalidad": "Teoría",
-    "asignatura": "EC",
+    "key": "DDSI|Prácticas|David Criado Ramón",
+    "name": "David Criado Ramón",
+    "subjectCode": "DDSI",
+    "modalidad": "Prácticas",
+    "asignatura": "DDSI",
     "dificultad": "amarillo",
     "razon": "Temario amplio, con partes más densas que otras.",
     "opinions": [
-      "En las prácticas conviene preguntar pronto y no dejarlo todo al final."
+      "Se apoya mucho en la documentación oficial de la asignatura."
     ],
     "cruzada": false,
     "comentarios": []
   },
   {
-    "key": "EC|Prácticas|Francisco Javier Fernández Baldomero",
-    "name": "Francisco Javier Fernández Baldomero",
-    "subjectCode": "EC",
+    "key": "DDSI|Prácticas|Francisco Javier Baldán Lozano",
+    "name": "Francisco Javier Baldán Lozano",
+    "subjectCode": "DDSI",
     "modalidad": "Prácticas",
-    "asignatura": "EC",
+    "asignatura": "DDSI",
     "dificultad": "amarillo",
     "razon": "Temario amplio, con partes más densas que otras.",
-    "opinions": [],
+    "opinions": [
+      "Usa ejemplos actuales, se agradece para verle sentido al temario.",
+      "Responde en tutoría sin problema y con detalle."
+    ],
     "cruzada": false,
     "comentarios": []
   },
   {
-    "key": "EC|Teoría|Antonio Cañas Vargas",
-    "name": "Antonio Cañas Vargas",
-    "subjectCode": "EC",
-    "modalidad": "Teoría",
-    "asignatura": "EC",
+    "key": "DDSI|Prácticas|Ignacio Aguilera Martos",
+    "name": "Ignacio Aguilera Martos",
+    "subjectCode": "DDSI",
+    "modalidad": "Prácticas",
+    "asignatura": "DDSI",
     "dificultad": "naranja",
     "razon": "Conviene no dejarla para el final del cuatrimestre.",
+    "opinions": [
+      "Las clases son participativas si el grupo se anima a preguntar.",
+      "Se apoya mucho en la documentación oficial de la asignatura."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "DDSI|Prácticas|Ignacio José Blanco Medina",
+    "name": "Ignacio José Blanco Medina",
+    "subjectCode": "DDSI",
+    "modalidad": "Prácticas",
+    "asignatura": "DDSI",
+    "dificultad": "rojo",
+    "razon": "Requiere base previa y muchas horas de estudio.",
+    "opinions": [
+      "Los exámenes se parecen bastante a lo que se hace en clase.",
+      "El temario es amplio; lo importante se marca en clase."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "DDSI|Prácticas|María José Martín Bautista",
+    "name": "María José Martín Bautista",
+    "subjectCode": "DDSI",
+    "modalidad": "Prácticas",
+    "asignatura": "DDSI",
+    "dificultad": "naranja",
+    "razon": "Las prácticas llevan su tiempo si no se empiezan pronto.",
+    "opinions": [
+      "En las prácticas conviene preguntar pronto y no dejarlo todo al final.",
+      "Las transparencias siguen el temario y se entienden bien."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "DDSI|Teoría|Carlos Alberto Cruz Corona",
+    "name": "Carlos Alberto Cruz Corona",
+    "subjectCode": "DDSI",
+    "modalidad": "Teoría",
+    "asignatura": "DDSI",
+    "dificultad": "amarillo",
+    "razon": "Depende mucho de cómo se lleven las prácticas.",
+    "opinions": [
+      "Va al ritmo del grupo y se para cuando alguien pregunta."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "DDSI|Teoría|David Criado Ramón",
+    "name": "David Criado Ramón",
+    "subjectCode": "DDSI",
+    "modalidad": "Teoría",
+    "asignatura": "DDSI",
+    "dificultad": "amarillo",
+    "razon": "Temario amplio, con partes más densas que otras.",
+    "opinions": [
+      "Corrige con criterio y deja claro de dónde sale cada punto.",
+      "Va al ritmo del grupo y se para cuando alguien pregunta."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "DDSI|Teoría|Ignacio Aguilera Martos",
+    "name": "Ignacio Aguilera Martos",
+    "subjectCode": "DDSI",
+    "modalidad": "Teoría",
+    "asignatura": "DDSI",
+    "dificultad": "naranja",
+    "razon": "Conviene no dejarla para el final del cuatrimestre.",
+    "opinions": [
+      "Corrige con criterio y deja claro de dónde sale cada punto."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "DDSI|Teoría|Ignacio José Blanco Medina",
+    "name": "Ignacio José Blanco Medina",
+    "subjectCode": "DDSI",
+    "modalidad": "Teoría",
+    "asignatura": "DDSI",
+    "dificultad": "rojo",
+    "razon": "Requiere base previa y muchas horas de estudio.",
+    "opinions": [
+      "Se apoya mucho en la documentación oficial de la asignatura."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "DGP|Prácticas|Juan José Escobar Pérez",
+    "name": "Juan José Escobar Pérez",
+    "subjectCode": "DGP",
+    "modalidad": "Prácticas",
+    "asignatura": "DGP",
+    "dificultad": "negro",
+    "razon": "Se puede, pero hay que organizarla desde el primer día.",
+    "opinions": [
+      "Se apoya mucho en la documentación oficial de la asignatura."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "DGP|Prácticas|María Belén Prados Suárez",
+    "name": "María Belén Prados Suárez",
+    "subjectCode": "DGP",
+    "modalidad": "Prácticas",
+    "asignatura": "DGP",
+    "dificultad": "cyan",
+    "razon": "El temario es corto y las prácticas acompañan.",
+    "opinions": [
+      "Va al ritmo del grupo y se para cuando alguien pregunta.",
+      "Los exámenes se parecen bastante a lo que se hace en clase."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "DGP|Teoría|María José Rodríguez Fortiz",
+    "name": "María José Rodríguez Fortiz",
+    "subjectCode": "DGP",
+    "modalidad": "Teoría",
+    "asignatura": "DGP",
+    "dificultad": "amarillo",
+    "razon": "Depende mucho de cómo se lleven las prácticas.",
+    "opinions": [
+      "Va al ritmo del grupo y se para cuando alguien pregunta."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "DHD|Prácticas|María Begoña del Pino Prieto",
+    "name": "María Begoña del Pino Prieto",
+    "subjectCode": "DHD",
+    "modalidad": "Prácticas",
+    "asignatura": "DHD",
+    "dificultad": "rojo",
+    "razon": "El examen pesa mucho y el tiempo aprieta.",
+    "opinions": [
+      "Responde en tutoría sin problema y con detalle."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "DHD|Teoría|María Begoña del Pino Prieto",
+    "name": "María Begoña del Pino Prieto",
+    "subjectCode": "DHD",
+    "modalidad": "Teoría",
+    "asignatura": "DHD",
+    "dificultad": "rojo",
+    "razon": "El examen pesa mucho y el tiempo aprieta.",
+    "opinions": [
+      "Puntual y ordenado: las sesiones empiezan a la hora."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "DI|Teoría|José Antonio Castillo Parrilla",
+    "name": "José Antonio Castillo Parrilla",
+    "subjectCode": "DI",
+    "modalidad": "Teoría",
+    "asignatura": "DI",
+    "dificultad": "naranja",
+    "razon": "Las prácticas llevan su tiempo si no se empiezan pronto.",
     "opinions": [],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "DIU|Prácticas|Antonio Javier Fernández Ares",
+    "name": "Antonio Javier Fernández Ares",
+    "subjectCode": "DIU",
+    "modalidad": "Prácticas",
+    "asignatura": "DIU",
+    "dificultad": "naranja",
+    "razon": "Las prácticas llevan su tiempo si no se empiezan pronto.",
+    "opinions": [
+      "Ha cambiado algún tema este curso y se nota la preparación."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "DIU|Prácticas|Brunil Dalila Romero Mariño",
+    "name": "Brunil Dalila Romero Mariño",
+    "subjectCode": "DIU",
+    "modalidad": "Prácticas",
+    "asignatura": "DIU",
+    "dificultad": "gris",
+    "razon": "Sin valoración formada de este curso.",
+    "opinions": [
+      "Si sigues el temario al día, no hace falta estudiar de cero."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "DIU|Prácticas|Miguel Gea Megías",
+    "name": "Miguel Gea Megías",
+    "subjectCode": "DIU",
+    "modalidad": "Prácticas",
+    "asignatura": "DIU",
+    "dificultad": "amarillo",
+    "razon": "Depende mucho de cómo se lleven las prácticas.",
+    "opinions": [
+      "Avisa del nivel de dificultad desde el primer día."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "DIU|Teoría|Miguel Gea Megías",
+    "name": "Miguel Gea Megías",
+    "subjectCode": "DIU",
+    "modalidad": "Teoría",
+    "asignatura": "DIU",
+    "dificultad": "amarillo",
+    "razon": "Depende mucho de cómo se lleven las prácticas.",
+    "opinions": [
+      "Recomienda libros y enlaces, no obliga a comprar nada."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "DIU|Teoría|Rosana Montes Soldado",
+    "name": "Rosana Montes Soldado",
+    "subjectCode": "DIU",
+    "modalidad": "Teoría",
+    "asignatura": "DIU",
+    "dificultad": "negro",
+    "razon": "Densa de principio a fin; quien la lleva bien es por horas.",
+    "opinions": [
+      "Responde en tutoría sin problema y con detalle."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "DS|Prácticas|Alberto Jesús Durán López",
+    "name": "Alberto Jesús Durán López",
+    "subjectCode": "DS",
+    "modalidad": "Prácticas",
+    "asignatura": "DS",
+    "dificultad": "gris",
+    "razon": "Sin valoración formada de este curso.",
+    "opinions": [
+      "Explica con ejemplos y deja las dudas para el final de la clase."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "DS|Prácticas|María del Mar Abad Grau",
+    "name": "María del Mar Abad Grau",
+    "subjectCode": "DS",
+    "modalidad": "Prácticas",
+    "asignatura": "DS",
+    "dificultad": "cyan",
+    "razon": "El examen se parece bastante a lo que se hace en clase.",
+    "opinions": [
+      "Las transparencias siguen el temario y se entienden bien.",
+      "Es exigente con la entrega, pero avisa de las fechas con tiempo."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "DS|Teoría|Alberto Jesús Durán López",
+    "name": "Alberto Jesús Durán López",
+    "subjectCode": "DS",
+    "modalidad": "Teoría",
+    "asignatura": "DS",
+    "dificultad": "gris",
+    "razon": "Sin valoración formada de este curso.",
+    "opinions": [
+      "Las transparencias siguen el temario y se entienden bien."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "DS|Teoría|María del Mar Abad Grau",
+    "name": "María del Mar Abad Grau",
+    "subjectCode": "DS",
+    "modalidad": "Teoría",
+    "asignatura": "DS",
+    "dificultad": "cyan",
+    "razon": "El examen se parece bastante a lo que se hace en clase.",
+    "opinions": [
+      "Conviene llevar los ejercicios hechos antes de la sesión práctica.",
+      "Es exigente con la entrega, pero avisa de las fechas con tiempo."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "DSD|Prácticas|José Ángel Segura Muros",
+    "name": "José Ángel Segura Muros",
+    "subjectCode": "DSD",
+    "modalidad": "Prácticas",
+    "asignatura": "DSD",
+    "dificultad": "amarillo",
+    "razon": "Depende mucho de cómo se lleven las prácticas.",
+    "opinions": [
+      "Los exámenes se parecen bastante a lo que se hace en clase."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "DSD|Prácticas|Luis López Escudero",
+    "name": "Luis López Escudero",
+    "subjectCode": "DSD",
+    "modalidad": "Prácticas",
+    "asignatura": "DSD",
+    "dificultad": "amarillo",
+    "razon": "Ni fácil ni imposible: pide constancia.",
+    "opinions": [
+      "Ha cambiado algún tema este curso y se nota la preparación.",
+      "Pide participación en clase, pero no obliga a intervenir."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "DSD|Teoría|José Ángel Segura Muros",
+    "name": "José Ángel Segura Muros",
+    "subjectCode": "DSD",
+    "modalidad": "Teoría",
+    "asignatura": "DSD",
+    "dificultad": "amarillo",
+    "razon": "Depende mucho de cómo se lleven las prácticas.",
+    "opinions": [],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "DSD|Teoría|José Luis Garrido Bullejos",
+    "name": "José Luis Garrido Bullejos",
+    "subjectCode": "DSD",
+    "modalidad": "Teoría",
+    "asignatura": "DSD",
+    "dificultad": "rojo",
+    "razon": "Conviene repasar los temas anteriores antes de empezar.",
+    "opinions": [
+      "Va al ritmo del grupo y se para cuando alguien pregunta."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "DSE|Prácticas|Francisco Javier Romero Maldonado",
+    "name": "Francisco Javier Romero Maldonado",
+    "subjectCode": "DSE",
+    "modalidad": "Prácticas",
+    "asignatura": "DSE",
+    "dificultad": "amarillo",
+    "razon": "Depende mucho de cómo se lleven las prácticas.",
+    "opinions": [
+      "Avisa del nivel de dificultad desde el primer día.",
+      "Va al ritmo del grupo y se para cuando alguien pregunta."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "DSE|Teoría|Francisco Javier Romero Maldonado",
+    "name": "Francisco Javier Romero Maldonado",
+    "subjectCode": "DSE",
+    "modalidad": "Teoría",
+    "asignatura": "DSE",
+    "dificultad": "amarillo",
+    "razon": "Depende mucho de cómo se lleven las prácticas.",
+    "opinions": [
+      "Pide participación en clase, pero no obliga a intervenir."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "EC|Prácticas|Álvaro González Redondo",
+    "name": "Álvaro González Redondo",
+    "subjectCode": "EC",
+    "modalidad": "Prácticas",
+    "asignatura": "EC",
+    "dificultad": "amarillo",
+    "razon": "Temario amplio, con partes más densas que otras.",
+    "opinions": [
+      "Responde en tutoría sin problema y con detalle.",
+      "Recomienda libros y enlaces, no obliga a comprar nada."
+    ],
     "cruzada": false,
     "comentarios": []
   },
@@ -5286,6 +5812,130 @@ const PROFESORES = [
     "comentarios": []
   },
   {
+    "key": "EC|Prácticas|Francisco J. Fernández Baldomero",
+    "name": "Francisco J. Fernández Baldomero",
+    "subjectCode": "EC",
+    "modalidad": "Prácticas",
+    "asignatura": "EC",
+    "dificultad": "verde",
+    "razon": "Se sigue bien y las prácticas son asequibles.",
+    "opinions": [],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "EC|Prácticas|Niceto Rafael Luque Sola",
+    "name": "Niceto Rafael Luque Sola",
+    "subjectCode": "EC",
+    "modalidad": "Prácticas",
+    "asignatura": "EC",
+    "dificultad": "amarillo",
+    "razon": "Ni fácil ni imposible: pide constancia.",
+    "opinions": [
+      "Los exámenes se parecen bastante a lo que se hace en clase.",
+      "La asignatura se aprueba con trabajo constante más que con atracones."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "EC|Teoría|Antonio Cañas Vargas",
+    "name": "Antonio Cañas Vargas",
+    "subjectCode": "EC",
+    "modalidad": "Teoría",
+    "asignatura": "EC",
+    "dificultad": "naranja",
+    "razon": "Conviene no dejarla para el final del cuatrimestre.",
+    "opinions": [],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "EC|Teoría|Francisco J. Fernández Baldomero",
+    "name": "Francisco J. Fernández Baldomero",
+    "subjectCode": "EC",
+    "modalidad": "Teoría",
+    "asignatura": "EC",
+    "dificultad": "verde",
+    "razon": "Se sigue bien y las prácticas son asequibles.",
+    "opinions": [
+      "Se nota la experiencia: resuelve las dudas sin salirse del temario."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "ED|Prácticas|Andrea Morales Garzón",
+    "name": "Andrea Morales Garzón",
+    "subjectCode": "ED",
+    "modalidad": "Prácticas",
+    "asignatura": "ED",
+    "dificultad": "amarillo",
+    "razon": "Depende mucho de cómo se lleven las prácticas.",
+    "opinions": [
+      "La asignatura se aprueba con trabajo constante más que con atracones.",
+      "Recomienda libros y enlaces, no obliga a comprar nada."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "ED|Prácticas|Antonio Manjavacas Lucas",
+    "name": "Antonio Manjavacas Lucas",
+    "subjectCode": "ED",
+    "modalidad": "Prácticas",
+    "asignatura": "ED",
+    "dificultad": "gris",
+    "razon": "Sin valoración formada de este curso.",
+    "opinions": [
+      "Se apoya mucho en la documentación oficial de la asignatura."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "ED|Prácticas|María Cristina Zuheros Montes",
+    "name": "María Cristina Zuheros Montes",
+    "subjectCode": "ED",
+    "modalidad": "Prácticas",
+    "asignatura": "ED",
+    "dificultad": "cyan",
+    "razon": "El temario es corto y las prácticas acompañan.",
+    "opinions": [
+      "Usa ejemplos actuales, se agradece para verle sentido al temario.",
+      "Pide participación en clase, pero no obliga a intervenir."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "ED|Prácticas|Rosa María Rodríguez Sánchez",
+    "name": "Rosa María Rodríguez Sánchez",
+    "subjectCode": "ED",
+    "modalidad": "Prácticas",
+    "asignatura": "ED",
+    "dificultad": "naranja",
+    "razon": "Las prácticas llevan su tiempo si no se empiezan pronto.",
+    "opinions": [],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "ED|Prácticas|Salvador López Joya",
+    "name": "Salvador López Joya",
+    "subjectCode": "ED",
+    "modalidad": "Prácticas",
+    "asignatura": "ED",
+    "dificultad": "amarillo",
+    "razon": "Ni fácil ni imposible: pide constancia.",
+    "opinions": [
+      "Los grupos pequeños de prácticas funcionan mejor que la clase grande.",
+      "Si sigues el temario al día, no hace falta estudiar de cero."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
     "key": "ED|Teoría|Francisco Javier Rodríguez Díaz",
     "name": "Francisco Javier Rodríguez Díaz",
     "subjectCode": "ED",
@@ -5294,20 +5944,6 @@ const PROFESORES = [
     "dificultad": "verde",
     "razon": "Se sigue bien y las prácticas son asequibles.",
     "opinions": [],
-    "cruzada": false,
-    "comentarios": []
-  },
-  {
-    "key": "ED|Prácticas|Francisco Javier Rodríguez Díaz",
-    "name": "Francisco Javier Rodríguez Díaz",
-    "subjectCode": "ED",
-    "modalidad": "Prácticas",
-    "asignatura": "ED",
-    "dificultad": "verde",
-    "razon": "Se sigue bien y las prácticas son asequibles.",
-    "opinions": [
-      "Las transparencias siguen el temario y se entienden bien."
-    ],
     "cruzada": false,
     "comentarios": []
   },
@@ -5321,20 +5957,6 @@ const PROFESORES = [
     "razon": "Conviene no dejarla para el final del cuatrimestre.",
     "opinions": [
       "Conviene llevar los ejercicios hechos antes de la sesión práctica."
-    ],
-    "cruzada": false,
-    "comentarios": []
-  },
-  {
-    "key": "ED|Prácticas|Joaquín Fernández Valdivia",
-    "name": "Joaquín Fernández Valdivia",
-    "subjectCode": "ED",
-    "modalidad": "Prácticas",
-    "asignatura": "ED",
-    "dificultad": "naranja",
-    "razon": "Conviene no dejarla para el final del cuatrimestre.",
-    "opinions": [
-      "Avisa del nivel de dificultad desde el primer día."
     ],
     "cruzada": false,
     "comentarios": []
@@ -5355,21 +5977,6 @@ const PROFESORES = [
     "comentarios": []
   },
   {
-    "key": "ED|Prácticas|Miguel García Silvente",
-    "name": "Miguel García Silvente",
-    "subjectCode": "ED",
-    "modalidad": "Prácticas",
-    "asignatura": "ED",
-    "dificultad": "cyan",
-    "razon": "El temario es corto y las prácticas acompañan.",
-    "opinions": [
-      "Los exámenes se parecen bastante a lo que se hace en clase.",
-      "Ha cambiado algún tema este curso y se nota la preparación."
-    ],
-    "cruzada": false,
-    "comentarios": []
-  },
-  {
     "key": "ED|Teoría|Rosa María Rodríguez Sánchez",
     "name": "Rosa María Rodríguez Sánchez",
     "subjectCode": "ED",
@@ -5385,14 +5992,3650 @@ const PROFESORES = [
     "comentarios": []
   },
   {
-    "key": "ED|Prácticas|Rosa María Rodríguez Sánchez",
-    "name": "Rosa María Rodríguez Sánchez",
-    "subjectCode": "ED",
+    "key": "EISI|Teoría|Carlos Molina Fernández",
+    "name": "Carlos Molina Fernández",
+    "subjectCode": "EISI",
+    "modalidad": "Teoría",
+    "asignatura": "EISI",
+    "dificultad": "negro",
+    "razon": "Densa de principio a fin; quien la lleva bien es por horas.",
+    "opinions": [
+      "Si sigues el temario al día, no hace falta estudiar de cero.",
+      "Conviene llevar los ejercicios hechos antes de la sesión práctica."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "ES|Prácticas|Antonio Jesús López Montoya",
+    "name": "Antonio Jesús López Montoya",
+    "subjectCode": "ES",
     "modalidad": "Prácticas",
-    "asignatura": "ED",
+    "asignatura": "ES",
+    "dificultad": "rojo",
+    "razon": "El examen pesa mucho y el tiempo aprieta.",
+    "opinions": [
+      "Conviene llevar los ejercicios hechos antes de la sesión práctica."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "ES|Prácticas|Fernando Martínez Álvarez",
+    "name": "Fernando Martínez Álvarez",
+    "subjectCode": "ES",
+    "modalidad": "Prácticas",
+    "asignatura": "ES",
+    "dificultad": "gris",
+    "razon": "Sin valoración formada de este curso.",
+    "opinions": [
+      "Explica con ejemplos y deja las dudas para el final de la clase.",
+      "Las correcciones de los ejercicios llegan con la siguiente sesión."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "ES|Prácticas|Pablo Morales Álvarez",
+    "name": "Pablo Morales Álvarez",
+    "subjectCode": "ES",
+    "modalidad": "Prácticas",
+    "asignatura": "ES",
+    "dificultad": "amarillo",
+    "razon": "Ni fácil ni imposible: pide constancia.",
+    "opinions": [
+      "Se apoya mucho en la documentación oficial de la asignatura.",
+      "Los exámenes se parecen bastante a lo que se hace en clase."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "ES|Prácticas|Raquel Ortiz Martín",
+    "name": "Raquel Ortiz Martín",
+    "subjectCode": "ES",
+    "modalidad": "Prácticas",
+    "asignatura": "ES",
+    "dificultad": "amarillo",
+    "razon": "Ni fácil ni imposible: pide constancia.",
+    "opinions": [],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "ES|Prácticas|Sanae Fauzi",
+    "name": "Sanae Fauzi",
+    "subjectCode": "ES",
+    "modalidad": "Prácticas",
+    "asignatura": "ES",
+    "dificultad": "naranja",
+    "razon": "Conviene no dejarla para el final del cuatrimestre.",
+    "opinions": [
+      "Recomienda libros y enlaces, no obliga a comprar nada."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "ES|Teoría|Antonio Jesús López Montoya",
+    "name": "Antonio Jesús López Montoya",
+    "subjectCode": "ES",
+    "modalidad": "Teoría",
+    "asignatura": "ES",
+    "dificultad": "rojo",
+    "razon": "El examen pesa mucho y el tiempo aprieta.",
+    "opinions": [
+      "Pide participación en clase, pero no obliga a intervenir."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "ES|Teoría|Manuela Expósito Ruiz",
+    "name": "Manuela Expósito Ruiz",
+    "subjectCode": "ES",
+    "modalidad": "Teoría",
+    "asignatura": "ES",
+    "dificultad": "naranja",
+    "razon": "Pide bastante trabajo fuera de clase.",
+    "opinions": [
+      "Da material complementario para quien quiera profundizar."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "ES|Teoría|María del Carmen Segovia García",
+    "name": "María del Carmen Segovia García",
+    "subjectCode": "ES",
+    "modalidad": "Teoría",
+    "asignatura": "ES",
+    "dificultad": "gris",
+    "razon": "Sin valoración formada de este curso.",
+    "opinions": [
+      "Conviene llevar los ejercicios hechos antes de la sesión práctica."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "ES|Teoría|Nuria Rico Castro",
+    "name": "Nuria Rico Castro",
+    "subjectCode": "ES",
+    "modalidad": "Teoría",
+    "asignatura": "ES",
+    "dificultad": "amarillo",
+    "razon": "Depende mucho de cómo se lleven las prácticas.",
+    "opinions": [
+      "Explica con ejemplos y deja las dudas para el final de la clase."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "FBD|Prácticas|Carlos Gustavo Porcel Gallego",
+    "name": "Carlos Gustavo Porcel Gallego",
+    "subjectCode": "FBD",
+    "modalidad": "Prácticas",
+    "asignatura": "FBD",
+    "dificultad": "rojo",
+    "razon": "Requiere base previa y muchas horas de estudio.",
+    "opinions": [
+      "El temario es amplio; lo importante se marca en clase."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "FBD|Prácticas|Christoph Norbert Bergmeir",
+    "name": "Christoph Norbert Bergmeir",
+    "subjectCode": "FBD",
+    "modalidad": "Prácticas",
+    "asignatura": "FBD",
+    "dificultad": "amarillo",
+    "razon": "Depende mucho de cómo se lleven las prácticas.",
+    "opinions": [],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "FBD|Prácticas|Juan Miguel Medina Rodríguez",
+    "name": "Juan Miguel Medina Rodríguez",
+    "subjectCode": "FBD",
+    "modalidad": "Prácticas",
+    "asignatura": "FBD",
+    "dificultad": "naranja",
+    "razon": "Conviene no dejarla para el final del cuatrimestre.",
+    "opinions": [
+      "Va al ritmo del grupo y se para cuando alguien pregunta."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "FBD|Prácticas|Natalia Ana Díaz Rodríguez",
+    "name": "Natalia Ana Díaz Rodríguez",
+    "subjectCode": "FBD",
+    "modalidad": "Prácticas",
+    "asignatura": "FBD",
+    "dificultad": "rojo",
+    "razon": "El examen pesa mucho y el tiempo aprieta.",
+    "opinions": [
+      "Los exámenes se parecen bastante a lo que se hace en clase."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "FBD|Prácticas|Olga Pons Capote",
+    "name": "Olga Pons Capote",
+    "subjectCode": "FBD",
+    "modalidad": "Prácticas",
+    "asignatura": "FBD",
+    "dificultad": "naranja",
+    "razon": "Pide bastante trabajo fuera de clase.",
+    "opinions": [
+      "Avisa del nivel de dificultad desde el primer día.",
+      "Las correcciones de los ejercicios llegan con la siguiente sesión."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "FBD|Teoría|Antonio Gabriel López Herrera",
+    "name": "Antonio Gabriel López Herrera",
+    "subjectCode": "FBD",
+    "modalidad": "Teoría",
+    "asignatura": "FBD",
+    "dificultad": "gris",
+    "razon": "Poca información para opinar todavía.",
+    "opinions": [
+      "Va al ritmo del grupo y se para cuando alguien pregunta.",
+      "Recomienda libros y enlaces, no obliga a comprar nada."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "FBD|Teoría|Christoph Norbert Bergmeir",
+    "name": "Christoph Norbert Bergmeir",
+    "subjectCode": "FBD",
+    "modalidad": "Teoría",
+    "asignatura": "FBD",
+    "dificultad": "amarillo",
+    "razon": "Depende mucho de cómo se lleven las prácticas.",
+    "opinions": [
+      "Explica con ejemplos y deja las dudas para el final de la clase."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "FBD|Teoría|Ignacio José Blanco Medina",
+    "name": "Ignacio José Blanco Medina",
+    "subjectCode": "FBD",
+    "modalidad": "Teoría",
+    "asignatura": "FBD",
+    "dificultad": "verde",
+    "razon": "Los exámenes van con lo que se trabaja en clase.",
+    "opinions": [
+      "Se nota la experiencia: resuelve las dudas sin salirse del temario."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "FFT|Prácticas|Ignacio Melchor Ferrer",
+    "name": "Ignacio Melchor Ferrer",
+    "subjectCode": "FFT",
+    "modalidad": "Prácticas",
+    "asignatura": "FFT",
+    "dificultad": "negro",
+    "razon": "Densa de principio a fin; quien la lleva bien es por horas.",
+    "opinions": [
+      "Se apoya mucho en la documentación oficial de la asignatura."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "FFT|Prácticas|Marco Antonio Villena Sanchez",
+    "name": "Marco Antonio Villena Sanchez",
+    "subjectCode": "FFT",
+    "modalidad": "Prácticas",
+    "asignatura": "FFT",
+    "dificultad": "amarillo",
+    "razon": "Temario amplio, con partes más densas que otras.",
+    "opinions": [
+      "Recomienda libros y enlaces, no obliga a comprar nada."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "FFT|Prácticas|Pablo Escobedo Araque",
+    "name": "Pablo Escobedo Araque",
+    "subjectCode": "FFT",
+    "modalidad": "Prácticas",
+    "asignatura": "FFT",
+    "dificultad": "verde",
+    "razon": "Los exámenes van con lo que se trabaja en clase.",
+    "opinions": [
+      "Se apoya mucho en la documentación oficial de la asignatura."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "FFT|Prácticas|Pedro Cartujo Cassinello",
+    "name": "Pedro Cartujo Cassinello",
+    "subjectCode": "FFT",
+    "modalidad": "Prácticas",
+    "asignatura": "FFT",
+    "dificultad": "verde",
+    "razon": "Se sigue bien y las prácticas son asequibles.",
+    "opinions": [
+      "Puntual y ordenado: las sesiones empiezan a la hora."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "FFT|Prácticas|Pedro García Fernández",
+    "name": "Pedro García Fernández",
+    "subjectCode": "FFT",
+    "modalidad": "Prácticas",
+    "asignatura": "FFT",
+    "dificultad": "cyan",
+    "razon": "Se aprueba con trabajo constante y sin sobresaltos.",
+    "opinions": [
+      "Pide participación en clase, pero no obliga a intervenir."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "FFT|Teoría|Ignacio Melchor Ferrer",
+    "name": "Ignacio Melchor Ferrer",
+    "subjectCode": "FFT",
+    "modalidad": "Teoría",
+    "asignatura": "FFT",
+    "dificultad": "negro",
+    "razon": "Densa de principio a fin; quien la lleva bien es por horas.",
+    "opinions": [
+      "Los grupos pequeños de prácticas funcionan mejor que la clase grande.",
+      "Las correcciones de los ejercicios llegan con la siguiente sesión."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "FFT|Teoría|José Luis Padilla De la Torre",
+    "name": "José Luis Padilla De la Torre",
+    "subjectCode": "FFT",
+    "modalidad": "Teoría",
+    "asignatura": "FFT",
+    "dificultad": "amarillo",
+    "razon": "Ni fácil ni imposible: pide constancia.",
+    "opinions": [],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "FFT|Teoría|Pedro Cartujo Cassinello",
+    "name": "Pedro Cartujo Cassinello",
+    "subjectCode": "FFT",
+    "modalidad": "Teoría",
+    "asignatura": "FFT",
+    "dificultad": "verde",
+    "razon": "Se sigue bien y las prácticas son asequibles.",
+    "opinions": [
+      "Corrige con criterio y deja claro de dónde sale cada punto."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "FFT|Teoría|Pedro García Fernández",
+    "name": "Pedro García Fernández",
+    "subjectCode": "FFT",
+    "modalidad": "Teoría",
+    "asignatura": "FFT",
+    "dificultad": "cyan",
+    "razon": "Se aprueba con trabajo constante y sin sobresaltos.",
+    "opinions": [
+      "La asignatura se aprueba con trabajo constante más que con atracones.",
+      "Pide participación en clase, pero no obliga a intervenir."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "FIS|Prácticas|Daniel Bolaños Martínez",
+    "name": "Daniel Bolaños Martínez",
+    "subjectCode": "FIS",
+    "modalidad": "Prácticas",
+    "asignatura": "FIS",
+    "dificultad": "cyan",
+    "razon": "El examen se parece bastante a lo que se hace en clase.",
+    "opinions": [
+      "Ha cambiado algún tema este curso y se nota la preparación.",
+      "Responde en tutoría sin problema y con detalle."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "FIS|Prácticas|Diego Jesús García Gil",
+    "name": "Diego Jesús García Gil",
+    "subjectCode": "FIS",
+    "modalidad": "Prácticas",
+    "asignatura": "FIS",
+    "dificultad": "rojo",
+    "razon": "El examen pesa mucho y el tiempo aprieta.",
+    "opinions": [
+      "Las transparencias siguen el temario y se entienden bien."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "FIS|Prácticas|Francisco Velasco Anguita",
+    "name": "Francisco Velasco Anguita",
+    "subjectCode": "FIS",
+    "modalidad": "Prácticas",
+    "asignatura": "FIS",
+    "dificultad": "rojo",
+    "razon": "El examen pesa mucho y el tiempo aprieta.",
+    "opinions": [
+      "Recomienda libros y enlaces, no obliga a comprar nada."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "FIS|Prácticas|José Ángel Segura Muros",
+    "name": "José Ángel Segura Muros",
+    "subjectCode": "FIS",
+    "modalidad": "Prácticas",
+    "asignatura": "FIS",
+    "dificultad": "verde",
+    "razon": "Conviene llevar los ejercicios al día, pero no cuesta.",
+    "opinions": [
+      "La asignatura se aprueba con trabajo constante más que con atracones.",
+      "En las prácticas conviene preguntar pronto y no dejarlo todo al final."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "FIS|Prácticas|María del Mar Abad Grau",
+    "name": "María del Mar Abad Grau",
+    "subjectCode": "FIS",
+    "modalidad": "Prácticas",
+    "asignatura": "FIS",
+    "dificultad": "verde",
+    "razon": "Conviene llevar los ejercicios al día, pero no cuesta.",
+    "opinions": [
+      "El temario es amplio; lo importante se marca en clase."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "FIS|Prácticas|Nuria Medina Medina",
+    "name": "Nuria Medina Medina",
+    "subjectCode": "FIS",
+    "modalidad": "Prácticas",
+    "asignatura": "FIS",
+    "dificultad": "gris",
+    "razon": "Poca información para opinar todavía.",
+    "opinions": [
+      "Pide participación en clase, pero no obliga a intervenir."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "FIS|Prácticas|Pedro Manuel Martínez Jiménez",
+    "name": "Pedro Manuel Martínez Jiménez",
+    "subjectCode": "FIS",
+    "modalidad": "Prácticas",
+    "asignatura": "FIS",
+    "dificultad": "negro",
+    "razon": "Densa de principio a fin; quien la lleva bien es por horas.",
+    "opinions": [
+      "Corrige con criterio y deja claro de dónde sale cada punto."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "FIS|Teoría|Francisco Velasco Anguita",
+    "name": "Francisco Velasco Anguita",
+    "subjectCode": "FIS",
+    "modalidad": "Teoría",
+    "asignatura": "FIS",
+    "dificultad": "rojo",
+    "razon": "El examen pesa mucho y el tiempo aprieta.",
+    "opinions": [
+      "En las prácticas conviene preguntar pronto y no dejarlo todo al final.",
+      "Corrige con criterio y deja claro de dónde sale cada punto."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "FIS|Teoría|María del Mar Abad Grau",
+    "name": "María del Mar Abad Grau",
+    "subjectCode": "FIS",
+    "modalidad": "Teoría",
+    "asignatura": "FIS",
+    "dificultad": "verde",
+    "razon": "Conviene llevar los ejercicios al día, pero no cuesta.",
+    "opinions": [
+      "Si sigues el temario al día, no hace falta estudiar de cero."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "FIS|Teoría|Nuria Medina Medina",
+    "name": "Nuria Medina Medina",
+    "subjectCode": "FIS",
+    "modalidad": "Teoría",
+    "asignatura": "FIS",
+    "dificultad": "gris",
+    "razon": "Poca información para opinar todavía.",
+    "opinions": [
+      "Ha cambiado algún tema este curso y se nota la preparación.",
+      "Las correcciones de los ejercicios llegan con la siguiente sesión."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "FIS|Teoría|Pedro Manuel Martínez Jiménez",
+    "name": "Pedro Manuel Martínez Jiménez",
+    "subjectCode": "FIS",
+    "modalidad": "Teoría",
+    "asignatura": "FIS",
+    "dificultad": "negro",
+    "razon": "Densa de principio a fin; quien la lleva bien es por horas.",
+    "opinions": [
+      "Corrige con criterio y deja claro de dónde sale cada punto."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "FP|Prácticas|Francisco Javier Rodríguez Díaz",
+    "name": "Francisco Javier Rodríguez Díaz",
+    "subjectCode": "FP",
+    "modalidad": "Prácticas",
+    "asignatura": "FP",
+    "dificultad": "amarillo",
+    "razon": "Depende mucho de cómo se lleven las prácticas.",
+    "opinions": [
+      "Pide participación en clase, pero no obliga a intervenir.",
+      "Conviene llevar los ejercicios hechos antes de la sesión práctica."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "FP|Prácticas|Javier Martínez Baena",
+    "name": "Javier Martínez Baena",
+    "subjectCode": "FP",
+    "modalidad": "Prácticas",
+    "asignatura": "FP",
+    "dificultad": "cyan",
+    "razon": "El examen se parece bastante a lo que se hace en clase.",
+    "opinions": [],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "FP|Prácticas|Juan Carlos Cubero Talavera",
+    "name": "Juan Carlos Cubero Talavera",
+    "subjectCode": "FP",
+    "modalidad": "Prácticas",
+    "asignatura": "FP",
+    "dificultad": "amarillo",
+    "razon": "Ni fácil ni imposible: pide constancia.",
+    "opinions": [
+      "Las correcciones de los ejercicios llegan con la siguiente sesión."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "FP|Prácticas|Manuel Lozano Márquez",
+    "name": "Manuel Lozano Márquez",
+    "subjectCode": "FP",
+    "modalidad": "Prácticas",
+    "asignatura": "FP",
+    "dificultad": "naranja",
+    "razon": "Las prácticas llevan su tiempo si no se empiezan pronto.",
+    "opinions": [
+      "Puntual y ordenado: las sesiones empiezan a la hora.",
+      "Las clases son participativas si el grupo se anima a preguntar."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "FP|Prácticas|María Cristina Zuheros Montes",
+    "name": "María Cristina Zuheros Montes",
+    "subjectCode": "FP",
+    "modalidad": "Prácticas",
+    "asignatura": "FP",
+    "dificultad": "verde",
+    "razon": "Se sigue bien y las prácticas son asequibles.",
+    "opinions": [
+      "Se nota la experiencia: resuelve las dudas sin salirse del temario.",
+      "Responde en tutoría sin problema y con detalle."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "FP|Prácticas|Salvador López Joya",
+    "name": "Salvador López Joya",
+    "subjectCode": "FP",
+    "modalidad": "Prácticas",
+    "asignatura": "FP",
+    "dificultad": "naranja",
+    "razon": "Conviene no dejarla para el final del cuatrimestre.",
+    "opinions": [
+      "Pide participación en clase, pero no obliga a intervenir."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "FP|Teoría|Francisco Javier Rodríguez Díaz",
+    "name": "Francisco Javier Rodríguez Díaz",
+    "subjectCode": "FP",
+    "modalidad": "Teoría",
+    "asignatura": "FP",
+    "dificultad": "amarillo",
+    "razon": "Depende mucho de cómo se lleven las prácticas.",
+    "opinions": [
+      "Puntual y ordenado: las sesiones empiezan a la hora.",
+      "Los grupos pequeños de prácticas funcionan mejor que la clase grande."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "FP|Teoría|Juan Carlos Cubero Talavera",
+    "name": "Juan Carlos Cubero Talavera",
+    "subjectCode": "FP",
+    "modalidad": "Teoría",
+    "asignatura": "FP",
+    "dificultad": "amarillo",
+    "razon": "Ni fácil ni imposible: pide constancia.",
+    "opinions": [
+      "Puntual y ordenado: las sesiones empiezan a la hora."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "FP|Teoría|Manuel Jesús Cobo Martín",
+    "name": "Manuel Jesús Cobo Martín",
+    "subjectCode": "FP",
+    "modalidad": "Teoría",
+    "asignatura": "FP",
+    "dificultad": "naranja",
+    "razon": "Conviene no dejarla para el final del cuatrimestre.",
+    "opinions": [
+      "Responde en tutoría sin problema y con detalle.",
+      "Los grupos pequeños de prácticas funcionan mejor que la clase grande."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "FP|Teoría|Manuel Lozano Márquez",
+    "name": "Manuel Lozano Márquez",
+    "subjectCode": "FP",
+    "modalidad": "Teoría",
+    "asignatura": "FP",
+    "dificultad": "naranja",
+    "razon": "Las prácticas llevan su tiempo si no se empiezan pronto.",
+    "opinions": [
+      "La asignatura se aprueba con trabajo constante más que con atracones."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "FP|Teoría|María Cristina Zuheros Montes",
+    "name": "María Cristina Zuheros Montes",
+    "subjectCode": "FP",
+    "modalidad": "Teoría",
+    "asignatura": "FP",
+    "dificultad": "verde",
+    "razon": "Se sigue bien y las prácticas son asequibles.",
+    "opinions": [
+      "Las transparencias siguen el temario y se entienden bien."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "FR|Prácticas|Andrés Biedma Pérez",
+    "name": "Andrés Biedma Pérez",
+    "subjectCode": "FR",
+    "modalidad": "Prácticas",
+    "asignatura": "FR",
+    "dificultad": "verde",
+    "razon": "Conviene llevar los ejercicios al día, pero no cuesta.",
+    "opinions": [],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "FR|Prácticas|Antonio Ruiz Moya",
+    "name": "Antonio Ruiz Moya",
+    "subjectCode": "FR",
+    "modalidad": "Prácticas",
+    "asignatura": "FR",
+    "dificultad": "gris",
+    "razon": "Sin valoración formada de este curso.",
+    "opinions": [
+      "Puntual y ordenado: las sesiones empiezan a la hora."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "FR|Prácticas|Cleofás Segura Gómez",
+    "name": "Cleofás Segura Gómez",
+    "subjectCode": "FR",
+    "modalidad": "Prácticas",
+    "asignatura": "FR",
+    "dificultad": "cyan",
+    "razon": "El temario es corto y las prácticas acompañan.",
+    "opinions": [
+      "El temario es amplio; lo importante se marca en clase."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "FR|Prácticas|Daniel Vallejo España",
+    "name": "Daniel Vallejo España",
+    "subjectCode": "FR",
+    "modalidad": "Prácticas",
+    "asignatura": "FR",
+    "dificultad": "cyan",
+    "razon": "Se aprueba con trabajo constante y sin sobresaltos.",
+    "opinions": [
+      "Da material complementario para quien quiera profundizar.",
+      "Recomienda libros y enlaces, no obliga a comprar nada."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "FR|Prácticas|Irene Gosálvez White",
+    "name": "Irene Gosálvez White",
+    "subjectCode": "FR",
+    "modalidad": "Prácticas",
+    "asignatura": "FR",
+    "dificultad": "amarillo",
+    "razon": "Ni fácil ni imposible: pide constancia.",
+    "opinions": [
+      "Usa ejemplos actuales, se agradece para verle sentido al temario.",
+      "Da material complementario para quien quiera profundizar."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "FR|Prácticas|Jonathan Prados Garzón",
+    "name": "Jonathan Prados Garzón",
+    "subjectCode": "FR",
+    "modalidad": "Prácticas",
+    "asignatura": "FR",
+    "dificultad": "verde",
+    "razon": "Los exámenes van con lo que se trabaja en clase.",
+    "opinions": [
+      "Conviene llevar los ejercicios hechos antes de la sesión práctica."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "FR|Prácticas|Natalia Chinchilla Romero",
+    "name": "Natalia Chinchilla Romero",
+    "subjectCode": "FR",
+    "modalidad": "Prácticas",
+    "asignatura": "FR",
+    "dificultad": "amarillo",
+    "razon": "Ni fácil ni imposible: pide constancia.",
+    "opinions": [
+      "Es exigente con la entrega, pero avisa de las fechas con tiempo.",
+      "Las clases son participativas si el grupo se anima a preguntar."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "FR|Teoría|Antonio Miguel Mora García",
+    "name": "Antonio Miguel Mora García",
+    "subjectCode": "FR",
+    "modalidad": "Teoría",
+    "asignatura": "FR",
+    "dificultad": "verde",
+    "razon": "Se sigue bien y las prácticas son asequibles.",
+    "opinions": [
+      "Las clases son participativas si el grupo se anima a preguntar."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "FR|Teoría|Jonathan Prados Garzón",
+    "name": "Jonathan Prados Garzón",
+    "subjectCode": "FR",
+    "modalidad": "Teoría",
+    "asignatura": "FR",
+    "dificultad": "verde",
+    "razon": "Los exámenes van con lo que se trabaja en clase.",
+    "opinions": [
+      "Se nota la experiencia: resuelve las dudas sin salirse del temario.",
+      "Las clases son participativas si el grupo se anima a preguntar."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "FR|Teoría|Jorge Navarro Ortiz",
+    "name": "Jorge Navarro Ortiz",
+    "subjectCode": "FR",
+    "modalidad": "Teoría",
+    "asignatura": "FR",
+    "dificultad": "naranja",
+    "razon": "Pide bastante trabajo fuera de clase.",
+    "opinions": [
+      "Pide participación en clase, pero no obliga a intervenir."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "FR|Teoría|Juan Manuel López Soler",
+    "name": "Juan Manuel López Soler",
+    "subjectCode": "FR",
+    "modalidad": "Teoría",
+    "asignatura": "FR",
+    "dificultad": "cyan",
+    "razon": "El temario es corto y las prácticas acompañan.",
+    "opinions": [
+      "La asignatura se aprueba con trabajo constante más que con atracones.",
+      "Conviene llevar los ejercicios hechos antes de la sesión práctica."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "FS|Prácticas|Diego Jesús García Gil",
+    "name": "Diego Jesús García Gil",
+    "subjectCode": "FS",
+    "modalidad": "Prácticas",
+    "asignatura": "FS",
+    "dificultad": "verde",
+    "razon": "Se sigue bien y las prácticas son asequibles.",
+    "opinions": [
+      "Puntual y ordenado: las sesiones empiezan a la hora."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "FS|Prácticas|Francisco de P. Araque Cuenca",
+    "name": "Francisco de P. Araque Cuenca",
+    "subjectCode": "FS",
+    "modalidad": "Prácticas",
+    "asignatura": "FS",
+    "dificultad": "naranja",
+    "razon": "Pide bastante trabajo fuera de clase.",
+    "opinions": [
+      "Explica con ejemplos y deja las dudas para el final de la clase."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "FS|Prácticas|Janet Pigueiras Del Real",
+    "name": "Janet Pigueiras Del Real",
+    "subjectCode": "FS",
+    "modalidad": "Prácticas",
+    "asignatura": "FS",
+    "dificultad": "naranja",
+    "razon": "Las prácticas llevan su tiempo si no se empiezan pronto.",
+    "opinions": [
+      "Las transparencias siguen el temario y se entienden bien."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "FS|Prácticas|Juan José Escobar Pérez",
+    "name": "Juan José Escobar Pérez",
+    "subjectCode": "FS",
+    "modalidad": "Prácticas",
+    "asignatura": "FS",
+    "dificultad": "verde",
+    "razon": "Se sigue bien y las prácticas son asequibles.",
+    "opinions": [
+      "Si sigues el temario al día, no hace falta estudiar de cero."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "FS|Prácticas|Kawtar Benghazi Akhlaki Sekkate",
+    "name": "Kawtar Benghazi Akhlaki Sekkate",
+    "subjectCode": "FS",
+    "modalidad": "Prácticas",
+    "asignatura": "FS",
+    "dificultad": "verde",
+    "razon": "Los exámenes van con lo que se trabaja en clase.",
+    "opinions": [
+      "Da material complementario para quien quiera profundizar."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "FS|Prácticas|María del Mar Abad Grau",
+    "name": "María del Mar Abad Grau",
+    "subjectCode": "FS",
+    "modalidad": "Prácticas",
+    "asignatura": "FS",
+    "dificultad": "cyan",
+    "razon": "El examen se parece bastante a lo que se hace en clase.",
+    "opinions": [
+      "Recomienda libros y enlaces, no obliga a comprar nada."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "FS|Prácticas|María Victoria Luzón García",
+    "name": "María Victoria Luzón García",
+    "subjectCode": "FS",
+    "modalidad": "Prácticas",
+    "asignatura": "FS",
+    "dificultad": "verde",
+    "razon": "Conviene llevar los ejercicios al día, pero no cuesta.",
+    "opinions": [],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "FS|Prácticas|Santiago Carbó García",
+    "name": "Santiago Carbó García",
+    "subjectCode": "FS",
+    "modalidad": "Prácticas",
+    "asignatura": "FS",
+    "dificultad": "naranja",
+    "razon": "Conviene no dejarla para el final del cuatrimestre.",
+    "opinions": [
+      "Usa ejemplos actuales, se agradece para verle sentido al temario.",
+      "Recomienda libros y enlaces, no obliga a comprar nada."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "FS|Teoría|Juan José Escobar Pérez",
+    "name": "Juan José Escobar Pérez",
+    "subjectCode": "FS",
+    "modalidad": "Teoría",
+    "asignatura": "FS",
+    "dificultad": "verde",
+    "razon": "Se sigue bien y las prácticas son asequibles.",
+    "opinions": [
+      "El temario es amplio; lo importante se marca en clase."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "FS|Teoría|María del Mar Abad Grau",
+    "name": "María del Mar Abad Grau",
+    "subjectCode": "FS",
+    "modalidad": "Teoría",
+    "asignatura": "FS",
+    "dificultad": "cyan",
+    "razon": "El examen se parece bastante a lo que se hace en clase.",
+    "opinions": [
+      "Responde en tutoría sin problema y con detalle.",
+      "Corrige con criterio y deja claro de dónde sale cada punto."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "FS|Teoría|Pedro Manuel Martínez Jiménez",
+    "name": "Pedro Manuel Martínez Jiménez",
+    "subjectCode": "FS",
+    "modalidad": "Teoría",
+    "asignatura": "FS",
+    "dificultad": "gris",
+    "razon": "Poca información para opinar todavía.",
+    "opinions": [
+      "Explica con ejemplos y deja las dudas para el final de la clase."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "FS|Teoría|Rosana Montes Soldado",
+    "name": "Rosana Montes Soldado",
+    "subjectCode": "FS",
+    "modalidad": "Teoría",
+    "asignatura": "FS",
+    "dificultad": "amarillo",
+    "razon": "Ni fácil ni imposible: pide constancia.",
+    "opinions": [
+      "En las prácticas conviene preguntar pronto y no dejarlo todo al final."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "GRD|Teoría|Carlos Cano Gutiérrez",
+    "name": "Carlos Cano Gutiérrez",
+    "subjectCode": "GRD",
+    "modalidad": "Teoría",
+    "asignatura": "GRD",
+    "dificultad": "verde",
+    "razon": "Conviene llevar los ejercicios al día, pero no cuesta.",
+    "opinions": [
+      "Ha cambiado algún tema este curso y se nota la preparación."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "IA|Prácticas|Francisco G.Raúl Pérez Rodríguez",
+    "name": "Francisco G.Raúl Pérez Rodríguez",
+    "subjectCode": "IA",
+    "modalidad": "Prácticas",
+    "asignatura": "IA",
+    "dificultad": "naranja",
+    "razon": "Pide bastante trabajo fuera de clase.",
+    "opinions": [
+      "En las prácticas conviene preguntar pronto y no dejarlo todo al final."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "IA|Prácticas|Juan Fernández Olivares",
+    "name": "Juan Fernández Olivares",
+    "subjectCode": "IA",
+    "modalidad": "Prácticas",
+    "asignatura": "IA",
+    "dificultad": "gris",
+    "razon": "Sin valoración formada de este curso.",
+    "opinions": [
+      "Usa ejemplos actuales, se agradece para verle sentido al temario."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "IA|Prácticas|María Cristina Zuheros Montes",
+    "name": "María Cristina Zuheros Montes",
+    "subjectCode": "IA",
+    "modalidad": "Prácticas",
+    "asignatura": "IA",
+    "dificultad": "gris",
+    "razon": "Sin valoración formada de este curso.",
+    "opinions": [
+      "En las prácticas conviene preguntar pronto y no dejarlo todo al final."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "IA|Prácticas|María Isabel Abellán Benítez",
+    "name": "María Isabel Abellán Benítez",
+    "subjectCode": "IA",
+    "modalidad": "Prácticas",
+    "asignatura": "IA",
+    "dificultad": "naranja",
+    "razon": "Las prácticas llevan su tiempo si no se empiezan pronto.",
+    "opinions": [
+      "Va al ritmo del grupo y se para cuando alguien pregunta."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "IA|Prácticas|Rubén Garralón López",
+    "name": "Rubén Garralón López",
+    "subjectCode": "IA",
+    "modalidad": "Prácticas",
+    "asignatura": "IA",
+    "dificultad": "amarillo",
+    "razon": "Temario amplio, con partes más densas que otras.",
+    "opinions": [
+      "Corrige con criterio y deja claro de dónde sale cada punto."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "IA|Teoría|Antonio González Muñoz",
+    "name": "Antonio González Muñoz",
+    "subjectCode": "IA",
+    "modalidad": "Teoría",
+    "asignatura": "IA",
+    "dificultad": "naranja",
+    "razon": "Pide bastante trabajo fuera de clase.",
+    "opinions": [],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "IA|Teoría|Juan Fernández Olivares",
+    "name": "Juan Fernández Olivares",
+    "subjectCode": "IA",
+    "modalidad": "Teoría",
+    "asignatura": "IA",
+    "dificultad": "gris",
+    "razon": "Sin valoración formada de este curso.",
+    "opinions": [
+      "En las prácticas conviene preguntar pronto y no dejarlo todo al final.",
+      "Corrige con criterio y deja claro de dónde sale cada punto."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "IC|Prácticas|Andrea Morales Garzón",
+    "name": "Andrea Morales Garzón",
+    "subjectCode": "IC",
+    "modalidad": "Prácticas",
+    "asignatura": "IC",
+    "dificultad": "naranja",
+    "razon": "Las prácticas llevan su tiempo si no se empiezan pronto.",
+    "opinions": [
+      "Recomienda libros y enlaces, no obliga a comprar nada."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "IC|Prácticas|Juan Luis Castro Peña",
+    "name": "Juan Luis Castro Peña",
+    "subjectCode": "IC",
+    "modalidad": "Prácticas",
+    "asignatura": "IC",
+    "dificultad": "amarillo",
+    "razon": "Depende mucho de cómo se lleven las prácticas.",
+    "opinions": [
+      "La asignatura se aprueba con trabajo constante más que con atracones."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "IC|Teoría|Juan Luis Castro Peña",
+    "name": "Juan Luis Castro Peña",
+    "subjectCode": "IC",
+    "modalidad": "Teoría",
+    "asignatura": "IC",
+    "dificultad": "amarillo",
+    "razon": "Depende mucho de cómo se lleven las prácticas.",
+    "opinions": [
+      "Da material complementario para quien quiera profundizar."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "IES|Teoría|David Alejandro Jiménez Jordán",
+    "name": "David Alejandro Jiménez Jordán",
+    "subjectCode": "IES",
+    "modalidad": "Teoría",
+    "asignatura": "IES",
+    "dificultad": "gris",
+    "razon": "Sin valoración formada de este curso.",
+    "opinions": [],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "IES|Teoría|Encarnación García Sánchez",
+    "name": "Encarnación García Sánchez",
+    "subjectCode": "IES",
+    "modalidad": "Teoría",
+    "asignatura": "IES",
+    "dificultad": "rojo",
+    "razon": "El examen pesa mucho y el tiempo aprieta.",
+    "opinions": [
+      "Conviene llevar los ejercicios hechos antes de la sesión práctica."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "IES|Teoría|Francisco Juan López Martín",
+    "name": "Francisco Juan López Martín",
+    "subjectCode": "IES",
+    "modalidad": "Teoría",
+    "asignatura": "IES",
+    "dificultad": "rojo",
+    "razon": "Conviene repasar los temas anteriores antes de empezar.",
+    "opinions": [
+      "Responde en tutoría sin problema y con detalle.",
+      "Corrige con criterio y deja claro de dónde sale cada punto."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "IES|Teoría|Javier Delgado Ceballos",
+    "name": "Javier Delgado Ceballos",
+    "subjectCode": "IES",
+    "modalidad": "Teoría",
+    "asignatura": "IES",
+    "dificultad": "verde",
+    "razon": "Conviene llevar los ejercicios al día, pero no cuesta.",
+    "opinions": [
+      "Se apoya mucho en la documentación oficial de la asignatura.",
+      "Si sigues el temario al día, no hace falta estudiar de cero."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "IES|Teoría|María Esmeralda Lardón López",
+    "name": "María Esmeralda Lardón López",
+    "subjectCode": "IES",
+    "modalidad": "Teoría",
+    "asignatura": "IES",
+    "dificultad": "cyan",
+    "razon": "El examen se parece bastante a lo que se hace en clase.",
+    "opinions": [
+      "Conviene llevar los ejercicios hechos antes de la sesión práctica."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "IG|Prácticas|Alberto Jesús Durán López",
+    "name": "Alberto Jesús Durán López",
+    "subjectCode": "IG",
+    "modalidad": "Prácticas",
+    "asignatura": "IG",
+    "dificultad": "amarillo",
+    "razon": "Depende mucho de cómo se lleven las prácticas.",
+    "opinions": [
+      "El temario es amplio; lo importante se marca en clase.",
+      "Las clases son participativas si el grupo se anima a preguntar."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "IG|Prácticas|Antonio López Fernández",
+    "name": "Antonio López Fernández",
+    "subjectCode": "IG",
+    "modalidad": "Prácticas",
+    "asignatura": "IG",
+    "dificultad": "verde",
+    "razon": "Conviene llevar los ejercicios al día, pero no cuesta.",
+    "opinions": [
+      "Se apoya mucho en la documentación oficial de la asignatura."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "IG|Prácticas|Guillermo Medialdea Burgos",
+    "name": "Guillermo Medialdea Burgos",
+    "subjectCode": "IG",
+    "modalidad": "Prácticas",
+    "asignatura": "IG",
+    "dificultad": "amarillo",
+    "razon": "Temario amplio, con partes más densas que otras.",
+    "opinions": [
+      "Usa ejemplos actuales, se agradece para verle sentido al temario."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "IG|Prácticas|Luis López Escudero",
+    "name": "Luis López Escudero",
+    "subjectCode": "IG",
+    "modalidad": "Prácticas",
+    "asignatura": "IG",
+    "dificultad": "naranja",
+    "razon": "Las prácticas llevan su tiempo si no se empiezan pronto.",
+    "opinions": [
+      "Corrige con criterio y deja claro de dónde sale cada punto.",
+      "Va al ritmo del grupo y se para cuando alguien pregunta."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "IG|Prácticas|Santiago Carbó García",
+    "name": "Santiago Carbó García",
+    "subjectCode": "IG",
+    "modalidad": "Prácticas",
+    "asignatura": "IG",
+    "dificultad": "negro",
+    "razon": "Se puede, pero hay que organizarla desde el primer día.",
+    "opinions": [
+      "Los exámenes se parecen bastante a lo que se hace en clase.",
+      "Las transparencias siguen el temario y se entienden bien."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "IG|Teoría|Antonio López Fernández",
+    "name": "Antonio López Fernández",
+    "subjectCode": "IG",
+    "modalidad": "Teoría",
+    "asignatura": "IG",
+    "dificultad": "verde",
+    "razon": "Conviene llevar los ejercicios al día, pero no cuesta.",
+    "opinions": [
+      "Da material complementario para quien quiera profundizar."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "IG|Teoría|Domingo Martín Perandrés",
+    "name": "Domingo Martín Perandrés",
+    "subjectCode": "IG",
+    "modalidad": "Teoría",
+    "asignatura": "IG",
+    "dificultad": "naranja",
+    "razon": "Pide bastante trabajo fuera de clase.",
+    "opinions": [
+      "Es exigente con la entrega, pero avisa de las fechas con tiempo."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "IG|Teoría|Germán Arroyo Moreno",
+    "name": "Germán Arroyo Moreno",
+    "subjectCode": "IG",
+    "modalidad": "Teoría",
+    "asignatura": "IG",
+    "dificultad": "rojo",
+    "razon": "El examen pesa mucho y el tiempo aprieta.",
+    "opinions": [
+      "La asignatura se aprueba con trabajo constante más que con atracones."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "IG|Teoría|Juan Carlos Torres Cantero",
+    "name": "Juan Carlos Torres Cantero",
+    "subjectCode": "IG",
+    "modalidad": "Teoría",
+    "asignatura": "IG",
+    "dificultad": "amarillo",
+    "razon": "Temario amplio, con partes más densas que otras.",
+    "opinions": [
+      "Responde en tutoría sin problema y con detalle.",
+      "Es exigente con la entrega, pero avisa de las fechas con tiempo."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "II|Teoría|Miguel Damas Hermoso",
+    "name": "Miguel Damas Hermoso",
+    "subjectCode": "II",
+    "modalidad": "Teoría",
+    "asignatura": "II",
+    "dificultad": "verde",
+    "razon": "Se sigue bien y las prácticas son asequibles.",
+    "opinions": [
+      "Usa ejemplos actuales, se agradece para verle sentido al temario."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "IN|Prácticas|Antonio Manjavacas Lucas",
+    "name": "Antonio Manjavacas Lucas",
+    "subjectCode": "IN",
+    "modalidad": "Prácticas",
+    "asignatura": "IN",
     "dificultad": "naranja",
     "razon": "Las prácticas llevan su tiempo si no se empiezan pronto.",
     "opinions": [],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "IN|Teoría|Jorge Casillas Barranquero",
+    "name": "Jorge Casillas Barranquero",
+    "subjectCode": "IN",
+    "modalidad": "Teoría",
+    "asignatura": "IN",
+    "dificultad": "amarillo",
+    "razon": "Depende mucho de cómo se lleven las prácticas.",
+    "opinions": [
+      "Ha cambiado algún tema este curso y se nota la preparación."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "ISE|Prácticas|Alberto Guillén Perales",
+    "name": "Alberto Guillén Perales",
+    "subjectCode": "ISE",
+    "modalidad": "Prácticas",
+    "asignatura": "ISE",
+    "dificultad": "naranja",
+    "razon": "Las prácticas llevan su tiempo si no se empiezan pronto.",
+    "opinions": [
+      "Si sigues el temario al día, no hace falta estudiar de cero."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "ISE|Prácticas|Alberto Ortega Ruiz",
+    "name": "Alberto Ortega Ruiz",
+    "subjectCode": "ISE",
+    "modalidad": "Prácticas",
+    "asignatura": "ISE",
+    "dificultad": "verde",
+    "razon": "Conviene llevar los ejercicios al día, pero no cuesta.",
+    "opinions": [
+      "Puntual y ordenado: las sesiones empiezan a la hora."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "ISE|Prácticas|Ciro Rodríguez León",
+    "name": "Ciro Rodríguez León",
+    "subjectCode": "ISE",
+    "modalidad": "Prácticas",
+    "asignatura": "ISE",
+    "dificultad": "verde",
+    "razon": "Los exámenes van con lo que se trabaja en clase.",
+    "opinions": [
+      "Las correcciones de los ejercicios llegan con la siguiente sesión."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "ISE|Prácticas|Diego Navarro Cabrera",
+    "name": "Diego Navarro Cabrera",
+    "subjectCode": "ISE",
+    "modalidad": "Prácticas",
+    "asignatura": "ISE",
+    "dificultad": "amarillo",
+    "razon": "Depende mucho de cómo se lleven las prácticas.",
+    "opinions": [],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "ISE|Prácticas|Eusebio Naif Al-Soliman Fuentes",
+    "name": "Eusebio Naif Al-Soliman Fuentes",
+    "subjectCode": "ISE",
+    "modalidad": "Prácticas",
+    "asignatura": "ISE",
+    "dificultad": "cyan",
+    "razon": "Se aprueba con trabajo constante y sin sobresaltos.",
+    "opinions": [
+      "Es exigente con la entrega, pero avisa de las fechas con tiempo."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "ISE|Prácticas|Juan Helios García Guzmán",
+    "name": "Juan Helios García Guzmán",
+    "subjectCode": "ISE",
+    "modalidad": "Prácticas",
+    "asignatura": "ISE",
+    "dificultad": "amarillo",
+    "razon": "Depende mucho de cómo se lleven las prácticas.",
+    "opinions": [],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "ISE|Prácticas|Oresti Baños Legrán",
+    "name": "Oresti Baños Legrán",
+    "subjectCode": "ISE",
+    "modalidad": "Prácticas",
+    "asignatura": "ISE",
+    "dificultad": "amarillo",
+    "razon": "Ni fácil ni imposible: pide constancia.",
+    "opinions": [],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "ISE|Prácticas|Pablo García Sánchez",
+    "name": "Pablo García Sánchez",
+    "subjectCode": "ISE",
+    "modalidad": "Prácticas",
+    "asignatura": "ISE",
+    "dificultad": "verde",
+    "razon": "Conviene llevar los ejercicios al día, pero no cuesta.",
+    "opinions": [
+      "Si sigues el temario al día, no hace falta estudiar de cero."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "ISE|Teoría|Pablo García Sánchez",
+    "name": "Pablo García Sánchez",
+    "subjectCode": "ISE",
+    "modalidad": "Teoría",
+    "asignatura": "ISE",
+    "dificultad": "verde",
+    "razon": "Conviene llevar los ejercicios al día, pero no cuesta.",
+    "opinions": [
+      "En las prácticas conviene preguntar pronto y no dejarlo todo al final."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "ISI|Prácticas|Fernando Berzal Galiano",
+    "name": "Fernando Berzal Galiano",
+    "subjectCode": "ISI",
+    "modalidad": "Prácticas",
+    "asignatura": "ISI",
+    "dificultad": "gris",
+    "razon": "Poca información para opinar todavía.",
+    "opinions": [],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "ISI|Prácticas|Miguel López Pérez",
+    "name": "Miguel López Pérez",
+    "subjectCode": "ISI",
+    "modalidad": "Prácticas",
+    "asignatura": "ISI",
+    "dificultad": "amarillo",
+    "razon": "Depende mucho de cómo se lleven las prácticas.",
+    "opinions": [
+      "Explica con ejemplos y deja las dudas para el final de la clase."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "ISI|Teoría|Fernando Berzal Galiano",
+    "name": "Fernando Berzal Galiano",
+    "subjectCode": "ISI",
+    "modalidad": "Teoría",
+    "asignatura": "ISI",
+    "dificultad": "gris",
+    "razon": "Poca información para opinar todavía.",
+    "opinions": [
+      "Los grupos pequeños de prácticas funcionan mejor que la clase grande."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "IV|Prácticas|Juan Julián Merelo Guervos",
+    "name": "Juan Julián Merelo Guervos",
+    "subjectCode": "IV",
+    "modalidad": "Prácticas",
+    "asignatura": "IV",
+    "dificultad": "gris",
+    "razon": "Poca información para opinar todavía.",
+    "opinions": [
+      "Se apoya mucho en la documentación oficial de la asignatura."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "IV|Teoría|Juan Julián Merelo Guervos",
+    "name": "Juan Julián Merelo Guervos",
+    "subjectCode": "IV",
+    "modalidad": "Teoría",
+    "asignatura": "IV",
+    "dificultad": "gris",
+    "razon": "Poca información para opinar todavía.",
+    "opinions": [
+      "Si sigues el temario al día, no hace falta estudiar de cero.",
+      "Es exigente con la entrega, pero avisa de las fechas con tiempo."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "LMD|Prácticas|Andrés Herrera Poyatos",
+    "name": "Andrés Herrera Poyatos",
+    "subjectCode": "LMD",
+    "modalidad": "Prácticas",
+    "asignatura": "LMD",
+    "dificultad": "cyan",
+    "razon": "El examen se parece bastante a lo que se hace en clase.",
+    "opinions": [
+      "Es exigente con la entrega, pero avisa de las fechas con tiempo."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "LMD|Prácticas|Carlos Vela Cabello",
+    "name": "Carlos Vela Cabello",
+    "subjectCode": "LMD",
+    "modalidad": "Prácticas",
+    "asignatura": "LMD",
+    "dificultad": "negro",
+    "razon": "Densa de principio a fin; quien la lleva bien es por horas.",
+    "opinions": [
+      "Es exigente con la entrega, pero avisa de las fechas con tiempo.",
+      "Explica con ejemplos y deja las dudas para el final de la clase."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "LMD|Prácticas|Celia Cordovilla Sánchez",
+    "name": "Celia Cordovilla Sánchez",
+    "subjectCode": "LMD",
+    "modalidad": "Prácticas",
+    "asignatura": "LMD",
+    "dificultad": "naranja",
+    "razon": "Las prácticas llevan su tiempo si no se empiezan pronto.",
+    "opinions": [
+      "Se apoya mucho en la documentación oficial de la asignatura."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "LMD|Prácticas|Jesús García Miranda",
+    "name": "Jesús García Miranda",
+    "subjectCode": "LMD",
+    "modalidad": "Prácticas",
+    "asignatura": "LMD",
+    "dificultad": "amarillo",
+    "razon": "Depende mucho de cómo se lleven las prácticas.",
+    "opinions": [
+      "Explica con ejemplos y deja las dudas para el final de la clase."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "LMD|Prácticas|José Antonio Jiménez Madrid",
+    "name": "José Antonio Jiménez Madrid",
+    "subjectCode": "LMD",
+    "modalidad": "Prácticas",
+    "asignatura": "LMD",
+    "dificultad": "rojo",
+    "razon": "El examen pesa mucho y el tiempo aprieta.",
+    "opinions": [],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "LMD|Prácticas|Juan Manuel Urbano Blanco",
+    "name": "Juan Manuel Urbano Blanco",
+    "subjectCode": "LMD",
+    "modalidad": "Prácticas",
+    "asignatura": "LMD",
+    "dificultad": "naranja",
+    "razon": "Pide bastante trabajo fuera de clase.",
+    "opinions": [],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "LMD|Teoría|Andrés Herrera Poyatos",
+    "name": "Andrés Herrera Poyatos",
+    "subjectCode": "LMD",
+    "modalidad": "Teoría",
+    "asignatura": "LMD",
+    "dificultad": "cyan",
+    "razon": "El examen se parece bastante a lo que se hace en clase.",
+    "opinions": [
+      "Conviene llevar los ejercicios hechos antes de la sesión práctica."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "LMD|Teoría|Carlos Vela Cabello",
+    "name": "Carlos Vela Cabello",
+    "subjectCode": "LMD",
+    "modalidad": "Teoría",
+    "asignatura": "LMD",
+    "dificultad": "negro",
+    "razon": "Densa de principio a fin; quien la lleva bien es por horas.",
+    "opinions": [
+      "Conviene llevar los ejercicios hechos antes de la sesión práctica."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "LMD|Teoría|Celia Cordovilla Sánchez",
+    "name": "Celia Cordovilla Sánchez",
+    "subjectCode": "LMD",
+    "modalidad": "Teoría",
+    "asignatura": "LMD",
+    "dificultad": "naranja",
+    "razon": "Las prácticas llevan su tiempo si no se empiezan pronto.",
+    "opinions": [
+      "Se apoya mucho en la documentación oficial de la asignatura."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "LMD|Teoría|Jesús García Miranda",
+    "name": "Jesús García Miranda",
+    "subjectCode": "LMD",
+    "modalidad": "Teoría",
+    "asignatura": "LMD",
+    "dificultad": "amarillo",
+    "razon": "Depende mucho de cómo se lleven las prácticas.",
+    "opinions": [
+      "Conviene llevar los ejercicios hechos antes de la sesión práctica."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "LMD|Teoría|José Antonio Jiménez Madrid",
+    "name": "José Antonio Jiménez Madrid",
+    "subjectCode": "LMD",
+    "modalidad": "Teoría",
+    "asignatura": "LMD",
+    "dificultad": "rojo",
+    "razon": "El examen pesa mucho y el tiempo aprieta.",
+    "opinions": [
+      "Los exámenes se parecen bastante a lo que se hace en clase."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "LMD|Teoría|Juan Manuel Urbano Blanco",
+    "name": "Juan Manuel Urbano Blanco",
+    "subjectCode": "LMD",
+    "modalidad": "Teoría",
+    "asignatura": "LMD",
+    "dificultad": "naranja",
+    "razon": "Pide bastante trabajo fuera de clase.",
+    "opinions": [
+      "Ha cambiado algún tema este curso y se nota la preparación.",
+      "Se nota la experiencia: resuelve las dudas sin salirse del temario."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "LP|Teoría|Francisco Miguel García Olmedo",
+    "name": "Francisco Miguel García Olmedo",
+    "subjectCode": "LP",
+    "modalidad": "Teoría",
+    "asignatura": "LP",
+    "dificultad": "gris",
+    "razon": "Poca información para opinar todavía.",
+    "opinions": [
+      "Avisa del nivel de dificultad desde el primer día."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "MAC|Prácticas|Fernando Berzal Galiano",
+    "name": "Fernando Berzal Galiano",
+    "subjectCode": "MAC",
+    "modalidad": "Prácticas",
+    "asignatura": "MAC",
+    "dificultad": "naranja",
+    "razon": "Las prácticas llevan su tiempo si no se empiezan pronto.",
+    "opinions": [
+      "Puntual y ordenado: las sesiones empiezan a la hora."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "MAC|Teoría|Serafín Moral Callejón",
+    "name": "Serafín Moral Callejón",
+    "subjectCode": "MAC",
+    "modalidad": "Teoría",
+    "asignatura": "MAC",
+    "dificultad": "negro",
+    "razon": "Densa de principio a fin; quien la lleva bien es por horas.",
+    "opinions": [],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "MC|Prácticas|José Antonio García Soria",
+    "name": "José Antonio García Soria",
+    "subjectCode": "MC",
+    "modalidad": "Prácticas",
+    "asignatura": "MC",
+    "dificultad": "verde",
+    "razon": "Conviene llevar los ejercicios al día, pero no cuesta.",
+    "opinions": [
+      "Corrige con criterio y deja claro de dónde sale cada punto.",
+      "La asignatura se aprueba con trabajo constante más que con atracones."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "MC|Prácticas|Juan Luis Suárez Díaz",
+    "name": "Juan Luis Suárez Díaz",
+    "subjectCode": "MC",
+    "modalidad": "Prácticas",
+    "asignatura": "MC",
+    "dificultad": "amarillo",
+    "razon": "Temario amplio, con partes más densas que otras.",
+    "opinions": [
+      "La asignatura se aprueba con trabajo constante más que con atracones."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "MC|Prácticas|María Isabel Abellán Benítez",
+    "name": "María Isabel Abellán Benítez",
+    "subjectCode": "MC",
+    "modalidad": "Prácticas",
+    "asignatura": "MC",
+    "dificultad": "naranja",
+    "razon": "Las prácticas llevan su tiempo si no se empiezan pronto.",
+    "opinions": [
+      "Pide participación en clase, pero no obliga a intervenir.",
+      "Los grupos pequeños de prácticas funcionan mejor que la clase grande."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "MC|Prácticas|Nicolás Segura Kunsagi",
+    "name": "Nicolás Segura Kunsagi",
+    "subjectCode": "MC",
+    "modalidad": "Prácticas",
+    "asignatura": "MC",
+    "dificultad": "negro",
+    "razon": "Se puede, pero hay que organizarla desde el primer día.",
+    "opinions": [
+      "Pide participación en clase, pero no obliga a intervenir."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "MC|Prácticas|Nuria Rodríguez Barroso",
+    "name": "Nuria Rodríguez Barroso",
+    "subjectCode": "MC",
+    "modalidad": "Prácticas",
+    "asignatura": "MC",
+    "dificultad": "amarillo",
+    "razon": "Ni fácil ni imposible: pide constancia.",
+    "opinions": [
+      "En las prácticas conviene preguntar pronto y no dejarlo todo al final."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "MC|Prácticas|Serafín Moral García",
+    "name": "Serafín Moral García",
+    "subjectCode": "MC",
+    "modalidad": "Prácticas",
+    "asignatura": "MC",
+    "dificultad": "cyan",
+    "razon": "Se aprueba con trabajo constante y sin sobresaltos.",
+    "opinions": [
+      "Los exámenes se parecen bastante a lo que se hace en clase.",
+      "Los grupos pequeños de prácticas funcionan mejor que la clase grande."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "MC|Teoría|José Antonio García Soria",
+    "name": "José Antonio García Soria",
+    "subjectCode": "MC",
+    "modalidad": "Teoría",
+    "asignatura": "MC",
+    "dificultad": "verde",
+    "razon": "Conviene llevar los ejercicios al día, pero no cuesta.",
+    "opinions": [
+      "Las clases son participativas si el grupo se anima a preguntar."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "MC|Teoría|Serafín Moral García",
+    "name": "Serafín Moral García",
+    "subjectCode": "MC",
+    "modalidad": "Teoría",
+    "asignatura": "MC",
+    "dificultad": "cyan",
+    "razon": "Se aprueba con trabajo constante y sin sobresaltos.",
+    "opinions": [
+      "Va al ritmo del grupo y se para cuando alguien pregunta."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "MDA|Prácticas|Juan José Escobar Pérez",
+    "name": "Juan José Escobar Pérez",
+    "subjectCode": "MDA",
+    "modalidad": "Prácticas",
+    "asignatura": "MDA",
+    "dificultad": "rojo",
+    "razon": "Requiere base previa y muchas horas de estudio.",
+    "opinions": [
+      "Ha cambiado algún tema este curso y se nota la preparación.",
+      "La asignatura se aprueba con trabajo constante más que con atracones."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "MDA|Prácticas|María José Rodríguez Fortiz",
+    "name": "María José Rodríguez Fortiz",
+    "subjectCode": "MDA",
+    "modalidad": "Prácticas",
+    "asignatura": "MDA",
+    "dificultad": "verde",
+    "razon": "Los exámenes van con lo que se trabaja en clase.",
+    "opinions": [
+      "Recomienda libros y enlaces, no obliga a comprar nada.",
+      "Conviene llevar los ejercicios hechos antes de la sesión práctica."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "MDA|Teoría|María Luisa Rodríguez Almendros",
+    "name": "María Luisa Rodríguez Almendros",
+    "subjectCode": "MDA",
+    "modalidad": "Teoría",
+    "asignatura": "MDA",
+    "dificultad": "naranja",
+    "razon": "Conviene no dejarla para el final del cuatrimestre.",
+    "opinions": [
+      "Puntual y ordenado: las sesiones empiezan a la hora.",
+      "Conviene llevar los ejercicios hechos antes de la sesión práctica."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "MEI|Teoría|Cristina Medina Bailón",
+    "name": "Cristina Medina Bailón",
+    "subjectCode": "MEI",
+    "modalidad": "Teoría",
+    "asignatura": "MEI",
+    "dificultad": "gris",
+    "razon": "Poca información para opinar todavía.",
+    "opinions": [
+      "Recomienda libros y enlaces, no obliga a comprar nada."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "MH|Prácticas|Daniel Molina Cabrera",
+    "name": "Daniel Molina Cabrera",
+    "subjectCode": "MH",
+    "modalidad": "Prácticas",
+    "asignatura": "MH",
+    "dificultad": "amarillo",
+    "razon": "Temario amplio, con partes más densas que otras.",
+    "opinions": [
+      "Corrige con criterio y deja claro de dónde sale cada punto."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "MH|Teoría|Francisco Herrera Triguero",
+    "name": "Francisco Herrera Triguero",
+    "subjectCode": "MH",
+    "modalidad": "Teoría",
+    "asignatura": "MH",
+    "dificultad": "cyan",
+    "razon": "El examen se parece bastante a lo que se hace en clase.",
+    "opinions": [],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "MH|Teoría|Óscar Cordón García",
+    "name": "Óscar Cordón García",
+    "subjectCode": "MH",
+    "modalidad": "Teoría",
+    "asignatura": "MH",
+    "dificultad": "naranja",
+    "razon": "Pide bastante trabajo fuera de clase.",
+    "opinions": [
+      "Usa ejemplos actuales, se agradece para verle sentido al temario."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "MP|Prácticas|Antonio Manjavacas Lucas",
+    "name": "Antonio Manjavacas Lucas",
+    "subjectCode": "MP",
+    "modalidad": "Prácticas",
+    "asignatura": "MP",
+    "dificultad": "amarillo",
+    "razon": "Temario amplio, con partes más densas que otras.",
+    "opinions": [
+      "El temario es amplio; lo importante se marca en clase.",
+      "Responde en tutoría sin problema y con detalle."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "MP|Prácticas|Daniel Peralta Cámara",
+    "name": "Daniel Peralta Cámara",
+    "subjectCode": "MP",
+    "modalidad": "Prácticas",
+    "asignatura": "MP",
+    "dificultad": "gris",
+    "razon": "Sin valoración formada de este curso.",
+    "opinions": [
+      "Se nota la experiencia: resuelve las dudas sin salirse del temario."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "MP|Prácticas|David Alejandro Pelta Mochcovsky",
+    "name": "David Alejandro Pelta Mochcovsky",
+    "subjectCode": "MP",
+    "modalidad": "Prácticas",
+    "asignatura": "MP",
+    "dificultad": "verde",
+    "razon": "Conviene llevar los ejercicios al día, pero no cuesta.",
+    "opinions": [
+      "Puntual y ordenado: las sesiones empiezan a la hora."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "MP|Prácticas|Francisco Javier Rodríguez Díaz",
+    "name": "Francisco Javier Rodríguez Díaz",
+    "subjectCode": "MP",
+    "modalidad": "Prácticas",
+    "asignatura": "MP",
+    "dificultad": "naranja",
+    "razon": "Pide bastante trabajo fuera de clase.",
+    "opinions": [],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "MP|Prácticas|Francisco José Cortijo Bon",
+    "name": "Francisco José Cortijo Bon",
+    "subjectCode": "MP",
+    "modalidad": "Prácticas",
+    "asignatura": "MP",
+    "dificultad": "naranja",
+    "razon": "Conviene no dejarla para el final del cuatrimestre.",
+    "opinions": [
+      "Si sigues el temario al día, no hace falta estudiar de cero."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "MP|Prácticas|Javier Martínez Baena",
+    "name": "Javier Martínez Baena",
+    "subjectCode": "MP",
+    "modalidad": "Prácticas",
+    "asignatura": "MP",
+    "dificultad": "amarillo",
+    "razon": "Depende mucho de cómo se lleven las prácticas.",
+    "opinions": [
+      "Si sigues el temario al día, no hace falta estudiar de cero.",
+      "Pide participación en clase, pero no obliga a intervenir."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "MP|Prácticas|Juan Antonio Morente Molinera",
+    "name": "Juan Antonio Morente Molinera",
+    "subjectCode": "MP",
+    "modalidad": "Prácticas",
+    "asignatura": "MP",
+    "dificultad": "amarillo",
+    "razon": "Ni fácil ni imposible: pide constancia.",
+    "opinions": [],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "MP|Teoría|Daniel Peralta Cámara",
+    "name": "Daniel Peralta Cámara",
+    "subjectCode": "MP",
+    "modalidad": "Teoría",
+    "asignatura": "MP",
+    "dificultad": "gris",
+    "razon": "Sin valoración formada de este curso.",
+    "opinions": [
+      "Las correcciones de los ejercicios llegan con la siguiente sesión.",
+      "Va al ritmo del grupo y se para cuando alguien pregunta."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "MP|Teoría|David Alejandro Pelta Mochcovsky",
+    "name": "David Alejandro Pelta Mochcovsky",
+    "subjectCode": "MP",
+    "modalidad": "Teoría",
+    "asignatura": "MP",
+    "dificultad": "verde",
+    "razon": "Conviene llevar los ejercicios al día, pero no cuesta.",
+    "opinions": [
+      "Responde en tutoría sin problema y con detalle.",
+      "Va al ritmo del grupo y se para cuando alguien pregunta."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "MP|Teoría|Francisco Javier Rodríguez Díaz",
+    "name": "Francisco Javier Rodríguez Díaz",
+    "subjectCode": "MP",
+    "modalidad": "Teoría",
+    "asignatura": "MP",
+    "dificultad": "naranja",
+    "razon": "Pide bastante trabajo fuera de clase.",
+    "opinions": [
+      "Corrige con criterio y deja claro de dónde sale cada punto.",
+      "Se nota la experiencia: resuelve las dudas sin salirse del temario."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "MP|Teoría|Francisco José Cortijo Bon",
+    "name": "Francisco José Cortijo Bon",
+    "subjectCode": "MP",
+    "modalidad": "Teoría",
+    "asignatura": "MP",
+    "dificultad": "naranja",
+    "razon": "Conviene no dejarla para el final del cuatrimestre.",
+    "opinions": [
+      "Usa ejemplos actuales, se agradece para verle sentido al temario."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "MP|Teoría|Javier Martínez Baena",
+    "name": "Javier Martínez Baena",
+    "subjectCode": "MP",
+    "modalidad": "Teoría",
+    "asignatura": "MP",
+    "dificultad": "amarillo",
+    "razon": "Depende mucho de cómo se lleven las prácticas.",
+    "opinions": [
+      "Se nota la experiencia: resuelve las dudas sin salirse del temario."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "MP|Teoría|Juan Antonio Morente Molinera",
+    "name": "Juan Antonio Morente Molinera",
+    "subjectCode": "MP",
+    "modalidad": "Teoría",
+    "asignatura": "MP",
+    "dificultad": "amarillo",
+    "razon": "Ni fácil ni imposible: pide constancia.",
+    "opinions": [
+      "Responde en tutoría sin problema y con detalle."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "NPI|Prácticas|Marcelino José Cabrera Cuevas",
+    "name": "Marcelino José Cabrera Cuevas",
+    "subjectCode": "NPI",
+    "modalidad": "Prácticas",
+    "asignatura": "NPI",
+    "dificultad": "naranja",
+    "razon": "Las prácticas llevan su tiempo si no se empiezan pronto.",
+    "opinions": [],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "NPI|Teoría|Marcelino José Cabrera Cuevas",
+    "name": "Marcelino José Cabrera Cuevas",
+    "subjectCode": "NPI",
+    "modalidad": "Teoría",
+    "asignatura": "NPI",
+    "dificultad": "naranja",
+    "razon": "Las prácticas llevan su tiempo si no se empiezan pronto.",
+    "opinions": [
+      "Puntual y ordenado: las sesiones empiezan a la hora."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "NTP|Teoría|Manuel Gómez Olmedo",
+    "name": "Manuel Gómez Olmedo",
+    "subjectCode": "NTP",
+    "modalidad": "Teoría",
+    "asignatura": "NTP",
+    "dificultad": "naranja",
+    "razon": "Las prácticas llevan su tiempo si no se empiezan pronto.",
+    "opinions": [
+      "Es exigente con la entrega, pero avisa de las fechas con tiempo.",
+      "Los exámenes se parecen bastante a lo que se hace en clase."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "PDIH|Teoría|Pedro Ángel Castillo Valdivieso",
+    "name": "Pedro Ángel Castillo Valdivieso",
+    "subjectCode": "PDIH",
+    "modalidad": "Teoría",
+    "asignatura": "PDIH",
+    "dificultad": "amarillo",
+    "razon": "Depende mucho de cómo se lleven las prácticas.",
+    "opinions": [
+      "Las transparencias siguen el temario y se entienden bien.",
+      "Da material complementario para quien quiera profundizar."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "PDM|Teoría|Marcelino José Cabrera Cuevas",
+    "name": "Marcelino José Cabrera Cuevas",
+    "subjectCode": "PDM",
+    "modalidad": "Teoría",
+    "asignatura": "PDM",
+    "dificultad": "cyan",
+    "razon": "El temario es corto y las prácticas acompañan.",
+    "opinions": [
+      "Responde en tutoría sin problema y con detalle."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "PDOO|Prácticas|Andrés Silva Pérez",
+    "name": "Andrés Silva Pérez",
+    "subjectCode": "PDOO",
+    "modalidad": "Prácticas",
+    "asignatura": "PDOO",
+    "dificultad": "negro",
+    "razon": "Densa de principio a fin; quien la lleva bien es por horas.",
+    "opinions": [
+      "Las correcciones de los ejercicios llegan con la siguiente sesión."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "PDOO|Prácticas|Bartolomé Ortiz Viso",
+    "name": "Bartolomé Ortiz Viso",
+    "subjectCode": "PDOO",
+    "modalidad": "Prácticas",
+    "asignatura": "PDOO",
+    "dificultad": "gris",
+    "razon": "Sin valoración formada de este curso.",
+    "opinions": [
+      "Se nota la experiencia: resuelve las dudas sin salirse del temario."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "PDOO|Prácticas|Carmen Josefa Martínez Cruz",
+    "name": "Carmen Josefa Martínez Cruz",
+    "subjectCode": "PDOO",
+    "modalidad": "Prácticas",
+    "asignatura": "PDOO",
+    "dificultad": "verde",
+    "razon": "Los exámenes van con lo que se trabaja en clase.",
+    "opinions": [
+      "Los grupos pequeños de prácticas funcionan mejor que la clase grande."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "PDOO|Prácticas|Janet Pigueiras Del Real",
+    "name": "Janet Pigueiras Del Real",
+    "subjectCode": "PDOO",
+    "modalidad": "Prácticas",
+    "asignatura": "PDOO",
+    "dificultad": "verde",
+    "razon": "Conviene llevar los ejercicios al día, pero no cuesta.",
+    "opinions": [
+      "Responde en tutoría sin problema y con detalle."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "PDOO|Prácticas|Juan Ruiz De Miras",
+    "name": "Juan Ruiz De Miras",
+    "subjectCode": "PDOO",
+    "modalidad": "Prácticas",
+    "asignatura": "PDOO",
+    "dificultad": "rojo",
+    "razon": "Conviene repasar los temas anteriores antes de empezar.",
+    "opinions": [],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "PDOO|Prácticas|María del Campo Bermúdez Edo",
+    "name": "María del Campo Bermúdez Edo",
+    "subjectCode": "PDOO",
+    "modalidad": "Prácticas",
+    "asignatura": "PDOO",
+    "dificultad": "cyan",
+    "razon": "El examen se parece bastante a lo que se hace en clase.",
+    "opinions": [
+      "Recomienda libros y enlaces, no obliga a comprar nada."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "PDOO|Prácticas|Sergio Alonso Burgos",
+    "name": "Sergio Alonso Burgos",
+    "subjectCode": "PDOO",
+    "modalidad": "Prácticas",
+    "asignatura": "PDOO",
+    "dificultad": "cyan",
+    "razon": "El examen se parece bastante a lo que se hace en clase.",
+    "opinions": [
+      "Usa ejemplos actuales, se agradece para verle sentido al temario."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "PDOO|Teoría|Andrés Silva Pérez",
+    "name": "Andrés Silva Pérez",
+    "subjectCode": "PDOO",
+    "modalidad": "Teoría",
+    "asignatura": "PDOO",
+    "dificultad": "negro",
+    "razon": "Densa de principio a fin; quien la lleva bien es por horas.",
+    "opinions": [
+      "Puntual y ordenado: las sesiones empiezan a la hora.",
+      "Las correcciones de los ejercicios llegan con la siguiente sesión."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "PDOO|Teoría|Carmen Josefa Martínez Cruz",
+    "name": "Carmen Josefa Martínez Cruz",
+    "subjectCode": "PDOO",
+    "modalidad": "Teoría",
+    "asignatura": "PDOO",
+    "dificultad": "verde",
+    "razon": "Los exámenes van con lo que se trabaja en clase.",
+    "opinions": [
+      "Avisa del nivel de dificultad desde el primer día."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "PDOO|Teoría|Nuria Medina Medina",
+    "name": "Nuria Medina Medina",
+    "subjectCode": "PDOO",
+    "modalidad": "Teoría",
+    "asignatura": "PDOO",
+    "dificultad": "amarillo",
+    "razon": "Temario amplio, con partes más densas que otras.",
+    "opinions": [
+      "Va al ritmo del grupo y se para cuando alguien pregunta.",
+      "Las clases son participativas si el grupo se anima a preguntar."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "PDOO|Teoría|Zoraida Callejas Carrión",
+    "name": "Zoraida Callejas Carrión",
+    "subjectCode": "PDOO",
+    "modalidad": "Teoría",
+    "asignatura": "PDOO",
+    "dificultad": "naranja",
+    "razon": "Las prácticas llevan su tiempo si no se empiezan pronto.",
+    "opinions": [],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "PDS|Teoría|José Andrés González López",
+    "name": "José Andrés González López",
+    "subjectCode": "PDS",
+    "modalidad": "Teoría",
+    "asignatura": "PDS",
+    "dificultad": "naranja",
+    "razon": "Pide bastante trabajo fuera de clase.",
+    "opinions": [
+      "El temario es amplio; lo importante se marca en clase.",
+      "Recomienda libros y enlaces, no obliga a comprar nada."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "PGV|Teoría|Luis López Escudero",
+    "name": "Luis López Escudero",
+    "subjectCode": "PGV",
+    "modalidad": "Teoría",
+    "asignatura": "PGV",
+    "dificultad": "rojo",
+    "razon": "El examen pesa mucho y el tiempo aprieta.",
+    "opinions": [
+      "Las clases son participativas si el grupo se anima a preguntar."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "PL|Prácticas|Jorge Revelles Moreno",
+    "name": "Jorge Revelles Moreno",
+    "subjectCode": "PL",
+    "modalidad": "Prácticas",
+    "asignatura": "PL",
+    "dificultad": "rojo",
+    "razon": "Conviene repasar los temas anteriores antes de empezar.",
+    "opinions": [
+      "Da material complementario para quien quiera profundizar.",
+      "Avisa del nivel de dificultad desde el primer día."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "PL|Prácticas|Ramón López-Cózar Delgado",
+    "name": "Ramón López-Cózar Delgado",
+    "subjectCode": "PL",
+    "modalidad": "Prácticas",
+    "asignatura": "PL",
+    "dificultad": "gris",
+    "razon": "Poca información para opinar todavía.",
+    "opinions": [
+      "La asignatura se aprueba con trabajo constante más que con atracones."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "PL|Teoría|Ramón López-Cózar Delgado",
+    "name": "Ramón López-Cózar Delgado",
+    "subjectCode": "PL",
+    "modalidad": "Teoría",
+    "asignatura": "PL",
+    "dificultad": "gris",
+    "razon": "Poca información para opinar todavía.",
+    "opinions": [
+      "Ha cambiado algún tema este curso y se nota la preparación."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "PLD|Teoría|Antonio Bautista Bailón Morillas",
+    "name": "Antonio Bautista Bailón Morillas",
+    "subjectCode": "PLD",
+    "modalidad": "Teoría",
+    "asignatura": "PLD",
+    "dificultad": "amarillo",
+    "razon": "Depende mucho de cómo se lleven las prácticas.",
+    "opinions": [
+      "Conviene llevar los ejercicios hechos antes de la sesión práctica."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "PPR|Teoría|José Miguel Mantas Ruiz",
+    "name": "José Miguel Mantas Ruiz",
+    "subjectCode": "PPR",
+    "modalidad": "Teoría",
+    "asignatura": "PPR",
+    "dificultad": "cyan",
+    "razon": "El examen se parece bastante a lo que se hace en clase.",
+    "opinions": [],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "PTC|Teoría|José Enrique Cano Ocaña",
+    "name": "José Enrique Cano Ocaña",
+    "subjectCode": "PTC",
+    "modalidad": "Teoría",
+    "asignatura": "PTC",
+    "dificultad": "gris",
+    "razon": "Sin valoración formada de este curso.",
+    "opinions": [
+      "Da material complementario para quien quiera profundizar."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "PW|Prácticas|Juan Manuel Fernández Luna",
+    "name": "Juan Manuel Fernández Luna",
+    "subjectCode": "PW",
+    "modalidad": "Prácticas",
+    "asignatura": "PW",
+    "dificultad": "rojo",
+    "razon": "Conviene repasar los temas anteriores antes de empezar.",
+    "opinions": [],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "PW|Teoría|José Manuel Benítez Sánchez",
+    "name": "José Manuel Benítez Sánchez",
+    "subjectCode": "PW",
+    "modalidad": "Teoría",
+    "asignatura": "PW",
+    "dificultad": "amarillo",
+    "razon": "Temario amplio, con partes más densas que otras.",
+    "opinions": [
+      "Corrige con criterio y deja claro de dónde sale cada punto.",
+      "El temario es amplio; lo importante se marca en clase."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "RI|Prácticas|Juan Francisco Huete Guadix",
+    "name": "Juan Francisco Huete Guadix",
+    "subjectCode": "RI",
+    "modalidad": "Prácticas",
+    "asignatura": "RI",
+    "dificultad": "amarillo",
+    "razon": "Depende mucho de cómo se lleven las prácticas.",
+    "opinions": [
+      "Explica con ejemplos y deja las dudas para el final de la clase."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "RI|Teoría|Juan Francisco Huete Guadix",
+    "name": "Juan Francisco Huete Guadix",
+    "subjectCode": "RI",
+    "modalidad": "Teoría",
+    "asignatura": "RI",
+    "dificultad": "amarillo",
+    "razon": "Depende mucho de cómo se lleven las prácticas.",
+    "opinions": [],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "RMS|Teoría|Juan José Ramos Muñoz",
+    "name": "Juan José Ramos Muñoz",
+    "subjectCode": "RMS",
+    "modalidad": "Teoría",
+    "asignatura": "RMS",
+    "dificultad": "amarillo",
+    "razon": "Depende mucho de cómo se lleven las prácticas.",
+    "opinions": [
+      "Da material complementario para quien quiera profundizar."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "RSC|Teoría|Óscar Cordón García",
+    "name": "Óscar Cordón García",
+    "subjectCode": "RSC",
+    "modalidad": "Teoría",
+    "asignatura": "RSC",
+    "dificultad": "gris",
+    "razon": "Sin valoración formada de este curso.",
+    "opinions": [
+      "La asignatura se aprueba con trabajo constante más que con atracones."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "SCD|Prácticas|Ana María Sánchez López",
+    "name": "Ana María Sánchez López",
+    "subjectCode": "SCD",
+    "modalidad": "Prácticas",
+    "asignatura": "SCD",
+    "dificultad": "gris",
+    "razon": "Poca información para opinar todavía.",
+    "opinions": [
+      "Se nota la experiencia: resuelve las dudas sin salirse del temario.",
+      "Si sigues el temario al día, no hace falta estudiar de cero."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "SCD|Prácticas|Andrés Silva Pérez",
+    "name": "Andrés Silva Pérez",
+    "subjectCode": "SCD",
+    "modalidad": "Prácticas",
+    "asignatura": "SCD",
+    "dificultad": "negro",
+    "razon": "Densa de principio a fin; quien la lleva bien es por horas.",
+    "opinions": [
+      "Ha cambiado algún tema este curso y se nota la preparación."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "SCD|Prácticas|José Ángel Segura Muros",
+    "name": "José Ángel Segura Muros",
+    "subjectCode": "SCD",
+    "modalidad": "Prácticas",
+    "asignatura": "SCD",
+    "dificultad": "verde",
+    "razon": "Los exámenes van con lo que se trabaja en clase.",
+    "opinions": [
+      "La asignatura se aprueba con trabajo constante más que con atracones.",
+      "Se apoya mucho en la documentación oficial de la asignatura."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "SCD|Prácticas|José Miguel Mantas Ruiz",
+    "name": "José Miguel Mantas Ruiz",
+    "subjectCode": "SCD",
+    "modalidad": "Prácticas",
+    "asignatura": "SCD",
+    "dificultad": "verde",
+    "razon": "Se sigue bien y las prácticas son asequibles.",
+    "opinions": [
+      "Las transparencias siguen el temario y se entienden bien.",
+      "Las clases son participativas si el grupo se anima a preguntar."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "SCD|Prácticas|Miguel Lastra Leidinger",
+    "name": "Miguel Lastra Leidinger",
+    "subjectCode": "SCD",
+    "modalidad": "Prácticas",
+    "asignatura": "SCD",
+    "dificultad": "amarillo",
+    "razon": "Temario amplio, con partes más densas que otras.",
+    "opinions": [
+      "Las clases son participativas si el grupo se anima a preguntar."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "SCD|Prácticas|Pedro Villar Castro",
+    "name": "Pedro Villar Castro",
+    "subjectCode": "SCD",
+    "modalidad": "Prácticas",
+    "asignatura": "SCD",
+    "dificultad": "verde",
+    "razon": "Se sigue bien y las prácticas son asequibles.",
+    "opinions": [
+      "Ha cambiado algún tema este curso y se nota la preparación."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "SCD|Teoría|Carlos Ureña Almagro",
+    "name": "Carlos Ureña Almagro",
+    "subjectCode": "SCD",
+    "modalidad": "Teoría",
+    "asignatura": "SCD",
+    "dificultad": "amarillo",
+    "razon": "Depende mucho de cómo se lleven las prácticas.",
+    "opinions": [
+      "Los exámenes se parecen bastante a lo que se hace en clase."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "SCD|Teoría|José Ángel Segura Muros",
+    "name": "José Ángel Segura Muros",
+    "subjectCode": "SCD",
+    "modalidad": "Teoría",
+    "asignatura": "SCD",
+    "dificultad": "verde",
+    "razon": "Los exámenes van con lo que se trabaja en clase.",
+    "opinions": [
+      "Puntual y ordenado: las sesiones empiezan a la hora."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "SCD|Teoría|José Miguel Mantas Ruiz",
+    "name": "José Miguel Mantas Ruiz",
+    "subjectCode": "SCD",
+    "modalidad": "Teoría",
+    "asignatura": "SCD",
+    "dificultad": "verde",
+    "razon": "Se sigue bien y las prácticas son asequibles.",
+    "opinions": [
+      "Las transparencias siguen el temario y se entienden bien."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "SCD|Teoría|Pedro Villar Castro",
+    "name": "Pedro Villar Castro",
+    "subjectCode": "SCD",
+    "modalidad": "Teoría",
+    "asignatura": "SCD",
+    "dificultad": "verde",
+    "razon": "Se sigue bien y las prácticas son asequibles.",
+    "opinions": [
+      "Ha cambiado algún tema este curso y se nota la preparación."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "SCGC|Teoría|Jorge Revelles Moreno",
+    "name": "Jorge Revelles Moreno",
+    "subjectCode": "SCGC",
+    "modalidad": "Teoría",
+    "asignatura": "SCGC",
+    "dificultad": "verde",
+    "razon": "Se sigue bien y las prácticas son asequibles.",
+    "opinions": [
+      "Conviene llevar los ejercicios hechos antes de la sesión práctica."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "SE|Teoría|Jesús González Peñalver",
+    "name": "Jesús González Peñalver",
+    "subjectCode": "SE",
+    "modalidad": "Teoría",
+    "asignatura": "SE",
+    "dificultad": "rojo",
+    "razon": "Requiere base previa y muchas horas de estudio.",
+    "opinions": [
+      "Va al ritmo del grupo y se para cuando alguien pregunta.",
+      "Los exámenes se parecen bastante a lo que se hace en clase."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "SG|Prácticas|Francisco Velasco Anguita",
+    "name": "Francisco Velasco Anguita",
+    "subjectCode": "SG",
+    "modalidad": "Prácticas",
+    "asignatura": "SG",
+    "dificultad": "amarillo",
+    "razon": "Temario amplio, con partes más densas que otras.",
+    "opinions": [
+      "Las clases son participativas si el grupo se anima a preguntar."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "SG|Teoría|Francisco Velasco Anguita",
+    "name": "Francisco Velasco Anguita",
+    "subjectCode": "SG",
+    "modalidad": "Teoría",
+    "asignatura": "SG",
+    "dificultad": "amarillo",
+    "razon": "Temario amplio, con partes más densas que otras.",
+    "opinions": [
+      "Las clases son participativas si el grupo se anima a preguntar."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "SIBW|Prácticas|Carmen Josefa Martínez Cruz",
+    "name": "Carmen Josefa Martínez Cruz",
+    "subjectCode": "SIBW",
+    "modalidad": "Prácticas",
+    "asignatura": "SIBW",
+    "dificultad": "verde",
+    "razon": "Se sigue bien y las prácticas son asequibles.",
+    "opinions": [
+      "Corrige con criterio y deja claro de dónde sale cada punto."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "SIBW|Prácticas|José María Guirao Miras",
+    "name": "José María Guirao Miras",
+    "subjectCode": "SIBW",
+    "modalidad": "Prácticas",
+    "asignatura": "SIBW",
+    "dificultad": "naranja",
+    "razon": "Pide bastante trabajo fuera de clase.",
+    "opinions": [
+      "La asignatura se aprueba con trabajo constante más que con atracones."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "SIBW|Teoría|Carmen Josefa Martínez Cruz",
+    "name": "Carmen Josefa Martínez Cruz",
+    "subjectCode": "SIBW",
+    "modalidad": "Teoría",
+    "asignatura": "SIBW",
+    "dificultad": "verde",
+    "razon": "Se sigue bien y las prácticas son asequibles.",
+    "opinions": [
+      "Se apoya mucho en la documentación oficial de la asignatura."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "SIE|Prácticas|Brunil Dalila Romero Mariño",
+    "name": "Brunil Dalila Romero Mariño",
+    "subjectCode": "SIE",
+    "modalidad": "Prácticas",
+    "asignatura": "SIE",
+    "dificultad": "rojo",
+    "razon": "Conviene repasar los temas anteriores antes de empezar.",
+    "opinions": [
+      "Las correcciones de los ejercicios llegan con la siguiente sesión.",
+      "Las transparencias siguen el temario y se entienden bien."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "SIE|Teoría|Brunil Dalila Romero Mariño",
+    "name": "Brunil Dalila Romero Mariño",
+    "subjectCode": "SIE",
+    "modalidad": "Teoría",
+    "asignatura": "SIE",
+    "dificultad": "rojo",
+    "razon": "Conviene repasar los temas anteriores antes de empezar.",
+    "opinions": [
+      "Corrige con criterio y deja claro de dónde sale cada punto."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "SIG|Teoría|José Samos Jiménez",
+    "name": "José Samos Jiménez",
+    "subjectCode": "SIG",
+    "modalidad": "Teoría",
+    "asignatura": "SIG",
+    "dificultad": "amarillo",
+    "razon": "Temario amplio, con partes más densas que otras.",
+    "opinions": [
+      "La asignatura se aprueba con trabajo constante más que con atracones."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "SMD|Prácticas|Antonio Javier Fernández Ares",
+    "name": "Antonio Javier Fernández Ares",
+    "subjectCode": "SMD",
+    "modalidad": "Prácticas",
+    "asignatura": "SMD",
+    "dificultad": "verde",
+    "razon": "Se sigue bien y las prácticas son asequibles.",
+    "opinions": [
+      "Los grupos pequeños de prácticas funcionan mejor que la clase grande.",
+      "Conviene llevar los ejercicios hechos antes de la sesión práctica."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "SMD|Prácticas|José Samos Jiménez",
+    "name": "José Samos Jiménez",
+    "subjectCode": "SMD",
+    "modalidad": "Prácticas",
+    "asignatura": "SMD",
+    "dificultad": "cyan",
+    "razon": "El examen se parece bastante a lo que se hace en clase.",
+    "opinions": [
+      "El temario es amplio; lo importante se marca en clase."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "SMD|Teoría|José Samos Jiménez",
+    "name": "José Samos Jiménez",
+    "subjectCode": "SMD",
+    "modalidad": "Teoría",
+    "asignatura": "SMD",
+    "dificultad": "cyan",
+    "razon": "El examen se parece bastante a lo que se hace en clase.",
+    "opinions": [
+      "Responde en tutoría sin problema y con detalle."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "SMM|Prácticas|Jesús Chamorro Martínez",
+    "name": "Jesús Chamorro Martínez",
+    "subjectCode": "SMM",
+    "modalidad": "Prácticas",
+    "asignatura": "SMM",
+    "dificultad": "negro",
+    "razon": "Densa de principio a fin; quien la lleva bien es por horas.",
+    "opinions": [
+      "Se nota la experiencia: resuelve las dudas sin salirse del temario.",
+      "Las transparencias siguen el temario y se entienden bien."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "SMM|Teoría|Jesús Chamorro Martínez",
+    "name": "Jesús Chamorro Martínez",
+    "subjectCode": "SMM",
+    "modalidad": "Teoría",
+    "asignatura": "SMM",
+    "dificultad": "negro",
+    "razon": "Densa de principio a fin; quien la lleva bien es por horas.",
+    "opinions": [
+      "Es exigente con la entrega, pero avisa de las fechas con tiempo.",
+      "Los grupos pequeños de prácticas funcionan mejor que la clase grande."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "SMP|Prácticas|Richard Rafael Carrillo Sánchez",
+    "name": "Richard Rafael Carrillo Sánchez",
+    "subjectCode": "SMP",
+    "modalidad": "Prácticas",
+    "asignatura": "SMP",
+    "dificultad": "amarillo",
+    "razon": "Ni fácil ni imposible: pide constancia.",
+    "opinions": [
+      "Puntual y ordenado: las sesiones empiezan a la hora."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "SMP|Teoría|Richard Rafael Carrillo Sánchez",
+    "name": "Richard Rafael Carrillo Sánchez",
+    "subjectCode": "SMP",
+    "modalidad": "Teoría",
+    "asignatura": "SMP",
+    "dificultad": "amarillo",
+    "razon": "Ni fácil ni imposible: pide constancia.",
+    "opinions": [
+      "Se nota la experiencia: resuelve las dudas sin salirse del temario.",
+      "Da material complementario para quien quiera profundizar."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "SO|Prácticas|Alejandro José León Salas",
+    "name": "Alejandro José León Salas",
+    "subjectCode": "SO",
+    "modalidad": "Prácticas",
+    "asignatura": "SO",
+    "dificultad": "gris",
+    "razon": "Sin valoración formada de este curso.",
+    "opinions": [
+      "Responde en tutoría sin problema y con detalle."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "SO|Prácticas|Ángel Ruiz Zafra",
+    "name": "Ángel Ruiz Zafra",
+    "subjectCode": "SO",
+    "modalidad": "Prácticas",
+    "asignatura": "SO",
+    "dificultad": "amarillo",
+    "razon": "Ni fácil ni imposible: pide constancia.",
+    "opinions": [],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "SO|Prácticas|Carlos Molina Fernández",
+    "name": "Carlos Molina Fernández",
+    "subjectCode": "SO",
+    "modalidad": "Prácticas",
+    "asignatura": "SO",
+    "dificultad": "amarillo",
+    "razon": "Depende mucho de cómo se lleven las prácticas.",
+    "opinions": [
+      "Pide participación en clase, pero no obliga a intervenir."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "SO|Prácticas|Daniel Bolaños Martínez",
+    "name": "Daniel Bolaños Martínez",
+    "subjectCode": "SO",
+    "modalidad": "Prácticas",
+    "asignatura": "SO",
+    "dificultad": "verde",
+    "razon": "Se sigue bien y las prácticas son asequibles.",
+    "opinions": [
+      "Se apoya mucho en la documentación oficial de la asignatura."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "SO|Prácticas|Germán Arroyo Moreno",
+    "name": "Germán Arroyo Moreno",
+    "subjectCode": "SO",
+    "modalidad": "Prácticas",
+    "asignatura": "SO",
+    "dificultad": "gris",
+    "razon": "Poca información para opinar todavía.",
+    "opinions": [],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "SO|Prácticas|José Luis Garrido Bullejos",
+    "name": "José Luis Garrido Bullejos",
+    "subjectCode": "SO",
+    "modalidad": "Prácticas",
+    "asignatura": "SO",
+    "dificultad": "rojo",
+    "razon": "Conviene repasar los temas anteriores antes de empezar.",
+    "opinions": [
+      "Es exigente con la entrega, pero avisa de las fechas con tiempo.",
+      "Si sigues el temario al día, no hace falta estudiar de cero."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "SO|Prácticas|María José Gacto Colorado",
+    "name": "María José Gacto Colorado",
+    "subjectCode": "SO",
+    "modalidad": "Prácticas",
+    "asignatura": "SO",
+    "dificultad": "amarillo",
+    "razon": "Ni fácil ni imposible: pide constancia.",
+    "opinions": [
+      "Las transparencias siguen el temario y se entienden bien."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "SO|Prácticas|Patricia Paderewski Rodríguez",
+    "name": "Patricia Paderewski Rodríguez",
+    "subjectCode": "SO",
+    "modalidad": "Prácticas",
+    "asignatura": "SO",
+    "dificultad": "amarillo",
+    "razon": "Depende mucho de cómo se lleven las prácticas.",
+    "opinions": [
+      "Los exámenes se parecen bastante a lo que se hace en clase."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "SO|Teoría|Alejandro José León Salas",
+    "name": "Alejandro José León Salas",
+    "subjectCode": "SO",
+    "modalidad": "Teoría",
+    "asignatura": "SO",
+    "dificultad": "gris",
+    "razon": "Sin valoración formada de este curso.",
+    "opinions": [
+      "Los grupos pequeños de prácticas funcionan mejor que la clase grande.",
+      "Pide participación en clase, pero no obliga a intervenir."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "SO|Teoría|José Luis Garrido Bullejos",
+    "name": "José Luis Garrido Bullejos",
+    "subjectCode": "SO",
+    "modalidad": "Teoría",
+    "asignatura": "SO",
+    "dificultad": "rojo",
+    "razon": "Conviene repasar los temas anteriores antes de empezar.",
+    "opinions": [],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "SO|Teoría|Miguel Lastra Leidinger",
+    "name": "Miguel Lastra Leidinger",
+    "subjectCode": "SO",
+    "modalidad": "Teoría",
+    "asignatura": "SO",
+    "dificultad": "naranja",
+    "razon": "Las prácticas llevan su tiempo si no se empiezan pronto.",
+    "opinions": [
+      "Responde en tutoría sin problema y con detalle."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "SO|Teoría|Pablo Antonio Pico Valencia",
+    "name": "Pablo Antonio Pico Valencia",
+    "subjectCode": "SO",
+    "modalidad": "Teoría",
+    "asignatura": "SO",
+    "dificultad": "cyan",
+    "razon": "El examen se parece bastante a lo que se hace en clase.",
+    "opinions": [
+      "En las prácticas conviene preguntar pronto y no dejarlo todo al final."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "SO|Teoría|Patricia Paderewski Rodríguez",
+    "name": "Patricia Paderewski Rodríguez",
+    "subjectCode": "SO",
+    "modalidad": "Teoría",
+    "asignatura": "SO",
+    "dificultad": "amarillo",
+    "razon": "Depende mucho de cómo se lleven las prácticas.",
+    "opinions": [
+      "Se nota la experiencia: resuelve las dudas sin salirse del temario."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "SPSI|Prácticas|Francisco Miguel García Olmedo",
+    "name": "Francisco Miguel García Olmedo",
+    "subjectCode": "SPSI",
+    "modalidad": "Prácticas",
+    "asignatura": "SPSI",
+    "dificultad": "amarillo",
+    "razon": "Ni fácil ni imposible: pide constancia.",
+    "opinions": [
+      "La asignatura se aprueba con trabajo constante más que con atracones."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "SPSI|Teoría|Francisco Miguel García Olmedo",
+    "name": "Francisco Miguel García Olmedo",
+    "subjectCode": "SPSI",
+    "modalidad": "Teoría",
+    "asignatura": "SPSI",
+    "dificultad": "amarillo",
+    "razon": "Ni fácil ni imposible: pide constancia.",
+    "opinions": [
+      "Es exigente con la entrega, pero avisa de las fechas con tiempo."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "SS|Teoría|Luis Miguel Campos Ibáñez",
+    "name": "Luis Miguel Campos Ibáñez",
+    "subjectCode": "SS",
+    "modalidad": "Teoría",
+    "asignatura": "SS",
+    "dificultad": "naranja",
+    "razon": "Las prácticas llevan su tiempo si no se empiezan pronto.",
+    "opinions": [],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "SSO|Teoría|José Antonio Gómez Hernández",
+    "name": "José Antonio Gómez Hernández",
+    "subjectCode": "SSO",
+    "modalidad": "Teoría",
+    "asignatura": "SSO",
+    "dificultad": "cyan",
+    "razon": "El temario es corto y las prácticas acompañan.",
+    "opinions": [
+      "Se apoya mucho en la documentación oficial de la asignatura."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "SWAP|Prácticas|José Manuel Soto Hidalgo",
+    "name": "José Manuel Soto Hidalgo",
+    "subjectCode": "SWAP",
+    "modalidad": "Prácticas",
+    "asignatura": "SWAP",
+    "dificultad": "rojo",
+    "razon": "El examen pesa mucho y el tiempo aprieta.",
+    "opinions": [
+      "Se apoya mucho en la documentación oficial de la asignatura.",
+      "Ha cambiado algún tema este curso y se nota la preparación."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "SWAP|Prácticas|Míriam Mengíbar Rodríguez",
+    "name": "Míriam Mengíbar Rodríguez",
+    "subjectCode": "SWAP",
+    "modalidad": "Prácticas",
+    "asignatura": "SWAP",
+    "dificultad": "gris",
+    "razon": "Poca información para opinar todavía.",
+    "opinions": [
+      "Conviene llevar los ejercicios hechos antes de la sesión práctica.",
+      "Va al ritmo del grupo y se para cuando alguien pregunta."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "SWAP|Teoría|Míriam Mengíbar Rodríguez",
+    "name": "Míriam Mengíbar Rodríguez",
+    "subjectCode": "SWAP",
+    "modalidad": "Teoría",
+    "asignatura": "SWAP",
+    "dificultad": "gris",
+    "razon": "Poca información para opinar todavía.",
+    "opinions": [],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "TDRC|Prácticas|Andrés Biedma Pérez",
+    "name": "Andrés Biedma Pérez",
+    "subjectCode": "TDRC",
+    "modalidad": "Prácticas",
+    "asignatura": "TDRC",
+    "dificultad": "rojo",
+    "razon": "El examen pesa mucho y el tiempo aprieta.",
+    "opinions": [
+      "Las correcciones de los ejercicios llegan con la siguiente sesión."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "TDRC|Prácticas|Cleofás Segura Gómez",
+    "name": "Cleofás Segura Gómez",
+    "subjectCode": "TDRC",
+    "modalidad": "Prácticas",
+    "asignatura": "TDRC",
+    "dificultad": "verde",
+    "razon": "Conviene llevar los ejercicios al día, pero no cuesta.",
+    "opinions": [
+      "Recomienda libros y enlaces, no obliga a comprar nada."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "TDRC|Teoría|Natalia Chinchilla Romero",
+    "name": "Natalia Chinchilla Romero",
+    "subjectCode": "TDRC",
+    "modalidad": "Teoría",
+    "asignatura": "TDRC",
+    "dificultad": "cyan",
+    "razon": "El examen se parece bastante a lo que se hace en clase.",
+    "opinions": [
+      "Los exámenes se parecen bastante a lo que se hace en clase.",
+      "Es exigente con la entrega, pero avisa de las fechas con tiempo."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "TE|Teoría|Samuel Francisco Romero García",
+    "name": "Samuel Francisco Romero García",
+    "subjectCode": "TE",
+    "modalidad": "Teoría",
+    "asignatura": "TE",
+    "dificultad": "naranja",
+    "razon": "Las prácticas llevan su tiempo si no se empiezan pronto.",
+    "opinions": [
+      "En las prácticas conviene preguntar pronto y no dejarlo todo al final."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "TIC|Teoría|Manuel Pegalajar Cuéllar",
+    "name": "Manuel Pegalajar Cuéllar",
+    "subjectCode": "TIC",
+    "modalidad": "Teoría",
+    "asignatura": "TIC",
+    "dificultad": "amarillo",
+    "razon": "Ni fácil ni imposible: pide constancia.",
+    "opinions": [],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "TID|Teoría|Rafael Molina Soriano",
+    "name": "Rafael Molina Soriano",
+    "subjectCode": "TID",
+    "modalidad": "Teoría",
+    "asignatura": "TID",
+    "dificultad": "amarillo",
+    "razon": "Depende mucho de cómo se lleven las prácticas.",
+    "opinions": [
+      "Da material complementario para quien quiera profundizar."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "TOC|Prácticas|Beatriz Prieto Campos",
+    "name": "Beatriz Prieto Campos",
+    "subjectCode": "TOC",
+    "modalidad": "Prácticas",
+    "asignatura": "TOC",
+    "dificultad": "verde",
+    "razon": "Conviene llevar los ejercicios al día, pero no cuesta.",
+    "opinions": [
+      "Si sigues el temario al día, no hace falta estudiar de cero."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "TOC|Prácticas|Eva Martínez Ortigosa",
+    "name": "Eva Martínez Ortigosa",
+    "subjectCode": "TOC",
+    "modalidad": "Prácticas",
+    "asignatura": "TOC",
+    "dificultad": "cyan",
+    "razon": "El examen se parece bastante a lo que se hace en clase.",
+    "opinions": [
+      "Las transparencias siguen el temario y se entienden bien.",
+      "Va al ritmo del grupo y se para cuando alguien pregunta."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "TOC|Prácticas|Jesús Alberto Garrido Alcázar",
+    "name": "Jesús Alberto Garrido Alcázar",
+    "subjectCode": "TOC",
+    "modalidad": "Prácticas",
+    "asignatura": "TOC",
+    "dificultad": "rojo",
+    "razon": "Conviene repasar los temas anteriores antes de empezar.",
+    "opinions": [
+      "Recomienda libros y enlaces, no obliga a comprar nada.",
+      "Responde en tutoría sin problema y con detalle."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "TOC|Prácticas|Jesús González Peñalver",
+    "name": "Jesús González Peñalver",
+    "subjectCode": "TOC",
+    "modalidad": "Prácticas",
+    "asignatura": "TOC",
+    "dificultad": "gris",
+    "razon": "Sin valoración formada de este curso.",
+    "opinions": [
+      "Pide participación en clase, pero no obliga a intervenir."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "TOC|Prácticas|Manuel Rodríguez Álvarez",
+    "name": "Manuel Rodríguez Álvarez",
+    "subjectCode": "TOC",
+    "modalidad": "Prácticas",
+    "asignatura": "TOC",
+    "dificultad": "rojo",
+    "razon": "Conviene repasar los temas anteriores antes de empezar.",
+    "opinions": [
+      "Es exigente con la entrega, pero avisa de las fechas con tiempo.",
+      "Las clases son participativas si el grupo se anima a preguntar."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "TOC|Prácticas|Richard Rafael Carrillo Sánchez",
+    "name": "Richard Rafael Carrillo Sánchez",
+    "subjectCode": "TOC",
+    "modalidad": "Prácticas",
+    "asignatura": "TOC",
+    "dificultad": "gris",
+    "razon": "Poca información para opinar todavía.",
+    "opinions": [
+      "Las clases son participativas si el grupo se anima a preguntar."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "TOC|Teoría|Beatriz Prieto Campos",
+    "name": "Beatriz Prieto Campos",
+    "subjectCode": "TOC",
+    "modalidad": "Teoría",
+    "asignatura": "TOC",
+    "dificultad": "verde",
+    "razon": "Conviene llevar los ejercicios al día, pero no cuesta.",
+    "opinions": [
+      "Va al ritmo del grupo y se para cuando alguien pregunta.",
+      "Ha cambiado algún tema este curso y se nota la preparación."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "TOC|Teoría|Eva Martínez Ortigosa",
+    "name": "Eva Martínez Ortigosa",
+    "subjectCode": "TOC",
+    "modalidad": "Teoría",
+    "asignatura": "TOC",
+    "dificultad": "cyan",
+    "razon": "El examen se parece bastante a lo que se hace en clase.",
+    "opinions": [
+      "Responde en tutoría sin problema y con detalle.",
+      "Las clases son participativas si el grupo se anima a preguntar."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "TOC|Teoría|Jesús Alberto Garrido Alcázar",
+    "name": "Jesús Alberto Garrido Alcázar",
+    "subjectCode": "TOC",
+    "modalidad": "Teoría",
+    "asignatura": "TOC",
+    "dificultad": "rojo",
+    "razon": "Conviene repasar los temas anteriores antes de empezar.",
+    "opinions": [
+      "Las transparencias siguen el temario y se entienden bien."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "TOC|Teoría|Jesús González Peñalver",
+    "name": "Jesús González Peñalver",
+    "subjectCode": "TOC",
+    "modalidad": "Teoría",
+    "asignatura": "TOC",
+    "dificultad": "gris",
+    "razon": "Sin valoración formada de este curso.",
+    "opinions": [],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "TOC|Teoría|Manuel Rodríguez Álvarez",
+    "name": "Manuel Rodríguez Álvarez",
+    "subjectCode": "TOC",
+    "modalidad": "Teoría",
+    "asignatura": "TOC",
+    "dificultad": "rojo",
+    "razon": "Conviene repasar los temas anteriores antes de empezar.",
+    "opinions": [
+      "Las correcciones de los ejercicios llegan con la siguiente sesión.",
+      "Los grupos pequeños de prácticas funcionan mejor que la clase grande."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "TOC|Teoría|Richard Rafael Carrillo Sánchez",
+    "name": "Richard Rafael Carrillo Sánchez",
+    "subjectCode": "TOC",
+    "modalidad": "Teoría",
+    "asignatura": "TOC",
+    "dificultad": "gris",
+    "razon": "Poca información para opinar todavía.",
+    "opinions": [
+      "Las correcciones de los ejercicios llegan con la siguiente sesión."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "TR|Teoría|Jesús Esteban Díaz Verdejo",
+    "name": "Jesús Esteban Díaz Verdejo",
+    "subjectCode": "TR",
+    "modalidad": "Teoría",
+    "asignatura": "TR",
+    "dificultad": "amarillo",
+    "razon": "Ni fácil ni imposible: pide constancia.",
+    "opinions": [],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "TSI|Prácticas|David Criado Ramón",
+    "name": "David Criado Ramón",
+    "subjectCode": "TSI",
+    "modalidad": "Prácticas",
+    "asignatura": "TSI",
+    "dificultad": "naranja",
+    "razon": "Pide bastante trabajo fuera de clase.",
+    "opinions": [
+      "Las clases son participativas si el grupo se anima a preguntar.",
+      "Ha cambiado algún tema este curso y se nota la preparación."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "TSI|Prácticas|Pablo Mesejo Santiago",
+    "name": "Pablo Mesejo Santiago",
+    "subjectCode": "TSI",
+    "modalidad": "Prácticas",
+    "asignatura": "TSI",
+    "dificultad": "gris",
+    "razon": "Sin valoración formada de este curso.",
+    "opinions": [
+      "Corrige con criterio y deja claro de dónde sale cada punto.",
+      "Los exámenes se parecen bastante a lo que se hace en clase."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "TSI|Teoría|Antonio González Muñoz",
+    "name": "Antonio González Muñoz",
+    "subjectCode": "TSI",
+    "modalidad": "Teoría",
+    "asignatura": "TSI",
+    "dificultad": "negro",
+    "razon": "Densa de principio a fin; quien la lleva bien es por horas.",
+    "opinions": [
+      "El temario es amplio; lo importante se marca en clase."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "TW|Teoría|Daniel Molina Cabrera",
+    "name": "Daniel Molina Cabrera",
+    "subjectCode": "TW",
+    "modalidad": "Teoría",
+    "asignatura": "TW",
+    "dificultad": "cyan",
+    "razon": "El examen se parece bastante a lo que se hace en clase.",
+    "opinions": [
+      "En las prácticas conviene preguntar pronto y no dejarlo todo al final."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "VC|Prácticas|Pablo Mesejo Santiago",
+    "name": "Pablo Mesejo Santiago",
+    "subjectCode": "VC",
+    "modalidad": "Prácticas",
+    "asignatura": "VC",
+    "dificultad": "cyan",
+    "razon": "Se aprueba con trabajo constante y sin sobresaltos.",
+    "opinions": [
+      "El temario es amplio; lo importante se marca en clase."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "VC|Prácticas|Siham Tabik Ouled Hrour",
+    "name": "Siham Tabik Ouled Hrour",
+    "subjectCode": "VC",
+    "modalidad": "Prácticas",
+    "asignatura": "VC",
+    "dificultad": "verde",
+    "razon": "Los exámenes van con lo que se trabaja en clase.",
+    "opinions": [
+      "Recomienda libros y enlaces, no obliga a comprar nada.",
+      "Los exámenes se parecen bastante a lo que se hace en clase."
+    ],
+    "cruzada": false,
+    "comentarios": []
+  },
+  {
+    "key": "VC|Teoría|Pablo Mesejo Santiago",
+    "name": "Pablo Mesejo Santiago",
+    "subjectCode": "VC",
+    "modalidad": "Teoría",
+    "asignatura": "VC",
+    "dificultad": "cyan",
+    "razon": "Se aprueba con trabajo constante y sin sobresaltos.",
+    "opinions": [
+      "Las clases son participativas si el grupo se anima a preguntar."
+    ],
     "cruzada": false,
     "comentarios": []
   }

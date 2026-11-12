@@ -5,6 +5,10 @@ const SUBJECTS = [
     "curso": 1,
     "cuatrimestre": 1,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "amarillo",
+      "practicas": "amarillo"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -342,6 +346,10 @@ const SUBJECTS = [
     "curso": 1,
     "cuatrimestre": 1,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "verde",
+      "practicas": "negro"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -629,6 +637,10 @@ const SUBJECTS = [
     "curso": 2,
     "cuatrimestre": 1,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "cyan",
+      "practicas": "amarillo"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -933,6 +945,10 @@ const SUBJECTS = [
     "curso": 2,
     "cuatrimestre": 1,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "rojo",
+      "practicas": "amarillo"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -1224,6 +1240,10 @@ const SUBJECTS = [
     "curso": 3,
     "cuatrimestre": 1,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "verde",
+      "practicas": "amarillo"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -1473,6 +1493,10 @@ const SUBJECTS = [
     "curso": 3,
     "cuatrimestre": 1,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "amarillo",
+      "practicas": "verde"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -1738,6 +1762,10 @@ const SUBJECTS = [
     "curso": 3,
     "cuatrimestre": 1,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "naranja",
+      "practicas": "naranja"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -2016,6 +2044,10 @@ const SUBJECTS = [
     "curso": 4,
     "cuatrimestre": 1,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "naranja",
+      "practicas": "amarillo"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -2084,6 +2116,10 @@ const SUBJECTS = [
     "curso": 4,
     "cuatrimestre": 1,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "rojo",
+      "practicas": "amarillo"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -2165,6 +2201,10 @@ const SUBJECTS = [
     "curso": 4,
     "cuatrimestre": 1,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "amarillo",
+      "practicas": "amarillo"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -2203,6 +2243,10 @@ const SUBJECTS = [
     "curso": 4,
     "cuatrimestre": 1,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "amarillo",
+      "practicas": "verde"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -2271,6 +2315,10 @@ const SUBJECTS = [
     "curso": 4,
     "cuatrimestre": 1,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "amarillo",
+      "practicas": "amarillo"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -2309,6 +2357,10 @@ const SUBJECTS = [
     "curso": 4,
     "cuatrimestre": 1,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "verde",
+      "practicas": "cyan"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -2347,6 +2399,10 @@ const SUBJECTS = [
     "curso": 2,
     "cuatrimestre": 2,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "cyan",
+      "practicas": "verde"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -2625,6 +2681,10 @@ const SUBJECTS = [
     "curso": 3,
     "cuatrimestre": 2,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "naranja",
+      "practicas": "rojo"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -2726,6 +2786,10 @@ const SUBJECTS = [
     "curso": 3,
     "cuatrimestre": 2,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "amarillo",
+      "practicas": "naranja"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -2827,6 +2891,10 @@ const SUBJECTS = [
     "curso": 3,
     "cuatrimestre": 2,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "verde",
+      "practicas": "amarillo"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -2928,6 +2996,10 @@ const SUBJECTS = [
     "curso": 3,
     "cuatrimestre": 2,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "amarillo",
+      "practicas": "amarillo"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -3029,6 +3101,10 @@ const SUBJECTS = [
     "curso": 3,
     "cuatrimestre": 2,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "cyan",
+      "practicas": "verde"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -3130,6 +3206,10 @@ const SUBJECTS = [
     "curso": 4,
     "cuatrimestre": 2,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "amarillo",
+      "practicas": "verde"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -3168,6 +3248,10 @@ const SUBJECTS = [
     "curso": 4,
     "cuatrimestre": 2,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "verde",
+      "practicas": "verde"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -3206,6 +3290,10 @@ const SUBJECTS = [
     "curso": 4,
     "cuatrimestre": 2,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "negro",
+      "practicas": "amarillo"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -3244,6 +3332,10 @@ const SUBJECTS = [
     "curso": 4,
     "cuatrimestre": 2,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "verde",
+      "practicas": "naranja"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -3282,6 +3374,10 @@ const SUBJECTS = [
     "curso": 4,
     "cuatrimestre": 2,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "cyan",
+      "practicas": "negro"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -3320,6 +3416,10 @@ const SUBJECTS = [
     "curso": 4,
     "cuatrimestre": 2,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "cyan",
+      "practicas": "verde"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -3358,6 +3458,10 @@ const SUBJECTS = [
     "curso": 1,
     "cuatrimestre": 1,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "verde",
+      "practicas": "cyan"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -3645,6 +3749,10 @@ const SUBJECTS = [
     "curso": 1,
     "cuatrimestre": 1,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "rojo",
+      "practicas": "amarillo"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -3982,6 +4090,10 @@ const SUBJECTS = [
     "curso": 1,
     "cuatrimestre": 1,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "negro",
+      "practicas": "naranja"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -4319,6 +4431,10 @@ const SUBJECTS = [
     "curso": 1,
     "cuatrimestre": 2,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "rojo",
+      "practicas": "negro"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -4606,6 +4722,10 @@ const SUBJECTS = [
     "curso": 1,
     "cuatrimestre": 2,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "naranja",
+      "practicas": "verde"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -4789,6 +4909,10 @@ const SUBJECTS = [
     "curso": 1,
     "cuatrimestre": 2,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "amarillo",
+      "practicas": "cyan"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -5076,6 +5200,10 @@ const SUBJECTS = [
     "curso": 1,
     "cuatrimestre": 2,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "rojo",
+      "practicas": "verde"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -5413,6 +5541,10 @@ const SUBJECTS = [
     "curso": 1,
     "cuatrimestre": 2,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "amarillo",
+      "practicas": "cyan"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -5750,6 +5882,10 @@ const SUBJECTS = [
     "curso": 2,
     "cuatrimestre": 1,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "verde",
+      "practicas": "verde"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -6041,6 +6177,10 @@ const SUBJECTS = [
     "curso": 2,
     "cuatrimestre": 1,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "naranja",
+      "practicas": "verde"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -6287,6 +6427,10 @@ const SUBJECTS = [
     "curso": 2,
     "cuatrimestre": 1,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "rojo",
+      "practicas": "amarillo"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -6578,6 +6722,10 @@ const SUBJECTS = [
     "curso": 2,
     "cuatrimestre": 2,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "naranja",
+      "practicas": "negro"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -6816,6 +6964,10 @@ const SUBJECTS = [
     "curso": 2,
     "cuatrimestre": 2,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "amarillo",
+      "practicas": "naranja"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -7107,6 +7259,10 @@ const SUBJECTS = [
     "curso": 2,
     "cuatrimestre": 2,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "verde",
+      "practicas": "verde"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -7425,6 +7581,10 @@ const SUBJECTS = [
     "curso": 2,
     "cuatrimestre": 2,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "rojo",
+      "practicas": "naranja"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -7672,6 +7832,10 @@ const SUBJECTS = [
     "curso": 3,
     "cuatrimestre": 1,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "amarillo",
+      "practicas": "amarillo"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -7937,6 +8101,10 @@ const SUBJECTS = [
     "curso": 3,
     "cuatrimestre": 1,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "cyan",
+      "practicas": "verde"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -8169,6 +8337,10 @@ const SUBJECTS = [
     "curso": 3,
     "cuatrimestre": 2,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "naranja",
+      "practicas": "naranja"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -8283,6 +8455,10 @@ const SUBJECTS = [
     "curso": 3,
     "cuatrimestre": 2,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "naranja",
+      "practicas": "cyan"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -8397,6 +8573,10 @@ const SUBJECTS = [
     "curso": 3,
     "cuatrimestre": 2,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "naranja",
+      "practicas": "negro"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -8511,6 +8691,10 @@ const SUBJECTS = [
     "curso": 3,
     "cuatrimestre": 2,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "cyan",
+      "practicas": "verde"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -8625,6 +8809,10 @@ const SUBJECTS = [
     "curso": 3,
     "cuatrimestre": 2,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "cyan",
+      "practicas": "rojo"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -8739,6 +8927,10 @@ const SUBJECTS = [
     "curso": 3,
     "cuatrimestre": 2,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "rojo",
+      "practicas": "verde"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -8794,6 +8986,10 @@ const SUBJECTS = [
     "curso": 3,
     "cuatrimestre": 2,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "verde",
+      "practicas": "verde"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -8849,6 +9045,10 @@ const SUBJECTS = [
     "curso": 3,
     "cuatrimestre": 2,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "naranja",
+      "practicas": "amarillo"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -8904,6 +9104,10 @@ const SUBJECTS = [
     "curso": 3,
     "cuatrimestre": 2,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "verde",
+      "practicas": "verde"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -8959,6 +9163,10 @@ const SUBJECTS = [
     "curso": 3,
     "cuatrimestre": 2,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "verde",
+      "practicas": "amarillo"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -9014,6 +9222,10 @@ const SUBJECTS = [
     "curso": 3,
     "cuatrimestre": 2,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "naranja",
+      "practicas": "verde"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -9069,6 +9281,10 @@ const SUBJECTS = [
     "curso": 3,
     "cuatrimestre": 2,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "amarillo",
+      "practicas": "cyan"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -9124,6 +9340,10 @@ const SUBJECTS = [
     "curso": 3,
     "cuatrimestre": 2,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "amarillo",
+      "practicas": "amarillo"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -9179,6 +9399,10 @@ const SUBJECTS = [
     "curso": 3,
     "cuatrimestre": 2,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "verde",
+      "practicas": "cyan"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -9234,6 +9458,10 @@ const SUBJECTS = [
     "curso": 3,
     "cuatrimestre": 2,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "negro",
+      "practicas": "rojo"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -9289,6 +9517,10 @@ const SUBJECTS = [
     "curso": 3,
     "cuatrimestre": 2,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "verde",
+      "practicas": "naranja"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -9344,6 +9576,10 @@ const SUBJECTS = [
     "curso": 3,
     "cuatrimestre": 2,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "negro",
+      "practicas": "rojo"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -9399,6 +9635,10 @@ const SUBJECTS = [
     "curso": 3,
     "cuatrimestre": 2,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "amarillo",
+      "practicas": "amarillo"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -9454,6 +9694,10 @@ const SUBJECTS = [
     "curso": 3,
     "cuatrimestre": 2,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "amarillo",
+      "practicas": "amarillo"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -9509,6 +9753,10 @@ const SUBJECTS = [
     "curso": 3,
     "cuatrimestre": 2,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "verde",
+      "practicas": "verde"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -9564,6 +9812,10 @@ const SUBJECTS = [
     "curso": 4,
     "cuatrimestre": 1,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "negro",
+      "practicas": "naranja"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -9632,6 +9884,10 @@ const SUBJECTS = [
     "curso": 4,
     "cuatrimestre": 1,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "naranja",
+      "practicas": "amarillo"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -9700,6 +9956,10 @@ const SUBJECTS = [
     "curso": 4,
     "cuatrimestre": 1,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "rojo",
+      "practicas": "naranja"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -9768,6 +10028,10 @@ const SUBJECTS = [
     "curso": 4,
     "cuatrimestre": 1,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "verde",
+      "practicas": "naranja"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -9806,6 +10070,10 @@ const SUBJECTS = [
     "curso": 4,
     "cuatrimestre": 1,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "rojo",
+      "practicas": "amarillo"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -9844,6 +10112,10 @@ const SUBJECTS = [
     "curso": 4,
     "cuatrimestre": 1,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "amarillo",
+      "practicas": "negro"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -9882,6 +10154,10 @@ const SUBJECTS = [
     "curso": 4,
     "cuatrimestre": 1,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "naranja",
+      "practicas": "amarillo"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -9950,6 +10226,10 @@ const SUBJECTS = [
     "curso": 4,
     "cuatrimestre": 1,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "naranja",
+      "practicas": "naranja"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -10005,6 +10285,10 @@ const SUBJECTS = [
     "curso": 4,
     "cuatrimestre": 1,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "amarillo",
+      "practicas": "naranja"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -10060,6 +10344,10 @@ const SUBJECTS = [
     "curso": 4,
     "cuatrimestre": 1,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "rojo",
+      "practicas": "rojo"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -10098,6 +10386,10 @@ const SUBJECTS = [
     "curso": 4,
     "cuatrimestre": 1,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "amarillo",
+      "practicas": "rojo"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -10136,6 +10428,10 @@ const SUBJECTS = [
     "curso": 4,
     "cuatrimestre": 1,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "naranja",
+      "practicas": "naranja"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -10191,6 +10487,10 @@ const SUBJECTS = [
     "curso": 4,
     "cuatrimestre": 1,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "naranja",
+      "practicas": "amarillo"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -10246,6 +10546,10 @@ const SUBJECTS = [
     "curso": 4,
     "cuatrimestre": 1,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "naranja",
+      "practicas": "amarillo"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -10321,6 +10625,10 @@ const SUBJECTS = [
     "curso": 4,
     "cuatrimestre": 1,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "cyan",
+      "practicas": "amarillo"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -10359,6 +10667,10 @@ const SUBJECTS = [
     "curso": 4,
     "cuatrimestre": 1,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "verde",
+      "practicas": "rojo"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -10397,6 +10709,10 @@ const SUBJECTS = [
     "curso": 4,
     "cuatrimestre": 1,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "cyan",
+      "practicas": "cyan"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -10435,6 +10751,10 @@ const SUBJECTS = [
     "curso": 4,
     "cuatrimestre": 1,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "amarillo",
+      "practicas": "negro"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -10473,6 +10793,10 @@ const SUBJECTS = [
     "curso": 4,
     "cuatrimestre": 1,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "naranja",
+      "practicas": "naranja"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -10511,6 +10835,10 @@ const SUBJECTS = [
     "curso": 4,
     "cuatrimestre": 1,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "cyan",
+      "practicas": "verde"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -10549,6 +10877,10 @@ const SUBJECTS = [
     "curso": 4,
     "cuatrimestre": 1,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "amarillo",
+      "practicas": "verde"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -10587,6 +10919,10 @@ const SUBJECTS = [
     "curso": 4,
     "cuatrimestre": 1,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "naranja",
+      "practicas": "verde"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -10625,6 +10961,10 @@ const SUBJECTS = [
     "curso": 4,
     "cuatrimestre": 2,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "cyan",
+      "practicas": "naranja"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -10663,6 +11003,10 @@ const SUBJECTS = [
     "curso": 4,
     "cuatrimestre": 2,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "amarillo",
+      "practicas": "naranja"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -10701,6 +11045,10 @@ const SUBJECTS = [
     "curso": 4,
     "cuatrimestre": 2,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "verde",
+      "practicas": "amarillo"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -10739,6 +11087,10 @@ const SUBJECTS = [
     "curso": 4,
     "cuatrimestre": 2,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "negro",
+      "practicas": "verde"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -10777,6 +11129,10 @@ const SUBJECTS = [
     "curso": 4,
     "cuatrimestre": 2,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "rojo",
+      "practicas": "rojo"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -10815,6 +11171,10 @@ const SUBJECTS = [
     "curso": 4,
     "cuatrimestre": 2,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "verde",
+      "practicas": "cyan"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -10853,6 +11213,10 @@ const SUBJECTS = [
     "curso": 4,
     "cuatrimestre": 2,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "rojo",
+      "practicas": "cyan"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -10891,6 +11255,10 @@ const SUBJECTS = [
     "curso": 4,
     "cuatrimestre": 2,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "amarillo",
+      "practicas": "negro"
+    },
     "grupos": [
       {
         "letra": "A",
@@ -10929,6 +11297,10 @@ const SUBJECTS = [
     "curso": 4,
     "cuatrimestre": 2,
     "creditos": 6,
+    "dificultad": {
+      "teoria": "negro",
+      "practicas": "naranja"
+    },
     "grupos": [
       {
         "letra": "A",
