@@ -30,6 +30,25 @@ function indexByKey(list, keyOf) {
 }
 
 /**
+ * El nombre como se compara: sin mayúsculas, sin tildes y con los espacios
+ * colapsados. No es cosmética: las asignaciones vienen de las guías de la
+ * ETSIIT («… Padilla de la Torre») y los perfiles del volcado («… Padilla De la
+ * Torre»), y con la terna literal la misma persona no casaba y su valoración no
+ * llegaba a la insignia.
+ *
+ * @param {string} name nombre tal cual lo escribe cada fuente.
+ * @returns {string} nombre normalizado.
+ */
+function nombreClave(name) {
+  return String(name || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/**
  * @param {Object} [deps] datos de arranque.
  * @param {Array} [deps.docents] asignaciones iniciales (`DOCENTES`).
  * @param {Array} [deps.profesores] perfiles iniciales (`PROFESORES`).
@@ -48,8 +67,16 @@ export function createDocentIndex({ docents = [], profesores = [], catalogApi = 
   let reviews = [];
 
   const getProfKey = (codigo, letra) => codigo + "-" + letra;
-  const getProfesorKey = (asignacion) =>
-    asignacion.subjectCode + "|" + (asignacion.modalidad || "Teoría") + "|" + asignacion.name;
+  /** La terna del dominio, con el nombre normalizado (ver `nombreClave`). */
+  const ternaKey = (entry) =>
+    `${entry.subjectCode}|${entry.modalidad || "Teoría"}|${nombreClave(entry.name)}`;
+  /**
+   * Clave con la que se guarda un perfil: la terna normalizada si la tiene
+   * entera; si no (una valoración propia sin asignatura), su propia clave, que
+   * es el nombre.
+   */
+  const claveDePerfil = (p) =>
+    p && p.subjectCode && p.modalidad && p.name ? ternaKey(p) : p && p.key;
 
   /** Rehace la fusión: la base del catálogo y, encima, las valoraciones propias. */
   function rebuildMerged() {
@@ -59,11 +86,12 @@ export function createDocentIndex({ docents = [], profesores = [], catalogApi = 
     nombresConFicha.clear();
     const add = (p) => {
       if (!p || !p.key) return;
-      profesoresByKey[p.key] = p;
+      const clave = claveDePerfil(p);
+      if (clave) profesoresByKey[clave] = p;
       // La ficha agrupa todo lo que se sabe de un profesor, así que se abre
       // aunque no haya valoración de *esta* asignatura: si tiene alguna en otra,
       // el nombre es un botón y la ficha la enseña.
-      if (p.name) nombresConFicha.add(p.name);
+      if (p.name) nombresConFicha.add(nombreClave(p.name));
     };
     Object.keys(catalogoProfesoresByKey).forEach((key) => add(catalogoProfesoresByKey[key]));
     reviews.forEach((review) => add(ownReviewToProfesor(review)));
@@ -105,7 +133,7 @@ export function createDocentIndex({ docents = [], profesores = [], catalogApi = 
   function getProfesor(codigo, letra) {
     const asignacion = getDocent(getProfKey(codigo, letra));
     if (!asignacion) return null;
-    return profesoresByKey[getProfesorKey(asignacion)] || null;
+    return profesoresByKey[ternaKey(asignacion)] || null;
   }
 
   function getProfName(codigo, letra) {
@@ -132,7 +160,7 @@ export function createDocentIndex({ docents = [], profesores = [], catalogApi = 
   }
 
   function hasFicha(nombre) {
-    return nombresConFicha.has(nombre);
+    return nombresConFicha.has(nombreClave(nombre));
   }
 
   rebuild(docents, profesores);
