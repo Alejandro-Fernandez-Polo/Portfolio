@@ -1,5 +1,11 @@
 import { getModule } from "../kernel/registry.js";
-import { filterSubjectsByMention, mencionOptions, tipoClave, tipoDeAsignatura } from "../app/domain/plan.js";
+import {
+  filterSubjectsByCourse,
+  filterSubjectsByMention,
+  mencionOptions,
+  tipoClave,
+  tipoDeAsignatura,
+} from "../app/domain/plan.js";
 import { subscribe, flush, getActiveScope } from "../store/commands.js";
 import { getProgress } from "../store/selectors.js";
 import { SCOPE_SAMPLE } from "../store/scope.js";
@@ -13,7 +19,6 @@ import {
   buildCreditBreakdown,
   buildMenciones,
   buildSummary,
-  buildProjection,
   buildConvalidaciones,
   subjectCourse,
   subjectEcts,
@@ -293,11 +298,12 @@ export function setupProgressDashboard() {
   const creditosEl = document.getElementById("progress-creditos");
   const mencionesEl = document.getElementById("progress-menciones");
   const barsEl = document.getElementById("progress-course-bars");
-  const projectionEl = document.getElementById("progress-projection");
   const subjectsEl = document.getElementById("progress-subjects");
   const mencionFiltroEl = document.getElementById("progress-subjects-mencion");
   const mencionFiltroBox = document.getElementById("progress-subjects-filter");
-  if (!summaryEl || !barsEl || !projectionEl || !subjectsEl) return;
+  const subjectsCountEl = document.getElementById("progress-subjects-count");
+  const subjectsToolbar = root.querySelector(".progress-subjects-toolbar");
+  if (!summaryEl || !barsEl || !subjectsEl) return;
   if (root.dataset.progressBound === "1") return;
   root.dataset.progressBound = "1";
   // Una sola vez, junto al resto del dashboard: si el bloque no está en el
@@ -327,10 +333,9 @@ export function setupProgressDashboard() {
   }
 
   // ─── Sección de convalidaciones ──────────────────────────────
-  // Vive dentro de Progreso y se despliega con su botón. Los IDs los pide el
-  // HTML; si falta alguno (HTML antiguo), la sección queda inerte y el resto
-  // del dashboard sigue funcionando.
-  const btnConvalidaciones = document.getElementById("btn-convalidaciones");
+  // Vive dentro de Progreso y se ve siempre: no hay plegado que recordar. Los
+  // IDs los pide el HTML; si falta alguno (HTML antiguo), la sección queda
+  // inerte y el resto del dashboard sigue funcionando.
   const convalidacionesPanel = document.getElementById("convalidaciones-panel");
   const convalidacionDestinos = document.getElementById("convalidacion-destinos");
   const convalidacionesForm = document.getElementById("convalidaciones-form");
@@ -344,18 +349,6 @@ export function setupProgressDashboard() {
   const convalidacionCalificacion = document.getElementById("convalidacion-calificacion");
   const convalidacionesAviso = document.getElementById("convalidaciones-aviso");
   const convalidacionesGrupos = document.getElementById("convalidaciones-grupos");
-  // El panel empieza plegado (hidden en el HTML). El estado vive aquí para
-  // conservarlo al repintar: el botón lo alterna y render lo aplica.
-  let convalidacionesAbierto = convalidacionesPanel ? !convalidacionesPanel.hidden : false;
-
-  // El botón alterna el panel y su aria-expanded.
-  if (btnConvalidaciones && convalidacionesPanel) {
-    btnConvalidaciones.addEventListener("click", () => {
-      convalidacionesAbierto = !convalidacionesAbierto;
-      convalidacionesPanel.hidden = !convalidacionesAbierto;
-      btnConvalidaciones.setAttribute("aria-expanded", convalidacionesAbierto ? "true" : "false");
-    });
-  }
 
   // ─── Alta por listas ─────────────────────────────────────────
   // El origen es texto libre y el destino una asignatura del catálogo: los dos
@@ -554,6 +547,8 @@ export function setupProgressDashboard() {
   // preferencia de la vista y no se guarda en el store, a diferencia de la
   // mención elegida, que sí forma parte del progreso.
   let mencionFiltro = "";
+  /** Curso elegido en el filtro de la tabla; vacío = todos. */
+  let cursoFiltro = "";
 
   function captureFocus() {
     const active = document.activeElement;
@@ -572,11 +567,18 @@ export function setupProgressDashboard() {
       summary.fails > 0
         ? `<p class="progress-hint">${summary.fails} suspenso${summary.fails === 1 ? "" : "s"} anotado${summary.fails === 1 ? "" : "s"} (informativo, no resta ECTS).</p>`
         : "";
-    summaryEl.innerHTML = `<div class="progress-kpis">
-        <div class="progress-kpi"><span class="progress-kpi-value">${summary.ectsPassed}</span><span class="progress-kpi-label">ECTS superados</span></div>
-        <div class="progress-kpi"><span class="progress-kpi-value">${summary.ectsEnrolled}</span><span class="progress-kpi-label">ECTS en curso</span></div>
-        <div class="progress-kpi"><span class="progress-kpi-value">${summary.ectsPending}</span><span class="progress-kpi-label">ECTS pendientes</span></div>
-        <div class="progress-kpi"><span class="progress-kpi-value">${summary.pct}%</span><span class="progress-kpi-label">del grado (${summary.totalECTS} ECTS)</span></div>
+    // Banda: el porcentaje del grado manda y los totales van en línea. Los
+    // cuatro datos de antes siguen aquí (los ECTS en curso incluidos).
+    summaryEl.innerHTML = `<div class="progress-hero">
+        <p class="progress-hero-figure">
+          <span class="progress-hero-num">${summary.pct}%</span>
+          <span class="progress-hero-label">del grado <span class="progress-hero-sub">${summary.ectsPassed} de ${summary.totalECTS} ECTS</span></span>
+        </p>
+        <div class="progress-hero-stats">
+          <div class="progress-hero-stat"><b>${summary.ectsPassed}</b><span>ECTS superados</span></div>
+          <div class="progress-hero-stat"><b>${summary.ectsEnrolled}</b><span>ECTS en curso</span></div>
+          <div class="progress-hero-stat"><b>${summary.ectsPending}</b><span>ECTS pendientes</span></div>
+        </div>
       </div>
       <p class="progress-hint">${summary.counts.passed} asignaturas superadas · ${summary.counts.enrolled} en curso · ${summary.counts.pending} sin marcar</p>
       ${suspensos}`;
@@ -594,8 +596,6 @@ export function setupProgressDashboard() {
       creditosEl.innerHTML = "";
       return;
     }
-    const total = conCreditos.reduce((sum, b) => sum + b.total, 0);
-    const passed = conCreditos.reduce((sum, b) => sum + b.passed, 0);
     const filas = conCreditos
       .map(
         (b) => `<tr>
@@ -611,7 +611,6 @@ export function setupProgressDashboard() {
       ? `<p class="progress-hint progress-criterios">El grado son <strong>240 ECTS</strong>: 60 de formación básica, 90 obligatorias, 48 de materias de mención, 30 optativas y 12 del trabajo fin de grado. Para obtener una mención hay que cursar <strong>todas</strong> las materias de su módulo: no vale sumar 48 ECTS mezclando especialidades.</p>`
       : "";
     creditosEl.innerHTML = `<h3>Créditos del grado</h3>
-      <p class="progress-projection-text">${passed} de ${total} ECTS superados.</p>
       <div class="manage-table-wrapper">
         <table class="manage-table progress-table">
           <caption class="progress-visually-hidden">Créditos superados por bloque del plan</caption>
@@ -699,8 +698,11 @@ export function setupProgressDashboard() {
         </tr>`;
       })
       .join("");
-    mencionesEl.innerHTML = `<h3>Menciones</h3>
-      <p class="progress-projection-text">El título lleva <strong>una</strong> mención: se obtiene cursando <strong>todas</strong> las materias de su módulo de especialidad (48 ECTS). Los 48 ECTS de mención del plan se pueden cubrir con asignaturas de cualquier mención, pero entonces no se obtiene ninguna. Las <strong>30 optativas</strong> son aparte y las eliges tú.</p>
+    // La explicación no ocupa sitio en la tarjeta: aparece al pasar por encima
+    // del título (o al enfocarlo con el teclado) y sigue en el árbol de
+    // accesibilidad como descripción del encabezado.
+    mencionesEl.innerHTML = `<h3 tabindex="0" aria-describedby="progress-menciones-ayuda">Menciones</h3>
+      <p class="progress-projection-text" id="progress-menciones-ayuda">El título lleva <strong>una</strong> mención: se obtiene cursando <strong>todas</strong> las materias de su módulo de especialidad (48 ECTS). Los 48 ECTS de mención del plan se pueden cubrir con asignaturas de cualquier mención, pero entonces no se obtiene ninguna. Las <strong>30 optativas</strong> son aparte y las eliges tú.</p>
       <div class="manage-table-wrapper">
         <table class="manage-table progress-table">
           <caption class="progress-visually-hidden">Materias de mención y lo que falta</caption>
@@ -750,25 +752,40 @@ export function setupProgressDashboard() {
         .join("");
   }
 
-  function renderProjection(projection, summary) {
-    const head = "<h3>Proyección del plan</h3>";
-    const text =
-      projection.remainingECTS > 0
-        ? `Quedan <strong>${projection.remainingECTS} ECTS</strong>: unos <strong>${projection.termsRemaining} cuatrimestres</strong> a ${ECTS_PER_TERM} ECTS (${projection.passedECTS}/${summary.totalECTS} ECTS superados, ${projection.pct}%).`
-        : `Grado completado: ${projection.passedECTS} de ${summary.totalECTS} ECTS superados.`;
-    projectionEl.innerHTML = `${head}<p class="progress-projection-text">${text}</p>`;
-  }
-
-  function renderSubjects(rows, canWrite, filtro = "") {
+  function renderSubjects(rows, canWrite, filtro = "", curso = "") {
     // Con una mención elegida la tabla oculta las asignaturas de las **otras**
     // menciones; las que no tienen mención (el núcleo común) siguen a la vista.
-    // Los ECTS de cada curso se calculan sobre **todas** las del curso: son los
-    // del plan (60), no los de la mención.
-    const visibles = filterSubjectsByMention(rows, filtro);
+    // Los dos filtros se combinan y ninguno toca estados ni créditos: la banda,
+    // las barras y los bloques de arriba siguen contando el plan completo.
+    const porMencion = filterSubjectsByMention(rows, filtro);
+
+    // Los cursos que hay, con lo superado de cada uno. El máximo es el del plan
+    // (60 ECTS) y no la suma del catálogo, que trae las optativas de las cinco
+    // menciones. Se cuenta sobre **todas** las filas: el botón de cada curso
+    // enseña su avance, no el de la mención filtrada.
     const passedPorCurso = new Map();
     for (const row of rows) {
       if (!PASSED_STATUSES.includes(row.status)) continue;
-      passedPorCurso.set(row.curso, (passedPorCurso.get(row.curso) || 0) + row.ects);
+      const clave = String(row.curso);
+      passedPorCurso.set(clave, (passedPorCurso.get(clave) || 0) + row.ects);
+    }
+    const cursos = [];
+    for (const row of rows) {
+      const valor = row && row.curso !== null && row.curso !== undefined ? String(row.curso) : "";
+      if (valor && !cursos.includes(valor)) cursos.push(valor);
+    }
+    cursos.sort((a, b) => (Number(a) || 99) - (Number(b) || 99));
+    // Se enseña **un** curso: si no hay ninguno elegido —o el que había
+    // desapareció al cambiar de catálogo— se abre el primero.
+    curso = cursos.includes(String(curso)) ? String(curso) : cursos[0] || "";
+    cursoFiltro = curso;
+
+    const visibles = filterSubjectsByCourse(porMencion, curso);
+    if (subjectsCountEl) {
+      subjectsCountEl.textContent =
+        visibles.length === rows.length
+          ? `${rows.length} asignaturas`
+          : `${visibles.length} de ${rows.length} asignaturas`;
     }
 
     const hint = canWrite
@@ -780,48 +797,45 @@ export function setupProgressDashboard() {
       return;
     }
 
-    // Las filas llegan ya ordenadas por curso: agrupar es detectar cambios de
-    // curso seguidos, sin volver a ordenar aquí.
-    const groups = [];
-    for (const row of visibles) {
-      const last = groups[groups.length - 1];
-      if (!last || last.curso !== row.curso) groups.push({ curso: row.curso, rows: [row] });
-      else last.rows.push(row);
-    }
+    // Un botón por curso —con su avance— y, debajo, la tabla del elegido. El
+    // botón es el título: enseña el curso y cuánto lleva, y al pulsarlo cambia
+    // la tabla. Solo hay una tabla en el DOM a la vez.
+    const botones = cursos
+      .map(
+        (c) =>
+          `<button type="button" class="progress-course-title" data-curso="${escapeHtml(c)}" aria-pressed="${
+            c === curso ? "true" : "false"
+          }">${escapeHtml(courseLabel(c))}<span>${passedPorCurso.get(c) || 0}/60 ECTS superados</span></button>`,
+      )
+      .join("");
 
-    let body = "";
-    for (const group of groups) {
-      // El máximo del curso es el del plan (60 ECTS), no la suma del catálogo:
-      // trae las optativas de todas las menciones y nadie cursa las cinco.
-      const totalECTS = 60;
-      const passedECTS = passedPorCurso.get(group.curso) || 0;
-      body += `<tr class="progress-course-sep"><th colspan="7" scope="rowgroup">${escapeHtml(
-        courseLabel(group.curso),
-      )} · ${passedECTS}/${totalECTS} ECTS superados</th></tr>`;
-      for (const row of group.rows) {
+    const filas = visibles
+      .map((row) => {
         // El tipo va con el mismo color que en la lista de datos: es la misma
         // clasificación (carácter y mención) leída del plan.
         const tipo = tipoDeAsignatura(row);
         const clave = tipoClave(row);
-        body += `<tr>
+        return `<tr>
           <td class="td-codigo">${escapeHtml(row.code)}</td>
           <td>${escapeHtml(row.name)}</td>
-          <td class="td-tipo${clave ? ` td-tipo-${clave}` : ""}">${tipo ? escapeHtml(tipo) : "—"}</td>
+          <td class="td-tipo${clave ? ` td-tipo-${clave}` : ""}"><span class="tipo-pill">${
+            tipo ? escapeHtml(tipo) : "—"
+          }</span></td>
           <td>${row.ects}</td>
           <td>${escapeHtml(termLabel(row.term))}</td>
           <td class="progress-status-cell">${statusSelect(row, canWrite)}${failsInput(row, canWrite)}</td>
         </tr>`;
-      }
-    }
+      })
+      .join("");
 
-    subjectsEl.innerHTML = `${hint}<div class="manage-table-wrapper">
+    subjectsEl.innerHTML = `${hint}<div class="progress-course-switch" role="group" aria-label="Curso">${botones}</div><div class="manage-table-wrapper">
       <table class="manage-table progress-table">
-        <caption class="progress-visually-hidden">Asignaturas del catálogo con su estado</caption>
+        <caption class="progress-visually-hidden">Asignaturas de ${escapeHtml(courseLabel(curso))} con su estado</caption>
         <thead><tr>
           <th scope="col">Código</th><th scope="col">Asignatura</th><th scope="col">Tipo</th>
           <th scope="col">ECTS</th><th scope="col">Cuatrimestre</th><th scope="col">Estado y suspensos</th>
         </tr></thead>
-        <tbody>${body}</tbody>
+        <tbody>${filas}</tbody>
       </table>
     </div>`;
   }
@@ -875,13 +889,10 @@ export function setupProgressDashboard() {
   /**
    * Repinta la sección de convalidaciones: el select de destinos (con el
    * catálogo activo, conservando la selección), las dos listas del borrador y
-   * los tres grupos. No toca si el panel está abierto o cerrado — eso lo decide
-   * el botón y el estado se aplica aquí.
+   * los tres grupos. El panel está siempre a la vista.
    */
   function renderConvalidacionesPanel(convalidaciones, subjects) {
-    if (!convalidacionesPanel || !btnConvalidaciones || !convalidacionesGrupos) return;
-    convalidacionesPanel.hidden = !convalidacionesAbierto;
-    btnConvalidaciones.setAttribute("aria-expanded", convalidacionesAbierto ? "true" : "false");
+    if (!convalidacionesPanel || !convalidacionesGrupos) return;
 
     // Destinos: las asignaturas del catálogo activo, con su curso, y delante la
     // opción de créditos libres (la fuente única de su código y su rótulo es el
@@ -974,17 +985,28 @@ export function setupProgressDashboard() {
     renderCreditos(buildCreditBreakdown(todos, credits, progress.mencion || ""), esCatalogoImportado());
     renderMenciones(buildMenciones(subjects, credits, getMenciones(), progress.mencion || ""));
     if (emptyEl) emptyEl.hidden = rows.length > 0;
+    // Sin asignaturas no hay nada que filtrar: los mandos desaparecen y el
+    // aviso de vacío ocupa su sitio.
+    if (subjectsToolbar) subjectsToolbar.hidden = rows.length === 0;
+    if (subjectsCountEl && rows.length === 0) subjectsCountEl.textContent = "";
     if (rows.length) {
       renderCourseBars(buildCourseBars(todos, credits, progress.plan));
-      renderSubjects(rows, Boolean(getProgressApi()), mencionFiltro);
+      renderSubjects(rows, Boolean(getProgressApi()), mencionFiltro, cursoFiltro);
     } else {
       barsEl.innerHTML = "";
       subjectsEl.innerHTML = "";
     }
-    renderProjection(buildProjection(subjects, credits, progress.plan, opciones), summary);
     renderConvalidacionesPanel(progress.equivalences, subjects);
     restoreFocus(focusId);
   }
+
+  // El curso elegido también se delega: los botones se repintan con la tabla.
+  subjectsEl.addEventListener("click", (event) => {
+    const boton = event.target.closest("[data-curso]");
+    if (!boton) return;
+    cursoFiltro = boton.dataset.curso || "";
+    render(true);
+  });
 
   // El cambio de estado se delega en el contenedor: el re-render sustituye los
   // selects, así que volver a enganchar uno en uno perdería el listener.

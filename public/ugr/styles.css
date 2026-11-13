@@ -2138,87 +2138,12 @@ footer {
   font-size: 0.8rem;
   margin-left: auto;
 }
-.badge-origen {
-  font-size: 0.65rem;
-  font-weight: 700;
-  padding: 0.15rem 0.4rem;
-  border-radius: 4px;
-  color: white;
-}
-.badge-origen.uned { background: #1565c0; }
-.badge-origen.gs { background: #6a1b9a; }
-.badge-origen.sin { background: #6c757d; }
-.badge-estado {
-  display: inline-block;
-  margin-top: 0.25rem;
-  font-size: 0.65rem;
-  font-weight: 600;
-  padding: 0.1rem 0.35rem;
-  border-radius: 4px;
-  text-transform: capitalize;
-}
-.badge-estado.pendiente { background: #e2e3e5; color: #383d41; }
-.badge-estado.solicitada { background: #fff3cd; color: #856404; }
-.badge-estado.concedida { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
-.badge-estado.denegada { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
-.badge-estado.sin { background: #e9ecef; color: #6c757d; border: 1px dashed #adb5bd; }
-.sim-badge {
-  display: inline-block;
-  font-size: 0.75rem;
-  font-weight: 700;
-  padding: 0.15rem 0.4rem;
-  border-radius: 12px;
-  min-width: 36px;
-  text-align: center;
-}
-.sim-badge.high { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
-.sim-badge.mid { background: #fff3cd; color: #856404; border: 1px solid #ffeaa7; }
-.sim-badge.low { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
-.sim-badge.none { background: #e9ecef; color: #6c757d; }
-.propuestas-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0.6rem 0;
-  border-bottom: 1px solid var(--border);
-  margin-bottom: 0.6rem;
-}
-.propuestas-actions { display: flex; gap: 0.4rem; flex-wrap: wrap; }
-.propuesta-badge {
-  font-size: 0.75rem;
-  padding: 0.2rem 0.5rem;
-  border-radius: 12px;
-  background: linear-gradient(135deg,#3b82f6,#06b6d4);
-  color: white;
-  font-weight: 600;
-}
-.propuesta-meta { margin-bottom: 0.6rem; }
+
 .diff-divergente { background: #fff5f5; border-left: 3px solid #e74c3c; }
 .diff-coincide { background: #f0fdf4; }
-.diff-solo-propuesta { background: #fffbeb; }
-.badge-bloque { background: linear-gradient(135deg,#8b5cf6,#ec4899); color:white; padding:0.15rem 0.4rem; border-radius:8px; font-size:0.75rem; font-weight:700; }
-.propuesta-bloque-row { background: #f8f7ff; border-left: 3px solid #8b5cf6; }
-.propuesta-row.curso-1 { border-left: 4px solid #1976d2; background: #e3f2fd11; }
-.propuesta-row.curso-2 { border-left: 4px solid #388e3c; background: #e8f5e911; }
-.propuesta-row.curso-3 { border-left: 4px solid #f57c00; background: #fff3e011; }
-.propuesta-row.curso-4 { border-left: 4px solid #7b1fa2; background: #f3e5f511; }
-.propuesta-row.curso-opt { border-left: 4px solid #757575; background: #fafafa; }
-.curso-badge { display:inline-block; font-size:0.65rem; font-weight:700; padding:0.1rem 0.35rem; border-radius:4px; color:white; margin-right:0.25rem; }
-.curso-badge.c1 { background:#1976d2; }
-.curso-badge.c2 { background:#388e3c; }
-.curso-badge.c3 { background:#f57c00; }
-.curso-badge.c4 { background:#7b1fa2; }
-.curso-badge.copt { background:#757575; }
-.cuatri-badge { display:inline-block; font-size:0.6rem; padding:0.1rem 0.3rem; border-radius:10px; border:1px solid var(--border); background:white; }
-.cuatri-badge.c1 { border-color:#1976d2; color:#1976d2; }
-.cuatri-badge.c2 { border-color:#388e3c; color:#388e3c; }
-.propuesta-legend { display:flex; gap:0.6rem; flex-wrap:wrap; align-items:center; font-size:0.7rem; color:var(--text-light); margin:0.4rem 0 0.6rem 0; }
-.propuesta-legend .legend-item { display:flex; align-items:center; gap:0.25rem; }
-.propuesta-legend .legend-dot { width:10px; height:10px; border-radius:2px; display:inline-block; }
+
 @media (max-width: 768px) {
-  .propuestas-bar { flex-direction: column; align-items: stretch; }
+
 }
 
 /* ─── Compare modal ─────────────────────────────────────── */
@@ -6117,50 +6042,40 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
    color entra por tokens: superficies planas de 1 px, sin sombras.
    ═══════════════════════════════════════════════════════════════ */
 
-/* ─── Resumen (KPIs) ──────────────────────────────────────── */
-/* Una sola franja con separadores de 1 px: las cifras mandan y no hay
-   cuatro tarjetitas compitiendo. El borde exterior lo dibuja el contenedor
-   y los interiores los ponen las celdas, así que en las columnas laterales
-   no se duplica la línea. */
-.progress-kpis {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin: 6px 0 10px;
+/* ─── Secciones: una tarjeta por bloque ───────────────────── */
+/* La vista ya no es una caja con filetes dentro: cada sección es su propia
+   superficie —borde de 1 px y radio— y lo que las separa es el aire. El panel
+   que las envuelve deja de pintarse para que no haya tarjeta dentro de tarjeta. */
+#progress-dashboard {
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+
+/* El selector de mención elegida es otro bloque: fila compacta con su
+   superficie, para que no quede suelto entre la banda y las tarjetas. Solo el
+   de arriba; el de la tabla vive dentro de su tarjeta. */
+#progress-dashboard > .progress-mencion-picker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0 0;
+  padding: 10px 14px;
+  background: var(--card-bg);
   border: 1px solid var(--border);
   border-radius: var(--radius);
 }
 
-.progress-kpi {
-  min-width: 0;
-  padding: 12px 14px;
+#progress-dashboard > .progress-mencion-picker label {
+  margin: 0;
 }
 
-.progress-kpi + .progress-kpi {
-  border-left: 1px solid var(--border);
-}
-
-/* Cifra en monoespaciada y con cifras de ancho fijo: al cambiar de valor no
-   baila el ancho de la columna. Solo el primero va en acento, que es el dato
-   que se mira. */
-.progress-kpi-value {
-  display: block;
-  font: 500 28px/1.1 var(--font-mono);
-  font-variant-numeric: tabular-nums;
-  color: var(--text);
-  letter-spacing: -0.01em;
-}
-
-.progress-kpi:first-child .progress-kpi-value {
-  color: var(--accent);
-}
-
-.progress-kpi-label {
-  display: block;
-  margin-top: 5px;
-  font: 700 10px/1.4 var(--font-mono);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--text-light);
+#progress-dashboard > .progress-mencion-picker select {
+  margin-left: 0;
+  width: auto;
+  min-width: 220px;
+  max-width: 320px;
 }
 
 /* ─── Textos de apoyo ─────────────────────────────────────── */
@@ -6292,6 +6207,187 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
   font-weight: 700;
 }
 
+/* ─── Filtros de la tabla ─────────────────────────────────── */
+/* Una fila de mandos encima de la tabla: curso siempre, mención si el plan la
+   trae, y el recuento a la derecha. Los desplegables van a su ancho, no a todo
+   el panel. */
+/* El `display` de la fila anularía el atributo `hidden` con el que el módulo
+   la esconde cuando no hay asignaturas. */
+.progress-subjects-toolbar[hidden] {
+  display: none;
+}
+
+.progress-subjects-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  margin: 0 0 10px;
+}
+
+.progress-subjects-toolbar .progress-mencion-picker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+
+.progress-subjects-toolbar .progress-mencion-picker label {
+  margin: 0;
+}
+
+/* ─── Ayuda de sección, al pasar por el título ────────────── */
+/* Vale para Menciones y para Convalidaciones: el párrafo sigue en el DOM (y en
+   el árbol de accesibilidad, como descripción del encabezado), pero no ocupa
+   sitio: se pinta encima del contenido al pasar el ratón por el título o al
+   enfocarlo con el tabulador. */
+#progress-menciones,
+.progress-convalidaciones {
+  position: relative;
+}
+
+#progress-menciones h3,
+.progress-convalidaciones h3 {
+  cursor: help;
+}
+
+#progress-menciones > .progress-projection-text,
+.progress-convalidaciones > .progress-projection-text {
+  position: absolute;
+  top: 34px;
+  left: 14px;
+  right: 14px;
+  z-index: 5;
+  margin: 0;
+  padding: 10px 12px;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-left: 2px solid var(--accent);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-lg);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+
+#progress-menciones h3:hover + .progress-projection-text,
+#progress-menciones h3:focus + .progress-projection-text,
+#progress-menciones h3:focus-visible + .progress-projection-text,
+.progress-convalidaciones h3:hover + .progress-projection-text,
+.progress-convalidaciones h3:focus + .progress-projection-text,
+.progress-convalidaciones h3:focus-visible + .progress-projection-text,
+/* Y se queda mientras el puntero está sobre el propio texto, para poder
+   leerlo o seleccionarlo sin que se cierre al salir del título. */
+#progress-menciones > .progress-projection-text:hover,
+.progress-convalidaciones > .progress-projection-text:hover {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ─── Selector de curso (una tabla a la vez) ───────────────── */
+/* Cada curso es un botón con su nombre y su avance; el elegido va relleno de
+   acento y debajo aparece su tabla. Cuatro botones, nunca cuatro tablas. */
+.progress-course-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 10px;
+}
+
+.progress-course-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 32px;
+  padding: 6px 12px;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-light);
+  font: 700 10px/1.4 var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.progress-course-title:hover {
+  border-color: var(--text-light);
+  color: var(--text);
+}
+
+.progress-course-title[aria-pressed="true"] {
+  background: var(--accent-bg);
+  border-color: var(--accent-bg);
+  color: var(--on-accent);
+}
+
+.progress-course-title span {
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  opacity: 0.75;
+}
+
+.progress-subjects-toolbar .progress-mencion-picker select {
+  width: auto;
+  min-width: 150px;
+  max-width: 260px;
+  margin-left: 0;
+}
+
+.progress-subjects-count {
+  margin-left: auto;
+  font: 10px/1.4 var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+/* ─── El tipo, como etiqueta ──────────────────────────────── */
+/* El tinte va en la píldora y no en la celda: una franja de color de punta a
+   punta pesa más que el dato y compite con el estado, que es lo que se toca. */
+.progress-table .td-tipo {
+  background: transparent;
+}
+
+.progress-table .tipo-pill {
+  display: inline-block;
+  max-width: 100%;
+  padding: 2px 9px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  color: var(--text);
+  font: 700 10px/1.6 var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  /* «Obligatoria de Rama · Mención CSI» no cabe en la columna: la etiqueta
+     envuelve en dos líneas en vez de desbordar sobre la celda de al lado. */
+  white-space: normal;
+}
+
+.progress-table .td-tipo-vacio .tipo-pill {
+  color: var(--text-light);
+}
+
+.progress-table .td-tipo-comun-basica .tipo-pill { background: var(--tipo-comun-basica); }
+.progress-table .td-tipo-comun-obligatoria .tipo-pill { background: var(--tipo-comun-obligatoria); }
+.progress-table .td-tipo-comun-optativa .tipo-pill { background: var(--tipo-comun-optativa); }
+.progress-table .td-tipo-comun-tfg .tipo-pill { background: var(--tipo-comun-tfg); }
+.progress-table .td-tipo-csi-optativa .tipo-pill { background: var(--tipo-csi-optativa); }
+.progress-table .td-tipo-csi-obligatoria .tipo-pill { background: var(--tipo-csi-obligatoria); }
+.progress-table .td-tipo-is-optativa .tipo-pill { background: var(--tipo-is-optativa); }
+.progress-table .td-tipo-is-obligatoria .tipo-pill { background: var(--tipo-is-obligatoria); }
+.progress-table .td-tipo-ti-optativa .tipo-pill { background: var(--tipo-ti-optativa); }
+.progress-table .td-tipo-ti-obligatoria .tipo-pill { background: var(--tipo-ti-obligatoria); }
+.progress-table .td-tipo-si-optativa .tipo-pill { background: var(--tipo-si-optativa); }
+.progress-table .td-tipo-si-obligatoria .tipo-pill { background: var(--tipo-si-obligatoria); }
+.progress-table .td-tipo-ic-optativa .tipo-pill { background: var(--tipo-ic-optativa); }
+.progress-table .td-tipo-ic-obligatoria .tipo-pill { background: var(--tipo-ic-obligatoria); }
+.progress-table .td-tipo-plan .tipo-pill { background: var(--bg-alt); }
+
 /* ─── Menciones y filtro de la lista ──────────────────────── */
 /* Sin `display` propio a propósito: el contenedor del filtro y el propio
    desplegable usan el atributo `hidden`, y una regla de layout lo anularía. */
@@ -6310,7 +6406,7 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
 
 .progress-mencion-picker select {
   width: 100%;
-  max-width: 420px;
+  max-width: 320px;
 }
 
 .progress-mencion-nombre {
@@ -6376,23 +6472,9 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
   color: var(--text);
 }
 
-.progress-table tbody tr:hover:not(.progress-course-sep) td,
-.progress-table tbody tr:hover:not(.progress-course-sep) th {
+.progress-table tbody tr:hover td,
+.progress-table tbody tr:hover th {
   background: var(--bg-alt);
-}
-
-/* Separador de curso: la fila es una banda con su propio fondo, así que se
-   distingue del cuerpo aunque la tabla sea larga. */
-.progress-table .progress-course-sep th {
-  padding: 6px 8px;
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-  background: var(--bg-alt);
-  font: 700 10px/1.5 var(--font-mono);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  text-align: left;
-  color: var(--text);
 }
 
 /* ─── Estado y suspensos ──────────────────────────────────── */
@@ -6467,13 +6549,16 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
 
 /* ─── Convalidaciones: sección y formulario ───────────────── */
 .progress-convalidaciones {
-  margin-top: 20px;
-  padding-top: 12px;
-  border-top: 1px solid var(--border);
+  margin-top: 14px;
+  padding: 14px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
 }
 
+/* El título de la tarjeta ya separa: el formulario va pegado a él. */
 .progress-convalidaciones-panel {
-  margin-top: 12px;
+  margin-top: 0;
 }
 
 /* Dos columnas para los campos; el botón de envío va debajo, a lo ancho de
@@ -6700,124 +6785,15 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
   color: var(--text-light);
 }
 
-/* ─── Insignias de estado ─────────────────────────────────── */
-/* El marcado actual de Progreso no emite estas insignias —los botones de
-   estado de cada fila son su sustituto—, pero siguen en el CSS heredado y
-   otras vistas las pueden reutilizar: se reestilan con tokens para que no
-   se quede ningún color azul viejo. */
-.badge-estado {
-  display: inline-block;
-  margin-top: 4px;
-  padding: 1px 8px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-pill);
-  background: var(--bg-alt);
-  font: 700 10px/1.6 var(--font-mono);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text);
-}
-
-.badge-estado.pendiente,
-.badge-estado.solicitada {
-  background: var(--warning-tint);
-  border-color: var(--warning);
-  color: var(--warning);
-}
-
-.badge-estado.aprobada,
-.badge-estado.concedida {
-  background: var(--success-tint);
-  border-color: var(--success);
-  color: var(--success);
-}
-
-.badge-estado.rechazada,
-.badge-estado.denegada {
-  background: var(--danger-tint);
-  border-color: var(--danger);
-  color: var(--danger);
-}
-
-.badge-estado.sin {
-  border-style: dashed;
-  color: var(--text-light);
-}
-
-/* Origen del estudio: el tono va en el filete y en el texto, nunca en un
-   relleno sólido, para que las tres variantes se lean en los dos temas. */
-.badge-origen {
-  display: inline-block;
-  padding: 1px 7px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  background: transparent;
-  font: 700 10px/1.6 var(--font-mono);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text-light);
-}
-
-.badge-origen.uned {
-  border-color: var(--mencion-is);
-  color: var(--mencion-is);
-}
-
-.badge-origen.gs {
-  border-color: var(--mencion-csi);
-  color: var(--mencion-csi);
-}
-
-.badge-origen.sin {
-  border-style: dashed;
-  color: var(--mencion-comun);
-}
-
-/* Dificultad simulada: la misma escala de cuatro pasos, con los tonos de
-   estado y `--text-light` para el caso sin dato. */
-.sim-badge {
-  display: inline-block;
-  min-width: 36px;
-  padding: 1px 6px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-pill);
-  background: var(--bg-alt);
-  font: 700 11px/1.5 var(--font-mono);
-  font-variant-numeric: tabular-nums;
-  text-align: center;
-  color: var(--text-light);
-}
-
-.sim-badge.high {
-  background: var(--success-tint);
-  border-color: var(--success);
-  color: var(--success);
-}
-
-.sim-badge.mid {
-  background: var(--warning-tint);
-  border-color: var(--warning);
-  color: var(--warning);
-}
-
-.sim-badge.low {
-  background: var(--danger-tint);
-  border-color: var(--danger);
-  color: var(--danger);
-}
-
-.sim-badge.none {
-  border-style: dashed;
-  color: var(--text-light);
-}
-
 /* ─── Backup ──────────────────────────────────────────────── */
 /* Bloque secundario: se separa con un filete discontinuo para que no se
    confunda con la tabla ni con la sección de convalidaciones. */
 .progress-backup {
-  margin-top: 22px;
-  padding-top: 14px;
-  border-top: 1px dashed var(--border);
+  margin-top: 14px;
+  padding: 14px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
 }
 
 .progress-backup h3 {
@@ -6860,6 +6836,162 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
   min-height: 1.2em;
 }
 
+/* ─── Títulos internos ────────────────────────────────────── */
+/* Misma micro-etiqueta que los paneles: mono, mayúsculas y cuadradito de
+   acento. Así «Créditos del grado», «Menciones», «Por curso» y «Proyección
+   del plan» se leen como secciones y no como titulares que compiten. */
+#progress-dashboard h3 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 10px;
+  font: 700 10px/1.4 var(--font-mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+#progress-dashboard h3::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-marca);
+  background: var(--accent);
+}
+
+/* ─── Créditos del grado | menciones ───────────────────────── */
+/* Dos lecturas del mismo avance, en columnas y con el mismo filete que la
+   rejilla de abajo. Si no hay menciones (catálogo sin plan), la primera se
+   queda con todo el ancho en vez de dejar media pantalla vacía. */
+.progress-split {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 14px;
+  align-items: start;
+  margin-top: 14px;
+}
+
+/* Cada bloque es su propia superficie, con borde y radio: la separación la da
+   el aire entre tarjetas, no un filete dentro de una caja única. */
+.progress-split > * {
+  min-width: 0;
+  padding: 14px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+/* Un bloque sin contenido no deja una tarjeta vacía. */
+.progress-split > :empty {
+  display: none;
+}
+
+.progress-split:has(> :first-child:empty),
+.progress-split:has(> :last-child:empty) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* ─── Rejilla: por curso | asignaturas ─────────────────────── */
+/* Dos columnas separadas por un filete, sin tarjetas dentro de la tarjeta: el
+   panel ya es la superficie. La tabla se queda con el ancho que sobra. */
+.progress-grid {
+  display: grid;
+  grid-template-columns: minmax(220px, 300px) minmax(0, 1fr);
+  gap: 14px;
+  /* Cada columna mide lo suyo y es su propia tarjeta. */
+  align-items: start;
+  margin-top: 14px;
+}
+
+.progress-grid > * {
+  min-width: 0;
+  padding: 14px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+/* La tarjeta de barras acompaña a la tabla mientras se recorre: se pega a la
+   ventana y se suelta al final de la fila de la rejilla, que es tan alta como
+   la tabla. `align-items: start` (arriba) es lo que deja que viaje. */
+.progress-grid > :first-child {
+  position: sticky;
+  top: 14px;
+}
+
+/* ─── Banda de cabecera: la cifra del grado manda ─────────── */
+/* Una sola franja con el porcentaje grande y los totales en línea, separados
+   por filetes finos. Sustituye a la rejilla de cuatro tarjetas: con los mismos
+   datos, la vista se lee de un vistazo y no ocupa media pantalla. */
+.progress-hero {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 16px 32px;
+  margin: 0 0 10px;
+  padding: 0 0 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.progress-hero-figure {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 0;
+}
+
+.progress-hero-num {
+  font: 700 44px/0.9 var(--font-sans);
+  letter-spacing: -0.03em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.progress-hero-label {
+  font: 700 10px/1.6 var(--font-mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+.progress-hero-sub {
+  display: block;
+  color: var(--text-light);
+}
+
+.progress-hero-stats {
+  display: flex;
+  margin: 0 0 0 auto;
+}
+
+.progress-hero-stat {
+  padding: 0 18px;
+  border-left: 1px solid var(--border);
+}
+
+.progress-hero-stat:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.progress-hero-stat b {
+  display: block;
+  font: 700 20px/1.2 var(--font-mono);
+  letter-spacing: -0.02em;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.progress-hero-stat span {
+  display: block;
+  margin-top: 2px;
+  font: 10px/1.4 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
 /* ─── Accesibilidad ───────────────────────────────────────── */
 /* Etiquetas de las tablas, de cada <select> de estado y del contador: se
    ocultan a la vista sin quitarlas del árbol de accesibilidad. */
@@ -6886,17 +7018,19 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
 
 /* ─── Pantallas medianas ──────────────────────────────────── */
 @media (max-width: 1100px) {
-  /* Cuatro cifras en 2 × 2: la franja se pliega pero conserva los filetes. */
-  .progress-kpis {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* Apilado, la tarjeta de barras no tiene recorrido: no se pega. */
+  .progress-grid > :first-child {
+    position: static;
   }
 
-  .progress-kpi:nth-child(odd) {
-    border-left: 0;
+  /* Créditos y menciones también se apilan. */
+  .progress-split {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .progress-kpi:nth-child(n + 3) {
-    border-top: 1px solid var(--border);
+  /* Las dos columnas se apilan: la tabla necesita el ancho entero. */
+  .progress-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   /* El formulario de convalidaciones se apila: dos columnas estrechas
@@ -6908,24 +7042,20 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
 
 /* ─── Pantallas estrechas ─────────────────────────────────── */
 @media (max-width: 768px) {
-  .progress-kpi {
-    padding: 10px 12px;
+  .progress-hero {
+    gap: 12px 20px;
   }
 
-  .progress-kpi-value {
-    font-size: 24px;
+  .progress-hero-stats {
+    margin-left: 0;
+    flex-wrap: wrap;
+  }
+
+  .progress-hero-stat {
+    padding: 0 14px;
   }
 
   /* Una cifra por fila, separadas horizontalmente. */
-  .progress-kpis {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .progress-kpi + .progress-kpi {
-    border-left: 0;
-    border-top: 1px solid var(--border);
-  }
-
   /* Título y cifras en dos líneas: con la columna estrecha no caben al lado. */
   .progress-bar-metas {
     align-items: flex-start;
