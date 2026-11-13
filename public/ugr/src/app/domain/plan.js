@@ -192,3 +192,22 @@ export function filterSubjectsByMention(subjects, mencion) {
     return !suya || suya === MENCION_COMUN || suya === mencion;
   });
 }
+
+/**
+ * Filtra por curso. Es independiente del de mención y se combina con él: da
+ * igual el orden, porque ninguno toca estados ni créditos. `"Opt"` es un valor
+ * más de curso (las optativas de fuera del plan), no un caso aparte.
+ *
+ * @param {Array} subjects asignaturas del catálogo, o filas con `curso`.
+ * @param {string|number} curso número de curso; vacío = todos.
+ * @returns {Array} las asignaturas que se ven.
+ */
+export function filterSubjectsByCourse(subjects, curso) {
+  const list = Array.isArray(subjects) ? subjects : [];
+  const elegido = String(curso === null || curso === undefined ? "" : curso).trim();
+  if (!elegido) return list;
+  return list.filter((subject) => {
+    const suyo = subject && subject.curso !== null && subject.curso !== undefined ? String(subject.curso) : "";
+    return suyo === elegido;
+  });
+}

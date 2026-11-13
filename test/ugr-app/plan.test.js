@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 
 import {
+  filterSubjectsByCourse,
   filterSubjectsByMention,
   listPlanSubjects,
   mencionClave,
@@ -161,6 +162,32 @@ describe("mencionOptions", () => {
     expect(mencionOptions(SUBJECTS).map((o) => o.codigo)).toEqual(["CSI", "IS"]);
     expect(mencionOptions(SUBJECTS.map((s) => ({ ...s, mencion: "Común" })))).toEqual([]);
     expect(mencionOptions(null)).toEqual([]);
+  });
+});
+
+describe("filterSubjectsByCourse", () => {
+  it("sin curso elegido no filtra nada", () => {
+    expect(filterSubjectsByCourse(SUBJECTS, "")).toHaveLength(SUBJECTS.length);
+    expect(filterSubjectsByCourse(SUBJECTS)).toHaveLength(SUBJECTS.length);
+  });
+
+  it("con un curso elegido deja solo las de ese curso", () => {
+    expect(filterSubjectsByCourse(SUBJECTS, "3").map((s) => s.codigo)).toEqual(["DSD", "AA"]);
+    expect(filterSubjectsByCourse(SUBJECTS, 1).map((s) => s.codigo)).toEqual(["CA", "SINPLAN"]);
+  });
+
+  it("«Opt» es un curso más, no un caso aparte", () => {
+    const lista = [...SUBJECTS, { codigo: "OPTG", nombre: "Optativa fuera", curso: "Opt" }];
+    expect(filterSubjectsByCourse(lista, "Opt").map((s) => s.codigo)).toEqual(["OPTG"]);
+  });
+
+  it("un curso que no existe deja la lista vacía, no la entera", () => {
+    expect(filterSubjectsByCourse(SUBJECTS, "9")).toEqual([]);
+  });
+
+  it("se combina con el filtro de mención sin pisarse", () => {
+    const porCurso = filterSubjectsByCourse(SUBJECTS, "3");
+    expect(filterSubjectsByMention(porCurso, "IS").map((s) => s.codigo)).toEqual(["DSD"]);
   });
 });
 
