@@ -3785,6 +3785,31 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
 .subject-card.mencion-si .subject-mencion { background: var(--mencion-si); }
 .subject-card.mencion-ic .subject-mencion { background: var(--mencion-ic); }
 
+/* Una asignatura marcada como superada en Progreso: la tarjeta se tiñe y lleva
+   su etiqueta, pero ni se apaga ni se desmarca —sigue siendo seleccionable—.
+   El conflicto manda sobre el estado: es más urgente que «ya la aprobaste». */
+.subject-card.is-passed {
+  background: var(--success-tint);
+  border-color: var(--success);
+}
+
+.subject-card.is-passed.has-conflict {
+  border-color: var(--danger);
+}
+
+.subject-superada {
+  display: inline-flex;
+  align-items: center;
+  min-height: 16px;
+  padding: 0 6px;
+  border: 1px solid var(--success);
+  border-radius: var(--radius-pill);
+  font: 700 9px/1.4 var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--success);
+}
+
 /* Cifras y códigos de dificultad de la asignatura (T / P). Es un botón que
    abre la ficha: se lee como dato, pero conserva el alto táctil. */
 .subject-card .subject-diff {

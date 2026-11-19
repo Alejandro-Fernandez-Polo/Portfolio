@@ -31,6 +31,9 @@ import { filterSubjectsByMention, mencionClave, mencionOptions } from "../domain
  *   el desplegable de mención).
  * @param {(clave: string) => string} [deps.getDificultadLabel] etiqueta de una
  *   dificultad (para el tooltip de los puntos de la asignatura).
+ * @param {() => Array<string>} [deps.getPassedCodes] códigos superados en
+ *   Progreso (incluye las convalidaciones aprobadas). Solo pinta la insignia:
+ *   la selección y el calendario no cambian.
  * @returns {{render: () => void, toggleSubject: (codigo: string) => void,
  *   selectCourse: (curso: number, cuatrimestre: number) => void}}
  */
@@ -43,6 +46,7 @@ export function createSubjectsView({
   updateAll,
   getMenciones,
   getDificultadLabel,
+  getPassedCodes,
 }) {
   /** Mención elegida en el desplegable: vacío es «todas». */
   let mencionElegida = "";
@@ -193,6 +197,12 @@ export function createSubjectsView({
     // mención solo deja invisibles las asignaturas de las otras, nunca las
     // básicas ni las obligatorias comunes.
     const subjects = subjectsVisibles().filter(s => s.cuatrimestre === cuat);
+    // Progreso es la única fuente de «superada». Aquí solo se marca la tarjeta:
+    // la asignatura sigue seleccionable y, si ya estaba en el horario activo,
+    // sus horas siguen en el calendario. Quien la omite de verdad es el
+    // generador, que recibe los códigos por su propia vía.
+    const passedList = typeof getPassedCodes === "function" ? getPassedCodes() : [];
+    const passedCodes = new Set(Array.isArray(passedList) ? passedList : []);
 
     // Group by course
     const byCourse = {};
@@ -219,6 +229,7 @@ export function createSubjectsView({
       courseSubjects.forEach(s => {
         const isSelected = state.selectedSubjects[s.codigo];
         const hasConflict = conflictsList.some(c => c.codigo1 === s.codigo || c.codigo2 === s.codigo);
+        const isPassed = passedCodes.has(s.codigo);
         // La mención va en la clase (color de la tarjeta) y en una etiqueta con
         // su código: el color solo no basta para leerlo.
         const mencion = mencionClave(s);
@@ -226,7 +237,8 @@ export function createSubjectsView({
           'subject-card',
           `mencion-${mencion}`,
           isSelected ? 'selected' : '',
-          hasConflict ? 'has-conflict' : ''
+          hasConflict ? 'has-conflict' : '',
+          isPassed ? 'is-passed' : ''
         ].filter(Boolean).join(' ');
 
         html += `<div class="${cls}" data-codigo="${s.codigo}">`;
@@ -235,6 +247,9 @@ export function createSubjectsView({
         const etiquetas = [];
         if (s.caracter) etiquetas.push(`<span class="subject-tipo">${s.caracter}</span>`);
         if (mencion !== 'comun') etiquetas.push(`<span class="subject-mencion">${s.mencion}</span>`);
+        if (isPassed) {
+          etiquetas.push('<span class="subject-superada" title="Marcada como superada en Progreso">superada</span>');
+        }
         if (etiquetas.length) html += `<div class="subject-etiquetas">${etiquetas.join('')}</div>`;
         html += `<div class="subject-code">${s.codigo}</div>`;
         html += `<div class="subject-name">${s.nombre}</div>`;

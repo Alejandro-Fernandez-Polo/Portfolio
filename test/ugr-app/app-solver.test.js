@@ -701,4 +701,22 @@ describe("tope de asignaturas por horario", () => {
     expect(filas()).toHaveLength(0);
     expect(textOf("#solver-status")).toContain("combinaciones de 2 asignaturas");
   });
+
+  it("la superada que se queda fuera se nombra, no solo se cuenta", async () => {
+    await bootUgrApp({
+      subjects: ["X", "Y"].map(crear),
+      solver: motorConTope(),
+      progress: { getPassedCodes: () => ["X"] },
+    });
+    clickSubject("X");
+    clickSubject("Y");
+    await flush();
+    await waitFor(() => !document.getElementById("btn-solver-generate").disabled, { timeout: 3000 });
+
+    document.getElementById("btn-solver-generate").click();
+    await waitFor(() => /superada omitida/.test(textOf("#solver-status")), { timeout: 3000 });
+
+    // El código de la asignatura, para poder mirarla en Progreso.
+    expect(textOf("#solver-status")).toContain("1 superada omitida (X)");
+  });
 });

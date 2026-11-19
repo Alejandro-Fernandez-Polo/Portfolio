@@ -1121,6 +1121,12 @@
           renderManageSubjects();
           renderProfesores();
         }
+        if (view === 'horario') {
+          // Progreso vive en otra pestaña y marcar «superada» no avisa a esta
+          // vista: sin este repintado la insignia se quedaría como estaba hasta
+          // el siguiente clic en una tarjeta.
+          renderSubjects();
+        }
       });
     });
 
@@ -1502,6 +1508,9 @@
             updateAll,
             getMenciones: () => catalogMenciones(),
             getDificultadLabel,
+            // Mismo puente que el generador: una sola definición de «superada»
+            // (progreso + convalidaciones aprobadas).
+            getPassedCodes: () => (window.__ugrProgress && window.__ugrProgress.getPassedCodes ? window.__ugrProgress.getPassedCodes() : []),
           });
           return ugrSubjectsView;
         })

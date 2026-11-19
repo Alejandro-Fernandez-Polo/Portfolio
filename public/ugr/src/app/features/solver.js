@@ -424,7 +424,13 @@ export function createSolverView({
       results = items.map((item, index) => toConfig(item, index, plan.subsets.length ? problem.subjects : null));
       onResultsReady();
       const approx = approximate ? " (aprox.)" : "";
-      const omitted = problem.excludedPassed.length ? ` · ${problem.excludedPassed.length} superadas omitidas` : "";
+      // El número solo no dice nada: quien está en el mundo de muestra no sabe
+      // de dónde sale esa «superada», así que se nombran las asignaturas y se
+      // puede mirar en Progreso si la marca o la convalidación es suya.
+      const superadas = problem.excludedPassed;
+      const omitted = superadas.length
+        ? ` · ${superadas.length} ${superadas.length === 1 ? "superada omitida" : "superadas omitidas"} (${superadas.join(", ")})`
+        : "";
       const tanda = plan.subsets.length
         ? ` · ${plan.subsets.length} combinaciones de ${maxSubjects} asignaturas`
         : "";
