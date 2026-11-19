@@ -13,6 +13,8 @@
  * dominio; el estado del modal vive **aquí** (antes en un global de `window`).
  */
 
+import { paginar, paginacionHtml } from "../../ui/pagination.js";
+
 /**
  * @param {Object} deps dependencias del monolito.
  * @param {Document} deps.document raíz DOM.
@@ -56,6 +58,10 @@ export function createManageSubjectsView({
   const byId = (id) => document.getElementById(id);
 
   // ─── La lista ───────────────────────────────────────────────
+  /** Página en la que está la tabla, y con qué mención se calculó. */
+  let pagina = 1;
+  let filtroDeLaPagina = null;
+
   function render() {
     const container = byId("manage-subjects-container");
     if (!container) return;
@@ -82,19 +88,29 @@ export function createManageSubjectsView({
       select.hidden = options.length === 0;
     }
 
-    const visibles = getDomain().filterSubjectsByMention(lista, select ? select.value : "");
+    const filtro = select ? select.value : "";
+    // Cambiar de mención devuelve a la primera página: la lista es otra.
+    if (filtro !== filtroDeLaPagina) {
+      filtroDeLaPagina = filtro;
+      pagina = 1;
+    }
+    const visibles = getDomain().filterSubjectsByMention(lista, filtro);
+    const trozo = paginar(visibles, pagina);
+    pagina = trozo.pagina;
 
     let html = '<div class="manage-table-wrapper"><table class="manage-table">';
     html += "<thead><tr>";
     html += "<th>Nombre</th><th>Tipo</th><th>Curso</th><th>Cuat.</th><th>ECTS</th><th>Grupos</th><th>Acciones</th>";
     html += "</tr></thead><tbody>";
 
-    visibles.forEach((s) => {
+    trozo.items.forEach((s) => {
       const tipo = getDomain().tipoDeAsignatura(s);
       const clave = getDomain().tipoClave(s);
       html += "<tr>";
       html += `<td><button type="button" class="ficha-name-btn" data-ficha-codigo="${escape(s.codigo)}">${escape(s.nombre)}</button></td>`;
-      html += `<td class="td-tipo${clave ? ` td-tipo-${clave}` : ""}">${tipo ? escape(tipo) : '<span class="td-tipo-vacio">—</span>'}</td>`;
+      html += `<td class="td-tipo${clave ? ` td-tipo-${clave}` : ""}"><span class="tipo-pill${
+        tipo ? "" : " tipo-pill-vacio"
+      }">${tipo ? escape(tipo) : "—"}</span></td>`;
       html += `<td>${s.curso}º</td>`;
       html += `<td>${s.cuatrimestre}</td>`;
       // Las del plan sin horario no traen ECTS ni grupos, y no se editan aquí:
@@ -112,7 +128,15 @@ export function createManageSubjectsView({
     });
 
     html += "</tbody></table></div>";
+    html += paginacionHtml(trozo, "asignaturas");
     container.innerHTML = html;
+
+    container.querySelectorAll("[data-page]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        pagina = Number(btn.dataset.page) || 1;
+        render();
+      });
+    });
 
     container.querySelectorAll("[data-action]").forEach((btn) => {
       btn.addEventListener("click", () => {

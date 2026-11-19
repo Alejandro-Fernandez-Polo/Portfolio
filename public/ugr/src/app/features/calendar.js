@@ -1,7 +1,7 @@
 /**
  * Vista del calendario: render de semana/lista, tooltip y controles de vista.
  *
- * Réplica sin cambio de comportamiento de `renderCalendar`,
+ * Réplica de `renderCalendar`,
  * `renderCalendarList`, `getEntryTurno`, `getEntryDificultadLabel`,
  * `buildEventLabel`, `getBusyHours`, `showTooltip`, `hideTooltip`,
  * `getCalendarView`, `setCalendarView`, `setupCalendarViewToggle`,
@@ -9,13 +9,19 @@
  * `setupCalendarCompactToggle` del monolito `public/ugr/app.js`, que ahora
  * delega aquí vía `import()` dinámico (`ensureCalendarViewFeature`).
  *
- * Nada de globals: el DOM, la ventana, la persistencia, el estado, el
- * catálogo, las entradas del horario, las constantes de rejilla
+ * Nada de globals: el DOM, la ventana, la persistencia, el estado, el catálogo,
+ * las entradas del horario, las constantes de rejilla
  * (`days`/`dayLabels`/`startHour`/`endHour` — se quedan en el IIFE porque
  * otras vistas las usan) y los helpers de dificultad/profesor llegan por
  * parámetro; los conflictos se leen del estado corriente vía `getConflicts`.
  * `buildConflictSet` y `timeToMinutes` NO se duplican: se importan del
  * dominio ESM, que es su única implementación.
+ *
+ * El recorte de huecos se aparta del monolito en un punto: las horas que
+ * quedan fuera del horario —antes de la primera clase y después de la
+ * última— no se pintan nunca, y el interruptor «Compactar huecos» retira
+ * además los huecos de en medio. Antes el interruptor gobernaba todo el
+ * recorte y venía apagado, así que la rejilla abría con el día entero.
  *
  * A diferencia de otros renders, los listeners de los toggles se enganchan a
  * botones estáticos del HTML (no reconstruidos por `innerHTML`), así que
@@ -119,7 +125,10 @@ export function createCalendarView({
     applyCompact();
   }
 
-  /** Modo compacto persistido (`'1'` = activo), igual que el legacy. */
+  /**
+   * Modo compacto persistido (`'1'` = activo). Viene apagado: el recorte de
+   * las horas de fuera ya no depende de este interruptor.
+   */
   function isCompact() {
     return storage.getItem('ugr-calendar-compact') === '1';
   }
@@ -279,6 +288,12 @@ export function createCalendarView({
     const entries = getActiveSchedule();
     const conflictSet = buildConflictSet(getConflicts());
     const busyHours = getBusyHours(entries);
+    // Se recortan solo los huecos de fuera del horario: antes de la primera
+    // clase de la semana y después de la última. Los de en medio se quedan
+    // pintados porque son la pausa entre asignaturas y le dan aire al día.
+    const horasOcupadas = [...busyHours];
+    const primeraHora = horasOcupadas.length ? Math.min(...horasOcupadas) : null;
+    const ultimaHora = horasOcupadas.length ? Math.max(...horasOcupadas) : null;
 
     let html = '';
 
@@ -290,7 +305,10 @@ export function createCalendarView({
 
     // Time rows
     for (let h = startHour; h < endHour; h++) {
-      const rowClass = busyHours.has(h) ? '' : ' cal-hour-empty';
+      const fueraDeHorario = primeraHora === null || h < primeraHora || h > ultimaHora;
+      const rowClass = fueraDeHorario
+        ? ' cal-hour-empty'
+        : (busyHours.has(h) ? '' : ' cal-hour-gap');
       html += `<div class="cal-time${rowClass}">${h}:00</div>`;
       days.forEach(dia => {
         html += `<div class="cal-cell${rowClass}" data-dia="${dia}" data-hour="${h}"></div>`;

@@ -43,6 +43,65 @@ export function createGroupConfigView({
 }) {
   const el = (id) => document.getElementById(id);
 
+  /**
+   * Materias que caben en el panel sin recortarlo. De dos en dos son tres
+   * filas, y por debajo de ahí el calendario se queda a la vista.
+   */
+  const MAX_SIN_RECORTE = 6;
+
+  /** Alto que se le deja a la ventana encima del panel, sin contarlo. */
+  const AIRE_DE_VENTANA = 160;
+
+  /** Materias del último pintado: al abrir el panel hay que volver a medir. */
+  let materiasPintadas = 0;
+
+  /**
+   * Decide si el panel necesita recorte y, si lo necesita, con qué alto. No se
+   * adivina: se mide la sexta tarjeta, de modo que las seis primeras materias
+   * entran de un vistazo y el scroll empieza justo en la séptima. Nunca pasa
+   * de lo que cabe en la pantalla, porque entonces no habría «vistazo».
+   */
+  function ajustarTope(content, materias) {
+    content.classList.remove("is-long");
+    content.style.maxHeight = "";
+    if (materias <= MAX_SIN_RECORTE) return;
+
+    const sexta = content.querySelectorAll(".group-config-item")[MAX_SIN_RECORTE - 1];
+    if (!sexta) return;
+
+    const caja = content.getBoundingClientRect();
+    const altoSeis = sexta.getBoundingClientRect().bottom - caja.top + content.scrollTop + 2;
+    const ventana = (typeof window !== "undefined" && window.innerHeight ? window.innerHeight : 900) - AIRE_DE_VENTANA;
+
+    content.style.maxHeight = `${Math.max(240, Math.min(altoSeis, ventana))}px`;
+    content.classList.add("is-long");
+  }
+
+  /** Etiqueta de dificultad en texto, para el desplegable. */
+  function dificultadTexto(clave) {
+    return clave ? dificultadBadgeHtml(clave).replace(/<[^>]*>/g, "") : "";
+  }
+
+  /** Franjas en una línea: «Lun 9:30 · Lun 10:30». */
+  function franjasTexto(sesiones) {
+    return (sesiones || []).map((s) => `${dayLabels[s.dia].substr(0, 3)} ${s.inicio}`).join(" · ");
+  }
+
+  /** Fila de un grupo en el mismo formato para el botón y para la lista. */
+  function filaHtml({ letra, turno, sesiones, prof, diff }) {
+    let html = `<span class="group-picker-radio" aria-hidden="true"></span>`;
+    html += `<span class="group-label">${letra}${turno ? ` <span class="group-turno">${turno}</span>` : ""}</span>`;
+    html += `<span class="group-schedule">`;
+    (sesiones || []).forEach((s) => {
+      html += `<span class="session">${dayLabels[s.dia].substr(0, 3)} ${s.inicio}</span>`;
+    });
+    html += `</span>`;
+    if (prof) {
+      html += `<span class="group-picker-prof"><span class="prof-name">${prof}</span>${diff ? dificultadBadgeHtml(diff) : ""}</span>`;
+    }
+    return html;
+  }
+
   /** El bloque de profesor de un grupo: nombre (o botón de ficha) e insignia. */
   function profesorHtml(nombre, codigo, modalidad, diff) {
     let html = '<div class="group-profesor">';
@@ -63,6 +122,7 @@ export function createGroupConfigView({
     const content = el("group-config-content");
     const toggleBtn = el("toggle-group-config");
     const selectedCodes = Object.keys(state.selectedSubjects).filter((c) => state.selectedSubjects[c]);
+    materiasPintadas = selectedCodes.length;
 
     if (selectedCodes.length === 0) {
       panel.style.display = "none";
@@ -89,6 +149,20 @@ export function createGroupConfigView({
       // Columna de teoría: un grupo por letra, con su profesor y su dificultad.
       html += `<div class="group-config-col">`;
       html += `<div class="group-config-col-label">Teoría</div>`;
+      const grupoElegido = subject.grupos.find((x) => choice && x.letra === choice.teoria);
+      const contenidoTeoria = grupoElegido
+        ? filaHtml({
+            letra: grupoElegido.letra,
+            turno: grupoElegido.turno,
+            sesiones: grupoElegido.teoria,
+            prof: getProfName(codigo, grupoElegido.letra),
+            diff: getDificultad(codigo, grupoElegido.letra),
+          })
+        : '<span class="group-picker-vacio">Elige grupo…</span>';
+      html += `<div class="group-picker" data-type="teoria" data-codigo="${codigo}">`;
+      html += `<button type="button" class="group-picker-btn" aria-expanded="false" aria-label="Grupo de teoría de ${subject.codigo}">`;
+      html += `${contenidoTeoria}<span class="group-picker-caret" aria-hidden="true">▾</span></button>`;
+      html += `<div class="group-list" hidden>`;
       subject.grupos.forEach((group) => {
         const isSelected = choice && choice.teoria === group.letra;
         const isPreferred = state.turnoPreferente !== "indiferente" && group.turno === state.turnoPreferente;
@@ -121,7 +195,7 @@ export function createGroupConfigView({
         }
         html += `</div></div>`;
       });
-      html += `</div>`;
+      html += "</div></div></div>";
 
       // Columna de prácticas del grupo de teoría elegido.
       if (choice) {
@@ -129,6 +203,19 @@ export function createGroupConfigView({
         if (selectedGroup && selectedGroup.practicas && selectedGroup.practicas.subgrupos.length > 0) {
           html += `<div class="group-config-col">`;
           html += `<div class="group-config-col-label">Práctica</div>`;
+          const subElegido = choice.practica;
+          const contenidoPractica = subElegido
+            ? filaHtml({
+                letra: subElegido,
+                sesiones: selectedGroup.practicas[subElegido],
+                prof: getProfName(codigo, subElegido),
+                diff: getDificultad(codigo, subElegido),
+              })
+            : '<span class="group-picker-vacio">Elige subgrupo…</span>';
+          html += `<div class="group-picker" data-type="practica" data-codigo="${codigo}">`;
+          html += `<button type="button" class="group-picker-btn" aria-expanded="false" aria-label="Subgrupo de prácticas de ${subject.codigo}">`;
+          html += `${contenidoPractica}<span class="group-picker-caret" aria-hidden="true">▾</span></button>`;
+          html += `<div class="group-list" hidden>`;
           selectedGroup.practicas.subgrupos.forEach((sub) => {
             const isCurrentPractica = choice.practica === sub;
             const sessions = selectedGroup.practicas[sub] || [];
@@ -159,7 +246,7 @@ export function createGroupConfigView({
             }
             html += `</div></div>`;
           });
-          html += `</div>`;
+          html += "</div></div></div>";
         }
       }
 
@@ -171,8 +258,33 @@ export function createGroupConfigView({
       ? '<p class="group-config-hint">Los nombres de los profesores son los de las <strong>guías oficiales</strong> de la ETSIIT. Los que aparecen <strong>sin insignia</strong> todavía no tienen valoración: no están inventados.</p>'
       : "") + html;
 
+    // Hasta seis materias el panel se enseña entero; con siete o más se le pone
+    // techo y se recorre por dentro, que si no empuja el calendario.
+    ajustarTope(content, selectedCodes.length);
+    // El repintado vuelve a esconder todas las listas, así que el recorte
+    // apagado para un desplegable abierto tampoco tiene por qué quedarse.
+    content.classList.remove("is-dropdown-open");
+
     // La elección se encola aquí; persistir y repintar es del llamante. Elegir
     // teoría reinicia el subgrupo de prácticas al primero de ese grupo.
+    // Desplegable propio: el botón abre y cierra su lista; elegir una fila
+    // reutiliza su clic de siempre y el repintado lo deja cerrado.
+    content.querySelectorAll(".group-picker-btn").forEach((btn) => {
+      btn.addEventListener("click", (event) => {
+        event.stopPropagation();
+        const caja = btn.closest(".group-picker");
+        const lista = caja.querySelector(".group-list");
+        const abierta = !lista.hidden;
+        content.querySelectorAll(".group-list").forEach((l) => { l.hidden = true; });
+        content.querySelectorAll(".group-picker-btn").forEach((b) => b.setAttribute("aria-expanded", "false"));
+        lista.hidden = abierta;
+        btn.setAttribute("aria-expanded", abierta ? "false" : "true");
+        // El panel recorta por dentro para no estirar la página, y ese recorte
+        // se come el globo: mientras hay uno abierto, el recorte se apaga.
+        content.classList.toggle("is-dropdown-open", !lista.hidden);
+      });
+    });
+
     content.querySelectorAll(".group-option").forEach((opt) => {
       opt.addEventListener("click", () => {
         const codigo = opt.dataset.codigo;
@@ -203,7 +315,19 @@ export function createGroupConfigView({
       panel.style.display = isOpen ? "none" : "block";
       btn.classList.toggle("open", !isOpen);
       btn.querySelector(".toggle-icon").innerHTML = isOpen ? "&#9660;" : "&#9650;";
+      // El panel nace cerrado: al pintarlo no había nada que medir, así que el
+      // alto del recorte se calcula ahora, que ya tiene layout.
+      if (!isOpen) ajustarTope(el("group-config-content"), materiasPintadas);
     });
+
+    // Al cambiar el ancho, las tarjetas se reparten de otra forma y la sexta
+    // puede medir otra cosa: el techo se vuelve a medir.
+    if (typeof window !== "undefined" && window.addEventListener) {
+      window.addEventListener("resize", () => {
+        const content = el("group-config-content");
+        if (content && materiasPintadas > MAX_SIN_RECORTE) ajustarTope(content, materiasPintadas);
+      });
+    }
   }
 
   return { render, setup };

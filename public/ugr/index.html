@@ -58,42 +58,46 @@
   <main>
     <!-- ═══ VISTA: HORARIO ═══ -->
     <div id="view-horario" class="view active">
-      <!-- Panel de configuración del usuario -->
-      <section id="user-config" class="panel">
-        <h2>Configuración</h2>
-        <div class="config-row">
+      <!-- Barra de mandos: cuatrimestre, mención, turno y apellido en una sola
+           fila, como en las demás pestañas. Los controles y sus ids son los de
+           siempre; solo cambian de sitio. -->
+      <section id="horario-toolbar" class="panel horario-toolbar">
+        <div class="tabs" role="group" aria-label="Cuatrimestre">
+          <button class="tab active" data-cuatrimestre="1">1er Cuatrimestre</button>
+          <button class="tab" data-cuatrimestre="2">2º Cuatrimestre</button>
+        </div>
+        <div class="horario-toolbar-fields">
           <div class="config-field">
-            <label for="apellido">Apellido:</label>
-            <input type="text" id="apellido" placeholder="Ej: García" autocomplete="off">
-            <small>Para auto-asignar subgrupos de práctica</small>
+            <label for="subjects-mencion">Mención</label>
+            <select id="subjects-mencion" class="filter-select" aria-label="Ver solo una mención" hidden></select>
           </div>
           <div class="config-field">
-            <label for="turno-preferente">Turno preferente:</label>
+            <label for="turno-preferente">Turno preferente</label>
             <select id="turno-preferente">
               <option value="indiferente">Indiferente</option>
               <option value="mañana">Mañana</option>
               <option value="tarde">Tarde</option>
             </select>
           </div>
+          <div class="config-field">
+            <label for="apellido">Apellido</label>
+            <input type="text" id="apellido" placeholder="Ej: García" autocomplete="off">
+            <small>Para auto-asignar subgrupos de práctica</small>
+          </div>
         </div>
       </section>
 
-      <!-- Panel de selección de asignaturas -->
+      <!-- Selección de asignaturas -->
       <section id="subject-selection" class="panel">
         <div class="panel-header">
           <h2>Asignaturas</h2>
-          <select id="subjects-mencion" class="filter-select" aria-label="Ver solo una mención" hidden></select>
         </div>
-
-        <!-- Cuatrimestre tabs -->
-        <div class="tabs">
-          <button class="tab active" data-cuatrimestre="1">1er Cuatrimestre</button>
-          <button class="tab" data-cuatrimestre="2">2º Cuatrimestre</button>
-        </div>
-
         <div id="subjects-container"></div>
       </section>
 
+      <!-- Generador y calendario, lado a lado como en el diseño: el generador
+           es el panel de mandos y el calendario, la pieza grande. -->
+      <div class="horario-grid">
       <!-- Panel de control unificado: ECTS + filtros + generación + conflictos + resumen -->
       <section id="control-panel" class="panel">
         <div class="panel-header control-panel-header">
@@ -137,12 +141,6 @@
           </div>
         </div>
 
-        <div id="summary-panel" class="control-panel-block">
-          <h3>Resumen</h3>
-          <div id="summary-content">
-            <p class="empty-state">Selecciona asignaturas para ver el resumen.</p>
-          </div>
-        </div>
       </section>
 
       <!-- Calendario + Configuración de grupos -->
@@ -188,7 +186,19 @@
           <div id="calendar" role="region" aria-label="Vista semanal del horario"></div>
           <div id="calendar-list" hidden></div>
         </div>
+
+        <!-- Resumen de la selección: vive con el calendario, que es lo que
+             resume, en vez de dentro del generador. El módulo lo rellena por id. -->
+        <div id="summary-panel" class="control-panel-block calendar-summary">
+          <h3>Resumen</h3>
+          <div id="summary-content">
+            <p class="empty-state">Selecciona asignaturas para ver el resumen.</p>
+          </div>
+        </div>
+
       </section>
+
+      </div>
 
       <!-- Acciones -->
       <section id="actions" class="panel">

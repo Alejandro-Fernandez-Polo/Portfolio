@@ -41,8 +41,8 @@ import {
 } from "../domain/combinaciones.js";
 import { MAX_DIFFICULTY_SCORE } from "../../solver/catalog.js";
 
-/** Configuraciones por página (legacy `CONFIG_PAGE_SIZE`). */
-const PAGE_SIZE = 50;
+/** Configuraciones por página: las mismas 10 que las tablas de Datos. */
+const PAGE_SIZE = 10;
 
 /**
  * @param {Object} deps dependencias del monolito.

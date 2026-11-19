@@ -30,6 +30,8 @@ function makeEl(id) {
       const index = handlers.indexOf(handler);
       if (index !== -1) handlers.splice(index, 1);
     },
+    /** Sin celdas reales: el render coloca eventos solo si encuentra celda. */
+    querySelector: () => null,
     /** Dispara el evento como haría el navegador (copia defensiva). */
     fire(type) {
       const handlers = (this.listeners[type] || []).slice();
@@ -167,7 +169,7 @@ describe('createCalendarView — applyView', () => {
 });
 
 describe('createCalendarView — compacto', () => {
-  it('applyCompact alterna is-compact y el aria-pressed del botón', () => {
+  it('applyCompact deja el compacto apagado de fábrica y lo alterna con el botón', () => {
     const { feature, nodes } = setup();
 
     feature.applyCompact();
@@ -177,6 +179,10 @@ describe('createCalendarView — compacto', () => {
     feature.setCompact(true);
     expect(nodes.calendar.classList.contains('is-compact')).toBe(true);
     expect(nodes['btn-view-compact'].attributes['aria-pressed']).toBe('true');
+
+    const encendido = setup({ storage: makeStorage({ 'ugr-calendar-compact': '1' }) });
+    encendido.feature.applyCompact();
+    expect(encendido.nodes.calendar.classList.contains('is-compact')).toBe(true);
   });
 
   it("setCompact(true) persiste '1' y setCompact(false) '0'", () => {
@@ -226,6 +232,8 @@ describe('createCalendarView — mount/destroy', () => {
 
     nodes['btn-view-compact'].fire('click');
     expect(feature.isCompact()).toBe(true);
+    nodes['btn-view-compact'].fire('click');
+    expect(feature.isCompact()).toBe(false);
   });
 
   it('destroy() retira los listeners (los clicks ya no hacen nada) y es seguro repetirlo', () => {
@@ -358,5 +366,51 @@ describe('createCalendarView — getBusyHours', () => {
     ]);
 
     expect([...busy]).toEqual([8, 12, 13]);
+  });
+});
+
+// El recorte de «Compactar huecos» solo alcanza a las horas que quedan fuera
+// del horario: los huecos de en medio son la pausa entre asignaturas y se
+// siguen pintando (`cal-hour-gap`), aunque el modo compacto esté activo.
+describe('createCalendarView — recorte de huecos', () => {
+  /** Clase de cada fila de hora, en orden: `{ 8: ' cal-hour-empty', 10: ' cal-hour-gap' }`. */
+  function filasPorHora(html) {
+    const filas = {};
+    const re = /<div class="cal-time([^"]*)">(\d+):00<\/div>/g;
+    let m;
+    while ((m = re.exec(html)) !== null) filas[Number(m[2])] = m[1];
+    return filas;
+  }
+
+  it('solo marca como hueco de fuera lo anterior a la primera clase y lo posterior a la última', () => {
+    const { feature, nodes } = setup({
+      overrides: {
+        getActiveSchedule: () => [
+          { codigo: 'MAT', dia: 'lunes', inicio: '09:00', fin: '10:00', tipo: 'Teoría', grupo: 'A' },
+          { codigo: 'MAT', dia: 'martes', inicio: '12:00', fin: '13:00', tipo: 'Teoría', grupo: 'A' },
+        ],
+      },
+    });
+
+    feature.render();
+    const filas = filasPorHora(nodes.calendar.innerHTML);
+
+    expect(filas[8]).toBe(' cal-hour-empty');
+    expect(filas[9]).toBe('');
+    expect(filas[10]).toBe(' cal-hour-gap');
+    expect(filas[11]).toBe(' cal-hour-gap');
+    expect(filas[12]).toBe('');
+    expect(filas[13]).toBe(' cal-hour-empty');
+    expect(filas[20]).toBe(' cal-hour-empty');
+  });
+
+  it('sin sesiones, todas las filas son hueco de fuera', () => {
+    const { feature, nodes } = setup();
+
+    feature.render();
+    const filas = filasPorHora(nodes.calendar.innerHTML);
+
+    expect(Object.keys(filas)).toHaveLength(13);
+    expect(Object.values(filas).every(clase => clase === ' cal-hour-empty')).toBe(true);
   });
 });

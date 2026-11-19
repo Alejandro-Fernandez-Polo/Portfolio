@@ -17,6 +17,7 @@
  */
 
 import { buildProfesorFicha, listProfesores } from "../domain/profesor.js";
+import { paginar, paginacionHtml } from "../../ui/pagination.js";
 import {
   DIFICULTAD_OPCIONES,
   buildProfesorPrompt,
@@ -66,6 +67,10 @@ export function createProfesoresView({
   confirmFn,
   onChanged,
 }) {
+  /** Página de la tabla del claustro y con qué búsqueda se calculó. */
+  let pagina = 1;
+  let consultaDeLaPagina = null;
+
   /** Botón que abrió la ficha, para devolverle el foco al cerrar. */
   let fichaOpener = null;
   /** Clave de la valoración que se está editando en el formulario ('' = alta). */
@@ -243,17 +248,25 @@ export function createProfesoresView({
     const container = el("profesores-container");
     if (!container) return;
     const search = el("profesores-search");
-    const rows = listProfesores(getProfesores(), { query: search ? search.value : "" });
+    const consulta = search ? search.value : "";
+    // Cambiar la búsqueda devuelve a la primera página: la lista es otra.
+    if (consulta !== consultaDeLaPagina) {
+      consultaDeLaPagina = consulta;
+      pagina = 1;
+    }
+    const rows = listProfesores(getProfesores(), { query: consulta });
 
     if (rows.length === 0) {
       container.innerHTML = '<p class="profesores-vacio">Ningún profesor coincide con la búsqueda.</p>';
       return;
     }
+    const trozo = paginar(rows, pagina);
+    pagina = trozo.pagina;
 
     let html = '<p class="profesores-hint">Un profesor tiene una valoración <strong>por asignatura y modalidad</strong>. Los nombres del horario salen de las <strong>guías oficiales</strong> de la ETSIIT; si alguno no está en esta lista es que todavía no tiene valoración. Las marcadas como <strong>tuya</strong> las has añadido tú y <strong>mandan sobre el catálogo</strong>: cambian la insignia del horario y el peso del generador.</p>';
     html += '<div class="manage-table-wrapper"><table class="manage-table profesores-table">';
     html += "<thead><tr><th>Profesor</th><th>Asignaturas</th><th>Dificultad</th><th>Acciones</th></tr></thead><tbody>";
-    rows.forEach((row) => {
+    trozo.items.forEach((row) => {
       const asignaturas = row.asignaturas.map((a) => (a.modalidad === "Prácticas" ? `${a.code} (P)` : a.code)).join(", ") || "—";
       const insignias = row.dificultades.map(dificultadBadgeHtml).join(" ") || "—";
       html += "<tr>";
@@ -264,6 +277,7 @@ export function createProfesoresView({
       html += "</tr>";
     });
     html += "</tbody></table></div>";
+    html += paginacionHtml(trozo, "profesores");
     container.innerHTML = html;
   }
 
@@ -524,7 +538,15 @@ export function createProfesoresView({
           return;
         }
         const remove = e.target.closest("[data-delete-prof]");
-        if (remove) deleteOwn(remove.dataset.deleteProf);
+        if (remove) {
+          deleteOwn(remove.dataset.deleteProf);
+          return;
+        }
+        const salto = e.target.closest("[data-page]");
+        if (salto) {
+          pagina = Number(salto.dataset.page) || 1;
+          renderList();
+        }
       });
     }
     const search = el("profesores-search");

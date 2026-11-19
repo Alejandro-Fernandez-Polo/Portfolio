@@ -569,15 +569,15 @@ export function setupProgressDashboard() {
         : "";
     // Banda: el porcentaje del grado manda y los totales van en línea. Los
     // cuatro datos de antes siguen aquí (los ECTS en curso incluidos).
-    summaryEl.innerHTML = `<div class="progress-hero">
-        <p class="progress-hero-figure">
-          <span class="progress-hero-num">${summary.pct}%</span>
-          <span class="progress-hero-label">del grado <span class="progress-hero-sub">${summary.ectsPassed} de ${summary.totalECTS} ECTS</span></span>
+    summaryEl.innerHTML = `<div class="section-band">
+        <p class="section-band-figure">
+          <span class="section-band-num">${summary.pct}%</span>
+          <span class="section-band-label">del grado <span class="section-band-sub">${summary.ectsPassed} de ${summary.totalECTS} ECTS</span></span>
         </p>
-        <div class="progress-hero-stats">
-          <div class="progress-hero-stat"><b>${summary.ectsPassed}</b><span>ECTS superados</span></div>
-          <div class="progress-hero-stat"><b>${summary.ectsEnrolled}</b><span>ECTS en curso</span></div>
-          <div class="progress-hero-stat"><b>${summary.ectsPending}</b><span>ECTS pendientes</span></div>
+        <div class="section-band-stats">
+          <div class="section-band-stat"><b>${summary.ectsPassed}</b><span>ECTS superados</span></div>
+          <div class="section-band-stat"><b>${summary.ectsEnrolled}</b><span>ECTS en curso</span></div>
+          <div class="section-band-stat"><b>${summary.ectsPending}</b><span>ECTS pendientes</span></div>
         </div>
       </div>
       <p class="progress-hint">${summary.counts.passed} asignaturas superadas · ${summary.counts.enrolled} en curso · ${summary.counts.pending} sin marcar</p>
