@@ -157,6 +157,19 @@ describe("hard filters and unsat", () => {
     expect(items).toHaveLength(0);
     expect(stats.found).toBe(0);
   });
+
+  // «Grupos llenos» llega al motor como filtro duro. Solo se marcan letras de
+  // teoría, y la letra arrastra sus prácticas.
+  it("fullGroups con la letra deja la asignatura sin plazas", () => {
+    const codigo = EC_CODES[0];
+    const grupo = EC_SUBJECTS.find((s) => s.codigo === codigo).grupos[0];
+    const { items } = solve(
+      { ...problem, subjects: [codigo], filters: [{ type: "fullGroups", value: [`${codigo}-${grupo.letra}`] }] },
+      catalog,
+      { k: 10 },
+    );
+    expect(items).toHaveLength(0);
+  });
 });
 
 describe("hard day caps and value filters", () => {

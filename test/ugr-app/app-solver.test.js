@@ -141,6 +141,22 @@ const FFT2 = {
   ],
 };
 
+const ALG2 = {
+  codigo: "ALG",
+  nombre: "Algorítmica",
+  curso: 1,
+  cuatrimestre: 1,
+  creditos: 6,
+  grupos: [
+    {
+      letra: "A",
+      turno: "mañana",
+      teoria: [{ dia: "miercoles", inicio: "09:30", fin: "10:30" }],
+      practicas: { subgrupos: ["A1"], A1: [{ dia: "jueves", inicio: "11:30", fin: "12:30" }] },
+    },
+  ],
+};
+
 const DOCENTES = [
   { key: "FFT-A", name: "Pedro Cartujo", subjectCode: "FFT", groupLetter: "A", modalidad: "Teoría" },
   { key: "FFT-B", name: "Ana Ruiz", subjectCode: "FFT", groupLetter: "B", modalidad: "Teoría" },
@@ -208,10 +224,10 @@ function motorQueEspera() {
 }
 
 /** Arranca con el catálogo de dos grupos, sus docentes y el motor pedido. */
-async function bootPanel({ motor, storage, progress, docentes, profesores } = {}) {
+async function bootPanel({ motor, storage, progress, docentes, profesores, subjects } = {}) {
   const doble = motor || motorDoble();
   const app = await bootUgrApp({
-    subjects: [FFT2],
+    subjects: subjects || [FFT2],
     docentes: docentes || DOCENTES,
     profesores: profesores || PROFESORES,
     solver: doble,
@@ -572,7 +588,117 @@ describe("el panel del generador (monolito real, motor doblado)", () => {
     document.getElementById("btn-solver-generate").click();
     await flush();
 
-    expect(textOf("#solver-status")).toBe("El bloqueo de profesores deja sin grupos: FFT.");
+    expect(textOf("#solver-status")).toBe("El bloqueo de profesores o los grupos llenos dejan sin grupos: FFT.");
+    expect(doble.llamadas.generar).toHaveLength(0);
+  });
+
+  // ─── Grupos llenos ─────────────────────────────────────────
+  // Plazas agotadas: se apuntan a mano (asignatura + grupo) y el motor descarta
+  // esos repartos. Es un filtro propio (`fullGroups`), no el de los profesores.
+
+  /** Abre «Grupos llenos» y añade una clave por la interfaz, como el usuario. */
+  async function apuntarLleno(codigo, grupo) {
+    const cuerpo = document.getElementById("solver-full-groups-body");
+    if (cuerpo && cuerpo.style.display === "none") {
+      document.getElementById("btn-toggle-full-groups").click();
+      await flush();
+    }
+    cambio(document.getElementById("full-group-subject"), codigo);
+    await flush();
+    cambio(document.getElementById("full-group-value"), grupo);
+    document.getElementById("btn-add-full-group").click();
+    await flush();
+  }
+
+  it("«Grupos llenos» apunta un grupo de teoría y lo guarda con los filtros", async () => {
+    const { app } = await bootPanel();
+    await flush();
+    clickSubject("FFT");
+    await flush();
+
+    await apuntarLleno("FFT", "A");
+
+    // Solo letras de teoría: los subgrupos de prácticas van con su grupo.
+    expect([...document.querySelectorAll("#full-group-value option")].map((o) => o.value).filter(Boolean)).toEqual(["A", "B"]);
+    expect(filtro(app, "fullGroups").value).toEqual(["FFT-A"]);
+    expect(document.getElementById("btn-toggle-full-groups").textContent).toContain("(1)");
+    expect(textOf("#solver-filters-panel .block-filters-active")).toContain("FFT × Grupo A");
+  });
+
+  it("solo ofrece las asignaturas seleccionadas y poda sus grupos al desmarcarlas", async () => {
+    const { app } = await bootPanel({ subjects: [FFT2, ALG2] });
+    await flush();
+
+    // Sin selección no hay nada que ofrecer: se explica en vez de dejar un
+    // desplegable vacío.
+    document.getElementById("btn-toggle-full-groups").click();
+    await flush();
+    expect(document.getElementById("full-group-subject")).toBeNull();
+    expect(textOf("#solver-full-groups-body")).toContain("Selecciona asignaturas");
+
+    clickSubject("FFT");
+    await flush();
+    // ALG está en el catálogo pero no seleccionada: no se ofrece.
+    expect([...document.querySelectorAll("#full-group-subject option")].map((o) => o.value).filter(Boolean)).toEqual(["FFT"]);
+
+    await apuntarLleno("FFT", "A");
+    expect(filtro(app, "fullGroups").value).toEqual(["FFT-A"]);
+
+    // Al desmarcarla, su grupo lleno se poda: la lista es de lo seleccionado.
+    clickSubject("FFT");
+    await flush();
+    expect(filtro(app, "fullGroups")).toBeUndefined();
+    expect(document.querySelector("#solver-filters-panel .block-filters-active")).toBeNull();
+  });
+
+  it("la lista de grupos llenos se puede vaciar y el filtro desaparece", async () => {
+    const { app } = await bootPanel();
+    await flush();
+    clickSubject("FFT");
+    await flush();
+
+    await apuntarLleno("FFT", "A");
+    document.querySelector('[data-full-group-remove="FFT-A"]').click();
+    await flush();
+
+    // Sin claves el filtro desaparece y la lista se vacía.
+    expect(filtro(app, "fullGroups")).toBeUndefined();
+    expect(document.querySelector("#solver-filters-panel .block-filters-active")).toBeNull();
+    expect(document.getElementById("btn-toggle-full-groups").textContent).toBe("Grupos llenos");
+  });
+
+  it("los grupos llenos llegan al motor aunque «Ignorar profesores» esté activo", async () => {
+    const { doble } = await bootPanel();
+    await flush();
+    clickSubject("FFT");
+    await flush();
+    await apuntarLleno("FFT", "A");
+
+    document.getElementById("solver-ignore-docents").checked = true;
+    document.getElementById("solver-ignore-docents").dispatchEvent(new Event("change"));
+    await flush();
+
+    document.getElementById("btn-solver-generate").click();
+    await waitFor(() => doble.llamadas.generar.length > 0);
+
+    const { filters } = doble.llamadas.generar[0].problem;
+    expect(filters).toEqual(expect.arrayContaining([{ type: "fullGroups", value: ["FFT-A"], weight: 1 }]));
+    // El bloqueo de profesores sí se retira con el modo; el de plazas, no.
+    expect(filters.some((f) => f.type === "blockGroups")).toBe(false);
+  });
+
+  it("si todos los grupos están llenos, avisa y no genera", async () => {
+    const { doble } = await bootPanel();
+    await flush();
+    clickSubject("FFT");
+    await flush();
+    await apuntarLleno("FFT", "A");
+    await apuntarLleno("FFT", "B");
+
+    document.getElementById("btn-solver-generate").click();
+    await flush();
+
+    expect(textOf("#solver-status")).toBe("El bloqueo de profesores o los grupos llenos dejan sin grupos: FFT.");
     expect(doble.llamadas.generar).toHaveLength(0);
   });
 });

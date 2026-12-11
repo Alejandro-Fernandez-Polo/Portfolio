@@ -100,6 +100,12 @@ export function createSolverView({
   let strategy = leerEstrategia();
   /** Resultados de la última generación (los pinta la tabla de configuraciones). */
   let results = [];
+  /** Asignatura elegida en el desplegable de «Grupos llenos». Sobrevive al repintado. */
+  let grupoLlenoAsignatura = "";
+  /** ¿El bloque «Grupos llenos» está desplegado? Se conserva al añadir o quitar. */
+  let gruposLlenosAbiertos = false;
+  /** Selección con la que se pintó el panel: evita repintarlo sin cambios. */
+  let seleccionPintada = "";
   let busy = false;
   let runSeq = 0;
   let idSeq = 1000000000;
@@ -205,6 +211,7 @@ export function createSolverView({
     return blockedEmptySubjects(problem, {
       subjects: getSubjects(),
       blocked: find("blockGroups")?.value || [],
+      fullGroups: find("fullGroups")?.value || [],
       ignoreDocents: isIgnoringDocents(),
     });
   }
@@ -354,7 +361,7 @@ export function createSolverView({
     }
     const empty = sinGrupos(problem);
     if (empty.length) {
-      setStatus(`El bloqueo de profesores deja sin grupos: ${empty.join(", ")}.`);
+      setStatus(`El bloqueo de profesores o los grupos llenos dejan sin grupos: ${empty.join(", ")}.`);
       return;
     }
     const kInput = el("solver-topk");
@@ -519,6 +526,89 @@ export function createSolverView({
     setFilter("blockGroups", set.size ? [...set] : null);
   }
 
+  // ─── Grupos llenos ─────────────────────────────────────────
+  // Plazas agotadas al matricularse. Se guardan como filtro duro (`fullGroups`)
+  // con la misma clave que el bloqueo de profesores —`SO-A` es el grupo de
+  // teoría y sus prácticas—, pero van en un filtro aparte: «Ignorar profesores»
+  // retira el del panel de profesores, no este. Solo se marcan letras de
+  // teoría: los subgrupos de prácticas van asociados a su grupo. Y solo las de
+  // asignaturas **seleccionadas**: marcar plazas de una que no se cursa no
+  // tiene sentido y llenaría la lista de ruido.
+
+  /** Códigos seleccionados (el mapa `codigo → true` del estado). */
+  function selectedCodes() {
+    const sel = getState().selectedSubjects || {};
+    return new Set(Object.keys(sel).filter((codigo) => sel[codigo]));
+  }
+
+  /** Firma barata de la selección, para no repintar el panel sin motivo. */
+  function seleccionFirma() {
+    return [...selectedCodes()].sort().join("|");
+  }
+
+  /** Materias seleccionadas que tienen grupos: el universo de «Grupos llenos». */
+  function subjectsWithGroups() {
+    const seleccion = selectedCodes();
+    return getSubjects().filter(
+      (s) => seleccion.has(s.codigo) && Array.isArray(s.grupos) && s.grupos.length > 0,
+    );
+  }
+
+  /** Opciones del desplegable: solo letras de teoría (las prácticas van con su grupo). */
+  function fullGroupOptions(codigo) {
+    const subject = subjectsWithGroups().find((s) => s.codigo === codigo);
+    if (!subject) return '<option value="">Grupo…</option>';
+    const letras = [...new Set(subject.grupos.map((g) => g.letra))];
+    return '<option value="">Grupo…</option>' +
+      letras
+        .map((letra) => {
+          const grupo = subject.grupos.find((g) => g.letra === letra);
+          const turno = grupo && grupo.turno ? ` (${grupo.turno})` : "";
+          return `<option value="${letra}">${letra}${turno}</option>`;
+        })
+        .join("");
+  }
+
+  /** Etiqueta legible de una clave `CODIGO-LETRA`. */
+  function fullGroupLabel(key) {
+    const corte = key.lastIndexOf("-");
+    return `${key.slice(0, corte)} × Grupo ${key.slice(corte + 1)}`;
+  }
+
+  /** Añade una clave al filtro sin duplicados; `null` si no queda ninguna. */
+  function updateFullGroups(mutar) {
+    const set = new Set(find("fullGroups")?.value || []);
+    mutar(set);
+    setFilter("fullGroups", set.size ? [...set] : null);
+  }
+
+  /**
+   * Quita los grupos llenos de asignaturas que ya no están seleccionadas.
+   * Devuelve `true` si la lista cambió (hay que repintar y guardar).
+   */
+  function podarGruposLlenos() {
+    const seleccion = selectedCodes();
+    const llenos = find("fullGroups")?.value || [];
+    const vigentes = llenos.filter((key) => seleccion.has(key.slice(0, key.lastIndexOf("-"))));
+    if (vigentes.length === llenos.length) return false;
+    setFilter("fullGroups", vigentes.length ? vigentes : null);
+    return true;
+  }
+
+  /**
+   * La selección ha cambiado: se podan las claves huérfanas y se refresca el
+   * desplegable, que solo ofrece asignaturas seleccionadas. Si nada cambió no
+   * se repinta: `updateAll` llama aquí en cada interacción.
+   */
+  function onSelectionChanged() {
+    const podado = podarGruposLlenos();
+    if (!podado && seleccionFirma() === seleccionPintada) return;
+    if (grupoLlenoAsignatura && !selectedCodes().has(grupoLlenoAsignatura)) {
+      grupoLlenoAsignatura = "";
+    }
+    renderPanel();
+  }
+
   function renderPanel() {
     const panel = el("solver-filters-panel");
     if (!panel) return;
@@ -581,6 +671,43 @@ export function createSolverView({
     html += `<label class="solver-same-group"><input type="checkbox" id="solver-same-theory"${sameTheory ? " checked" : ""}> Mismo grupo de teoría por curso</label>`;
     html += `<label class="solver-same-group"><input type="checkbox" id="solver-same-practice"${samePractice ? " checked" : ""}${sameTheory ? "" : " disabled"}> Mismo grupo de teoría y de prácticas por curso</label>`;
     html += "</div>";
+
+    // «Grupos llenos»: plazas que ya no se pueden coger. Se elige la asignatura
+    // y la letra de teoría —las prácticas van con su grupo—, y entra en una
+    // lista de la que se puede quitar. El motor descarta esos repartos.
+    // El plegable reutiliza los estilos del panel de profesores
+    // (`.solver-prof-block` / `.solver-prof-body`): es el único plegable con
+    // estilos en la columna del generador.
+    const llenos = find("fullGroups")?.value || [];
+    const candidatas = subjectsWithGroups();
+    html += '<div class="solver-prof-block">';
+    html += `<button type="button" class="btn btn-sm btn-secondary" id="btn-toggle-full-groups">Grupos llenos${llenos.length ? ` (${llenos.length})` : ""}</button>`;
+    html += `<div class="solver-prof-body" id="solver-full-groups-body" style="display:${gruposLlenosAbiertos ? "block" : "none"}">`;
+    if (candidatas.length === 0) {
+      // La lista solo tiene sentido sobre lo que se va a cursar: sin selección
+      // no hay grupos que marcar.
+      html += '<p class="empty-state">Selecciona asignaturas para poder marcar sus grupos como llenos.</p>';
+    } else {
+      html += '<div class="solver-filter-row">';
+      html += '<select id="full-group-subject" aria-label="Asignatura con grupos llenos">';
+      html += '<option value="">Asignatura…</option>';
+      candidatas.forEach((s) => {
+        html += `<option value="${s.codigo}">${s.nombre} (${s.curso}º)</option>`;
+      });
+      html += "</select>";
+      html += `<select id="full-group-value" aria-label="Grupo de teoría lleno">${fullGroupOptions(grupoLlenoAsignatura)}</select>`;
+      html += '<button type="button" class="btn btn-sm btn-secondary" id="btn-add-full-group">+ Añadir</button>';
+      html += "</div>";
+      if (llenos.length) {
+        html += '<div class="block-filters-active">';
+        llenos.forEach((key) => {
+          const label = fullGroupLabel(key);
+          html += `<span class="block-chip">${label}<button type="button" class="block-chip-remove" data-full-group-remove="${key}" aria-label="Quitar ${label}">\u00D7</button></span>`;
+        });
+        html += "</div>";
+      }
+    }
+    html += "</div></div>";
 
     // El panel «Bloquear profesores» solo existe con los profesores activos:
     // con el modo encendido el bloqueo no se aplica, y mostrar el botón
@@ -682,6 +809,43 @@ export function createSolverView({
       });
     }
 
+    const fullToggle = panel.querySelector("#btn-toggle-full-groups");
+    const fullBody = panel.querySelector("#solver-full-groups-body");
+    if (fullToggle && fullBody) {
+      fullToggle.addEventListener("click", () => {
+        gruposLlenosAbiertos = fullBody.style.display === "none";
+        fullBody.style.display = gruposLlenosAbiertos ? "block" : "none";
+      });
+    }
+    const fullSubject = panel.querySelector("#full-group-subject");
+    const fullValue = panel.querySelector("#full-group-value");
+    if (fullSubject) {
+      fullSubject.value = grupoLlenoAsignatura;
+      fullSubject.addEventListener("change", () => {
+        grupoLlenoAsignatura = fullSubject.value;
+        if (fullValue) fullValue.innerHTML = fullGroupOptions(grupoLlenoAsignatura);
+      });
+    }
+    const fullAdd = panel.querySelector("#btn-add-full-group");
+    if (fullAdd) {
+      fullAdd.addEventListener("click", () => {
+        const codigo = fullSubject ? fullSubject.value : "";
+        const grupo = fullValue ? fullValue.value : "";
+        if (!codigo || !grupo) return; // sin los dos lados no hay nada que añadir
+        grupoLlenoAsignatura = codigo;
+        gruposLlenosAbiertos = true;
+        updateFullGroups((set) => set.add(`${codigo}-${grupo}`));
+        renderPanel();
+      });
+    }
+    panel.querySelectorAll("[data-full-group-remove]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        gruposLlenosAbiertos = true;
+        updateFullGroups((set) => set.delete(btn.dataset.fullGroupRemove));
+        renderPanel();
+      });
+    });
+
     const profToggle = panel.querySelector("#btn-toggle-solver-profs");
     const profBody = panel.querySelector(".solver-prof-body");
     if (profToggle && profBody) {
@@ -707,12 +871,19 @@ export function createSolverView({
         }
       });
     });
+
+    // Lo pintado y lo seleccionado quedan en fase: el próximo
+    // `onSelectionChanged` sabe si de verdad hay algo nuevo que repintar.
+    seleccionPintada = seleccionFirma();
   }
 
   // ─── Montaje ────────────────────────────────────────────────
 
   function setup() {
     renderPanel();
+    // Un filtro guardado de una sesión anterior puede traer grupos de
+    // asignaturas que hoy no están seleccionadas: se podan al montar.
+    onSelectionChanged();
     const gen = el("btn-solver-generate");
     const cancelar = el("btn-solver-cancel");
     if (gen) gen.addEventListener("click", run);
@@ -734,6 +905,7 @@ export function createSolverView({
   return {
     setup,
     renderPanel,
+    onSelectionChanged,
     refreshGenerateButton,
     scheduleFeasibility,
     onIgnoreDocentsChanged,

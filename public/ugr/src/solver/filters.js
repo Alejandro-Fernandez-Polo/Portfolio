@@ -68,6 +68,19 @@ export const FILTER_REGISTRY = {
       return bad.length ? `grupos inválidos: ${bad.join(",")}` : null;
     },
   },
+  // Grupos **llenos** (sin plazas al matricularse). Se marcan por la letra de
+  // teoría (`SO-A`), que arrastra sus subgrupos de prácticas; el formato de
+  // clave es el mismo que `blockGroups` y el motor lo entiende igual, pero es un
+  // filtro aparte. El bloqueo de profesores se retira con «Ignorar profesores»;
+  // este no: las plazas no dependen del modo.
+  fullGroups: {
+    kind: "hard",
+    validate(value) {
+      if (!Array.isArray(value) || value.length === 0) return "fullGroups espera un array de grupos";
+      const bad = value.filter((k) => !isGroupKey(k));
+      return bad.length ? `grupos inválidos: ${bad.join(",")}` : null;
+    },
+  },
   preferTurno: {
     kind: "soft",
     // «Solo por la mañana/tarde» no es una preferencia: descarta los grupos del
@@ -230,10 +243,11 @@ export function pruneDomains(domains, hardFilters = [], ctx = {}) {
       } else if (f.type === "latestEnd") {
         const limit = timeToMinutes(f.value);
         if (!Number.isNaN(limit)) values = values.filter((v) => !valueEndsAfter(v, limit));
-      } else if (f.type === "blockGroups") {
+      } else if (f.type === "blockGroups" || f.type === "fullGroups") {
         const blocked = new Set(Array.isArray(f.value) ? f.value : [f.value]);
         // Una clave es una letra (`SO-A`: todo el grupo, con sus subgrupos) o un
-        // subgrupo (`SO-A1`: solo ese reparto de prácticas).
+        // subgrupo (`SO-A1`: solo ese reparto de prácticas). El formato es el
+        // mismo para los dos filtros: «Bloquear profesores» y «Grupos llenos».
         values = values.filter(
           (v) =>
             !blocked.has(`${domain.code}-${v.teoria}`) &&

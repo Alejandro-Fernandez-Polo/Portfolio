@@ -69,7 +69,9 @@ export function buildDocentScores(codes, catalog, dificultadOf, scoreOf) {
  * tocar el motor— y se retira el filtro `blockGroups` de `filters`: ese bloqueo
  * lo escribe el panel «Bloquear profesores» y con el modo activo quedaría
  * decidiendo en silencio desde una interfaz oculta. El dato **no** se borra del
- * almacén del usuario: al apagar el modo vuelve a aplicarse tal cual.
+ * almacén del usuario: al apagar el modo vuelve a aplicarse tal cual. El filtro
+ * `fullGroups` («Grupos llenos») **no** se retira: las plazas no dependen del
+ * modo de profesores.
  *
  * @param {Object} [input]
  * @param {Record<string, boolean>} [input.selectedSubjects] mapa `codigo → sí`.
@@ -132,18 +134,29 @@ export function buildProblem({
  * @param {Object} problem problema del solver (su `subjects` son códigos).
  * @param {Object} [ctx]
  * @param {Array} [ctx.subjects] catálogo de materias.
- * @param {Array<string>} [ctx.blocked] claves bloqueadas (`CODIGO-LETRA`).
- * @param {boolean} [ctx.ignoreDocents] modo profesores ignorados.
- * @returns {string[]} códigos sin grupos disponibles.
+ * @param {Array<string>} [ctx.blocked] claves bloqueadas por profesor (`CODIGO-LETRA`).
+ * @param {Array<string>} [ctx.fullGroups] claves de grupos llenos (`CODIGO-LETRA`).
+ * @param {boolean} [ctx.ignoreDocents] modo profesores ignorados (retira solo
+ *   los bloqueos de profesor, no los grupos llenos).
+ * @returns {string[]} códigos sin ningún reparto utilizable: ni letra de teoría
+ *   libre ni, si el grupo tiene prácticas, algún subgrupo sin llenar.
  */
-export function blockedEmptySubjects(problem, { subjects = [], blocked = [], ignoreDocents = false } = {}) {
-  if (ignoreDocents) return [];
-  const set = new Set(blocked);
+export function blockedEmptySubjects(
+  problem,
+  { subjects = [], blocked = [], fullGroups = [], ignoreDocents = false } = {},
+) {
+  const set = new Set([...(ignoreDocents ? [] : blocked), ...fullGroups]);
   const lista = Array.isArray(subjects) ? subjects : [];
   return (problem?.subjects || []).filter((code) => {
     const subject = lista.find((s) => s.codigo === code);
     if (!subject) return false;
-    return !(subject.grupos || []).some((g) => !set.has(`${code}-${g.letra}`));
+    return !(subject.grupos || []).some((g) => {
+      if (set.has(`${code}-${g.letra}`)) return false;
+      const subgrupos = g.practicas && Array.isArray(g.practicas.subgrupos) ? g.practicas.subgrupos : [];
+      // Sin prácticas, la letra libre basta; con ellas, hace falta un subgrupo
+      // libre: el motor no puede repartir la asignatura con todos llenos.
+      return subgrupos.length === 0 || subgrupos.some((s) => !set.has(`${code}-${s}`));
+    });
   });
 }
 

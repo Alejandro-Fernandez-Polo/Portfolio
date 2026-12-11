@@ -40,6 +40,7 @@ const SOLVER_FILTER_TYPES = [
   "earliestStart",
   "latestEnd",
   "blockGroups",
+  "fullGroups",
   "preferTurno",
   "maxGaps",
 ];

@@ -282,7 +282,7 @@
   // resultados y viabilidad— lo posee la vista ESM.
   const SOLVER_FILTER_TYPES = [
     'freeDays', 'maxDays', 'maxMorningDays', 'maxAfternoonDays',
-    'earliestStart', 'latestEnd', 'blockGroups', 'preferTurno', 'maxGaps',
+    'earliestStart', 'latestEnd', 'blockGroups', 'fullGroups', 'preferTurno', 'maxGaps',
     'sameTheoryPerCourse', 'samePracticePerCourse',
   ];
 
@@ -497,6 +497,11 @@
     renderSummary();
     updateSummaryBar();
     updateButtons();
+    // El panel del generador solo ofrece los grupos de las asignaturas
+    // seleccionadas: al cambiar la selección se refresca (y se podan los
+    // grupos llenos que se hayan quedado sin asignatura).
+    const solver = getSolverView();
+    if (solver && typeof solver.onSelectionChanged === 'function') solver.onSelectionChanged();
   }
 
   // ─── Get Active Schedule ────────────────────────────────────

@@ -20,6 +20,7 @@ describe("validateFilters", () => {
       { type: "earliestStart", value: "9:00" },
       { type: "latestEnd", value: "20:00" },
       { type: "blockGroups", value: ["SO-C", "FFT-A"] },
+      { type: "fullGroups", value: ["SO-C", "FFT-A1"] },
       { type: "preferTurno", value: "mañana" },
       { type: "maxGaps", value: 1 },
       { type: "sameDayTheoryPractice", value: true },
@@ -42,6 +43,8 @@ describe("validateFilters", () => {
     expect(validateFilters([{ type: "latestEnd", value: "nope" }]).ok).toBe(false);
     expect(validateFilters([{ type: "blockGroups", value: []}]).ok).toBe(false);
     expect(validateFilters([{ type: "blockGroups", value: ["mal"]}]).ok).toBe(false);
+    expect(validateFilters([{ type: "fullGroups", value: []}]).ok).toBe(false);
+    expect(validateFilters([{ type: "fullGroups", value: ["mal"]}]).ok).toBe(false);
     expect(validateFilters([{ type: "preferTurno", value: "noche" }]).ok).toBe(false);
   });
 });
@@ -232,6 +235,30 @@ describe("time and group pruning", () => {
     const domains = [{ code: "X", values }];
     pruneDomains(domains, [{ type: "blockGroups", value: ["X-A"] }], { apellido: "García" });
     expect(domains[0].values.map((v) => v.practica)).toEqual(["B2"]);
+  });
+
+  // «Grupos llenos» comparte formato de clave con el bloqueo de profesores,
+  // pero es un filtro propio: lo que cambia es quién lo retira.
+  it("fullGroups bloquea el grupo de teoría y con él sus prácticas", () => {
+    const domains = [
+      {
+        code: "X",
+        values: [mkVal("A", "A1", []), mkVal("A", "A2", []), mkVal("B", "B1", [])],
+      },
+    ];
+    pruneDomains(domains, [{ type: "fullGroups", value: ["X-A"] }], {});
+    expect(domains[0].values.map((v) => `${v.teoria}${v.practica}`)).toEqual(["BB1"]);
+  });
+
+  it("fullGroups no toca otras asignaturas ni cambia la escala del filtro", () => {
+    const domains = [
+      { code: "SO", values: [mkVal("A", "A1", []), mkVal("B", "B1", [])] },
+      { code: "FFT", values: [mkVal("A", "A1", [])] },
+    ];
+    pruneDomains(domains, [{ type: "fullGroups", value: ["SO-A"] }], {});
+    expect(domains[0].values.map((v) => v.teoria)).toEqual(["B"]);
+    expect(domains[1].values.map((v) => v.teoria)).toEqual(["A"]);
+    expect(FILTER_REGISTRY.fullGroups.kind).toBe("hard");
   });
 });
 
