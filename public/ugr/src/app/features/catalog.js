@@ -62,7 +62,10 @@ export function createCatalogView({
       list = [];
     }
     if (!list.length) {
-      select.innerHTML = '<option value="">Catálogo local (sin tienda)</option>';
+      // Sin catálogos guardados la app usa el de `data.js` en memoria (primer
+      // arranque sin red). No es «sin tienda»: el catálogo existe, solo que no
+      // hay ninguno guardado que elegir.
+      select.innerHTML = '<option value="">Catálogo local de fábrica</option>';
       select.disabled = true;
       return;
     }

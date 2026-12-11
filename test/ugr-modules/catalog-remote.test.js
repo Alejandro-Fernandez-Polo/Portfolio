@@ -292,7 +292,7 @@ describe("módulo catalog actualización remota", () => {
     expect(events[0]).toMatchObject({ id: FIXTURE_ID, count: FIXTURE.subjects.length });
 
     const list = await api.listCatalogs();
-    expect(list.map((c) => c.id).sort()).toEqual([LEGACY_ID, FIXTURE_ID].sort());
+    expect(list.map((c) => c.id)).toEqual([FIXTURE_ID]);
 
     expect((await dbFacade.get("meta", "manifest.lastHash")).value).toBe(FIXTURE.meta.hash);
     expect((await dbFacade.get("meta", "manifest.datasetEtag")).value).toBe('"dataset-1"');
@@ -331,7 +331,7 @@ describe("módulo catalog actualización remota", () => {
     expect(await api.getCatalogById(FIXTURE_ID)).toBeNull();
     expect(api.getActiveCatalogKey()).toBe(LEGACY_ID);
     expect(api.getSubjects()).toHaveLength(EC_SUBJECTS.length);
-    expect(await api.listCatalogs()).toHaveLength(1);
+    expect(await api.listCatalogs()).toHaveLength(0);
     expect(events).toHaveLength(0);
     expect(await dbFacade.get("meta", "manifest.lastHash")).toBeUndefined();
     expect(await dbFacade.get("meta", "manifest.etag")).toBeUndefined();
@@ -439,7 +439,7 @@ describe("módulo catalog actualización remota", () => {
     expect(res).toEqual({ ok: false, reason: "parse" });
     expect(fetchMock).toHaveBeenCalledTimes(1);
     expect(api.getActiveCatalogKey()).toBe(LEGACY_ID);
-    expect(await api.listCatalogs()).toHaveLength(1);
+    expect(await api.listCatalogs()).toHaveLength(0);
   });
 
   it("url del dataset fuera de /ugr/datasets/ → reason url sin ese fetch", async () => {

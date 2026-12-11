@@ -98,21 +98,16 @@ describe("módulo catalog multi-catálogo", () => {
     api = registerCatalog();
   });
 
-  it("siembra el catálogo legacy en el primer arranque y lo activa", async () => {
+  it("sin catálogos guardados usa el de data.js en memoria y no siembra copia", async () => {
     const loaded = [];
     const off = bus.on("catalog:loaded", (env) => loaded.push(env.payload));
     await boot(true);
     off();
 
-    const list = await api.listCatalogs();
-    expect(list).toHaveLength(1);
-    expect(list[0]).toMatchObject({
-      id: LEGACY_ID,
-      university: "UGR",
-      degree: "GI",
-      version: "legacy-1",
-      subjectCount: EC_SUBJECTS.length,
-    });
+    // El catálogo de fábrica no se persiste: es el respaldo hasta que llega el
+    // dataset, y guardarlo dejaba una entrada de más en el selector.
+    expect(await api.listCatalogs()).toEqual([]);
+    expect(await dbFacade.get("meta", "activeCatalog")).toBeUndefined();
 
     expect(api.getActiveCatalogKey()).toBe(LEGACY_ID);
     expect(api.getSubjects()).toHaveLength(EC_SUBJECTS.length);
@@ -125,8 +120,10 @@ describe("módulo catalog multi-catálogo", () => {
       version: "legacy-1",
     });
 
-    const metaRow = await dbFacade.get("meta", "activeCatalog");
-    expect(metaRow.value).toBe(LEGACY_ID);
+    // Exportarlo sí funciona aunque no haya registro: el botón no debe fallar
+    // en el primer arranque sin red.
+    const exported = await api.exportCatalog(LEGACY_ID);
+    expect(exported.subjects).toHaveLength(EC_SUBJECTS.length);
 
     expect(loaded).toHaveLength(1);
     expect(loaded[0]).toMatchObject({ ok: true, id: LEGACY_ID, count: EC_SUBJECTS.length });
@@ -193,9 +190,9 @@ describe("módulo catalog multi-catálogo", () => {
     });
 
     const list = await api.listCatalogs();
-    expect(list.map((c) => c.id)).toEqual(["ZZZ/1/new", LEGACY_ID, "ZZZ/1/old"]);
+    expect(list.map((c) => c.id)).toEqual(["ZZZ/1/new", "ZZZ/1/old"]);
     expect(list[0]).toMatchObject({ university: "ZZZ", plan: "1", version: "new", subjectCount: 1 });
-    expect(list[2]).toMatchObject({ university: "ZZZ", version: "old", subjectCount: 0 });
+    expect(list[1]).toMatchObject({ university: "ZZZ", version: "old", subjectCount: 0 });
   });
 
   it("setActiveCatalogKey cambia getSubjects()/getVersion() y emite catalog:updated", async () => {
@@ -228,26 +225,26 @@ describe("módulo catalog multi-catálogo", () => {
 
     expect(await api.setActiveCatalogKey("nope")).toEqual({ ok: false, error: "not_found" });
 
-    expect(await api.setActiveCatalogKey(LEGACY_ID)).toEqual({ ok: true, id: LEGACY_ID });
-    expect(api.getSubjects()).toHaveLength(EC_SUBJECTS.length);
-    expect(api.getVersion()).toBe(legacyVersion);
+    // El de fábrica no es un registro guardado: no se puede volver a él por clave.
+    expect(await api.setActiveCatalogKey(LEGACY_ID)).toEqual({ ok: false, error: "not_found" });
   });
 
   it("deleteCatalog no permite borrar el activo ni el último restante", async () => {
     await boot(true);
 
+    // El de fábrica es el activo aunque no tenga registro: tampoco se borra.
     expect(await api.deleteCatalog(LEGACY_ID)).toEqual({ ok: false, error: "active_catalog" });
     expect(await api.deleteCatalog("nope")).toEqual({ ok: false, error: "not_found" });
 
+    // Un solo catálogo guardado es el último: no se borra.
     const custom = customCatalog(2, UPM_META);
     await api.saveCatalog(custom);
-    expect(await api.deleteCatalog("UPM/GI/v1")).toEqual({ ok: true, id: "UPM/GI/v1" });
-    expect((await api.listCatalogs()).map((c) => c.id)).toEqual([LEGACY_ID]);
-
-    await api.saveCatalog(custom);
-    await dbFacade.del("catalogs", LEGACY_ID);
     expect(await api.deleteCatalog("UPM/GI/v1")).toEqual({ ok: false, error: "last_catalog" });
-    expect(await api.listCatalogs()).toHaveLength(1);
+
+    // Con dos, el que no está activo sí se puede borrar.
+    await api.saveCatalog(customCatalog(1, { university: "UPM", degree: "GI", plan: "2024", version: "v2" }));
+    expect(await api.deleteCatalog("UPM/GI/v1")).toEqual({ ok: true, id: "UPM/GI/v1" });
+    expect((await api.listCatalogs()).map((c) => c.id)).toEqual(["UPM/GI/v2"]);
   });
 
   it("modo degradado: no lanza y devuelve vacíos o errores claros", async () => {
@@ -260,7 +257,9 @@ describe("módulo catalog multi-catálogo", () => {
 
     expect(await api.listCatalogs()).toEqual([]);
     expect(await api.getCatalogById(LEGACY_ID)).toBeNull();
-    expect(await api.exportCatalog(LEGACY_ID)).toBeNull();
+    // El de fábrica se puede exportar aunque no haya tienda: vive en memoria.
+    const exported = await api.exportCatalog(LEGACY_ID);
+    expect(exported.subjects).toHaveLength(EC_SUBJECTS.length);
 
     const custom = customCatalog(1, UPM_META);
     expect(await api.saveCatalog(custom)).toEqual({ ok: false, error: "store_unavailable" });

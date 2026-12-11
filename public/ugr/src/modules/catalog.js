@@ -170,24 +170,12 @@ function storeFailure(err) {
   return { ok: false, error: err?.code || "store_error" };
 }
 
-async function loadFromStore(legacy, docentes, profesores) {
+async function loadFromStore() {
   const rows = await getAll("catalogs");
-  if (rows.length === 0) {
-    if (!Array.isArray(legacy)) return false;
-    const seeded = buildLegacyCatalog(legacy, docentes, profesores);
-    const timestamp = nowIso();
-    const record = {
-      key: catalogRecordId(seeded.meta) || LEGACY_CATALOG_ID,
-      meta: { ...seeded.meta },
-      subjects: seeded.subjects,
-      docents: seeded.docents,
-      ...planBlocksOf(seeded),
-      createdAt: timestamp,
-      updatedAt: timestamp,
-    };
-    await put("catalogs", record);
-    rows.push(record);
-  }
+  // Sin catálogos guardados se usa el de `data.js` **en memoria**: guardar una
+  // copia de fábrica duplicaba la muestra y dejaba una entrada de más en el
+  // selector. La copia persistida solo hace falta si el dataset no llega.
+  if (rows.length === 0) return false;
   let stored = null;
   try {
     stored = await get("meta", ACTIVE_CATALOG_META_KEY);
@@ -218,7 +206,7 @@ async function start() {
   let loaded = false;
   if (storeReady) {
     try {
-      loaded = await loadFromStore(legacy, docentes, profesores);
+      loaded = await loadFromStore();
     } catch {
       storeReady = false;
     }
@@ -309,7 +297,17 @@ async function getCatalogById(id) {
 
 async function exportCatalog(id) {
   const record = await getCatalogById(id);
-  if (!record) return null;
+  if (!record) {
+    // El catálogo de fábrica vive solo en memoria hasta que llega el dataset:
+    // exportarlo igual evita que el botón falle en el primer arranque sin red.
+    if (!id || id !== activeKey || !catalog) return null;
+    return {
+      meta: { ...catalog.meta },
+      subjects: catalog.subjects,
+      docents: Array.isArray(catalog.docents) ? catalog.docents : [],
+      ...planBlocksOf(catalog),
+    };
+  }
   return {
     meta: { ...record.meta },
     subjects: record.subjects,
