@@ -111,20 +111,24 @@ describe("camino selección → calendario → configuración (monolito real)", 
     expect(app.store.getState().selection.selectedSubjects).toEqual({ FFT: true });
     expect(app.store.getState().selection.groupChoices).toEqual({ FFT: { teoria: "A", practica: "A1" } });
 
-    // Resumen: asignaturas, créditos, horas y turno.
+    // Resumen: asignaturas, créditos, horas y conflictos (sin turno ni códigos).
     const resumen = textOf("#summary-content");
     expect(resumen).toContain("6");
     expect(resumen).toContain("2.0h");
-    expect(resumen).toContain("Turno: Mañana");
     expect(resumen).toContain("0Conflictos");
+    expect(resumen).not.toContain("Turno");
 
-    // Calendario: teoría del grupo A y práctica del subgrupo A1.
+    // Calendario: teoría del grupo A y práctica del subgrupo A1. La modalidad
+    // ya no se escribe —la dice el color y la leyenda—, pero el grupo sí.
     const calendario = textOf("#calendar");
     expect(calendario).toContain("FFT");
-    expect(calendario).toContain("Teoría");
+    expect(calendario).not.toContain("Teoría");
+    expect(calendario).not.toContain("Práctica");
     expect(calendario).toContain("Grupo A");
-    expect(calendario).toContain("Práctica");
     expect(calendario).toContain("Subgrupo A1");
+    // La modalidad va en la clase del evento: teoría en acento, práctica en violeta.
+    expect(document.querySelectorAll("#calendar .cal-event.is-theory").length).toBeGreaterThan(0);
+    expect(document.querySelectorAll("#calendar .cal-event.is-practice").length).toBeGreaterThan(0);
   });
 
   it("desmarcar la tarjeta limpia selección y grupos, y vacía el resumen", async () => {
@@ -152,6 +156,21 @@ describe("camino selección → calendario → configuración (monolito real)", 
 
     expect(textOf("#summary-content")).toContain("1Conflictos");
     expect(document.querySelectorAll("#calendar .cal-event.conflict").length).toBeGreaterThan(0);
+  });
+
+  it("el hover de un evento en conflicto dice con qué asignatura solapa", async () => {
+    clickSubject("FFT");
+    await flush();
+    clickSubject("SOL");
+    await flush();
+
+    const evento = document.querySelector("#calendar .cal-event.conflict");
+    expect(evento).not.toBeNull();
+    evento.dispatchEvent(new MouseEvent("mouseenter"));
+
+    const tooltip = textOf("#tooltip");
+    expect(tooltip).toContain("En conflicto con:");
+    expect(tooltip).toContain("Asignatura que solapa");
   });
 
   it("guardar configuración exige nombre y selección, y persiste la forma exacta", async () => {
@@ -196,7 +215,9 @@ describe("camino selección → calendario → configuración (monolito real)", 
     const s = app.legacy.getState();
     expect(s.selectedSubjects).toEqual({ FFT: true });
     expect(s.groupChoices.FFT).toEqual({ teoria: "A", practica: "A1" });
-    expect(textOf("#summary-content")).toContain("FFT");
+    // El resumen ya no repite los códigos: la selección se ve en la rejilla.
+    expect(textOf("#summary-content")).not.toContain("FFT");
+    expect(textOf("#summary-content")).toContain("1Asignaturas");
   });
 
   it("la selección llega al store una sola vez por clic y el estado guardado es idempotente", async () => {

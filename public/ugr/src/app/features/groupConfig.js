@@ -173,13 +173,13 @@ export function createGroupConfigView({
         html += `<div class="group-info">`;
         const profName = getProfName(codigo, group.letra);
 
-        html += `<div class="group-label">G${group.letra} <span style="font-weight:400;color:#888;font-size:0.65rem;">${group.turno}</span></div>`;
+        html += `<div class="group-label">G${group.letra} <span class="group-turno">${group.turno}</span></div>`;
         html += `<div class="group-schedule">`;
         group.teoria.forEach((s) => {
           html += `<span class="session">${dayLabels[s.dia].substr(0, 3)} ${s.inicio}</span>`;
         });
         if (group.teoria.length === 0) {
-          html += `<span class="session" style="color:#999;">-</span>`;
+          html += `<span class="session session-empty">-</span>`;
         }
         html += `</div>`;
         // Con «Ignorar profesores» el bloque del profesor no se pinta: el modo
@@ -227,13 +227,13 @@ export function createGroupConfigView({
             html += `data-codigo="${codigo}" data-sub="${sub}" data-type="practica">`;
             html += `<input type="radio" name="practica-${codigo}" ${isCurrentPractica ? "checked" : ""}>`;
             html += `<div class="group-info">`;
-            html += `<div class="group-label">${sub} ${isAutoSelected ? '<span style="color:#28a745;font-size:0.6rem;">auto</span>' : ""}</div>`;
+            html += `<div class="group-label">${sub} ${isAutoSelected ? '<span class="group-auto">auto</span>' : ""}</div>`;
             html += `<div class="group-schedule">`;
             sessions.forEach((s) => {
               html += `<span class="session practice">${dayLabels[s.dia].substr(0, 3)} ${s.inicio}</span>`;
             });
             if (sessions.length === 0) {
-              html += `<span class="session practice" style="color:#999;">-</span>`;
+              html += `<span class="session practice session-empty">-</span>`;
             }
             html += `</div>`;
             // La columna de prácticas dice también quién la da: la dificultad es

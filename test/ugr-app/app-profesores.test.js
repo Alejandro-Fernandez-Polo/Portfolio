@@ -404,7 +404,7 @@ describe("la pestaña de profesores (monolito real, store de reseñas doblado)",
     vi.restoreAllMocks();
   });
 
-  it("el interruptor de esta pestaña es el mismo que el del generador", async () => {
+  it("el interruptor escribe la preferencia en el store", async () => {
     const app = await bootProfesores();
 
     el("profesores-ignore-docents").checked = true;
@@ -412,7 +412,6 @@ describe("la pestaña de profesores (monolito real, store de reseñas doblado)",
     await flush();
 
     expect(app.store.dispatched.some((c) => c.type === "ui/setIgnoreDocents" && c.payload.ignoreDocents === true)).toBe(true);
-    expect(el("solver-ignore-docents").checked).toBe(true);
   });
 
   it("sin almacén de valoraciones lo dice en vez de perder lo escrito", async () => {

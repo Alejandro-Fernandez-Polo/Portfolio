@@ -106,67 +106,9 @@ function setup({ storage = makeStorage(), nodes = defaultNodes(), overrides = {}
 function defaultNodes() {
   return {
     calendar: makeEl('calendar'),
-    'calendar-list': makeEl('calendar-list'),
-    'btn-view-week': makeEl('btn-view-week'),
-    'btn-view-list': makeEl('btn-view-list'),
     'btn-view-compact': makeEl('btn-view-compact'),
   };
 }
-
-describe('createCalendarView — getView', () => {
-  it("devuelve 'week' por defecto y 'list' solo si está persistido", () => {
-    expect(setup().feature.getView()).toBe('week');
-    expect(
-      setup({ storage: makeStorage({ 'ugr-calendar-view': 'list' }) }).feature.getView()
-    ).toBe('list');
-    expect(
-      setup({ storage: makeStorage({ 'ugr-calendar-view': 'basura' }) }).feature.getView()
-    ).toBe('week');
-  });
-});
-
-describe('createCalendarView — applyView', () => {
-  it("setView('list') persiste, oculta la rejilla, muestra la lista, pinta aria-pressed y renderiza la lista", () => {
-    const { feature, storage, nodes } = setup();
-
-    feature.setView('list');
-
-    expect(storage.getItem('ugr-calendar-view')).toBe('list');
-    expect(nodes.calendar.hidden).toBe(true);
-    expect(nodes['calendar-list'].hidden).toBe(false);
-    expect(nodes['btn-view-week'].attributes['aria-pressed']).toBe('false');
-    expect(nodes['btn-view-list'].attributes['aria-pressed']).toBe('true');
-    // El renderList YA NO se inyecta: applyView pinta la lista internamente.
-    expect(nodes['calendar-list'].innerHTML).toContain('cal-list-table');
-    expect(nodes['calendar-list'].innerHTML).toContain('Sin sesiones este día');
-    // applyView termina SIEMPRE aplicando el compacto (la lista oculta el botón)
-    expect(nodes['btn-view-compact'].hidden).toBe(true);
-  });
-
-  it("vuelve a 'week' y restaura la rejilla sin re-renderizar la lista", () => {
-    const { feature, nodes } = setup({
-      storage: makeStorage({ 'ugr-calendar-view': 'list' }),
-    });
-
-    feature.setView('week');
-
-    expect(nodes.calendar.hidden).toBe(false);
-    expect(nodes['calendar-list'].hidden).toBe(true);
-    expect(nodes['btn-view-week'].attributes['aria-pressed']).toBe('true');
-    expect(nodes['btn-view-list'].attributes['aria-pressed']).toBe('false');
-    expect(nodes['calendar-list'].innerHTML).toBeUndefined();
-    expect(nodes['btn-view-compact'].hidden).toBe(false);
-  });
-
-  it('no lanza si falta algún nodo (guard legacy)', () => {
-    const nodes = defaultNodes();
-    delete nodes['btn-view-list'];
-    const { feature } = setup({ nodes });
-
-    expect(() => feature.applyView()).not.toThrow();
-    expect(nodes['calendar-list'].innerHTML).toBeUndefined();
-  });
-});
 
 describe('createCalendarView — compacto', () => {
   it('applyCompact deja el compacto apagado de fábrica y lo alterna con el botón', () => {
@@ -197,38 +139,21 @@ describe('createCalendarView — compacto', () => {
     expect(feature.isCompact()).toBe(false);
   });
 
-  it('en vista lista el botón de compacto queda oculto', () => {
-    const { feature, nodes } = setup();
-
-    feature.setCompact(true);
-    expect(nodes['btn-view-compact'].hidden).toBe(false);
-
-    feature.setView('list');
-    expect(nodes['btn-view-compact'].hidden).toBe(true);
-  });
 });
 
 describe('createCalendarView — mount/destroy', () => {
-  it('mount() dos veces no duplica listeners en ningún botón', () => {
+  it('mount() dos veces no duplica el listener del compacto', () => {
     const { feature, nodes } = setup();
 
     feature.mount();
     feature.mount();
 
-    expect(nodes['btn-view-week'].listenerCount('click')).toBe(1);
-    expect(nodes['btn-view-list'].listenerCount('click')).toBe(1);
     expect(nodes['btn-view-compact'].listenerCount('click')).toBe(1);
   });
 
-  it('los handlers montados cambian la vista y alternan el compacto', () => {
+  it('el handler montado alterna el compacto', () => {
     const { feature, nodes } = setup();
     feature.mount();
-
-    nodes['btn-view-list'].fire('click');
-    expect(feature.getView()).toBe('list');
-
-    nodes['btn-view-week'].fire('click');
-    expect(feature.getView()).toBe('week');
 
     nodes['btn-view-compact'].fire('click');
     expect(feature.isCompact()).toBe(true);
@@ -236,19 +161,14 @@ describe('createCalendarView — mount/destroy', () => {
     expect(feature.isCompact()).toBe(false);
   });
 
-  it('destroy() retira los listeners (los clicks ya no hacen nada) y es seguro repetirlo', () => {
+  it('destroy() retira el listener (el clic ya no hace nada) y es seguro repetirlo', () => {
     const { feature, nodes } = setup();
     feature.mount();
 
     feature.destroy();
     feature.destroy();
 
-    expect(nodes['btn-view-week'].listenerCount('click')).toBe(0);
-    expect(nodes['btn-view-list'].listenerCount('click')).toBe(0);
     expect(nodes['btn-view-compact'].listenerCount('click')).toBe(0);
-
-    nodes['btn-view-list'].fire('click');
-    expect(feature.getView()).toBe('week');
   });
 
   it('tras destroy() se puede volver a montar sin duplicar', () => {
@@ -257,8 +177,6 @@ describe('createCalendarView — mount/destroy', () => {
     feature.destroy();
     feature.mount();
 
-    expect(nodes['btn-view-week'].listenerCount('click')).toBe(1);
-    expect(nodes['btn-view-list'].listenerCount('click')).toBe(1);
     expect(nodes['btn-view-compact'].listenerCount('click')).toBe(1);
   });
 

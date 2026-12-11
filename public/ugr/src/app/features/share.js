@@ -220,9 +220,7 @@ export function createShareView({
     onApplyFilters(shared.solverFilters, shared.solverStrategy);
 
     const apellidoInput = document.getElementById("apellido");
-    const turnoSelect = document.getElementById("turno-preferente");
     if (apellidoInput) apellidoInput.value = state.apellido;
-    if (turnoSelect) turnoSelect.value = state.turnoPreferente;
     document.querySelectorAll(".tab").forEach((tab) => {
       tab.classList.toggle("active", parseInt(tab.dataset.cuatrimestre) === state.cuatrimestreActivo);
     });

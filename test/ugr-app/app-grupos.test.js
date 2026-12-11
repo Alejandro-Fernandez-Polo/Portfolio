@@ -122,7 +122,11 @@ describe("el panel de grupos (monolito real)", () => {
     expect(app.legacy.getState().groupChoices.FFT.practica).toBe("A2");
     expect(porSub("A2").classList.contains("preferred-practica")).toBe(true);
     expect(porSub("A2").textContent).toContain("auto");
+    expect(porSub("A2").querySelector(".group-auto").textContent).toBe("auto");
     expect(porSub("A1").classList.contains("preferred-practica")).toBe(false);
+    // El turno y los textos salen de clases (tokens), no de `style` en línea.
+    expect(document.querySelector("#group-config-content .group-turno").textContent).toBe("mañana");
+    expect(document.querySelectorAll('#group-config-content [style*="color"]')).toHaveLength(0);
   });
 
   it("el profesor sale con su insignia, es botón si tiene ficha y avisa de los que no", async () => {
@@ -145,7 +149,7 @@ describe("el panel de grupos (monolito real)", () => {
   it("«Ignorar profesores» apaga el bloque del profesor", async () => {
     const app = await bootConSeleccion();
 
-    const interruptor = document.getElementById("solver-ignore-docents");
+    const interruptor = document.getElementById("profesores-ignore-docents");
     interruptor.checked = true;
     interruptor.dispatchEvent(new Event("change"));
     await flush();

@@ -86,7 +86,7 @@ export function createBlockFiltersView({ document, getSubjects, getBlocks, dispa
         } else {
           label = `${f.curso}\u00BA Curso \u00D7 Grupo ${f.letra}`;
         }
-        html += `<span class="block-chip">${label}<button class="block-chip-remove" data-block-idx="${i}">\u00D7</button></span>`;
+        html += `<span class="block-chip">${label}<button class="block-chip-remove" data-block-idx="${i}" aria-label="Quitar el bloqueo ${label}" title="Quitar el bloqueo ${label}">\u00D7</button></span>`;
       });
       html += "</div>";
     }

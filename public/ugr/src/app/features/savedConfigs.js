@@ -324,10 +324,8 @@ export function createSavedConfigsView({
     if (!config) return;
     applyConfigToState(getState(), config);
     const apellido = document.getElementById("apellido");
-    const turno = document.getElementById("turno-preferente");
     const state = getState();
     if (apellido) apellido.value = state.apellido;
-    if (turno) turno.value = state.turnoPreferente;
     onConfigLoaded();
     notify(`"${config.name}" cargada`, "success");
   }
@@ -401,7 +399,7 @@ export function createSavedConfigsView({
     const favorited = isConfigFavorited(config);
     const comparing = getCompareIds().includes(config.id);
     let html = "<tr>";
-    html += `<td class="col-fav"><button class="btn-fav ${favorited ? "active" : ""}" data-action="favorite" data-id="${config.id}">${favorited ? "\u2605" : "\u2606"}</button></td>`;
+    html += `<td class="col-fav"><button class="btn-fav ${favorited ? "active" : ""}" data-action="favorite" data-id="${config.id}" aria-label="${favorited ? "Quitar de favoritas" : "Marcar como favorita"}" title="${favorited ? "Quitar de favoritas" : "Marcar como favorita"}">${favorited ? "\u2605" : "\u2606"}</button></td>`;
     // Los horarios generados con tope de asignaturas dicen qué se quedó fuera:
     // es lo que distingue una fila de otra cuando las dos son de N materias.
     const fuera = Array.isArray(config.excluded) && config.excluded.length

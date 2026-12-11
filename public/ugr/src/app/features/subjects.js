@@ -173,7 +173,7 @@ export function createSubjectsView({
       `${modalidad}: ${typeof getDificultadLabel === "function" ? getDificultadLabel(clave) : clave}`;
     return (
       `<button type="button" class="subject-diff" data-diff-codigo="${subject.codigo}"`
-      + ` aria-label="Ver dificultad y descripción de ${subject.codigo}">`
+      + ` aria-label="Ver dificultad y descripción de ${subject.codigo}" title="Ver dificultad y descripción de ${subject.codigo}">`
       + items
         .map(
           ([sigla, modalidad, clave]) =>

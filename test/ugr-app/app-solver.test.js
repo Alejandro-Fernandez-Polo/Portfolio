@@ -346,7 +346,9 @@ describe("el panel del generador (monolito real, motor doblado)", () => {
 
     document.getElementById("btn-toggle-solver-profs").click();
     await flush();
-    expect(document.querySelector(".solver-prof-body").style.display).toBe("block");
+    expect(document.getElementById("solver-profs-body").style.display).toBe("block");
+    // El otro plegable comparte clase pero no se abre: cada botón manda en el suyo.
+    expect(document.getElementById("solver-full-groups-body").style.display).toBe("none");
 
     const pedro = document.querySelector('[data-prof-name="Pedro Cartujo"]');
     pedro.checked = true;
@@ -415,8 +417,9 @@ describe("el panel del generador (monolito real, motor doblado)", () => {
     await flush();
     expect(app.storage.getItem("ugr-solver-strategy")).toBe("professors");
 
-    document.getElementById("solver-ignore-docents").checked = true;
-    document.getElementById("solver-ignore-docents").dispatchEvent(new Event("change"));
+    // El interruptor vive en la sección «Profesores»; el generador solo lo refleja.
+    document.getElementById("profesores-ignore-docents").checked = true;
+    document.getElementById("profesores-ignore-docents").dispatchEvent(new Event("change"));
     await flush();
 
     // …y al encender el modo vuelve a «Equilibrado» y desaparece de la lista.
@@ -674,8 +677,8 @@ describe("el panel del generador (monolito real, motor doblado)", () => {
     await flush();
     await apuntarLleno("FFT", "A");
 
-    document.getElementById("solver-ignore-docents").checked = true;
-    document.getElementById("solver-ignore-docents").dispatchEvent(new Event("change"));
+    document.getElementById("profesores-ignore-docents").checked = true;
+    document.getElementById("profesores-ignore-docents").dispatchEvent(new Event("change"));
     await flush();
 
     document.getElementById("btn-solver-generate").click();

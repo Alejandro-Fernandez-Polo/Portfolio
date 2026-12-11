@@ -124,7 +124,6 @@ beforeEach(() => {
   document.body.innerHTML = `
     <input id="config-name">
     <input id="apellido">
-    <select id="turno-preferente"><option value="mañana"></option><option value="tarde"></option></select>
     <div id="saved-configs-list"></div>`;
   vi.restoreAllMocks();
 });
@@ -189,7 +188,6 @@ describe("vista de configuraciones (unidad)", () => {
 
     expect(calls.loaded).toBe(1);
     expect(document.getElementById("apellido").value).toBe("Ruiz");
-    expect(document.getElementById("turno-preferente").value).toBe("tarde");
     expect(calls.notify.at(-1).mensaje).toContain("cargada");
   });
 

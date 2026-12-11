@@ -23,8 +23,6 @@ import { SUBSET_CAP, buildSubsets, mergeResults } from "../domain/subconjuntos.j
 const STRATEGIES = {
   balanced: { label: "Equilibrado", weights: { deadHours: 1, days: 0.8, afternoons: 0.6, mornings: 0, earlyStart: 0.4, loadVariance: 0.5, filters: 1, professor: 0.5 } },
   professors: { label: "Mejores profesores", weights: { professor: 1000, deadHours: 1, days: 0.3, afternoons: 0, mornings: 0, earlyStart: 0.2, loadVariance: 0.2, filters: 1 } },
-  morning: { label: "Priorizar mañana", weights: { afternoons: 1000, professor: 1, deadHours: 0.5, days: 0.3, mornings: 0, earlyStart: 0.2, loadVariance: 0.2, filters: 1 } },
-  afternoon: { label: "Priorizar tarde", weights: { mornings: 1000, professor: 1, deadHours: 0.5, days: 0.3, afternoons: 0, earlyStart: 0.2, loadVariance: 0.2, filters: 1 } },
   compact: { label: "Menos horas muertas", weights: { deadHours: 1000, professor: 1, days: 0.3, afternoons: 0, mornings: 0, earlyStart: 0.2, loadVariance: 0.2, filters: 1 } },
   shortWeek: { label: "Menos días", weights: { days: 1000, deadHours: 1, professor: 0.5, afternoons: 0, mornings: 0, earlyStart: 0.2, loadVariance: 0.2, filters: 1 } },
 };
@@ -58,7 +56,6 @@ const MAX_SUBJECTS_KEY = "ugr-solver-max-subjects";
  * @param {() => Array<string>} deps.getPassedCodes asignaturas superadas.
  * @param {Array<string>} deps.filterTypes tipos de filtro admitidos.
  * @param {() => boolean} deps.isIgnoringDocents lee el modo «ignorar profesores».
- * @param {(activado: boolean) => void} deps.onToggleIgnoreDocents el mismo interruptor que la sección de profesores.
  * @param {Array<string>} deps.weekdays días laborables.
  * @param {Object} deps.dayLabels nombre de cada día.
  * @param {(clave: string) => Object|null} deps.getDocentInfo asignación de un grupo.
@@ -81,7 +78,6 @@ export function createSolverView({
   getPassedCodes,
   filterTypes,
   isIgnoringDocents,
-  onToggleIgnoreDocents,
   weekdays,
   dayLabels,
   getDocentInfo,
@@ -180,7 +176,9 @@ export function createSolverView({
   function applyFilters(nuevosFiltros, nuevaEstrategia) {
     filters = nuevosFiltros;
     guardarFiltros();
-    strategy = nuevaEstrategia;
+    // Un enlace viejo puede traer una estrategia retirada («Priorizar
+    // mañana/tarde»): se cae a «Equilibrado» en vez de quedarse sin preset.
+    strategy = STRATEGIES[nuevaEstrategia] ? nuevaEstrategia : "balanced";
     guardarEstrategia();
   }
 
@@ -630,22 +628,23 @@ export function createSolverView({
 
     let html = "";
     html += '<div class="solver-filter-row">';
-    html += '<label>Preferencia <select id="solver-strategy">';
+    html += '<label>Preferencia <select id="solver-strategy" title="Cómo ordena el generador los horarios">';
     Object.entries(STRATEGIES).forEach(([key, s]) => {
       if (ignoring && key === "professors") return;
       html += `<option value="${key}" ${strategy === key ? "selected" : ""}>${s.label}</option>`;
     });
     html += "</select></label>";
-    // «Ignorar profesores»: el mismo interruptor está también en la sección
-    // «Profesores» (donde vive el dato); los dos escriben la misma preferencia.
-    html += '<label class="solver-ignore-docents"><input type="checkbox" id="solver-ignore-docents"' +
-      `${ignoring ? " checked" : ""}> Ignorar profesores</label>`;
+    // «Ignorar profesores» vive en la sección «Profesores» (donde está el
+    // dato); aquí solo se refleja: sin profesores no hay preset ni bloqueo.
     html += "</div>";
     html += '<div class="solver-filter-row">';
     html += '<span class="solver-filter-label">Días libres:</span>';
     weekdays.forEach((d) => {
       const active = (find("freeDays")?.value || []).includes(d);
-      html += `<label class="solver-day-check"><input type="checkbox" data-solver-day="${d}" ${active ? "checked" : ""}> ${dayLabels[d]}</label>`;
+      const nombre = dayLabels[d];
+      // Visible en corto (cabe en una línea); el nombre entero va en el
+      // `aria-label` del control y en el `title`.
+      html += `<label class="solver-day-check" title="${nombre}"><input type="checkbox" data-solver-day="${d}" aria-label="${nombre}" ${active ? "checked" : ""}> <span>${nombre.slice(0, 3)}</span></label>`;
     });
     html += "</div>";
 
@@ -681,7 +680,7 @@ export function createSolverView({
     const llenos = find("fullGroups")?.value || [];
     const candidatas = subjectsWithGroups();
     html += '<div class="solver-prof-block">';
-    html += `<button type="button" class="btn btn-sm btn-secondary" id="btn-toggle-full-groups">Grupos llenos${llenos.length ? ` (${llenos.length})` : ""}</button>`;
+    html += `<button type="button" class="btn btn-sm btn-secondary" id="btn-toggle-full-groups" title="Apunta grupos sin plazas: el generador no los usará">Grupos llenos${llenos.length ? ` (${llenos.length})` : ""}</button>`;
     html += `<div class="solver-prof-body" id="solver-full-groups-body" style="display:${gruposLlenosAbiertos ? "block" : "none"}">`;
     if (candidatas.length === 0) {
       // La lista solo tiene sentido sobre lo que se va a cursar: sin selección
@@ -702,7 +701,7 @@ export function createSolverView({
         html += '<div class="block-filters-active">';
         llenos.forEach((key) => {
           const label = fullGroupLabel(key);
-          html += `<span class="block-chip">${label}<button type="button" class="block-chip-remove" data-full-group-remove="${key}" aria-label="Quitar ${label}">\u00D7</button></span>`;
+          html += `<span class="block-chip">${label}<button type="button" class="block-chip-remove" data-full-group-remove="${key}" aria-label="Quitar ${label}" title="Quitar ${label}">\u00D7</button></span>`;
         });
         html += "</div>";
       }
@@ -714,8 +713,8 @@ export function createSolverView({
     // invitaría a usar algo que el motor ignora.
     if (!ignoring) {
       html += '<div class="solver-prof-block">';
-      html += `<button type="button" class="btn btn-sm btn-secondary" id="btn-toggle-solver-profs">Bloquear profesores${blockedCount ? ` (${blockedCount})` : ""}</button>`;
-      html += '<div class="solver-prof-body" style="display:none">';
+      html += `<button type="button" class="btn btn-sm btn-secondary" id="btn-toggle-solver-profs" title="Quita del horario los grupos de los profesores que marques">Bloquear profesores${blockedCount ? ` (${blockedCount})` : ""}</button>`;
+      html += '<div class="solver-prof-body" id="solver-profs-body" style="display:none">';
       html += '<input type="search" id="solver-prof-search" placeholder="Buscar profesor o asignatura...">';
       html += '<div class="solver-prof-list" id="solver-prof-list">';
       if (profOptions.length === 0) {
@@ -743,13 +742,6 @@ export function createSolverView({
       strategySelect.addEventListener("change", () => {
         strategy = STRATEGIES[strategySelect.value] ? strategySelect.value : "balanced";
         guardarEstrategia();
-      });
-    }
-
-    const ignoreDocentsInput = panel.querySelector("#solver-ignore-docents");
-    if (ignoreDocentsInput) {
-      ignoreDocentsInput.addEventListener("change", () => {
-        onToggleIgnoreDocents(ignoreDocentsInput.checked);
       });
     }
 
@@ -847,7 +839,9 @@ export function createSolverView({
     });
 
     const profToggle = panel.querySelector("#btn-toggle-solver-profs");
-    const profBody = panel.querySelector(".solver-prof-body");
+    // Por id: los dos plegables comparten la clase `.solver-prof-body`, y
+    // `querySelector` devolvería el primero (el de «Grupos llenos»).
+    const profBody = panel.querySelector("#solver-profs-body");
     if (profToggle && profBody) {
       profToggle.addEventListener("click", () => {
         profBody.style.display = profBody.style.display === "none" ? "block" : "none";

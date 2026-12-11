@@ -265,7 +265,7 @@ export function createProfesoresView({
 
     let html = '<p class="profesores-hint">Un profesor tiene una valoración <strong>por asignatura y modalidad</strong>. Los nombres del horario salen de las <strong>guías oficiales</strong> de la ETSIIT; si alguno no está en esta lista es que todavía no tiene valoración. Las marcadas como <strong>tuya</strong> las has añadido tú y <strong>mandan sobre el catálogo</strong>: cambian la insignia del horario y el peso del generador.</p>';
     html += '<div class="manage-table-wrapper"><table class="manage-table profesores-table">';
-    html += "<thead><tr><th>Profesor</th><th>Asignaturas</th><th>Dificultad</th><th>Acciones</th></tr></thead><tbody>";
+    html += '<thead><tr><th scope="col">Profesor</th><th scope="col">Asignaturas</th><th scope="col">Dificultad</th><th scope="col">Acciones</th></tr></thead><tbody>';
     trozo.items.forEach((row) => {
       const asignaturas = row.asignaturas.map((a) => (a.modalidad === "Prácticas" ? `${a.code} (P)` : a.code)).join(", ") || "—";
       const insignias = row.dificultades.map(dificultadBadgeHtml).join(" ") || "—";

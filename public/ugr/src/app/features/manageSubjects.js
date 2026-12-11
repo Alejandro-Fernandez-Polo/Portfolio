@@ -100,7 +100,7 @@ export function createManageSubjectsView({
 
     let html = '<div class="manage-table-wrapper"><table class="manage-table">';
     html += "<thead><tr>";
-    html += "<th>Nombre</th><th>Tipo</th><th>Curso</th><th>Cuat.</th><th>ECTS</th><th>Grupos</th><th>Acciones</th>";
+    html += '<th scope="col">Nombre</th><th scope="col">Tipo</th><th scope="col">Curso</th><th scope="col">Cuat.</th><th scope="col">ECTS</th><th scope="col">Grupos</th><th scope="col">Acciones</th>';
     html += "</tr></thead><tbody>";
 
     trozo.items.forEach((s) => {

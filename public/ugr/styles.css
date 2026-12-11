@@ -3817,8 +3817,8 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  min-height: 22px;
-  padding: 0;
+  min-height: 24px;
+  padding: 1px 0;
   background: none;
   border: 0;
   color: var(--text-light);
@@ -4045,9 +4045,9 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
 
 /* ─── Panel del generador: barra de herramientas ───────────── */
 
+/* Sin filete propio: el único separador del panel es el de la cabecera. */
 .control-panel-solver {
   padding-top: 10px;
-  border-top: 1px solid var(--border);
 }
 
 /* #solver-panel es el contenedor de los filtros, las acciones y el progreso. */
@@ -4109,19 +4109,12 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
   color: var(--text-light);
 }
 
-.solver-day-check {
-  font: 11px/1.4 var(--font-sans);
-  color: var(--text);
-}
-
 /* Cambia qué se genera y qué se muestra, así que pesa más que el resto de
    filtros sin salirse del vocabulario (mono, mayúsculas). */
 .solver-ignore-docents {
   font-weight: 700;
   color: var(--text);
-}
-
-.solver-same-group {
+}.solver-same-group {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -4170,11 +4163,11 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
   color: var(--danger);
 }
 
-/* Bloqueo de profesores: un cajón más dentro de la barra de filtros. */
+/* Bloqueo de profesores: un cajón más dentro de la barra de filtros. Sin
+   filete superior: los separadores del panel se retiraron a propósito. */
 .solver-prof-block {
   margin-top: 8px;
   padding-top: 8px;
-  border-top: 1px solid var(--border);
 }
 
 .solver-prof-body {
@@ -4292,38 +4285,38 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
 }
 
 #summary-content {
-  font-size: 12px;
+  font-size: 11px;
   color: var(--text);
 }
 
-/* Rejilla de datos: los huecos se rellenan con el color del filete, así las
-   cifras quedan separadas por líneas y no por sombras. */
+/* Resumen compacto: las cuatro cifras en una línea, sin tarjetas. El turno y
+   los códigos de las asignaturas ya no se repiten aquí. */
 .summary-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-  gap: 1px;
-  margin-bottom: 12px;
-  background: var(--border);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  overflow: hidden;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 16px;
+  margin: 0;
 }
 
 .summary-stat {
-  padding: 10px 12px;
-  background: var(--bg-alt);
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  padding: 0;
+  background: none;
 }
 
 .summary-stat .stat-value {
-  font: 600 18px/1.2 var(--font-mono);
+  font: 700 13px/1.3 var(--font-mono);
   color: var(--text);
   font-variant-numeric: tabular-nums;
 }
 
 .summary-stat .stat-label {
-  margin-top: 2px;
-  font: 700 10px/1.4 var(--font-mono);
-  letter-spacing: 0.14em;
+  margin: 0;
+  font: 700 9px/1.3 var(--font-mono);
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--text-light);
 }
@@ -4347,23 +4340,6 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
   color: var(--warning);
 }
 
-.summary-subjects {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  margin-top: 8px;
-}
-
-.summary-subject-tag {
-  padding: 2px 6px;
-  background: transparent;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-marca);
-  font: 700 10px/1.4 var(--font-mono);
-  letter-spacing: 0.08em;
-  color: var(--text-light);
-}
-
 /* ─── Cabecera del calendario y controles de vista ─────────── */
 
 .calendar-header-row {
@@ -4382,15 +4358,7 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
   gap: 8px;
 }
 
-/* Control segmentado: un solo marco y filetes interiores. */
-.cal-view-toggle {
-  display: inline-flex;
-  background: transparent;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  overflow: hidden;
-}
-
+/* Botón de vista: el único que queda es «Compactar huecos». */
 .btn-view {
   display: inline-flex;
   align-items: center;
@@ -4408,10 +4376,6 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
   transition: background var(--transition), color var(--transition);
 }
 
-.btn-view + .btn-view {
-  border-left: 1px solid var(--border);
-}
-
 .btn-view:hover {
   background: var(--bg-alt);
   color: var(--text);
@@ -4427,7 +4391,6 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
   outline-offset: -2px;
 }
 
-/* El botón de compactar va suelto, fuera del grupo segmentado. */
 #btn-view-compact {
   display: inline-flex;
   align-items: center;
@@ -4447,12 +4410,6 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
   background: var(--accent-bg);
   border-color: var(--accent-bg);
   color: var(--on-accent);
-}
-
-/* El JS lo esconde con el atributo `hidden`; sin este guardia, el
-   `display: inline-flex` de arriba se lo comería. */
-#btn-view-compact[hidden] {
-  display: none;
 }
 
 .btn-toggle {
@@ -4731,6 +4688,22 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
   border-radius: var(--radius-marca);
 }
 
+/* Teoría y práctica se distinguen por el filete del evento, así que la leyenda
+   lo repite con el mismo código de color. */
+.legend-type-swatch {
+  flex: 0 0 auto;
+  width: 14px;
+  height: 10px;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-left: 2px solid var(--accent);
+  border-radius: var(--radius-marca);
+}
+
+.legend-type-swatch.is-practice {
+  border-left-color: var(--violet);
+}
+
 /* ─── Rejilla semanal ──────────────────────────────────────── */
 
 #calendar-wrapper {
@@ -4815,9 +4788,10 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
 }
 
 /* Evento: bloque sobre `--bg-alt` con filete izquierdo de 2 px. El color del
-   filete marca la teoría (acento); el conflicto lo pasa a rojo y lo tiñe. Va
-   con el id delante porque el marcado lleva `data-subject` y los estilos
-   heredados pintaban un color distinto por asignatura: aquí manda el tema. */
+   filete marca la modalidad —acento en teoría, violeta en práctica—; el
+   conflicto lo pasa a rojo y lo tiñe. Va con el id delante porque el marcado
+   lleva `data-subject` y los estilos heredados pintaban un color distinto por
+   asignatura: aquí manda el tema. */
 #calendar .cal-event {
   position: absolute;
   left: 2px;
@@ -4839,6 +4813,11 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
   line-height: 1.15;
   cursor: pointer;
   transition: opacity var(--transition);
+}
+
+/* La práctica lleva el filete en violeta; el conflicto va después y manda. */
+#calendar .cal-event.is-practice {
+  border-left-color: var(--violet);
 }
 
 #calendar .cal-event:hover {
@@ -4897,96 +4876,6 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
   }
 }
 
-/* ─── Vista lista del calendario ───────────────────────────── */
-
-.cal-list {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.cal-list-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 12px;
-  color: var(--text);
-}
-
-.cal-list-table caption {
-  padding: 0 0 6px;
-  border-bottom: 1px solid var(--text);
-  font: 700 10px/1.5 var(--font-mono);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  text-align: left;
-  color: var(--text-light);
-}
-
-.cal-list-table thead th {
-  padding: 7px 8px;
-  border-bottom: 1px solid var(--text);
-  font: 700 10px/1.4 var(--font-mono);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  text-align: left;
-  color: var(--text-light);
-}
-
-.cal-list-table th,
-.cal-list-table td {
-  padding: 7px 8px;
-  border-bottom: 1px solid var(--border);
-  text-align: left;
-  vertical-align: top;
-}
-
-.cal-list-table tbody th[scope="row"] {
-  background: var(--bg-alt);
-  font: 600 11px/1.4 var(--font-mono);
-  color: var(--text);
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-}
-
-.cal-list-time {
-  white-space: nowrap;
-}
-
-.cal-list-code {
-  margin-right: 6px;
-  font: 700 11px/1.4 var(--font-mono);
-  letter-spacing: 0.04em;
-  color: var(--text);
-}
-
-.cal-list-name {
-  color: var(--text-light);
-}
-
-.cal-list-tag {
-  display: inline-flex;
-  align-items: center;
-  margin-left: 6px;
-  padding: 0 6px;
-  background: var(--danger-tint);
-  border: 1px solid var(--danger);
-  border-radius: var(--radius-marca);
-  font: 700 9px/1.6 var(--font-mono);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--danger);
-}
-
-.cal-list-table tr.is-conflict {
-  background: var(--danger-tint);
-}
-
-.cal-list-table .cal-list-empty td {
-  font: 11px/1.5 var(--font-mono);
-  letter-spacing: 0.04em;
-  color: var(--text-light);
-}
-
 /* ─── Tooltip del evento ───────────────────────────────────── */
 /* El posicionamiento y el `display` los pone otro sitio (el JS mueve
    `left`/`top` y alterna `style.display`): aquí solo el vestido. */
@@ -5011,6 +4900,21 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
   margin-top: 2px;
   font-size: 10px;
   color: var(--text-light);
+}
+
+/* Evento en conflicto: con qué solapa, en rojo y con el tramo de la otra
+   sesión. El filete lo separa del resto del tooltip. */
+.tooltip .tt-conflicts {
+  margin-top: 4px;
+  padding-top: 4px;
+  border-top: 1px solid var(--danger);
+  font-size: 10px;
+  line-height: 1.45;
+  color: var(--danger);
+}
+
+.tooltip .tt-conflicts strong {
+  font-weight: 700;
 }
 
 /* ─── Acciones ─────────────────────────────────────────────── */
@@ -5307,10 +5211,6 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
     grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
   }
 
-  .summary-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   #calendar {
     grid-template-columns: 52px repeat(5, 1fr);
   }
@@ -5341,18 +5241,6 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
     overflow-x: visible;
   }
 
-  .summary-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .summary-stat {
-    padding: 8px 10px;
-  }
-
-  .summary-stat .stat-value {
-    font-size: 16px;
-  }
-
   #calendar {
     grid-template-columns: 44px repeat(5, 1fr);
     min-width: 600px;
@@ -5367,14 +5255,6 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
     font-size: 10px;
   }
 
-  .cal-list-table {
-    font-size: 11px;
-  }
-
-  .cal-list-table th,
-  .cal-list-table td {
-    padding: 6px;
-  }
 
   .block-filter-label {
     min-width: 0;
@@ -5409,8 +5289,8 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
 }
 
 /* Los campos de verdad van debajo del rótulo y ocupan el ancho. Las casillas
-   (días, ignorar, mismo grupo) se quedan en su línea con su texto. */
-#solver-panel .solver-filter-row > label:not(.solver-day-check):not(.solver-ignore-docents):not(.solver-same-group) {
+   (días, mismo grupo) se quedan en su línea con su texto. */
+#solver-panel .solver-filter-row > label:not(.solver-day-check):not(.solver-same-group) {
   flex-direction: column;
   align-items: stretch;
   gap: 4px;
@@ -5422,20 +5302,68 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
   width: 100%;
 }
 
-/* Los días libres, en una lista que envuelve: no son campos. */
+/* Días libres: píldoras que se encienden al marcarlas. La casilla nativa se
+   oculta pero sigue siendo el control —nombre accesible, teclado y lector de
+   pantalla intactos—; el clic en la píldora la marca. */
 #solver-panel .solver-filter-row:has(.solver-day-check) {
   flex-direction: row;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px 12px;
+  gap: 6px;
 }
 
-#solver-panel .solver-filter-row > label.solver-day-check,
-#solver-panel .solver-filter-row > label.solver-ignore-docents,
+/* El rótulo ocupa su línea y las píldoras van debajo. */
+#solver-panel .solver-filter-row:has(.solver-day-check) .solver-filter-label {
+  flex-basis: 100%;
+  margin-bottom: 2px;
+}
+
+#solver-panel .solver-filter-row > label.solver-day-check {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--bg-alt);
+  font: 600 11px/1.4 var(--font-sans);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color var(--transition), background var(--transition);
+}
+
+#solver-panel .solver-filter-row > label.solver-day-check:hover {
+  border-color: var(--text-light);
+}
+
+#solver-panel .solver-filter-row > label.solver-day-check:has(input:checked) {
+  background: var(--accent-bg);
+  border-color: var(--accent-bg);
+  color: var(--on-accent);
+}
+
+#solver-panel .solver-filter-row > label.solver-day-check:has(input:focus-visible) {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+#solver-panel .solver-filter-row > label.solver-day-check input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
 #solver-panel .solver-filter-row > label.solver-same-group {
   flex-direction: row;
   align-items: center;
   justify-content: flex-start;
+  min-height: 24px;
   font: 12px/1.4 var(--font-sans);
   letter-spacing: 0;
   text-transform: none;
@@ -5551,6 +5479,23 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
 
 .conflicts-more[hidden] {
   display: none;
+}
+
+/* Textos del panel de grupos que iban con color en línea —y no pasaban AA en
+   claro—: ahora salen de tokens. */
+#group-config .group-turno {
+  font-weight: 400;
+  font-size: 0.65rem;
+  color: var(--text-light);
+}
+
+#group-config .session-empty {
+  color: var(--text-light);
+}
+
+#group-config .group-auto {
+  font-size: 0.6rem;
+  color: var(--success);
 }
 
 /* ─── Configurar grupos: tarjetas legibles ──────────────────── */

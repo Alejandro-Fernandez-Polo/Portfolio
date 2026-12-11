@@ -100,7 +100,8 @@ describe("el resumen de la selección (monolito real)", () => {
     expect(textOf("#conflicts-list")).toContain("Sin conflictos");
     // Sin conflictos no hay región que recorrer, así que no es un tab stop.
     expect(document.getElementById("conflicts-list").hasAttribute("tabindex")).toBe(false);
-    expect(document.getElementById("btn-export").disabled).toBe(true);
+    // El botón de exportar a imagen se retiró.
+    expect(document.getElementById("btn-export")).toBeNull();
     expect(document.getElementById("btn-share").disabled).toBe(true);
     expect(document.getElementById("selected-count").textContent).toBe("0");
   });
@@ -121,7 +122,6 @@ describe("el resumen de la selección (monolito real)", () => {
     expect(conflicto).toContain("Fundamentos Físicos y Tecnológicos");
     expect(conflicto).toContain("Cálculo");
     expect(conflicto).toContain("Lunes 09:30-10:30");
-    expect(document.getElementById("btn-export").disabled).toBe(false);
     expect(document.getElementById("btn-share").disabled).toBe(false);
   });
 
@@ -147,15 +147,17 @@ describe("el resumen de la selección (monolito real)", () => {
     expect(meta.classList.contains("over")).toBe(true);
   });
 
-  it("el turno se pinta como insignia cuando todas van a la misma franja", async () => {
+  it("el resumen no repite el turno ni los códigos: solo las cuatro cifras", async () => {
     await bootUgrApp({ subjects: [FFT, TARDE] });
     clickSubject("FFT");
     await flush();
-    expect(textOf("#summary-content")).toContain("Turno: Mañana");
-
     clickSubject("TAR");
     await flush();
-    expect(textOf("#summary-content")).toContain("Turno: Mixto");
+
+    const resumen = textOf("#summary-content");
+    expect(resumen).not.toContain("Turno");
+    expect(document.querySelectorAll("#summary-content .summary-subject-tag")).toHaveLength(0);
+    expect(document.querySelectorAll("#summary-content .summary-stat")).toHaveLength(4);
   });
 
   it("con muchos solapes pinta una tanda y el resto se pide con «Mostrar más»", async () => {

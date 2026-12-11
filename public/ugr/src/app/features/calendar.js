@@ -1,13 +1,13 @@
 /**
- * Vista del calendario: render de semana/lista, tooltip y controles de vista.
+ * Vista del calendario: render de la semana, tooltip y el interruptor de
+ * huecos.
  *
- * Réplica de `renderCalendar`,
- * `renderCalendarList`, `getEntryTurno`, `getEntryDificultadLabel`,
- * `buildEventLabel`, `getBusyHours`, `showTooltip`, `hideTooltip`,
- * `getCalendarView`, `setCalendarView`, `setupCalendarViewToggle`,
- * `isCalendarCompact`, `applyCalendarCompact`, `setCalendarCompact` y
+ * Réplica de `renderCalendar`, `getEntryDificultadLabel`, `buildEventLabel`,
+ * `getBusyHours`, `showTooltip`, `hideTooltip`, `isCalendarCompact`,
+ * `applyCalendarCompact`, `setCalendarCompact` y
  * `setupCalendarCompactToggle` del monolito `public/ugr/app.js`, que ahora
- * delega aquí vía `import()` dinámico (`ensureCalendarViewFeature`).
+ * delega aquí vía `import()` dinámico (`ensureCalendarViewFeature`). La vista
+ * lista se retiró: el calendario es siempre la rejilla semanal.
  *
  * Nada de globals: el DOM, la ventana, la persistencia, el estado, el catálogo,
  * las entradas del horario, las constantes de rejilla
@@ -23,12 +23,12 @@
  * además los huecos de en medio. Antes el interruptor gobernaba todo el
  * recorte y venía apagado, así que la rejilla abría con el día entero.
  *
- * A diferencia de otros renders, los listeners de los toggles se enganchan a
- * botones estáticos del HTML (no reconstruidos por `innerHTML`), así que
- * re-montar `init()` SÍ los duplicaría: por eso `mount()`/`destroy()` son
- * idempotentes y guardan las referencias de handler para poder desenganchar.
- * Los listeners de tooltip, en cambio, se recrean con cada `render()` porque
- * viven en los `div.cal-event` que ese render reconstruye.
+ * A diferencia de otros renders, el listener del interruptor se engancha a un
+ * botón estático del HTML (no reconstruido por `innerHTML`), así que re-montar
+ * `init()` SÍ lo duplicaría: por eso `mount()`/`destroy()` son idempotentes y
+ * guardan la referencia del handler para poder desenganchar. Los listeners de
+ * tooltip, en cambio, se recrean con cada `render()` porque viven en los
+ * `div.cal-event` que ese render reconstruye.
  */
 
 import { buildConflictSet } from '../domain/calendar.js';
@@ -41,8 +41,6 @@ import { timeToMinutes } from '../domain/schedule.js';
  * @param {Document} deps.document raíz DOM (el del IIFE, simulado en tests).
  * @param {Window} deps.window ventana (viewport del tooltip).
  * @param {Storage} deps.storage persistencia (`window.localStorage` en prod).
- * @param {() => Object} deps.getState lee el objeto `state` corriente.
- * @param {() => Array} deps.getSubjects lee el catálogo `SUBJECTS` corriente.
  * @param {() => Array} deps.getConflicts lee el array `conflicts` corriente.
  * @param {() => Array} deps.getActiveSchedule entradas del horario activo.
  * @param {string[]} deps.days días laborables de la rejilla (legacy `DAYS`).
@@ -54,10 +52,9 @@ import { timeToMinutes } from '../domain/schedule.js';
  * @param {(d: ?) => string} deps.getDificultadColor token del color de la
  *   dificultad (`var(--diff-…)`): el valor lo tiene la hoja de estilos.
  * @param {(codigo: string, letra: string) => string} deps.getProfName profesor.
- * @returns {{mount: () => void, destroy: () => void, getView: () => string,
- *   setView: (view: string) => void, applyView: () => void,
+ * @returns {{mount: () => void, destroy: () => void,
  *   isCompact: () => boolean, setCompact: (compact: boolean) => void,
- *   applyCompact: () => void, render: () => void, renderList: () => void,
+ *   applyCompact: () => void, render: () => void,
  *   buildEventLabel: (entry: Object, isConflict: boolean) => string,
  *   getBusyHours: (entries: Array<Object>) => Set<number>}}
  */
@@ -65,8 +62,6 @@ export function createCalendarView({
   document,
   window,
   storage,
-  getState,
-  getSubjects,
   getConflicts,
   getActiveSchedule,
   days,
@@ -80,50 +75,10 @@ export function createCalendarView({
 }) {
   let mounted = false;
 
-  // Referencias vivas de los botones y de sus handlers: sin la MISMA función
-  // que se pasó a `addEventListener`, `removeEventListener` no hace nada.
-  let weekBtnEl = null;
-  let listBtnEl = null;
+  // Referencias vivas del botón y de su handler: sin la MISMA función que se
+  // pasó a `addEventListener`, `removeEventListener` no hace nada.
   let compactBtnEl = null;
-  let onWeekClick = null;
-  let onListClick = null;
   let onCompactClick = null;
-
-  /** Vista persistida: solo `'list'` desvía del legacy `'week'`. */
-  function getView() {
-    return storage.getItem('ugr-calendar-view') === 'list' ? 'list' : 'week';
-  }
-
-  /** Cambia y persiste la vista; cualquier valor ajeno a `'list'` es `'week'`. */
-  function setView(view) {
-    const next = view === 'list' ? 'list' : 'week';
-    storage.setItem('ugr-calendar-view', next);
-    applyView();
-  }
-
-  /**
-   * Sincroniza `#calendar`/`#calendar-list` y el `aria-pressed` de los
-   * toggles con la vista persistida. Sale sin tocar nada si falta algún nodo
-   * (mismo guard que el legacy) y termina siempre re-aplicando el modo
-   * compacto, que depende de la vista activa.
-   */
-  function applyView() {
-    const cal = document.getElementById('calendar');
-    const list = document.getElementById('calendar-list');
-    const weekBtn = document.getElementById('btn-view-week');
-    const listBtn = document.getElementById('btn-view-list');
-    if (!cal || !list || !weekBtn || !listBtn) return;
-
-    const isList = getView() === 'list';
-
-    cal.hidden = isList;
-    list.hidden = !isList;
-    weekBtn.setAttribute('aria-pressed', String(!isList));
-    listBtn.setAttribute('aria-pressed', String(isList));
-
-    if (isList) renderList();
-    applyCompact();
-  }
 
   /**
    * Modo compacto persistido (`'1'` = activo). Viene apagado: el recorte de
@@ -140,8 +95,8 @@ export function createCalendarView({
   }
 
   /**
-   * Aplica la clase `is-compact` y el estado del botón. El botón se oculta
-   * en vista lista: en esa vista la rejilla no existe, no hay qué zoom-ear.
+   * Aplica la clase `is-compact` y el estado del botón. El botón sigue ahí en
+   * todas las vistas: solo hay rejilla.
    */
   function applyCompact() {
     const cal = document.getElementById('calendar');
@@ -150,35 +105,23 @@ export function createCalendarView({
     if (cal) cal.classList.toggle('is-compact', compact);
     if (!btn) return;
     btn.setAttribute('aria-pressed', String(compact));
-    btn.hidden = getView() === 'list';
   }
 
   /**
-   * Engancha los toggles y pinta el estado inicial. Idempotente: un segundo
+   * Engancha el interruptor y pinta el estado inicial. Idempotente: un segundo
    * `mount()` (p. ej. `init()` reiniciado desde consola) no añade listeners.
-   * Los botones de semana/lista van en bloque (como el legacy: o los dos o
-   * ninguno); el compacto es independiente.
    */
   function mount() {
     if (mounted) return;
 
-    weekBtnEl = document.getElementById('btn-view-week');
-    listBtnEl = document.getElementById('btn-view-list');
     compactBtnEl = document.getElementById('btn-view-compact');
 
-    if (weekBtnEl && listBtnEl) {
-      onWeekClick = () => setView('week');
-      onListClick = () => setView('list');
-      weekBtnEl.addEventListener('click', onWeekClick);
-      listBtnEl.addEventListener('click', onListClick);
-    }
     if (compactBtnEl) {
       onCompactClick = () => setCompact(!isCompact());
       compactBtnEl.addEventListener('click', onCompactClick);
     }
 
     mounted = true;
-    applyView();
     applyCompact();
   }
 
@@ -186,28 +129,14 @@ export function createCalendarView({
   function destroy() {
     if (!mounted) return;
 
-    if (weekBtnEl && onWeekClick) weekBtnEl.removeEventListener('click', onWeekClick);
-    if (listBtnEl && onListClick) listBtnEl.removeEventListener('click', onListClick);
     if (compactBtnEl && onCompactClick) compactBtnEl.removeEventListener('click', onCompactClick);
 
-    weekBtnEl = null;
-    listBtnEl = null;
     compactBtnEl = null;
-    onWeekClick = null;
-    onListClick = null;
     onCompactClick = null;
     mounted = false;
   }
 
   // ─── Etiquetas y ocupación ──────────────────────────────────
-
-  /** Turno de la teoría elegida ('Mañana'/'Tarde'); '—' sin grupo o sujeto. */
-  function getEntryTurno(entry) {
-    const subject = getSubjects().find(s => s.codigo === entry.codigo);
-    const choice = getState().groupChoices[entry.codigo];
-    const group = subject && choice ? subject.grupos.find(g => g.letra === choice.teoria) : null;
-    return group ? (group.turno === 'mañana' ? 'Mañana' : 'Tarde') : '—';
-  }
 
   /** Dificultad del profesor del grupo (teoría) o subgrupo (prácticas)
    *  elegido; '' sin dato. */
@@ -248,6 +177,42 @@ export function createCalendarView({
 
   // ─── Tooltip ────────────────────────────────────────────────
 
+  /**
+   * Las **otras** asignaturas con las que solapa una entrada, con su tramo.
+   * Se busca por solape real y no por la clave del conflicto: así también
+   * aparece en la sesión que empieza más tarde.
+   */
+  function conflictsOf(entry) {
+    const inicio = timeToMinutes(entry.inicio);
+    const fin = timeToMinutes(entry.fin);
+    const agenda = getActiveSchedule();
+    const salida = [];
+    const vistos = new Set();
+    getConflicts().forEach((c) => {
+      if (c.dia !== entry.dia) return;
+      let otro = null;
+      if (c.codigo1 === entry.codigo) otro = { codigo: c.codigo2, nombre: c.nombre2, tipo: c.tipo2 };
+      else if (c.codigo2 === entry.codigo) otro = { codigo: c.codigo1, nombre: c.nombre1, tipo: c.tipo1 };
+      if (!otro) return;
+      // El conflicto guarda el tramo de la primera sesión; el de la otra se
+      // toma de la agenda (la que de verdad solapa con esta).
+      const sesion = agenda.find(
+        (e) =>
+          e.codigo === otro.codigo &&
+          e.dia === entry.dia &&
+          timeToMinutes(e.inicio) < fin &&
+          timeToMinutes(e.fin) > inicio,
+      );
+      if (!sesion) return;
+      // La misma otra sesión puede salir en varios pares: una línea por sesión.
+      const clave = `${otro.codigo}|${otro.tipo}|${sesion.inicio}|${sesion.fin}`;
+      if (vistos.has(clave)) return;
+      vistos.add(clave);
+      salida.push({ ...otro, inicio: sesion.inicio, fin: sesion.fin });
+    });
+    return salida;
+  }
+
   /** Posiciona `#tooltip` junto al evento y lo muestra (con clamp de viewport). */
   function showTooltip(e, entry) {
     const tt = document.getElementById('tooltip');
@@ -255,10 +220,17 @@ export function createCalendarView({
     const diff = entry.letra ? getDificultad(entry.codigo, entry.letra) : null;
     const diffLabel = diff ? getDificultadLabel(diff) : '';
     const diffColor = diff ? getDificultadColor(diff) : '';
+    const conflictos = conflictsOf(entry);
+    const conflictosHtml = conflictos.length
+      ? `<div class="tt-conflicts"><strong>En conflicto con:</strong> ${conflictos
+          .map((c) => `${c.nombre} (${c.tipo}, ${c.inicio}–${c.fin})`)
+          .join(' · ')}</div>`
+      : '';
     tt.innerHTML = `
       <div class="tt-title">${entry.nombre}</div>
       <div>${entry.tipo} - ${entry.grupo}</div>
       <div>${dayLabels[entry.dia]} ${entry.inicio} - ${entry.fin}</div>
+      ${conflictosHtml}
       ${prof ? `<div class="tt-prof">${prof}${diffLabel ? ` — <span style="color:${diffColor}">${diffLabel}</span>` : ''}</div>` : ''}
     `;
     tt.style.display = 'block';
@@ -333,9 +305,12 @@ export function createCalendarView({
       if (!cell) return;
 
       const isConflict = conflictSet.has(`${entry.codigo}-${entry.dia}-${entry.inicio}`);
+      // La modalidad se pinta con una clase: el filete izquierdo del evento es
+      // del acento en teoría y violeta en práctica (ver `styles.css`).
+      const tipoClase = entry.tipo === 'Práctica' ? 'is-practice' : 'is-theory';
 
       const eventDiv = document.createElement('div');
-      eventDiv.className = `cal-event ${isConflict ? 'conflict' : ''}`;
+      eventDiv.className = `cal-event ${tipoClase}${isConflict ? ' conflict' : ''}`;
       eventDiv.dataset.subject = entry.codigo;
       eventDiv.tabIndex = 0;
       eventDiv.setAttribute('role', 'group');
@@ -344,7 +319,7 @@ export function createCalendarView({
       eventDiv.style.height = height + '%';
       eventDiv.innerHTML = `
         <div class="event-label">${entry.codigo}</div>
-        <div class="event-type">${entry.tipo} ${entry.grupo}</div>
+        <div class="event-type">${entry.grupo}</div>
       `;
 
       if (entry.letra) {
@@ -366,80 +341,16 @@ export function createCalendarView({
       cell.style.position = 'relative';
       cell.appendChild(eventDiv);
     });
-
-    applyView();
   }
 
-  // ─── Render lista (fallback accesible) ──────────────────────
-
-  /** Tablas por día en `#calendar-list`, con conflicto, turno y dificultad. */
-  function renderList() {
-    const listEl = document.getElementById('calendar-list');
-    if (!listEl) return;
-
-    const entries = getActiveSchedule();
-    const conflictSet = buildConflictSet(getConflicts());
-
-    let html = '<div class="cal-list">';
-
-    days.forEach(dia => {
-      const dayEntries = entries
-        .filter(e => e.dia === dia)
-        .sort((a, b) => timeToMinutes(a.inicio) - timeToMinutes(b.inicio));
-
-      html += `<table class="cal-list-table">
-        <caption>${dayLabels[dia]}</caption>
-        <thead>
-          <tr>
-            <th scope="col">Hora</th>
-            <th scope="col">Asignatura</th>
-            <th scope="col">Grupo</th>
-            <th scope="col">Tipo</th>
-            <th scope="col">Turno</th>
-            <th scope="col">Dificultad del profesor</th>
-          </tr>
-        </thead>
-        <tbody>`;
-
-      if (dayEntries.length === 0) {
-        html += `<tr class="cal-list-empty"><td colspan="6">Sin sesiones este día</td></tr>`;
-      } else {
-        dayEntries.forEach(entry => {
-          const isConflict = conflictSet.has(`${entry.codigo}-${entry.dia}-${entry.inicio}`);
-          const diffLabel = getEntryDificultadLabel(entry);
-          html += `<tr${isConflict ? ' class="is-conflict"' : ''}>
-            <th scope="row" class="cal-list-time">${entry.inicio}–${entry.fin}</th>
-            <td class="cal-list-subject">
-              <span class="cal-list-code">${entry.codigo}</span>
-              <span class="cal-list-name">${entry.nombre}</span>
-              ${isConflict ? '<span class="cal-list-tag">Conflicto</span>' : ''}
-            </td>
-            <td>${entry.grupo}</td>
-            <td>${entry.tipo}</td>
-            <td>${getEntryTurno(entry)}</td>
-            <td>${diffLabel || '—'}</td>
-          </tr>`;
-        });
-      }
-
-      html += `</tbody></table>`;
-    });
-
-    html += '</div>';
-    listEl.innerHTML = html;
-  }
 
   return {
     mount,
     destroy,
-    getView,
-    setView,
-    applyView,
     isCompact,
     setCompact,
     applyCompact,
     render,
-    renderList,
     buildEventLabel,
     getBusyHours,
   };

@@ -212,10 +212,8 @@
    * hay que dejar el otro igual.
    */
   function syncIgnoreDocentsInputs() {
-    ['solver-ignore-docents', 'profesores-ignore-docents'].forEach(id => {
-      const input = document.getElementById(id);
-      if (input) input.checked = ignoreDocents;
-    });
+    const input = document.getElementById('profesores-ignore-docents');
+    if (input) input.checked = ignoreDocents;
   }
 
   /**
@@ -330,10 +328,9 @@
     // antes del primer `renderSubjects()` para que ese render ya delegue; no
     // fatal si el import falla — la delegación queda en no-op.
     await ensureSubjectsView();
-    // Los controles de vista del calendario (semana/lista + compacto)
-    // viven en ESM. Se cargan antes de `setupActions()` para que ese montaje
-    // ya encuentre el feature; no fatal si el import falla — la delegación y
-    // el montaje quedan en no-op.
+    // El control de vista del calendario (compacto) vive en ESM. Se carga
+    // antes de `setupActions()` para que ese montaje ya encuentre el feature;
+    // no fatal si el import falla — la delegación y el montaje quedan en no-op.
     await ensureCalendarViewFeature();
     // Antes de tocar el catálogo: las valoraciones propias se superponen a los
     // perfiles: son la fuente con la que el índice rehace su fusión
@@ -413,9 +410,7 @@
     hydrateIgnoreDocentsFromStore();
     // Restore UI from state
     const apellidoInput = document.getElementById('apellido');
-    const turnoSelect = document.getElementById('turno-preferente');
     if (apellidoInput) apellidoInput.value = state.apellido || '';
-    if (turnoSelect) turnoSelect.value = state.turnoPreferente || 'indiferente';
   }
 
   // ─── Tabs ───────────────────────────────────────────────────
@@ -442,14 +437,6 @@
       // Escritura optimista local + espejo en el store (persiste en IDB).
       dispatchStore({ type: 'profile/setApellido', payload: { apellido: state.apellido } });
       applyApellidoRule();
-      saveState();
-      updateAll();
-    });
-
-    document.getElementById('turno-preferente').addEventListener('change', (e) => {
-      state.turnoPreferente = e.target.value;
-      // Escritura optimista local + espejo en el store (persiste en IDB).
-      dispatchStore({ type: 'profile/setTurno', payload: { turno: state.turnoPreferente } });
       saveState();
       updateAll();
     });
@@ -678,8 +665,8 @@
   }
 
   // ─── Render Calendar ───────────────────────────────────────
-  // El render de semana (`renderCalendar`), la vista lista, el tooltip y sus
-  // helpers (etiqueta accesible, horas ocupadas, turno) viven en ESM
+  // El render de la semana (`renderCalendar`), el tooltip y sus helpers
+  // (etiqueta accesible, horas ocupadas) viven en ESM
   // (src/app/features/calendar.js), montados por `ensureCalendarViewFeature`.
   // Aquí queda SOLO la delegación: si el import falló la llamada es un no-op
   // y el monolito arranca sin calendario en vez de romper.
@@ -716,9 +703,7 @@
   function updateButtons() {
     const selectedCodes = Object.keys(state.selectedSubjects).filter(c => state.selectedSubjects[c]);
     const hasSelection = selectedCodes.length > 0;
-    const hasConflicts = conflicts.length > 0;
 
-    document.getElementById('btn-export').disabled = !hasSelection;
     document.getElementById('btn-share').disabled = !hasSelection;
     updateControlPanel();
   }
@@ -738,7 +723,6 @@
   }
 
   function setupActions() {
-    document.getElementById('btn-export').addEventListener('click', exportCalendar);
     document.getElementById('btn-share').addEventListener('click', shareLink);
     document.getElementById('btn-clear-selected').addEventListener('click', clearSelected);
     document.getElementById('btn-save-config').addEventListener('click', saveConfig);
@@ -772,39 +756,11 @@
     document.getElementById('import-config-input').addEventListener('change', importSavedConfig);
     // La ventana de comparar (y su botón flotante) la monta su vista ESM.
 
-    // Los toggles semana/lista y compacto los gestiona el feature ESM
-    // (listeners idempotentes: un `init()` repetido no los duplica).
+    // El interruptor de compacto lo gestiona el feature ESM (listener
+    // idempotente: un `init()` repetido no lo duplica).
     const calView = getCalendarViewFeature();
     if (calView) calView.mount();
     renderSavedConfigs();
-  }
-
-  // ─── Export ─────────────────────────────────────────────────
-  function exportCalendar() {
-    const cal = document.getElementById('calendar');
-    const canvas = document.createElement('canvas');
-    const scale = 2;
-    const rect = cal.getBoundingClientRect();
-    canvas.width = rect.width * scale;
-    canvas.height = rect.height * scale;
-
-    // Use html2canvas if available, otherwise simple fallback
-    if (typeof html2canvas !== 'undefined') {
-      html2canvas(cal, { scale: 2 }).then(c => {
-        downloadCanvas(c, 'horario-ugr.png');
-      });
-    } else {
-      // Simple SVG export fallback
-      showToast('Exportación PNG requiere html2canvas. Usa la función de impresión del navegador (Ctrl+P).', 'info');
-      window.print();
-    }
-  }
-
-  function downloadCanvas(canvas, filename) {
-    const link = document.createElement('a');
-    link.download = filename;
-    link.href = canvas.toDataURL('image/png');
-    link.click();
   }
 
   // ─── Share (enlace cifrado en el hash) ──────────────────────
@@ -990,7 +946,6 @@
         }
 
         document.getElementById('apellido').value = state.apellido || '';
-        document.getElementById('turno-preferente').value = state.turnoPreferente || 'indiferente';
 
         renderSavedConfigs();
         updateAll();
@@ -1028,7 +983,6 @@
     saveSubjectsToStorage();
 
     document.getElementById('apellido').value = '';
-    document.getElementById('turno-preferente').value = 'indiferente';
     document.querySelectorAll('.tab').forEach(tab => {
       tab.classList.toggle('active', parseInt(tab.dataset.cuatrimestre) === 1);
     });
@@ -1530,10 +1484,10 @@
 
   // ─── Features ESM ──────────────────────────────────────────
   // Mismo patrón (y misma red de seguridad) que `ensureSubjectsView`: import
-  // dinámico del feature del calendario (controles de vista + renders de
-  // semana/lista + tooltip), instancia cacheada y promesa cacheada. La
+  // dinámico del feature del calendario (interruptor de huecos + render de la
+  // semana + tooltip), instancia cacheada y promesa cacheada. La
   // instancia es única para que `mount()` sea idempotente: `init()` repetido
-  // re-monta SIN duplicar los listeners de los botones estáticos `#btn-view-*`.
+  // re-monta SIN duplicar el listener del botón estático `#btn-view-compact`.
   // Si el import falla se limpia la promesa para poder reintentar y el feature
   // se queda en `null` (delegaciones no-op). Los thunks leen el estado SIEMPRE
   // corriente (`state`/`conflicts` se reasignan en el IIFE, `SUBJECTS` se muta
@@ -1555,8 +1509,6 @@
             document,
             window,
             storage: window.localStorage,
-            getState: () => state,
-            getSubjects: () => SUBJECTS,
             getConflicts: () => conflicts,
             getActiveSchedule: () => getActiveSchedule(),
             days: DAYS,
@@ -1998,7 +1950,6 @@
             getPassedCodes: () => (window.__ugrProgress && window.__ugrProgress.getPassedCodes ? window.__ugrProgress.getPassedCodes() : []),
             filterTypes: SOLVER_FILTER_TYPES,
             isIgnoringDocents: () => ignoreDocents,
-            onToggleIgnoreDocents: setIgnoreDocents,
             weekdays: DAYS,
             dayLabels: DAY_LABELS,
             getDocentInfo,

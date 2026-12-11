@@ -58,8 +58,8 @@
   <main>
     <!-- ═══ VISTA: HORARIO ═══ -->
     <div id="view-horario" class="view active">
-      <!-- Barra de mandos: cuatrimestre, mención, turno y apellido en una sola
-           fila, como en las demás pestañas. Los controles y sus ids son los de
+      <!-- Barra de mandos: cuatrimestre, mención y apellido en una sola fila,
+           como en las demás pestañas. Los controles y sus ids son los de
            siempre; solo cambian de sitio. -->
       <section id="horario-toolbar" class="panel horario-toolbar">
         <div class="tabs" role="group" aria-label="Cuatrimestre">
@@ -70,14 +70,6 @@
           <div class="config-field">
             <label for="subjects-mencion">Mención</label>
             <select id="subjects-mencion" class="filter-select" aria-label="Ver solo una mención" hidden></select>
-          </div>
-          <div class="config-field">
-            <label for="turno-preferente">Turno preferente</label>
-            <select id="turno-preferente">
-              <option value="indiferente">Indiferente</option>
-              <option value="mañana">Mañana</option>
-              <option value="tarde">Tarde</option>
-            </select>
           </div>
           <div class="config-field">
             <label for="apellido">Apellido</label>
@@ -116,7 +108,7 @@
           <div id="solver-filters-panel"></div>
           <div class="solver-actions">
             <label for="solver-topk">Nº de horarios</label>
-            <input type="number" id="solver-topk" min="1" max="500" value="200">
+            <input type="number" id="solver-topk" min="1" max="500" value="200" title="Cuántos horarios devuelve el generador (más cantidad tarda más)">
             <!-- 0 = sin tope: entran todas las seleccionadas. Con un tope N, el
                  generador busca el mejor horario de N de ellas. -->
             <label for="solver-max-subjects">Máx. asignaturas</label>
@@ -134,14 +126,6 @@
           <p id="solver-feasibility" class="solver-feasibility" role="status" aria-live="polite"></p>
         </div>
 
-        <div id="conflicts-panel" class="control-panel-block">
-          <h3>Conflictos</h3>
-          <div id="conflicts-list" role="region" aria-label="Conflictos de la selección">
-            <p class="empty-state">Sin conflictos.</p>
-          </div>
-          <p id="conflicts-more" class="conflicts-more" hidden></p>
-        </div>
-
       </section>
 
       <!-- Calendario + Configuración de grupos -->
@@ -149,12 +133,8 @@
         <div class="calendar-header-row">
           <h2>Calendario Semanal</h2>
           <div class="calendar-header-actions">
-            <div class="cal-view-toggle" role="group" aria-label="Modo de vista del calendario">
-              <button type="button" id="btn-view-week" class="btn-view" aria-pressed="true">Vista semana</button>
-              <button type="button" id="btn-view-list" class="btn-view" aria-pressed="false">Vista lista</button>
-            </div>
-            <button type="button" id="btn-view-compact" class="btn-view" aria-pressed="false">Compactar huecos</button>
-            <button id="toggle-group-config" class="btn-toggle" style="display:none;">
+            <button type="button" id="btn-view-compact" class="btn-view" aria-pressed="false" title="Quita de la semana las horas sin clase para que ocupe menos">Compactar huecos</button>
+            <button id="toggle-group-config" class="btn-toggle" style="display:none;" title="Elegir el grupo de teoría y el subgrupo de prácticas de cada asignatura">
               <span class="toggle-icon">&#9660;</span> Configurar grupos
             </button>
           </div>
@@ -173,6 +153,16 @@
               <span>Conflicto: sesión solapada (borde rojo pulsante)</span>
             </li>
           </ul>
+          <ul class="legend-list" aria-label="Tipo de sesión">
+            <li class="legend-item">
+              <span class="legend-type-swatch" aria-hidden="true"></span>
+              <span>Teoría</span>
+            </li>
+            <li class="legend-item">
+              <span class="legend-type-swatch is-practice" aria-hidden="true"></span>
+              <span>Práctica</span>
+            </li>
+          </ul>
           <ul class="legend-list" aria-label="Dificultad del profesor">
             <li class="legend-item"><span class="legend-dot diff-cyan" aria-hidden="true"></span><span>Muy fácil</span></li>
             <li class="legend-item"><span class="legend-dot diff-verde" aria-hidden="true"></span><span>Fácil</span></li>
@@ -185,7 +175,6 @@
 
         <div id="calendar-wrapper">
           <div id="calendar" role="region" aria-label="Vista semanal del horario"></div>
-          <div id="calendar-list" hidden></div>
         </div>
 
         <!-- Resumen de la selección: vive con el calendario, que es lo que
@@ -197,15 +186,24 @@
           </div>
         </div>
 
+        <!-- Conflictos: cierran el módulo del calendario, que es lo que
+             describen. El panel se rellena por id desde la vista del resumen. -->
+        <div id="conflicts-panel" class="control-panel-block">
+          <h3>Conflictos</h3>
+          <div id="conflicts-list" role="region" aria-label="Conflictos de la selección">
+            <p class="empty-state">Sin conflictos.</p>
+          </div>
+          <p id="conflicts-more" class="conflicts-more" hidden></p>
+        </div>
+
       </section>
 
       </div>
 
       <!-- Acciones -->
       <section id="actions" class="panel">
-        <button id="btn-export" class="btn btn-primary" disabled>Exportar Horario (Imagen)</button>
-        <button id="btn-share" class="btn btn-secondary" disabled>Compartir Enlace</button>
-        <button id="btn-clear-selected" class="btn btn-danger">Eliminar Seleccionadas</button>
+        <button id="btn-share" class="btn btn-secondary" disabled title="Copia un enlace cifrado con tu horario">Compartir Enlace</button>
+        <button id="btn-clear-selected" class="btn btn-danger" title="Quita las asignaturas marcadas de la selección">Eliminar Seleccionadas</button>
       </section>
 
     <!-- Configuraciones guardadas -->
@@ -220,7 +218,7 @@
         </div>
       </div>
       <div class="save-config-row">
-        <input type="text" id="config-name" placeholder="Nombre de la configuración" autocomplete="off">
+        <input type="text" id="config-name" placeholder="Nombre de la configuración" aria-label="Nombre de la configuración" autocomplete="off">
         <button id="btn-save-config" class="btn btn-primary">Guardar</button>
       </div>
       <div id="block-filters-panel"></div>
@@ -292,7 +290,7 @@
           </div>
           <!-- El mismo interruptor del panel del generador: aquí vive el dato,
                allí se usa. Los dos escriben la preferencia `ui.ignoreDocents`. -->
-          <label class="solver-ignore-docents profesores-ignore">
+          <label class="solver-ignore-docents profesores-ignore" title="Genera sin mirar la dificultad ni las opiniones de los profesores">
             <input type="checkbox" id="profesores-ignore-docents"> Ignorar profesores
           </label>
         </div>

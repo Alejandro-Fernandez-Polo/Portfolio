@@ -12,13 +12,6 @@
 
 import { buildSelectionSummary } from "../domain/metrics.js";
 
-/** Cómo se ve cada turno: clase y texto. Cuál es, lo dice el dominio. */
-const TURNO_BADGE = {
-  "mañana": ["mañana", "Turno: Mañana"],
-  tarde: ["tarde", "Turno: Tarde"],
-  mixto: ["mixed", "Turno: Mixto"],
-};
-
 /**
  * @param {Object} deps dependencias del monolito.
  * @param {Document} deps.document raíz DOM.
@@ -123,24 +116,14 @@ export function createSummaryView({ document, getState, getSubjects, getConflict
       return;
     }
 
-    const subjects = getSubjects();
-    const tags = summary.codes
-      .filter((codigo) => subjects.some((s) => s.codigo === codigo))
-      .map((codigo) => `<span class="summary-subject-tag">${codigo}</span>`);
-    const turno = TURNO_BADGE[summary.turno];
-
+    // Solo las cuatro cifras: el turno ya está en la barra de mandos y los
+    // códigos, en la rejilla de asignaturas. Repetirlos aquí engordaba el panel.
     let html = `<div class="summary-grid">`;
     html += `<div class="summary-stat"><div class="stat-value">${summary.count}</div><div class="stat-label">Asignaturas</div></div>`;
     html += `<div class="summary-stat"><div class="stat-value">${summary.credits}</div><div class="stat-label">Créditos ECTS</div></div>`;
     html += `<div class="summary-stat"><div class="stat-value">${summary.hours.toFixed(1)}h</div><div class="stat-label">Horas/semana</div></div>`;
     html += `<div class="summary-stat"><div class="stat-value">${getConflicts().length}</div><div class="stat-label">Conflictos</div></div>`;
     html += `</div>`;
-
-    if (turno) {
-      html += `<div style="text-align:center;margin-bottom:0.8rem;"><span class="turno-badge ${turno[0]}">${turno[1]}</span></div>`;
-    }
-
-    html += `<div class="summary-subjects">${tags.join("")}</div>`;
 
     content.innerHTML = html;
   }
@@ -160,7 +143,6 @@ export function createSummaryView({ document, getState, getSubjects, getConflict
     const state = getState();
     const hasSelection = Object.keys(state.selectedSubjects).some((c) => state.selectedSubjects[c]);
 
-    el("btn-export").disabled = !hasSelection;
     el("btn-share").disabled = !hasSelection;
     onUpdateControlPanel();
   }
