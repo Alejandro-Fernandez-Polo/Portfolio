@@ -459,6 +459,51 @@
     </div>
   </main>
 
+  <!--
+    Bienvenida de la primera visita. La enseña `src/ui/welcome.js` una sola vez
+    por navegador; después queda oculta y el botón de Ayuda abre el recorrido.
+  -->
+  <div id="welcome-modal" class="modal-overlay" role="dialog" aria-modal="true"
+       aria-labelledby="welcome-title" aria-describedby="welcome-intro" hidden>
+    <div class="modal welcome-modal">
+      <div class="modal-header">
+        <h2 id="welcome-title">Qué puedes hacer aquí</h2>
+        <button type="button" id="welcome-close" class="modal-close-btn" aria-label="Cerrar">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="welcome-intro">
+          Este es el planificador de horarios del <strong>Grado en Ingeniería Informática de la UGR</strong>.
+          Arrancas con <strong>datos de muestra</strong> para probarlo todo sin tocar los tuyos.
+        </p>
+        <ul class="welcome-list">
+          <li>
+            <strong>Horario</strong>
+            Marca las asignaturas del cuatrimestre y genera combinaciones de teoría y prácticas que no se
+            pisen. Ajusta los filtros, guarda las que te sirvan y compártelas por enlace.
+          </li>
+          <li>
+            <strong>Datos</strong>
+            El catálogo de asignaturas y grupos, y los profesores con su dificultad. Puedes editarlos,
+            importar los de otra titulación y llevarte una copia de seguridad.
+          </li>
+          <li>
+            <strong>Progreso</strong>
+            Lo que llevas superado y lo que te falta para los 240 ECTS: por bloques y por curso, con la
+            mención, las convalidaciones y el B1.
+          </li>
+        </ul>
+        <p class="welcome-note">
+          Los horarios y el plan que vienen de fábrica son los de Ingeniería Informática de la UGR; si
+          estudias otra titulación, su catálogo se importa desde <strong>Datos</strong>.
+        </p>
+      </div>
+      <div class="modal-footer welcome-footer">
+        <button type="button" id="welcome-explore" class="btn btn-secondary">Explorar por mi cuenta</button>
+        <button type="button" id="welcome-tour" class="btn btn-primary">Hacer el recorrido</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Modal: Editar/Añadir Asignatura -->
   <div id="subject-modal" class="modal-overlay" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal">

@@ -7965,6 +7965,47 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
   background: var(--card-bg);
 }
 
+/* ─── Bienvenida de la primera visita ────────────────────────── */
+#welcome-modal .modal { max-width: 560px; }
+
+/* La lista no es una lista de opciones: cada bloque es una vista de la app,
+   así que la marca de acento va en el filete y el título en texto normal. */
+.welcome-list {
+  display: grid;
+  gap: 10px;
+  margin: 14px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.welcome-list li {
+  padding: 10px 12px 10px 14px;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-sm);
+  line-height: 1.5;
+}
+
+.welcome-list strong {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.welcome-note {
+  margin: 0;
+  color: var(--text-light);
+  font-size: 12px;
+}
+
+.welcome-footer { flex-wrap: wrap; }
+
 /* ─── Formularios dentro de las ventanas ─────────────────────── */
 .form-row {
   display: flex;

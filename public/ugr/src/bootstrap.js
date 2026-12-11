@@ -16,6 +16,7 @@ import { setupStickyHeaders } from "./ui/sticky-headers.js";
 import { setupScopeMode } from "./ui/scope-mode.js";
 import { createThemeToggle } from "./ui/theme.js";
 import { createTutorial } from "./ui/tutorial.js";
+import { createWelcome } from "./ui/welcome.js";
 import { count } from "./monitoring/index.js";
 
 async function bootstrap() {
@@ -132,6 +133,10 @@ async function bootstrap() {
   // ayuda. Se monta antes del monolito: los botones de la cabecera y el aviso
   // son HTML estático, y así se ven desde el primer pintado en vez de aparecer
   // cuando termina de arrancar la app.
+  //
+  // El recorrido se crea una vez y se comparte con la bienvenida: dos
+  // instancias podrían abrir dos capas encima si se pulsan los dos botones.
+  const tutorial = createTutorial();
   setupScopeMode({
     document,
     getScope: () => getActiveScope(),
@@ -143,8 +148,15 @@ async function bootstrap() {
         : { ok: false, error: "catalog_unavailable" };
     },
     reload: () => window.location.reload(),
-    tutorial: createTutorial(),
+    tutorial,
   });
+
+  // La bienvenida de la primera visita. Va aquí y no al final del arranque para
+  // que aparezca con la página ya pintada, antes de que nadie empiece a pulsar
+  // botones que la ventana taparía igual.
+  const welcome = createWelcome({ document, tutorial });
+  welcome.bind();
+  welcome.showIfNew();
 
   // Tema claro/oscuro. El atributo `data-theme` ya viene fijado por el script
   // del <head>; aquí solo se pinta el botón y se atiende el clic, antes del

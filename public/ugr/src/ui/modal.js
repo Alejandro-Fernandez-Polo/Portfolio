@@ -36,6 +36,9 @@ export function focusFirst(modal, preferido) {
  */
 export function trapFocus(modal, onEscape) {
   if (!modal || trampas.has(modal)) return;
+  // El documento del propio modal, no el global: así la mecánica se puede
+  // probar con un DOM falso y sigue siendo el mismo en el navegador.
+  const doc = modal.ownerDocument || document;
   const handler = (event) => {
     if (event.key === "Escape") {
       event.preventDefault();
@@ -44,20 +47,20 @@ export function trapFocus(modal, onEscape) {
     }
     if (event.key !== "Tab") return;
     const lista = [...modal.querySelectorAll(FOCUSABLE)].filter(
-      (el) => el.getClientRects().length > 0 || el === document.activeElement,
+      (el) => el.getClientRects().length > 0 || el === doc.activeElement,
     );
     if (!lista.length) return;
     const primero = lista[0];
     const ultimo = lista[lista.length - 1];
-    if (event.shiftKey && document.activeElement === primero) {
+    if (event.shiftKey && doc.activeElement === primero) {
       event.preventDefault();
       ultimo.focus();
-    } else if (!event.shiftKey && document.activeElement === ultimo) {
+    } else if (!event.shiftKey && doc.activeElement === ultimo) {
       event.preventDefault();
       primero.focus();
     }
   };
-  document.addEventListener("keydown", handler);
+  doc.addEventListener("keydown", handler);
   trampas.set(modal, handler);
 }
 
@@ -69,7 +72,8 @@ export function trapFocus(modal, onEscape) {
 export function releaseFocus(modal) {
   const handler = trampas.get(modal);
   if (!handler) return;
-  document.removeEventListener("keydown", handler);
+  const doc = modal.ownerDocument || document;
+  doc.removeEventListener("keydown", handler);
   trampas.delete(modal);
 }
 
@@ -80,5 +84,8 @@ export function releaseFocus(modal) {
  * @param {HTMLElement|null} opener
  */
 export function returnFocus(opener) {
-  if (opener && document.contains(opener) && typeof opener.focus === "function") opener.focus();
+  if (!opener || typeof opener.focus !== "function") return;
+  const doc = opener.ownerDocument;
+  if (doc && typeof doc.contains === "function" && !doc.contains(opener)) return;
+  opener.focus();
 }
