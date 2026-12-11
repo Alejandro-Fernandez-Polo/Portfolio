@@ -33,21 +33,47 @@ const TURNO_BADGE = {
 export function createSummaryView({ document, getState, getSubjects, getConflicts, dayLabels, onUpdateControlPanel }) {
   const el = (id) => document.getElementById(id);
 
+  /** Conflictos que se pintan de una vez; «Mostrar más» trae otra tanda. */
+  const CONFLICTS_PAGE = 50;
+  /** Cuántos se están pintando ahora y con qué conflictos se decidió. */
+  let conflictosVisibles = CONFLICTS_PAGE;
+  let firmaConflictos = "";
+
   function renderConflicts() {
     const panel = el("conflicts-panel");
     const list = el("conflicts-list");
+    const more = el("conflicts-more");
     if (!panel || !list) return;
     const conflicts = getConflicts();
 
     panel.classList.toggle("has-conflicts", conflicts.length > 0);
 
+    // Con cientos de solapes, crear una tarjeta por cada uno deja el DOM (y el
+    // repintado) cargados: se pinta una tanda y el resto se pide. La firma dice
+    // si los conflictos son otros —se vuelve a empezar— o si solo se ha pedido
+    // otra tanda del mismo listado.
+    const firma = conflicts.map((c) => `${c.codigo1}|${c.codigo2}|${c.dia}|${c.inicio}`).join(";");
+    const otraSeleccion = firma !== firmaConflictos;
+    if (otraSeleccion) {
+      firmaConflictos = firma;
+      conflictosVisibles = CONFLICTS_PAGE;
+    }
+
     if (conflicts.length === 0) {
       list.innerHTML = '<p class="empty-state">Sin conflictos.</p>';
+      // Sin nada que recorrer no hay región que enfocar: el tabindex solo
+      // existe cuando la lista se puede desplazar.
+      list.removeAttribute("tabindex");
+      if (more) {
+        more.hidden = true;
+        more.innerHTML = "";
+      }
       return;
     }
 
+    const scrollPrevio = otraSeleccion ? 0 : list.scrollTop;
     let html = "";
-    conflicts.forEach((c) => {
+    conflicts.slice(0, conflictosVisibles).forEach((c) => {
       html += `<div class="conflict-item">`;
       html += `<div class="conflict-icon">⚠</div>`;
       html += `<div class="conflict-details">`;
@@ -59,6 +85,30 @@ export function createSummaryView({ document, getState, getSubjects, getConflict
     });
 
     list.innerHTML = html;
+    // Región con scroll: se puede recorrer con el teclado (flechas/RePág)
+    // cuando hay más solapes de los que caben.
+    list.setAttribute("tabindex", "0");
+    // Al pedir otra tanda se conserva dónde estaba mirando.
+    list.scrollTop = scrollPrevio;
+
+    if (more) {
+      const mostrados = Math.min(conflictosVisibles, conflicts.length);
+      const restantes = conflicts.length - mostrados;
+      if (restantes > 0) {
+        more.hidden = false;
+        more.innerHTML =
+          `<span>Mostrando ${mostrados} de ${conflicts.length}</span>` +
+          `<button type="button" class="btn btn-sm btn-secondary" id="btn-conflicts-more">` +
+          `Mostrar ${Math.min(CONFLICTS_PAGE, restantes)} más</button>`;
+        more.querySelector("#btn-conflicts-more").addEventListener("click", () => {
+          conflictosVisibles += CONFLICTS_PAGE;
+          renderConflicts();
+        });
+      } else {
+        more.hidden = true;
+        more.innerHTML = "";
+      }
+    }
   }
 
   function renderSummary() {

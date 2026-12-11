@@ -74,6 +74,23 @@ const TFG = {
 
 const stats = () => [...document.querySelectorAll("#summary-content .summary-stat")].map((s) => s.textContent.replace(/\s+/g, ""));
 
+/** Materia que solapa con todas las demás: mismo día y tramo. */
+const solapada = (n) => ({
+  codigo: `S${n}`,
+  nombre: `Solapada ${n}`,
+  curso: 1,
+  cuatrimestre: 1,
+  creditos: 6,
+  grupos: [
+    {
+      letra: "A",
+      turno: "mañana",
+      teoria: [{ dia: "lunes", inicio: "09:30", fin: "10:30" }],
+      practicas: { subgrupos: [] },
+    },
+  ],
+});
+
 describe("el resumen de la selección (monolito real)", () => {
   it("sin selección invita a elegir y deshabilita los botones", async () => {
     await bootUgrApp({ subjects: [FFT, CA] });
@@ -81,6 +98,8 @@ describe("el resumen de la selección (monolito real)", () => {
 
     expect(textOf("#summary-content")).toContain("Selecciona asignaturas");
     expect(textOf("#conflicts-list")).toContain("Sin conflictos");
+    // Sin conflictos no hay región que recorrer, así que no es un tab stop.
+    expect(document.getElementById("conflicts-list").hasAttribute("tabindex")).toBe(false);
     expect(document.getElementById("btn-export").disabled).toBe(true);
     expect(document.getElementById("btn-share").disabled).toBe(true);
     expect(document.getElementById("selected-count").textContent).toBe("0");
@@ -96,6 +115,8 @@ describe("el resumen de la selección (monolito real)", () => {
     // Cada contador: valor y etiqueta (sin espacio entre ellos en el DOM).
     expect(stats()).toEqual(["2Asignaturas", "12CréditosECTS", "4.0hHoras/semana", "1Conflictos"]);
     expect(document.getElementById("conflicts-panel").classList.contains("has-conflicts")).toBe(true);
+    // La lista se recorre por dentro cuando hay más solapes de los que caben.
+    expect(document.getElementById("conflicts-list").getAttribute("tabindex")).toBe("0");
     const conflicto = textOf("#conflicts-list");
     expect(conflicto).toContain("Fundamentos Físicos y Tecnológicos");
     expect(conflicto).toContain("Cálculo");
@@ -135,5 +156,26 @@ describe("el resumen de la selección (monolito real)", () => {
     clickSubject("TAR");
     await flush();
     expect(textOf("#summary-content")).toContain("Turno: Mixto");
+  });
+
+  it("con muchos solapes pinta una tanda y el resto se pide con «Mostrar más»", async () => {
+    // 12 materias en el mismo tramo: 66 pares en solape, más de una tanda.
+    const subjects = Array.from({ length: 12 }, (_, i) => solapada(i));
+    await bootUgrApp({ subjects });
+    subjects.forEach((s) => clickSubject(s.codigo));
+    await flush();
+
+    const lista = document.getElementById("conflicts-list");
+    const more = document.getElementById("conflicts-more");
+    expect(lista.querySelectorAll(".conflict-item")).toHaveLength(50);
+    expect(more.hidden).toBe(false);
+    expect(textOf("#conflicts-more")).toContain("Mostrando 50 de 66");
+
+    document.getElementById("btn-conflicts-more").click();
+    await flush();
+
+    // La segunda tanda completa el listado y el pie desaparece.
+    expect(lista.querySelectorAll(".conflict-item")).toHaveLength(66);
+    expect(document.getElementById("conflicts-more").hidden).toBe(true);
   });
 });
