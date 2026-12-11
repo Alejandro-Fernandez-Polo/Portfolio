@@ -3662,8 +3662,8 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
 
 .subjects-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 8px;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 6px;
   align-items: stretch;
 }
 
@@ -3674,7 +3674,7 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
 .subject-card {
   position: relative;
   overflow: hidden;
-  padding: 10px 12px 10px 16px;
+  padding: 7px 9px 7px 13px;
   background: var(--bg-alt);
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -3723,19 +3723,20 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
 .subject-card.mencion-ic::before { background: var(--mencion-ic); }
 
 .subject-card .subject-code {
-  font: 600 11px/1.3 var(--font-mono);
+  font: 600 10px/1.25 var(--font-mono);
   letter-spacing: 0.06em;
   color: var(--text);
 }
 
 .subject-card .subject-name {
-  margin: 2px 0 4px;
-  font: 13px/1.35 var(--font-sans);
+  margin: 1px 0 3px;
+  font: 12px/1.3 var(--font-sans);
   color: var(--text);
 }
 
 .subject-card .subject-credits {
-  font: 600 10px/1.4 var(--font-mono);
+  margin-top: 1px;
+  font: 600 9px/1.4 var(--font-mono);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--text-light);
@@ -3746,7 +3747,7 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
   flex-wrap: wrap;
   align-items: center;
   gap: 4px;
-  margin-bottom: 6px;
+  margin-bottom: 4px;
   /* El indicador de seleccionado vive arriba a la derecha. */
   padding-right: 22px;
 }
@@ -3754,8 +3755,8 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
 .subject-tipo {
   display: inline-flex;
   align-items: center;
-  min-height: 18px;
-  padding: 0 7px;
+  min-height: 16px;
+  padding: 0 6px;
   border: 1px solid var(--border);
   border-radius: var(--radius-pill);
   font: 600 9px/1.4 var(--font-mono);
@@ -3767,8 +3768,8 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
 .subject-mencion {
   display: inline-flex;
   align-items: center;
-  min-height: 18px;
-  padding: 0 7px;
+  min-height: 16px;
+  padding: 0 6px;
   border-radius: var(--radius-pill);
   font: 700 9px/1.4 var(--font-mono);
   letter-spacing: 0.1em;
@@ -3815,9 +3816,9 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
 .subject-card .subject-diff {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  min-height: 32px;
-  padding: 4px 0;
+  gap: 10px;
+  min-height: 22px;
+  padding: 0;
   background: none;
   border: 0;
   color: var(--text-light);
@@ -3893,6 +3894,109 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
 #view-horario .legend-dot.diff-gris,
 #view-horario .subject-diff-dot.diff-gris,
 #calendar .event-diff-dot.diff-gris { background-color: var(--diff-gris-vivo); }
+
+/* ─── Pie de paginación de las configuraciones ────────────── */
+/* Mismo pie que las tablas de Datos: «‹ Anterior · Página X de Y · Siguiente ›». */
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin-top: 12px;
+}
+
+.pagination .page-info {
+  font: 700 10px/1.4 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+/* ─── Generador + calendario, lado a lado ─────────────────── */
+/* La misma composición que el resto: el generador es un panel de mandos
+   estrecho y el calendario se queda con el ancho que sobra. */
+.horario-grid {
+  display: grid;
+  grid-template-columns: minmax(300px, 360px) minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+
+/* El generador acompaña mientras se recorre el calendario. */
+.horario-grid > #control-panel {
+  position: sticky;
+  top: 14px;
+}
+
+@media (max-width: 1100px) {
+  .horario-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .horario-grid > #control-panel {
+    position: static;
+  }
+}
+
+/* ─── Barra de mandos de la vista ──────────────────────────── */
+/* Cuatrimestre, mención, turno y apellido en una fila, con la misma piel que
+   los filtros de Datos y Progreso. Antes eran dos paneles y unas pestañas
+   dentro de la lista. */
+.horario-toolbar {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+}
+
+/* Las pestañas se alinean con los controles, no con sus rótulos. */
+.horario-toolbar .tabs {
+  margin-top: 20px;
+}
+
+/* El cuatrimestre se elige como en Progreso: botones con borde y el activo
+   relleno de acento, no una pestaña con filete inferior. */
+.horario-toolbar .tabs {
+  width: auto;
+  border-bottom: 0;
+}
+
+.horario-toolbar .tab {
+  margin: 0;
+  min-height: 32px;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-light);
+}
+
+.horario-toolbar .tab + .tab {
+  margin-left: 2px;
+}
+
+.horario-toolbar .tab.active {
+  background: var(--accent-bg);
+  border-color: var(--accent-bg);
+  color: var(--on-accent);
+}
+
+.horario-toolbar-fields {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 12px 20px;
+  margin-left: auto;
+}
+
+.horario-toolbar-fields .config-field {
+  flex: 0 0 220px;
+}
+
+/* Sin menciones el módulo esconde el desplegable; su campo se va con él. */
+.horario-toolbar-fields .config-field:has(> select[hidden]) {
+  display: none;
+}
 
 /* ─── Panel del generador: cabecera y contadores ───────────── */
 
@@ -4550,6 +4654,14 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
   cursor: pointer;
 }
 
+/* Sin subrayado punteado bajo el nombre: el botón ya se reconoce por el
+   hover y la línea hacía que la tarjeta pareciera un formulario a medias. */
+.group-profesor .prof-name,
+.group-profesor .prof-name-btn {
+  border-bottom: 0;
+  text-decoration: none;
+}
+
 .group-profesor .prof-name-btn:hover {
   color: var(--accent);
   border-bottom-color: var(--accent);
@@ -4560,19 +4672,10 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
   outline-offset: 2px;
 }
 
-/* Insignia de dificultad: el fondo lo pone el token `--diff-*` (que ya se
-   invierte con el tema), así que la letra lleva el color de superficie. */
-#group-config .dificultad-badge {
-  display: inline-flex;
-  align-items: center;
-  min-height: 18px;
-  padding: 0 7px;
-  border-radius: var(--radius-pill);
-  color: var(--bg);
-  font: 700 9px/1.4 var(--font-mono);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
+/* La insignia de dificultad de esta vista es la misma que la de las tablas:
+   letra en el tono de la escala, relleno suave y filete del mismo color. Aquí
+   no se redefine: redefinirla con el id la dejaba con el fondo sólido del
+   `--diff-*` heredado, que es el «color más brillante» que se veía. */
 
 /* ─── Leyenda del calendario ───────────────────────────────── */
 
@@ -4698,10 +4801,16 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
   border-bottom: 0;
 }
 
-/* «Compactar huecos»: el JS solo alterna la clase, y las filas vacías se
-   retiran aquí. Las celdas siguen en el DOM, así que los eventos colocados no
-   cambian de sitio. */
-#calendar.is-compact .cal-hour-empty {
+/* Las horas de fuera del horario —anteriores a la primera clase y posteriores
+   a la última— no se pintan nunca: el JS les pone `cal-hour-empty`. Las celdas
+   siguen en el DOM, así que los eventos colocados no cambian de sitio. */
+#calendar .cal-hour-empty {
+  display: none;
+}
+
+/* «Compactar huecos» aprieta un paso más: retira también las horas vacías que
+   quedan en medio, que de fábrica se respetan como pausa entre asignaturas. */
+#calendar.is-compact .cal-hour-gap {
   display: none;
 }
 
@@ -5276,6 +5385,491 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
   }
 }
 
+/* ─── Formulario del generador, en columna ─────────────────── */
+/* Rótulo arriba y control a lo ancho, como el panel de mandos del diseño: en
+   una columna de 360 px, una etiqueta y su campo en la misma línea dejan los
+   controles a 90 px y no se puede escribir. */
+#solver-panel .solver-filter-row {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+
+#solver-panel .solver-filter-row > label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 0;
+  font: 700 10px/1.4 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+/* Los campos de verdad van debajo del rótulo y ocupan el ancho. Las casillas
+   (días, ignorar, mismo grupo) se quedan en su línea con su texto. */
+#solver-panel .solver-filter-row > label:not(.solver-day-check):not(.solver-ignore-docents):not(.solver-same-group) {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+}
+
+/* Solo los campos de verdad: una casilla a lo ancho se come la línea. */
+#solver-panel .solver-filter-row > label input:not([type="checkbox"]),
+#solver-panel .solver-filter-row > label select {
+  width: 100%;
+}
+
+/* Los días libres, en una lista que envuelve: no son campos. */
+#solver-panel .solver-filter-row:has(.solver-day-check) {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+}
+
+#solver-panel .solver-filter-row > label.solver-day-check,
+#solver-panel .solver-filter-row > label.solver-ignore-docents,
+#solver-panel .solver-filter-row > label.solver-same-group {
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  font: 12px/1.4 var(--font-sans);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text);
+}
+
+/* Las dos cifras y la acción, sin la caja que las enmarcaba. */
+#solver-panel .solver-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  margin: 14px 0 0;
+  padding: 0;
+  background: none;
+  border: 0;
+}
+
+#solver-panel .solver-actions label {
+  margin-top: 8px;
+  justify-content: flex-start;
+  text-align: left;
+}
+
+#solver-panel #solver-topk,
+#solver-panel #solver-max-subjects {
+  width: 100%;
+  text-align: left;
+}
+
+#solver-panel #btn-solver-generate {
+  width: 100%;
+  min-height: 40px;
+  margin-top: 12px;
+}
+
+/* Los campos cortos van en filas de dos o tres: así el panel pasa de una
+   columna larguísima a un formulario de dos alturas. */
+#solver-panel .solver-filter-row:has(#solver-max-days) {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  gap: 4px 10px;
+}
+
+#solver-panel .solver-filter-row:has(#solver-prefer-turno) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: end;
+  gap: 4px 10px;
+}
+
+/* El turno ocupa la fila entera; las dos horas van debajo, a la par. */
+#solver-panel .solver-filter-row:has(#solver-prefer-turno) > label:first-child {
+  grid-column: 1 / -1;
+}
+
+/* Las dos cifras, en la misma línea. */
+#solver-panel .solver-actions:has(#solver-topk) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: end;
+  gap: 2px 12px;
+}
+
+#solver-panel .solver-actions #btn-solver-generate,
+#solver-panel .solver-actions #btn-solver-cancel {
+  grid-column: 1 / -1;
+}
+
+#solver-panel .solver-actions label {
+  margin-top: 4px;
+}
+
+/* El aviso de «selecciona asignaturas» también pesa menos. */
+#control-panel .control-panel-empty {
+  margin: 6px 0;
+  padding: 0;
+  border: 0;
+  font-size: 11px;
+}
+
+/* Conflictos: filete de color cuando los hay, sin caja alrededor del vacío. */
+#conflicts-panel {
+  border: 0;
+  padding: 12px 0 0;
+  border-top: 1px solid var(--border);
+}
+
+/* Con muchas asignaturas los solapes se acumulan y empujaban el resumen y los
+   botones fuera de la vista: la lista se queda con un alto máximo y se recorre
+   por dentro. El `tabindex` lo pone el JS solo cuando hay algo que recorrer. */
+#conflicts-list {
+  max-height: min(240px, 40vh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: 4px;
+}
+
+/* Pie del scroll: cuántos solapes hay y el botón de la siguiente tanda. Va
+   fuera de `#conflicts-list` para verse sin bajar hasta el final. */
+.conflicts-more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin: 6px 0 0;
+  font: 700 10px/1.4 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+.conflicts-more[hidden] {
+  display: none;
+}
+
+/* ─── Configurar grupos: tarjetas legibles ──────────────────── */
+/* Radio a la izquierda alineado con el nombre, sin la línea que cruzaba la
+   tarjeta a su altura, y separación limpia entre franjas y profesor. */
+#group-config .group-option {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 8px;
+  padding: 8px 10px;
+}
+
+#group-config .group-option > input[type="radio"] {
+  margin-top: 3px;
+}
+
+#group-config .group-schedule {
+  border-bottom: 0;
+  padding-bottom: 6px;
+}
+
+#group-config .group-profesor {
+  margin-top: 0;
+}
+
+#group-config .group-config-item {
+  padding: 10px;
+}
+
+/* ─── Configurar grupos con varias asignaturas ──────────────── */
+/* Con cuatro materias a la vez, cada columna quedaba en 240 px y las
+   insignias de dificultad se salían por el borde. Ahora las tarjetas bajan de
+   fila cuando no caben y la insignia envuelve en vez de desbordar. */
+#group-config .group-config-grid {
+  flex-wrap: wrap;
+  overflow-x: visible;
+}
+
+#group-config .group-config-item {
+  flex: 1 1 240px;
+}
+
+#group-config .dificultad-badge {
+  max-width: 100%;
+  white-space: normal;
+}
+
+/* ─── Configurar grupos: techo y recorrido interno ─────────── */
+/* De fábrica el panel no tiene tope: con seis materias o menos —tres filas de
+   dos— se ve entero y el calendario sigue a la vista. A partir de siete se
+   recorre por dentro (`.is-long`), con un alto que mide el JS sobre la sexta
+   tarjeta: las seis primeras entran de un vistazo y el scroll empieza en la
+   séptima. Aquí solo queda el comportamiento, no la medida. */
+#group-config-content {
+  padding-right: 6px;
+}
+
+#group-config-content.is-long {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Un punto más densas las tarjetas de grupo, que con seis se nota. */
+#group-config .group-option {
+  padding: 6px 8px;
+}
+
+#group-config .group-schedule .session {
+  padding: 0 4px;
+  font-size: 9px;
+}
+
+/* ─── Cada grupo, en dos líneas ────────────────────────────── */
+/* Antes cada opción era una torre de cuatro bloques (grupo, horario, filete y
+   profesor) de ~180 px. Ahora: grupo y horario en la primera línea, profesor e
+   insignia en la segunda. */
+/* Las franjas, en su propia línea: en dos columnas se cortaban al llegar al
+   borde de la tarjeta. La tarjeta sigue siendo corta: rótulo, franjas y
+   profesor, con 2-3 px entre medias. */
+#group-config .group-info {
+  display: block;
+  min-width: 0;
+}
+
+#group-config .group-label {
+  grid-area: label;
+  white-space: nowrap;
+}
+
+#group-config .group-schedule {
+  display: flex;
+  flex-wrap: wrap;
+  min-width: 0;
+  gap: 3px;
+  margin: 2px 0;
+  padding: 0;
+  border: 0;
+}
+
+/* Las franjas tampoco pueden empujar el ancho: si no caben, envuelven. */
+#group-config .group-schedule .session {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+#group-config .group-option {
+  overflow: hidden;
+  padding: 6px 8px;
+}
+
+#group-config .group-profesor {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* El techo de arriba recorta para no empujar el calendario, y con él se corta
+   el globo del desplegable. Mientras hay uno abierto, el panel deja de
+   recortar y el globo flota sobre lo que tenga debajo; al cerrarse vuelve. */
+#group-config-content.is-dropdown-open {
+  overflow: visible;
+}
+
+/* ─── Cada grupo, en una línea que envuelve ─────────────────── */
+/* La información es la misma —grupo, turno, franjas, profesor e insignia— pero
+   deja de ser una torre de bloques: los cinco datos van seguidos y la línea
+   envuelve sola cuando no caben. */
+#group-config .group-option {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 8px;
+  padding: 4px 8px;
+}
+
+/* Con `contents`, el rótulo, las franjas y el profesor pasan a ser hijos de la
+   fila: así se colocan uno tras otro sin la caja intermedia. */
+#group-config .group-info {
+  display: contents;
+}
+
+#group-config .group-schedule {
+  display: flex;
+  flex-wrap: wrap;
+  min-width: 0;
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+#group-config .group-profesor {
+  flex: 1 1 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* ─── Un grupo, una línea ──────────────────────────────────── */
+/* Toda la información del grupo —letra, turno, franjas, profesor e insignia—
+   en una sola fila, en vez de una tarjeta de 100 px. Como la fila ya no pide
+   tanto alto, las asignaturas van de dos en dos: cada tarjeta se queda con
+   media fila menos el hueco del reparto. */
+#group-config .group-config-item {
+  flex: 1 1 calc(50% - 4px);
+  max-width: calc(50% - 4px);
+}
+
+#group-config .group-option {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px 8px;
+  padding: 4px 8px;
+  min-height: 32px;
+}
+
+#group-config .group-info {
+  display: contents;
+}
+
+#group-config .group-schedule {
+  display: flex;
+  flex-wrap: wrap;
+  min-width: 0;
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+#group-config .group-profesor {
+  flex: 1 1 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+#group-config .group-profesor .dificultad-badge {
+  margin-left: auto;
+}
+
+/* ─── Desplegable propio de grupo ──────────────────────────── */
+/* El botón resume el grupo elegido y, al pulsarlo, se abre un globo con las
+   mismas filas: letra, turno, franjas, profesor e insignia. */
+#group-config .group-picker {
+  position: relative;
+  margin: 0 0 6px;
+}
+
+/* La flecha va clavada en la esquina: como la fila envuelve, en el flujo caía
+   en una línea propia al final y dejaba un hueco muerto debajo del grupo. */
+#group-config .group-picker-btn {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 3px 8px;
+  width: 100%;
+  min-height: 32px;
+  padding: 6px 24px 6px 10px;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font: 12px/1.4 var(--font-sans);
+  text-align: left;
+  cursor: pointer;
+}
+
+#group-config .group-picker-btn:hover {
+  border-color: var(--text-light);
+}
+
+#group-config .group-picker-btn[aria-expanded="true"] {
+  border-color: var(--accent);
+}
+
+#group-config .group-picker-value {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+#group-config .group-picker-caret {
+  position: absolute;
+  top: 8px;
+  right: 9px;
+  flex: none;
+  color: var(--text-light);
+}
+
+/* El punto del botón imita al radio de la fila, en pequeño. */
+#group-config .group-picker-radio {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  background: var(--accent-bg);
+}
+
+#group-config .group-picker-vacio {
+  color: var(--text-light);
+}
+
+#group-config .group-list {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  max-height: 300px;
+  overflow-y: auto;
+  padding: 6px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+}
+
+/* El profesor dentro del botón: mismo aspecto que en la fila, con clase
+   propia para no confundirse con el bloque del profesor de la lista. */
+#group-config .group-picker-prof {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+#group-config .group-picker-prof .prof-name {
+  white-space: normal;
+}
+
+/* ─── Pantallas estrechas: una asignatura por fila ─────────── */
+/* Debajo de 768 px, dos tarjetas por fila dejan la teoría y las prácticas en
+   columnas de 150 px. El bloque se apila y la tarjeta pierde el reparto de
+   media fila. Va al final a propósito: esas dos reglas tienen la misma
+   especificidad que las de arriba y solo así las pisa. */
+@media (max-width: 768px) {
+  #group-config .group-config-item {
+    flex: 1 1 auto;
+    max-width: none;
+  }
+}
+
 /* ── tanda-datos.css · vista Datos: catálogo, tablas de gestión y claustro ── */
 
 /**
@@ -5294,12 +5888,20 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
 
 /* ─── Panel de catálogo y paquete cifrado ──────────────────── */
 
+/* ─── Tarjeta del catálogo ────────────────────────────────── */
+/* Tres bloques —catálogo activo, paquete cifrado y datos— separados por
+   filetes. En cada uno el campo manda el ancho y las acciones van en su misma
+   línea: antes el campo se estiraba hasta el borde y los botones caían debajo,
+   pegados a la derecha. */
 .catalog-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 560px) auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
   margin-top: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
 }
 
 .catalog-field {
@@ -5327,13 +5929,12 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
 }
 
 .package-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 460px) auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
   margin-top: 16px;
-  padding-top: 16px;
-  border-top: 1px solid var(--border);
 }
 
 .package-row .catalog-field {
@@ -5362,10 +5963,20 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
   color: var(--success);
 }
 
+/* La fila de datos va aparte y con el botón de peligro separado a la derecha:
+   exportar e importar son rutina, restaurar no. */
 .data-actions {
-  margin-top: 14px;
-  padding-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 16px;
   border-top: 1px solid var(--border);
+}
+
+.data-actions .btn:last-child {
+  margin-left: auto;
 }
 
 /* ─── Toolbars y acciones ──────────────────────────────────── */
@@ -5978,6 +6589,82 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
 
 /* ─── Responsive ──────────────────────────────────────────── */
 
+/* ─── Paginación de las tablas ────────────────────────────── */
+/* Pie con «‹ Anterior», el recuento y «Siguiente ›»: las tablas largas se
+   recorren de 10 en 10 en vez de tener que bajar por 197 filas. */
+.table-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin-top: 12px;
+}
+
+.table-pagination-info {
+  font: 700 10px/1.4 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+.table-pagination .btn {
+  min-width: 96px;
+}
+
+/* ─── El tipo, como etiqueta ──────────────────────────────── */
+/* El tinte va en la píldora y no en la celda: una franja de color de punta a
+   punta pesa más que el dato y compite con el estado, que es lo que se toca. */
+.manage-table .td-tipo {
+  background: transparent;
+}
+
+.manage-table .tipo-pill {
+  display: inline-block;
+  max-width: 100%;
+  padding: 2px 9px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  color: var(--text);
+  font: 700 10px/1.6 var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  /* «Obligatoria de Rama · Mención CSI» no cabe en la columna: la etiqueta
+     envuelve en dos líneas en vez de desbordar sobre la celda de al lado. */
+  white-space: normal;
+}
+
+.manage-table .tipo-pill-vacio {
+  color: var(--text-light);
+}
+
+.manage-table .td-tipo-comun-basica .tipo-pill { background: var(--tipo-comun-basica); }
+.manage-table .td-tipo-comun-obligatoria .tipo-pill { background: var(--tipo-comun-obligatoria); }
+.manage-table .td-tipo-comun-optativa .tipo-pill { background: var(--tipo-comun-optativa); }
+.manage-table .td-tipo-comun-tfg .tipo-pill { background: var(--tipo-comun-tfg); }
+.manage-table .td-tipo-csi-optativa .tipo-pill { background: var(--tipo-csi-optativa); }
+.manage-table .td-tipo-csi-obligatoria .tipo-pill { background: var(--tipo-csi-obligatoria); }
+.manage-table .td-tipo-is-optativa .tipo-pill { background: var(--tipo-is-optativa); }
+.manage-table .td-tipo-is-obligatoria .tipo-pill { background: var(--tipo-is-obligatoria); }
+.manage-table .td-tipo-ti-optativa .tipo-pill { background: var(--tipo-ti-optativa); }
+.manage-table .td-tipo-ti-obligatoria .tipo-pill { background: var(--tipo-ti-obligatoria); }
+.manage-table .td-tipo-si-optativa .tipo-pill { background: var(--tipo-si-optativa); }
+.manage-table .td-tipo-si-obligatoria .tipo-pill { background: var(--tipo-si-obligatoria); }
+.manage-table .td-tipo-ic-optativa .tipo-pill { background: var(--tipo-ic-optativa); }
+.manage-table .td-tipo-ic-obligatoria .tipo-pill { background: var(--tipo-ic-obligatoria); }
+.manage-table .td-tipo-plan .tipo-pill { background: var(--bg-alt); }
+
+
+@media (max-width: 900px) {
+  .catalog-row,
+  .package-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .data-actions .btn:last-child {
+    margin-left: 0;
+  }
+}
+
 @media (max-width: 1100px) {
   .manage-table thead th,
   .manage-table tbody td {
@@ -6370,48 +7057,6 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
   text-transform: uppercase;
   color: var(--text-light);
 }
-
-/* ─── El tipo, como etiqueta ──────────────────────────────── */
-/* El tinte va en la píldora y no en la celda: una franja de color de punta a
-   punta pesa más que el dato y compite con el estado, que es lo que se toca. */
-.progress-table .td-tipo {
-  background: transparent;
-}
-
-.progress-table .tipo-pill {
-  display: inline-block;
-  max-width: 100%;
-  padding: 2px 9px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-pill);
-  color: var(--text);
-  font: 700 10px/1.6 var(--font-mono);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  /* «Obligatoria de Rama · Mención CSI» no cabe en la columna: la etiqueta
-     envuelve en dos líneas en vez de desbordar sobre la celda de al lado. */
-  white-space: normal;
-}
-
-.progress-table .td-tipo-vacio .tipo-pill {
-  color: var(--text-light);
-}
-
-.progress-table .td-tipo-comun-basica .tipo-pill { background: var(--tipo-comun-basica); }
-.progress-table .td-tipo-comun-obligatoria .tipo-pill { background: var(--tipo-comun-obligatoria); }
-.progress-table .td-tipo-comun-optativa .tipo-pill { background: var(--tipo-comun-optativa); }
-.progress-table .td-tipo-comun-tfg .tipo-pill { background: var(--tipo-comun-tfg); }
-.progress-table .td-tipo-csi-optativa .tipo-pill { background: var(--tipo-csi-optativa); }
-.progress-table .td-tipo-csi-obligatoria .tipo-pill { background: var(--tipo-csi-obligatoria); }
-.progress-table .td-tipo-is-optativa .tipo-pill { background: var(--tipo-is-optativa); }
-.progress-table .td-tipo-is-obligatoria .tipo-pill { background: var(--tipo-is-obligatoria); }
-.progress-table .td-tipo-ti-optativa .tipo-pill { background: var(--tipo-ti-optativa); }
-.progress-table .td-tipo-ti-obligatoria .tipo-pill { background: var(--tipo-ti-obligatoria); }
-.progress-table .td-tipo-si-optativa .tipo-pill { background: var(--tipo-si-optativa); }
-.progress-table .td-tipo-si-obligatoria .tipo-pill { background: var(--tipo-si-obligatoria); }
-.progress-table .td-tipo-ic-optativa .tipo-pill { background: var(--tipo-ic-optativa); }
-.progress-table .td-tipo-ic-obligatoria .tipo-pill { background: var(--tipo-ic-obligatoria); }
-.progress-table .td-tipo-plan .tipo-pill { background: var(--bg-alt); }
 
 /* ─── Menciones y filtro de la lista ──────────────────────── */
 /* Sin `display` propio a propósito: el contenedor del filtro y el propio
@@ -6949,7 +7594,7 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
 /* Una sola franja con el porcentaje grande y los totales en línea, separados
    por filetes finos. Sustituye a la rejilla de cuatro tarjetas: con los mismos
    datos, la vista se lee de un vistazo y no ocupa media pantalla. */
-.progress-hero {
+.section-band {
   display: flex;
   align-items: flex-end;
   flex-wrap: wrap;
@@ -6959,48 +7604,48 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
   border-bottom: 1px solid var(--border);
 }
 
-.progress-hero-figure {
+.section-band-figure {
   display: flex;
   align-items: baseline;
   gap: 12px;
   margin: 0;
 }
 
-.progress-hero-num {
+.section-band-num {
   font: 700 44px/0.9 var(--font-sans);
   letter-spacing: -0.03em;
   color: var(--accent);
   font-variant-numeric: tabular-nums;
 }
 
-.progress-hero-label {
+.section-band-label {
   font: 700 10px/1.6 var(--font-mono);
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--text-light);
 }
 
-.progress-hero-sub {
+.section-band-sub {
   display: block;
   color: var(--text-light);
 }
 
-.progress-hero-stats {
+.section-band-stats {
   display: flex;
   margin: 0 0 0 auto;
 }
 
-.progress-hero-stat {
+.section-band-stat {
   padding: 0 18px;
   border-left: 1px solid var(--border);
 }
 
-.progress-hero-stat:first-child {
+.section-band-stat:first-child {
   padding-left: 0;
   border-left: 0;
 }
 
-.progress-hero-stat b {
+.section-band-stat b {
   display: block;
   font: 700 20px/1.2 var(--font-mono);
   letter-spacing: -0.02em;
@@ -7008,7 +7653,7 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
   font-variant-numeric: tabular-nums;
 }
 
-.progress-hero-stat span {
+.section-band-stat span {
   display: block;
   margin-top: 2px;
   font: 10px/1.4 var(--font-mono);
@@ -7067,16 +7712,16 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
 
 /* ─── Pantallas estrechas ─────────────────────────────────── */
 @media (max-width: 768px) {
-  .progress-hero {
+  .section-band {
     gap: 12px 20px;
   }
 
-  .progress-hero-stats {
+  .section-band-stats {
     margin-left: 0;
     flex-wrap: wrap;
   }
 
-  .progress-hero-stat {
+  .section-band-stat {
     padding: 0 14px;
   }
 
