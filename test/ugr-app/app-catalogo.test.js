@@ -105,7 +105,7 @@ describe("catálogo activo y paquete cifrado (monolito real)", () => {
     expect(app.store.getState().ui.view).toBe("horario");
   });
 
-  it("los menús de exportar e importar se abren y el paquete enseña su contraseña", async () => {
+  it("los menús abren el paquete en un modal que se puede cerrar", async () => {
     const catalog = fakeCatalog();
     app = await bootUgrApp({ subjects: [], catalog });
     await flush();
@@ -122,10 +122,28 @@ describe("catálogo activo y paquete cifrado (monolito real)", () => {
     document.getElementById("btn-import-menu").click();
     const importMenu = document.getElementById("import-menu-list");
     expect(importMenu.hidden).toBe(false);
-    expect(document.getElementById("package-row").hidden).toBe(true);
-    document.getElementById("btn-package-option").click();
-    expect(document.getElementById("package-row").hidden).toBe(false);
+
+    const modal = document.getElementById("package-modal");
+    const opener = document.getElementById("btn-package-option");
+    opener.focus();
+    opener.click();
+    expect(modal.hidden).toBe(false);
     expect(importMenu.hidden).toBe(true);
+    expect(document.activeElement).toBe(document.getElementById("package-password"));
+
+    document.getElementById("package-modal-close").click();
+    expect(modal.hidden).toBe(true);
+    // La contraseña no se queda escrita (el foco vuelve a «Importar» en el
+    // navegador; jsdom no reproduce ese movimiento al ocultar el modal).
+    expect(document.getElementById("package-password").value).toBe("");
+
+    opener.click();
+    document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
+    expect(modal.hidden).toBe(true);
+
+    opener.click();
+    modal.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    expect(modal.hidden).toBe(true);
   });
 
   it("cambiar de catálogo lo activa y refresca la vista", async () => {

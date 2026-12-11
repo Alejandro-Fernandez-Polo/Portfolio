@@ -5909,11 +5909,6 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
   outline-offset: -2px;
 }
 
-/* La fila del paquete se enseña al elegir su opción en «Importar». */
-.package-row[hidden] {
-  display: none;
-}
-
 .catalog-row {
   display: grid;
   grid-template-columns: minmax(0, 560px) auto;
@@ -5944,19 +5939,6 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
   font-size: 11px;
   line-height: 1.5;
   color: var(--text-light);
-}
-
-.package-row {
-  display: grid;
-  grid-template-columns: minmax(0, 460px) auto;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px 20px;
-  margin-top: 14px;
-}
-
-.package-row .catalog-field {
-  flex-basis: 340px;
 }
 
 .package-status {
@@ -6670,8 +6652,7 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
 
 
 @media (max-width: 900px) {
-  .catalog-row,
-  .package-row {
+  .catalog-row {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -6701,15 +6682,13 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
 }
 
 @media (max-width: 768px) {
-  .catalog-row,
-  .package-row {
+  .catalog-row {
     flex-direction: column;
     align-items: stretch;
     gap: 12px;
   }
 
-  .catalog-field,
-  .package-row .catalog-field {
+  .catalog-field {
     flex: 0 0 auto;
     min-width: 0;
   }
@@ -7807,6 +7786,7 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
    marcado o en una clase propia; se respeta y no se redecide aquí. */
 #import-wizard-modal .modal { max-width: 780px; }
 #share-modal .modal { max-width: 480px; }
+#package-modal .modal { max-width: 520px; }
 .profesor-modal { max-width: 620px; }
 .asignatura-modal { max-width: 560px; }
 .profesor-form-modal { max-width: 520px; }

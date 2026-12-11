@@ -265,19 +265,6 @@
         <div class="catalog-block">
           <h3>Añadir un catálogo</h3>
           <p class="catalog-hint">Desde «Importar»: un catálogo propio, una copia de seguridad o el paquete cifrado del autor. ¿Vas a importar un CSV? <a href="/ugr/datasets/plantilla_horario.csv" download="plantilla_horario.csv">Descarga la plantilla</a>.</p>
-          <div class="package-row" id="package-row" hidden>
-            <div class="config-field catalog-field">
-              <label for="package-password">Paquete del autor (cifrado)</label>
-              <input type="password" id="package-password" class="filter-select" placeholder="Contraseña"
-                     autocomplete="off" aria-describedby="package-hint">
-              <small id="package-hint">Con la contraseña se importan las valoraciones reales del volcado —profesores,
-                opiniones y comentarios— como un catálogo propio. La contraseña no se guarda.</small>
-            </div>
-            <div class="catalog-actions">
-              <button id="btn-package-unlock" class="btn btn-secondary" type="button">Desbloquear</button>
-            </div>
-          </div>
-          <p id="package-status" class="package-status" role="status"></p>
         </div>
 
         <div class="catalog-block">
@@ -697,6 +684,30 @@
           <button type="submit" class="btn btn-primary" id="share-submit">Generar enlace</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- Modal: paquete cifrado del autor -->
+  <div id="package-modal" class="modal-overlay" role="dialog" aria-modal="true"
+       aria-labelledby="package-modal-title" aria-describedby="package-hint" hidden>
+    <div class="modal package-modal">
+      <div class="modal-header">
+        <h2 id="package-modal-title">Paquete del autor</h2>
+        <button type="button" class="modal-close-btn" id="package-modal-close" aria-label="Cerrar">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="share-desc">Con la contraseña se importan las valoraciones reales del volcado —profesores, opiniones y comentarios— como un catálogo propio. La contraseña no se guarda.</p>
+        <div class="form-field">
+          <label for="package-password">Contraseña</label>
+          <input type="password" id="package-password" placeholder="Contraseña" autocomplete="off" aria-describedby="package-hint">
+        </div>
+        <p id="package-hint" class="share-hint">La contraseña no se guarda en ningún sitio: se pide cada vez que quieras importar el paquete.</p>
+        <p id="package-status" class="package-status" role="status"></p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="package-cancel">Cancelar</button>
+        <button type="button" class="btn btn-primary" id="btn-package-unlock">Desbloquear</button>
+      </div>
     </div>
   </div>
 

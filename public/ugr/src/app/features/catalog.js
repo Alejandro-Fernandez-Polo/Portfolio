@@ -140,6 +140,42 @@ export function createCatalogView({
     status.className = tipo ? `package-status ${tipo}` : "package-status";
   }
 
+  /** Foco al abrir el modal del paquete, para devolverlo al cerrar. */
+  let returnFocus = null;
+
+  /** Abre el modal del paquete (la contraseña se pide cada vez). */
+  function openPackageModal() {
+    const modal = document.getElementById("package-modal");
+    if (!modal || !modal.hidden) return;
+    // Al pulsar la opción, su menú ya se ha cerrado y el foco puede haberse
+    // quedado en el body: en ese caso vuelve al botón «Importar» al cerrar.
+    const active = document.activeElement;
+    returnFocus =
+      active && active !== document.body && !active.closest("[hidden]")
+        ? active
+        : document.getElementById("btn-import-menu");
+    modal.hidden = false;
+    setStatus("");
+    document.getElementById("package-password")?.focus();
+  }
+
+  /** Cierra el modal y devuelve el foco; la contraseña no se queda escrita. */
+  function closePackageModal() {
+    const modal = document.getElementById("package-modal");
+    if (!modal || modal.hidden) return;
+    modal.hidden = true;
+    const input = document.getElementById("package-password");
+    if (input) input.value = "";
+    // La opción que abrió el modal vive en un menú que ya se cerró: si no se
+    // puede enfocar, el foco vuelve al botón «Importar».
+    let target = returnFocus;
+    returnFocus = null;
+    if (target && (!document.contains(target) || target.closest("[hidden]"))) {
+      target = document.getElementById("btn-import-menu");
+    }
+    if (target && typeof target.focus === "function" && document.contains(target)) target.focus();
+  }
+
   /**
    * Abre el paquete con la contraseña y lo importa como catálogo **propio**:
    * identificador distinto al de la muestra (así se puede volver a ella desde
@@ -200,6 +236,8 @@ export function createCatalogView({
       input.value = "";
       setStatus(`Catálogo del volcado activo: ${asignaciones} asignaciones y ${perfiles} perfiles.`);
       notify("Catálogo del volcado importado", "success");
+      // El modal ya cumplió: se cierra y el aviso queda en el toast.
+      closePackageModal();
     } catch {
       setStatus("No se pudo abrir el paquete.", "error");
     } finally {
@@ -242,13 +280,9 @@ export function createCatalogView({
     });
 
     const packageOption = document.getElementById("btn-package-option");
-    const packageRow = document.getElementById("package-row");
-    if (packageOption && packageRow && !packageOption.dataset.packageOptionBound) {
+    if (packageOption && !packageOption.dataset.packageOptionBound) {
       packageOption.dataset.packageOptionBound = "1";
-      packageOption.addEventListener("click", () => {
-        packageRow.hidden = false;
-        document.getElementById("package-password")?.focus();
-      });
+      packageOption.addEventListener("click", openPackageModal);
     }
   }
 
@@ -266,6 +300,20 @@ export function createCatalogView({
         importar();
       }
     });
+
+    // El modal se cierra con la X, «Cancelar», un clic en el velo y Escape.
+    const modal = document.getElementById("package-modal");
+    if (modal && !modal.dataset.packageModalBound) {
+      modal.dataset.packageModalBound = "1";
+      document.getElementById("package-modal-close")?.addEventListener("click", closePackageModal);
+      document.getElementById("package-cancel")?.addEventListener("click", closePackageModal);
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closePackageModal();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !modal.hidden) closePackageModal();
+      });
+    }
   }
 
   return { renderSelector, setup };
