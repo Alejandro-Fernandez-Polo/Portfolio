@@ -148,6 +148,22 @@ describe("camino selección → calendario → configuración (monolito real)", 
     expect(textOf("#summary-content")).toContain("Selecciona asignaturas");
   });
 
+  it("la tarjeta se marca con el teclado y anuncia el estado", async () => {
+    let card = document.querySelector('.subject-card[data-codigo="FFT"]');
+    expect(card.getAttribute("role")).toBe("checkbox");
+    expect(card.getAttribute("aria-checked")).toBe("false");
+
+    card.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
+    await flush();
+    card = document.querySelector('.subject-card[data-codigo="FFT"]');
+    expect(card.getAttribute("aria-checked")).toBe("true");
+    expect(app.legacy.getState().selectedSubjects).toEqual({ FFT: true });
+
+    card.dispatchEvent(new KeyboardEvent("keydown", { key: " ", bubbles: true }));
+    await flush();
+    expect(app.legacy.getState().selectedSubjects).toEqual({});
+  });
+
   it("dos asignaturas que solapan cuentan un conflicto y lo marcan en el calendario", async () => {
     clickSubject("FFT");
     await flush();
@@ -271,6 +287,9 @@ describe("camino selección → calendario → configuración (monolito real)", 
     const thTras = document.querySelector('#saved-configs-list th[data-sort="name"]');
     expect(thTras.className).toContain("sort-active");
     expect(thTras.textContent).toContain("\u25BC");
+    // La cabecera es un botón real y anuncia el orden.
+    expect(thTras.getAttribute("aria-sort")).toBe("descending");
+    expect(thTras.querySelector(".th-sort")).not.toBeNull();
 
     // Y el siguiente vuelve a ascendente.
     thTras.click();
@@ -293,6 +312,7 @@ describe("camino selección → calendario → configuración (monolito real)", 
     document.querySelector('#saved-configs-list [data-action="favorite"]').click();
     await flush();
     expect(document.querySelectorAll("#saved-configs-list .btn-fav.active")).toHaveLength(1);
+    expect(document.querySelector('#saved-configs-list [data-action="favorite"]').getAttribute("aria-pressed")).toBe("true");
 
     document.getElementById("btn-toggle-favorites").click();
     await flush();

@@ -241,8 +241,8 @@ export function createSubjectsView({
           isPassed ? 'is-passed' : ''
         ].filter(Boolean).join(' ');
 
-        html += `<div class="${cls}" data-codigo="${s.codigo}">`;
-        html += `<div class="check-indicator ${isSelected ? 'checked' : 'unchecked'}">${isSelected ? '✓' : ''}</div>`;
+        html += `<div class="${cls}" data-codigo="${s.codigo}" role="checkbox" aria-checked="${isSelected ? 'true' : 'false'}" tabindex="0">`;
+        html += `<div class="check-indicator ${isSelected ? 'checked' : 'unchecked'}" aria-hidden="true">${isSelected ? '✓' : ''}</div>`;
         // El tipo va primero (qué es la asignatura) y la mención después.
         const etiquetas = [];
         if (s.caracter) etiquetas.push(`<span class="subject-tipo">${s.caracter}</span>`);
@@ -269,6 +269,17 @@ export function createSubjectsView({
       card.addEventListener('click', () => {
         const codigo = card.dataset.codigo;
         toggleSubject(codigo);
+      });
+    });
+
+    // Teclado: la tarjeta es un checkbox con `aria-checked`; Enter y Espacio
+    // marcan y desmarcan, salvo cuando el foco está en el botón de dificultad.
+    container.querySelectorAll('.subject-card').forEach(card => {
+      card.addEventListener('keydown', (event) => {
+        if (event.key !== 'Enter' && event.key !== ' ' && event.key !== 'Spacebar') return;
+        if (event.target.closest && event.target.closest('.subject-diff')) return;
+        event.preventDefault();
+        toggleSubject(card.dataset.codigo);
       });
     });
 

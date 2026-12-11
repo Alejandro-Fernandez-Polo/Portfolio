@@ -5002,6 +5002,28 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
   transition: color var(--transition);
 }
 
+/* El texto de la cabecera ordenable es un botón real: mismo aspecto que el
+   `th`, pero enfocable y con Enter/Espacio. */
+.saved-configs-table .th-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.saved-configs-table .th-sort:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
 .saved-configs-table th.sortable:hover {
   color: var(--text);
 }

@@ -169,7 +169,7 @@ export function createGroupConfigView({
 
         html += `<div class="group-option ${isSelected ? "selected" : ""} ${isPreferred ? "preferred" : ""}" `;
         html += `data-codigo="${codigo}" data-letra="${group.letra}" data-type="teoria">`;
-        html += `<input type="radio" name="teoria-${codigo}" ${isSelected ? "checked" : ""}>`;
+        html += `<input type="radio" name="teoria-${codigo}" id="grupo-teoria-${codigo}-${group.letra}" aria-label="Grupo ${group.letra}, ${group.turno}" ${isSelected ? "checked" : ""}>`;
         html += `<div class="group-info">`;
         const profName = getProfName(codigo, group.letra);
 
@@ -225,7 +225,7 @@ export function createGroupConfigView({
 
             html += `<div class="group-option ${isCurrentPractica ? "selected" : ""} ${isAutoSelected ? "preferred-practica" : ""}" `;
             html += `data-codigo="${codigo}" data-sub="${sub}" data-type="practica">`;
-            html += `<input type="radio" name="practica-${codigo}" ${isCurrentPractica ? "checked" : ""}>`;
+            html += `<input type="radio" name="practica-${codigo}" id="grupo-practica-${codigo}-${sub}" aria-label="Subgrupo ${sub}" ${isCurrentPractica ? "checked" : ""}>`;
             html += `<div class="group-info">`;
             html += `<div class="group-label">${sub} ${isAutoSelected ? '<span class="group-auto">auto</span>' : ""}</div>`;
             html += `<div class="group-schedule">`;
@@ -285,23 +285,40 @@ export function createGroupConfigView({
       });
     });
 
-    content.querySelectorAll(".group-option").forEach((opt) => {
-      opt.addEventListener("click", () => {
-        const codigo = opt.dataset.codigo;
-        if (opt.dataset.type === "teoria") {
-          state.groupChoices[codigo].teoria = opt.dataset.letra;
-          const subject = getSubjects().find((s) => s.codigo === codigo);
-          const group = subject.grupos.find((g) => g.letra === opt.dataset.letra);
-          if (group && group.practicas && group.practicas.subgrupos.length > 0) {
-            state.groupChoices[codigo].practica = group.practicas.subgrupos[0];
-          } else {
-            state.groupChoices[codigo].practica = null;
-          }
+    // La elección se encola aquí; persistir y repintar es del llamante. Elegir
+    // teoría reinicia el subgrupo de prácticas al primero de ese grupo.
+    const aplicarOpcion = (opt) => {
+      const codigo = opt.dataset.codigo;
+      if (opt.dataset.type === "teoria") {
+        state.groupChoices[codigo].teoria = opt.dataset.letra;
+        const subject = getSubjects().find((s) => s.codigo === codigo);
+        const group = subject.grupos.find((g) => g.letra === opt.dataset.letra);
+        if (group && group.practicas && group.practicas.subgrupos.length > 0) {
+          state.groupChoices[codigo].practica = group.practicas.subgrupos[0];
         } else {
-          state.groupChoices[codigo].practica = opt.dataset.sub;
+          state.groupChoices[codigo].practica = null;
         }
-        onGroupChosen();
+      } else {
+        state.groupChoices[codigo].practica = opt.dataset.sub;
+      }
+      onGroupChosen();
+    };
+
+    content.querySelectorAll(".group-option").forEach((opt) => {
+      opt.addEventListener("click", (event) => {
+        // El clic en el propio radio lo resuelve `change` (ratón y teclado).
+        if (event.target && event.target.type === "radio") return;
+        aplicarOpcion(opt);
       });
+    });
+
+    // Teclado: el radio es nativo y enfocable; al cambiarlo con flechas o
+    // Espacio, `change` aplica la misma elección que el clic.
+    content.addEventListener("change", (event) => {
+      const radio = event.target;
+      if (!radio || radio.type !== "radio") return;
+      const opt = radio.closest(".group-option");
+      if (opt) aplicarOpcion(opt);
     });
   }
 

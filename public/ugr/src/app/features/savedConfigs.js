@@ -362,24 +362,35 @@ export function createSavedConfigsView({
     return sortDir === "asc" ? " \u25B2" : " \u25BC";
   }
 
+  /** `aria-sort` de la cabecera: solo la columna activa lo lleva distinto de «none». */
+  function ariaSort(field) {
+    if (sortField !== field) return "none";
+    return sortDir === "asc" ? "ascending" : "descending";
+  }
+
   function headerHtml(freeDaysSortable) {
+    // Cada cabecera ordenable lleva un botón de verdad (enfocable y con
+    // Enter/Espacio) y el `aria-sort` que anuncia el orden actual.
+    const col = (field, label) =>
+      `<th scope="col" data-sort="${field}" aria-sort="${ariaSort(field)}" class="sortable${sortField === field ? " sort-active" : ""}">` +
+      `<button type="button" class="th-sort" data-sort="${field}">${label}${arrow(field)}</button></th>`;
     let html = "<thead><tr>";
-    html += '<th class="col-fav-head">\u2605</th>';
-    html += `<th data-sort="name" class="sortable${sortField === "name" ? " sort-active" : ""}">Nombre${arrow("name")}</th>`;
-    html += `<th data-sort="count" class="sortable${sortField === "count" ? " sort-active" : ""}">N. Asig${arrow("count")}</th>`;
-    html += `<th data-sort="turno" class="sortable${sortField === "turno" ? " sort-active" : ""}">Turno${arrow("turno")}</th>`;
-    html += `<th data-sort="manana" class="sortable${sortField === "manana" ? " sort-active" : ""}">D\u00EDas M${arrow("manana")}</th>`;
-    html += `<th data-sort="tarde" class="sortable${sortField === "tarde" ? " sort-active" : ""}">D\u00EDas T${arrow("tarde")}</th>`;
+    html += '<th class="col-fav-head" scope="col">\u2605</th>';
+    html += col("name", "Nombre");
+    html += col("count", "N. Asig");
+    html += col("turno", "Turno");
+    html += col("manana", "D\u00EDas M");
+    html += col("tarde", "D\u00EDas T");
     // La columna «Días libres» solo es ordenable si hay algo que ordenar: con
     // todas las configuraciones con los mismos días libres, el clic no movería
     // nada y la cabecera no debe invitar a pulsarla.
     html += freeDaysSortable
-      ? `<th data-sort="freeDays" class="sortable${sortField === "freeDays" ? " sort-active" : ""}">D\u00EDas libres${arrow("freeDays")}</th>`
-      : '<th class="col-freedays">D\u00EDas libres</th>';
-    html += `<th data-sort="deadHours" class="sortable${sortField === "deadHours" ? " sort-active" : ""}">Huecos${arrow("deadHours")}</th>`;
-    html += `<th data-sort="profScore" class="sortable${sortField === "profScore" ? " sort-active" : ""}">Prof${arrow("profScore")}</th>`;
-    html += `<th data-sort="sameGroup" class="sortable${sortField === "sameGroup" ? " sort-active" : ""}">Grupo${arrow("sameGroup")}</th>`;
-    html += '<th class="col-actions-head">Acciones</th>';
+      ? col("freeDays", "D\u00EDas libres")
+      : '<th scope="col" class="col-freedays">D\u00EDas libres</th>';
+    html += col("deadHours", "Huecos");
+    html += col("profScore", "Prof");
+    html += col("sameGroup", "Grupo");
+    html += '<th class="col-actions-head" scope="col">Acciones</th>';
     html += "</tr></thead>";
     return html;
   }
@@ -399,7 +410,7 @@ export function createSavedConfigsView({
     const favorited = isConfigFavorited(config);
     const comparing = getCompareIds().includes(config.id);
     let html = "<tr>";
-    html += `<td class="col-fav"><button class="btn-fav ${favorited ? "active" : ""}" data-action="favorite" data-id="${config.id}" aria-label="${favorited ? "Quitar de favoritas" : "Marcar como favorita"}" title="${favorited ? "Quitar de favoritas" : "Marcar como favorita"}">${favorited ? "\u2605" : "\u2606"}</button></td>`;
+    html += `<td class="col-fav"><button class="btn-fav ${favorited ? "active" : ""}" data-action="favorite" data-id="${config.id}" aria-pressed="${favorited}" aria-label="${favorited ? "Quitar de favoritas" : "Marcar como favorita"}" title="${favorited ? "Quitar de favoritas" : "Marcar como favorita"}">${favorited ? "\u2605" : "\u2606"}</button></td>`;
     // Los horarios generados con tope de asignaturas dicen qué se quedó fuera:
     // es lo que distingue una fila de otra cuando las dos son de N materias.
     const fuera = Array.isArray(config.excluded) && config.excluded.length

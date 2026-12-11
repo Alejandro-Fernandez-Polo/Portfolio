@@ -111,6 +111,21 @@ describe("el panel de grupos (monolito real)", () => {
     expect(porSub("A2").classList.contains("selected")).toBe(true);
   });
 
+  it("los grupos se eligen con el teclado (change del radio)", async () => {
+    const app = await bootConSeleccion();
+
+    // La lista está cerrada, pero el radio existe y es el control real: al
+    // cambiarlo con el teclado, `change` aplica la misma elección que el clic.
+    const radioB = document.querySelector('.group-option[data-letra="B"] input[type="radio"]');
+    expect(radioB).not.toBeNull();
+    expect(radioB.getAttribute("aria-label")).toContain("Grupo B");
+    radioB.checked = true;
+    radioB.dispatchEvent(new Event("change", { bubbles: true }));
+    await flush();
+
+    expect(app.legacy.getState().groupChoices.FFT.teoria).toBe("B");
+  });
+
   it("el apellido marca el subgrupo que le toca como automático", async () => {
     const app = await bootConSeleccion();
 
