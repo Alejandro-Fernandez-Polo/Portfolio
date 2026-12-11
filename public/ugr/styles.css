@@ -1104,12 +1104,6 @@ main {
   background: var(--danger);
   color: var(--text-inverse);
 }
-#actions {
-  display: flex;
-  gap: 0.8rem;
-  flex-wrap: wrap;
-  justify-content: center;
-}
 
 /* ─── Saved Configs ──────────────────────────────────────── */
 .save-config-row {
@@ -2094,8 +2088,6 @@ footer {
   .summary-grid { grid-template-columns: 1fr 1fr; }
   #calendar { min-width: 500px; }
   .cal-event { font-size: 0.6rem; }
-  #actions { flex-direction: column; }
-  #actions .btn { width: 100%; }
   .group-config-grid { flex-direction: column; }
   .group-config-item { flex: 1 1 100%; min-width: 0; }
   .group-config-columns { flex-direction: column; gap: 0.3rem; }
@@ -3939,14 +3931,17 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
 }
 
 /* ─── Barra de mandos de la vista ──────────────────────────── */
-/* Cuatrimestre, mención, turno y apellido en una fila, con la misma piel que
-   los filtros de Datos y Progreso. Antes eran dos paneles y unas pestañas
-   dentro de la lista. */
+/* Cuatrimestre, mención y apellido dentro del panel de asignaturas: es la
+   fila de filtros de la lista que tiene debajo, no una pantalla aparte. */
 .horario-toolbar {
   display: flex;
   align-items: flex-start;
   flex-wrap: wrap;
+  justify-content: space-between;
   gap: 12px 24px;
+  padding-top: 10px;
+  margin-bottom: 12px;
+  border-top: 1px solid var(--border);
 }
 
 /* Las pestañas se alinean con los controles, no con sus rótulos. */
@@ -3986,7 +3981,6 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
   align-items: flex-start;
   justify-content: flex-end;
   gap: 12px 20px;
-  margin-left: auto;
 }
 
 .horario-toolbar-fields .config-field {
@@ -3995,6 +3989,14 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
 
 /* Sin menciones el módulo esconde el desplegable; su campo se va con él. */
 .horario-toolbar-fields .config-field:has(> select[hidden]) {
+  display: none;
+}
+
+/* El apellido no reparte subgrupos en la UGR: el campo vive en el marcado por
+   si la app cubre otras titulaciones, pero aquí no se enseña. `display: flex`
+   de `.config-field` gana al `[hidden]` del navegador, así que hace falta la
+   regla. */
+.horario-toolbar-fields .config-field[hidden] {
   display: none;
 }
 
@@ -4917,14 +4919,6 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
   font-weight: 700;
 }
 
-/* ─── Acciones ─────────────────────────────────────────────── */
-
-#actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
 /* ─── Configuraciones guardadas ────────────────────────────── */
 
 .saved-configs-header-actions {
@@ -5254,6 +5248,28 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
 
   .calendar-header-actions {
     justify-content: flex-start;
+  }
+
+  /* La barra de filtros del panel de asignaturas se apila: pestañas en una
+     fila completa y los dos campos debajo, sin dejar una columna estrecha. */
+  .horario-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .horario-toolbar .tabs {
+    width: 100%;
+    flex-direction: row;
+    margin-top: 0;
+  }
+
+  .horario-toolbar .tab {
+    flex: 1 1 auto;
+    text-align: center;
+  }
+
+  .horario-toolbar-fields .config-field {
+    flex: 1 1 100%;
   }
 
   /* El grupo se apila: en una columna, la tira horizontal obligaría a

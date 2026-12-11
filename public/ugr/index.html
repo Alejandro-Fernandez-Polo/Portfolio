@@ -58,31 +58,32 @@
   <main>
     <!-- ═══ VISTA: HORARIO ═══ -->
     <div id="view-horario" class="view active">
-      <!-- Barra de mandos: cuatrimestre, mención y apellido en una sola fila,
-           como en las demás pestañas. Los controles y sus ids son los de
-           siempre; solo cambian de sitio. -->
-      <section id="horario-toolbar" class="panel horario-toolbar">
-        <div class="tabs" role="group" aria-label="Cuatrimestre">
-          <button class="tab active" data-cuatrimestre="1">1er Cuatrimestre</button>
-          <button class="tab" data-cuatrimestre="2">2º Cuatrimestre</button>
-        </div>
-        <div class="horario-toolbar-fields">
-          <div class="config-field">
-            <label for="subjects-mencion">Mención</label>
-            <select id="subjects-mencion" class="filter-select" aria-label="Ver solo una mención" hidden></select>
-          </div>
-          <div class="config-field">
-            <label for="apellido">Apellido</label>
-            <input type="text" id="apellido" placeholder="Ej: García" autocomplete="off">
-            <small>Para auto-asignar subgrupos de práctica</small>
-          </div>
-        </div>
-      </section>
-
-      <!-- Selección de asignaturas -->
+      <!-- Selección de asignaturas. La barra de mandos (cuatrimestre, mención
+           y apellido) vive dentro del panel, bajo el título: filtra la lista
+           que tiene justo debajo. Los controles y sus ids no cambian. -->
       <section id="subject-selection" class="panel">
         <div class="panel-header">
           <h2>Asignaturas</h2>
+        </div>
+        <div id="horario-toolbar" class="horario-toolbar">
+          <div class="tabs" role="group" aria-label="Cuatrimestre">
+            <button class="tab active" data-cuatrimestre="1">1er Cuatrimestre</button>
+            <button class="tab" data-cuatrimestre="2">2º Cuatrimestre</button>
+          </div>
+          <div class="horario-toolbar-fields">
+            <div class="config-field">
+              <label for="subjects-mencion">Mención</label>
+              <select id="subjects-mencion" class="filter-select" aria-label="Ver solo una mención" hidden></select>
+            </div>
+            <!-- En la UGR los subgrupos de prácticas los asigna la Escuela, no
+                 el apellido: el campo se queda en el marcado, oculto, para
+                 recuperarlo si la app cubre otras titulaciones. -->
+            <div class="config-field" hidden>
+              <label for="apellido">Apellido</label>
+              <input type="text" id="apellido" placeholder="Ej: García" autocomplete="off">
+              <small>Para auto-asignar subgrupos de práctica</small>
+            </div>
+          </div>
         </div>
         <div id="subjects-container"></div>
       </section>
@@ -133,10 +134,12 @@
         <div class="calendar-header-row">
           <h2>Calendario Semanal</h2>
           <div class="calendar-header-actions">
+            <button id="btn-share" class="btn btn-secondary" disabled title="Copia un enlace cifrado con tu horario">Compartir Enlace</button>
             <button type="button" id="btn-view-compact" class="btn-view" aria-pressed="false" title="Quita de la semana las horas sin clase para que ocupe menos">Compactar huecos</button>
             <button id="toggle-group-config" class="btn-toggle" style="display:none;" title="Elegir el grupo de teoría y el subgrupo de prácticas de cada asignatura">
               <span class="toggle-icon">&#9660;</span> Configurar grupos
             </button>
+            <button id="btn-clear-selected" class="btn btn-danger" title="Quita las asignaturas marcadas de la selección">Eliminar Seleccionadas</button>
           </div>
         </div>
 
@@ -199,12 +202,6 @@
       </section>
 
       </div>
-
-      <!-- Acciones -->
-      <section id="actions" class="panel">
-        <button id="btn-share" class="btn btn-secondary" disabled title="Copia un enlace cifrado con tu horario">Compartir Enlace</button>
-        <button id="btn-clear-selected" class="btn btn-danger" title="Quita las asignaturas marcadas de la selección">Eliminar Seleccionadas</button>
-      </section>
 
     <!-- Configuraciones guardadas -->
     <section id="saved-configs" class="panel">
