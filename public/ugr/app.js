@@ -923,7 +923,7 @@
         const data = JSON.parse(evt.target.result);
 
         if (data.type !== 'ugr-horario-full') {
-          showToast('Formato de archivo no válido', 'error');
+          showToast('Ese archivo no es una copia de seguridad de /ugr', 'error');
           return;
         }
 

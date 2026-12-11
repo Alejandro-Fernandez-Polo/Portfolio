@@ -208,8 +208,53 @@ export function createCatalogView({
   }
 
   /** Monta la vista: desplegable, exportación y flujo de la contraseña. */
+  /**
+   * Los menús de «Exportar» e «Importar»: abrir/cerrar con el botón, cerrar al
+   * elegir una opción, con un clic fuera o con Escape. La opción del paquete
+   * enseña su fila de contraseña.
+   */
+  function setupMenus() {
+    document.querySelectorAll(".action-menu").forEach((menu) => {
+      const toggle = menu.querySelector("button[aria-haspopup]");
+      const list = menu.querySelector(".action-menu-list");
+      if (!toggle || !list || toggle.dataset.menuBound) return;
+      toggle.dataset.menuBound = "1";
+      const cerrar = () => {
+        list.hidden = true;
+        toggle.setAttribute("aria-expanded", "false");
+      };
+      toggle.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (list.hidden) {
+          list.hidden = false;
+          toggle.setAttribute("aria-expanded", "true");
+        } else {
+          cerrar();
+        }
+      });
+      list.querySelectorAll("button").forEach((item) => item.addEventListener("click", cerrar));
+      document.addEventListener("click", (e) => {
+        if (!menu.contains(e.target)) cerrar();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") cerrar();
+      });
+    });
+
+    const packageOption = document.getElementById("btn-package-option");
+    const packageRow = document.getElementById("package-row");
+    if (packageOption && packageRow && !packageOption.dataset.packageOptionBound) {
+      packageOption.dataset.packageOptionBound = "1";
+      packageOption.addEventListener("click", () => {
+        packageRow.hidden = false;
+        document.getElementById("package-password")?.focus();
+      });
+    }
+  }
+
   function setup() {
     setupSelector();
+    setupMenus();
     const input = document.getElementById("package-password");
     const button = document.getElementById("btn-package-unlock");
     if (!input || !button || button.dataset.packageBound) return;

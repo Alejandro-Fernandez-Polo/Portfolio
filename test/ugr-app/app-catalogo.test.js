@@ -105,6 +105,29 @@ describe("catálogo activo y paquete cifrado (monolito real)", () => {
     expect(app.store.getState().ui.view).toBe("horario");
   });
 
+  it("los menús de exportar e importar se abren y el paquete enseña su contraseña", async () => {
+    const catalog = fakeCatalog();
+    app = await bootUgrApp({ subjects: [], catalog });
+    await flush();
+
+    const exportMenu = document.getElementById("export-menu-list");
+    const exportToggle = document.getElementById("btn-export-menu");
+    expect(exportMenu.hidden).toBe(true);
+    exportToggle.click();
+    expect(exportMenu.hidden).toBe(false);
+    expect(exportToggle.getAttribute("aria-expanded")).toBe("true");
+    document.body.click();
+    expect(exportMenu.hidden).toBe(true);
+
+    document.getElementById("btn-import-menu").click();
+    const importMenu = document.getElementById("import-menu-list");
+    expect(importMenu.hidden).toBe(false);
+    expect(document.getElementById("package-row").hidden).toBe(true);
+    document.getElementById("btn-package-option").click();
+    expect(document.getElementById("package-row").hidden).toBe(false);
+    expect(importMenu.hidden).toBe(true);
+  });
+
   it("cambiar de catálogo lo activa y refresca la vista", async () => {
     const catalog = fakeCatalog();
     app = await bootUgrApp({ subjects: [], catalog });

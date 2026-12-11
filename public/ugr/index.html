@@ -229,7 +229,27 @@
     <!-- ═══ VISTA: DATOS ═══ -->
     <div id="view-datos" class="view" style="display:none;">
       <section id="data-section" class="panel">
-        <h2>Catálogo</h2>
+        <div class="panel-header">
+          <h2>Catálogo</h2>
+          <div class="catalog-toolbar">
+            <div class="action-menu">
+              <button type="button" class="btn btn-secondary" id="btn-export-menu" aria-haspopup="true" aria-expanded="false" aria-controls="export-menu-list">Exportar ▾</button>
+              <div class="action-menu-list" id="export-menu-list" role="menu" hidden>
+                <button type="button" role="menuitem" id="btn-catalog-export">Catálogo activo</button>
+                <button type="button" role="menuitem" id="btn-export-json">Copia de seguridad (JSON)</button>
+              </div>
+            </div>
+            <div class="action-menu">
+              <button type="button" class="btn btn-primary" id="btn-import-menu" aria-haspopup="true" aria-expanded="false" aria-controls="import-menu-list">Importar ▾</button>
+              <div class="action-menu-list" id="import-menu-list" role="menu" hidden>
+                <button type="button" role="menuitem" id="btn-open-import-wizard">Catálogo (CSV, tabla o JSON)</button>
+                <button type="button" role="menuitem" id="btn-import-json">Copia de seguridad (JSON)</button>
+                <button type="button" role="menuitem" id="btn-package-option">Paquete del autor (contraseña)…</button>
+              </div>
+            </div>
+            <input type="file" id="import-json-input" accept=".json" style="display:none;">
+          </div>
+        </div>
 
         <div class="catalog-block">
           <h3>Catálogo en uso</h3>
@@ -239,20 +259,13 @@
               <label for="catalog-select">Catálogo activo</label>
               <select id="catalog-select" disabled></select>
             </div>
-            <div class="catalog-actions">
-              <button id="btn-catalog-export" class="btn btn-secondary">Exportar este catálogo</button>
-            </div>
           </div>
         </div>
 
         <div class="catalog-block">
           <h3>Añadir un catálogo</h3>
-          <p class="catalog-hint">Importa un catálogo propio (CSV, JSON o tabla) o el paquete cifrado del autor con las valoraciones reales.</p>
-          <div class="catalog-actions is-start">
-            <button id="btn-open-import-wizard" class="btn btn-secondary" type="button">Importar catálogo</button>
-            <a class="btn btn-secondary" href="/ugr/datasets/plantilla_horario.csv" download="plantilla_horario.csv" title="Plantilla para importar un catálogo en CSV">Plantilla CSV</a>
-          </div>
-          <div class="package-row">
+          <p class="catalog-hint">Desde «Importar»: un catálogo propio, una copia de seguridad o el paquete cifrado del autor.</p>
+          <div class="package-row" id="package-row" hidden>
             <div class="config-field catalog-field">
               <label for="package-password">Paquete del autor (cifrado)</label>
               <input type="password" id="package-password" class="filter-select" placeholder="Contraseña"
@@ -269,11 +282,8 @@
 
         <div class="catalog-block">
           <h3>Tus datos</h3>
-          <p class="catalog-hint">Copia de seguridad de todo: asignaturas, configuraciones, progreso y valoraciones propias.</p>
+          <p class="catalog-hint">La copia de seguridad se exporta e importa desde los menús de arriba; aquí solo queda volver al estado de fábrica.</p>
           <div class="data-actions">
-            <button id="btn-export-json" class="btn btn-secondary">Exportar Todo (JSON)</button>
-            <button id="btn-import-json" class="btn btn-secondary">Importar JSON</button>
-            <input type="file" id="import-json-input" accept=".json" style="display:none;">
             <button id="btn-reset-defaults" class="btn btn-danger" title="Borra tus datos y vuelve a las asignaturas de fábrica">Restaurar por Defecto</button>
           </div>
         </div>

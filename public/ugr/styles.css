@@ -5850,6 +5850,64 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
   color: var(--text-light);
 }
 
+/* Los dos menús de la cabecera: «Exportar» y «Importar», cada uno con sus
+   opciones. Antes eran cuatro botones sueltos y no se sabía cuál era cuál. */
+.catalog-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.action-menu {
+  position: relative;
+}
+
+.action-menu-list {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  min-width: 240px;
+  padding: 4px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  box-shadow: 6px 6px 0 var(--shadow);
+}
+
+.action-menu-list[hidden] {
+  display: none;
+}
+
+.action-menu-list button {
+  padding: 8px 10px;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font: 11px/1.4 var(--font-sans);
+  text-align: left;
+  cursor: pointer;
+}
+
+.action-menu-list button:hover {
+  background: var(--bg-alt);
+}
+
+.action-menu-list button:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+}
+
+/* La fila del paquete se enseña al elegir su opción en «Importar». */
+.package-row[hidden] {
+  display: none;
+}
+
 .catalog-row {
   display: grid;
   grid-template-columns: minmax(0, 560px) auto;
@@ -5945,13 +6003,6 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
 
 .manage-subjects-actions {
   margin-left: auto;
-}
-
-/* La fila de «Añadir un catálogo» va alineada a la izquierda, debajo de su
-   explicación: no es una acción de la derecha como las del catálogo en uso. */
-.catalog-actions.is-start {
-  justify-content: flex-start;
-  margin-top: 10px;
 }
 
 .profesores-toolbar {
