@@ -5834,19 +5834,28 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
 /* ─── Panel de catálogo y paquete cifrado ──────────────────── */
 
 /* ─── Tarjeta del catálogo ────────────────────────────────── */
-/* Tres bloques —catálogo activo, paquete cifrado y datos— separados por
-   filetes. En cada uno el campo manda el ancho y las acciones van en su misma
-   línea: antes el campo se estiraba hasta el borde y los botones caían debajo,
-   pegados a la derecha. */
+/* Tres bloques con título —catálogo en uso, añadir un catálogo y tus datos—
+   separados por filetes. Antes eran tres filas sin rótulo y no se sabía qué
+   hacía cada botón. */
+.catalog-block + .catalog-block {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.catalog-hint {
+  margin: -2px 0 10px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--text-light);
+}
+
 .catalog-row {
   display: grid;
   grid-template-columns: minmax(0, 560px) auto;
-  align-items: center;
+  align-items: end;
   justify-content: space-between;
   gap: 12px 20px;
-  margin-top: 12px;
-  padding-bottom: 16px;
-  border-bottom: 1px solid var(--border);
 }
 
 .catalog-field {
@@ -5879,7 +5888,7 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
   align-items: center;
   justify-content: space-between;
   gap: 12px 20px;
-  margin-top: 16px;
+  margin-top: 14px;
 }
 
 .package-row .catalog-field {
@@ -5915,9 +5924,6 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  margin-top: 16px;
-  padding-top: 16px;
-  border-top: 1px solid var(--border);
 }
 
 .data-actions .btn:last-child {
@@ -5939,6 +5945,13 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
 
 .manage-subjects-actions {
   margin-left: auto;
+}
+
+/* La fila de «Añadir un catálogo» va alineada a la izquierda, debajo de su
+   explicación: no es una acción de la derecha como las del catálogo en uso. */
+.catalog-actions.is-start {
+  justify-content: flex-start;
+  margin-top: 10px;
 }
 
 .profesores-toolbar {

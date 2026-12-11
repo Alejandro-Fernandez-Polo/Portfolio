@@ -230,36 +230,52 @@
     <div id="view-datos" class="view" style="display:none;">
       <section id="data-section" class="panel">
         <h2>Catálogo</h2>
-        <div class="catalog-row">
-          <div class="config-field catalog-field">
-            <label for="catalog-select">Catálogo activo</label>
-            <select id="catalog-select" disabled></select>
-            <small>Fuente de asignaturas con la que se resuelven los horarios</small>
+
+        <div class="catalog-block">
+          <h3>Catálogo en uso</h3>
+          <p class="catalog-hint">Con estas asignaturas se generan los horarios.</p>
+          <div class="catalog-row">
+            <div class="config-field catalog-field">
+              <label for="catalog-select">Catálogo activo</label>
+              <select id="catalog-select" disabled></select>
+            </div>
+            <div class="catalog-actions">
+              <button id="btn-catalog-export" class="btn btn-secondary">Exportar este catálogo</button>
+            </div>
           </div>
-          <div class="catalog-actions">
-            <a class="btn btn-secondary" href="/ugr/datasets/plantilla_horario.csv" download="plantilla_horario.csv">Descargar plantilla CSV</a>
-            <button id="btn-catalog-export" class="btn btn-secondary">Exportar catálogo</button>
+        </div>
+
+        <div class="catalog-block">
+          <h3>Añadir un catálogo</h3>
+          <p class="catalog-hint">Importa un catálogo propio (CSV, JSON o tabla) o el paquete cifrado del autor con las valoraciones reales.</p>
+          <div class="catalog-actions is-start">
             <button id="btn-open-import-wizard" class="btn btn-secondary" type="button">Importar catálogo</button>
+            <a class="btn btn-secondary" href="/ugr/datasets/plantilla_horario.csv" download="plantilla_horario.csv" title="Plantilla para importar un catálogo en CSV">Plantilla CSV</a>
           </div>
+          <div class="package-row">
+            <div class="config-field catalog-field">
+              <label for="package-password">Paquete del autor (cifrado)</label>
+              <input type="password" id="package-password" class="filter-select" placeholder="Contraseña"
+                     autocomplete="off" aria-describedby="package-hint">
+              <small id="package-hint">Con la contraseña se importan las valoraciones reales del volcado —profesores,
+                opiniones y comentarios— como un catálogo propio. La contraseña no se guarda.</small>
+            </div>
+            <div class="catalog-actions">
+              <button id="btn-package-unlock" class="btn btn-secondary" type="button">Desbloquear</button>
+            </div>
+          </div>
+          <p id="package-status" class="package-status" role="status"></p>
         </div>
-        <div class="package-row">
-          <div class="config-field catalog-field">
-            <label for="package-password">Paquete del autor (cifrado)</label>
-            <input type="password" id="package-password" class="filter-select" placeholder="Contraseña"
-                   autocomplete="off" aria-describedby="package-hint">
-            <small id="package-hint">Con la contraseña se importan las valoraciones reales del volcado —profesores,
-              opiniones y comentarios— como un catálogo propio. La contraseña no se guarda.</small>
+
+        <div class="catalog-block">
+          <h3>Tus datos</h3>
+          <p class="catalog-hint">Copia de seguridad de todo: asignaturas, configuraciones, progreso y valoraciones propias.</p>
+          <div class="data-actions">
+            <button id="btn-export-json" class="btn btn-secondary">Exportar Todo (JSON)</button>
+            <button id="btn-import-json" class="btn btn-secondary">Importar JSON</button>
+            <input type="file" id="import-json-input" accept=".json" style="display:none;">
+            <button id="btn-reset-defaults" class="btn btn-danger" title="Borra tus datos y vuelve a las asignaturas de fábrica">Restaurar por Defecto</button>
           </div>
-          <div class="catalog-actions">
-            <button id="btn-package-unlock" class="btn btn-secondary" type="button">Desbloquear</button>
-          </div>
-        </div>
-        <p id="package-status" class="package-status" role="status"></p>
-        <div class="data-actions">
-          <button id="btn-export-json" class="btn btn-secondary">Exportar Todo (JSON)</button>
-          <button id="btn-import-json" class="btn btn-secondary">Importar JSON</button>
-          <input type="file" id="import-json-input" accept=".json" style="display:none;">
-          <button id="btn-reset-defaults" class="btn btn-danger">Restaurar por Defecto</button>
         </div>
       </section>
 
