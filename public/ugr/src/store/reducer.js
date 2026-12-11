@@ -38,6 +38,9 @@ export const initialState = {
     plan: { totalECTS: 240 },
     // Mención elegida (vacío = sin decidir): el título lleva una y se asigna.
     mencion: "",
+    // B1 de idioma acreditado: requisito del título, no una asignatura, así que
+    // no suma ECTS; se marca a mano.
+    b1: false,
     // Suspensos por asignatura, informativos: { [code]: n }. No cambian los ECTS.
     fails: {},
   },
@@ -256,6 +259,16 @@ export function reduceProgress(state, cmd) {
       return nextRev(ns);
     }
 
+    case "progress/setB1": {
+      const { b1 } = cmd.payload || {};
+      if (typeof b1 !== "boolean") return state;
+      if (state.progress.b1 === b1) return state;
+      const ns = clone(state);
+      ns.progress.b1 = b1;
+      ns.progress.updatedAt = new Date().toISOString();
+      return nextRev(ns);
+    }
+
     case "progress/setStatus":
     case "progress/setCredit": {
       // setCredit es el alias histórico de setStatus (mismo contrato
@@ -311,14 +324,15 @@ export function reduceProgress(state, cmd) {
       return nextRev(ns);
     }
     case "progress/reset": {
-      // Vaciar el progreso: marcas, suspensos y convalidaciones. La mención
-      // elegida es una preferencia del plan, no una marca, así que se conserva;
-      // y `plan` es estructura del título, no dato del usuario.
+      // Vaciar el progreso: marcas, suspensos, convalidaciones y el B1. La
+      // mención elegida es una preferencia del plan, no una marca, así que se
+      // conserva; y `plan` es estructura del título, no dato del usuario.
       const p = state.progress;
       const vacio =
         Object.keys(p.credits || {}).length === 0 &&
         (p.equivalences || []).length === 0 &&
-        Object.keys(p.fails || {}).length === 0;
+        Object.keys(p.fails || {}).length === 0 &&
+        !p.b1;
       if (vacio) return state;
       const ns = clone(state);
       ns.progress = {
@@ -326,6 +340,7 @@ export function reduceProgress(state, cmd) {
         equivalences: [],
         plan: { ...p.plan },
         mencion: p.mencion,
+        b1: false,
         fails: {},
         updatedAt: new Date().toISOString(),
       };
@@ -349,6 +364,7 @@ export function reduceProgress(state, cmd) {
         fails: { ...(ns.progress.fails || {}), ...normalizeFails(p.fails) },
         plan: { ...ns.progress.plan, ...(p.plan || {}) },
         mencion: typeof p.mencion === "string" ? p.mencion : ns.progress.mencion,
+        b1: typeof p.b1 === "boolean" ? p.b1 : ns.progress.b1,
         updatedAt: new Date().toISOString(),
       };
       return nextRev(ns);
@@ -375,7 +391,7 @@ const KNOWN_COMMANDS = new Set([
   "filters/add", "filters/remove", "filters/setWeight", "filters/setAll",
   "blocks/add", "blocks/remove", "blocks/setAll",
   "ui/setView", "ui/setCompareIds", "ui/toggleFavorite", "ui/setIgnoreDocents",
-  "progress/setStatus", "progress/setCredit", "progress/setMencion", "progress/setConvalidaciones", "progress/setEstadoConvalidacion", "progress/setFails", "progress/setAll", "progress/reset",
+  "progress/setStatus", "progress/setCredit", "progress/setMencion", "progress/setB1", "progress/setConvalidaciones", "progress/setEstadoConvalidacion", "progress/setFails", "progress/setAll", "progress/reset",
   "configs/save",
 ]);
 

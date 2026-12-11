@@ -6822,6 +6822,33 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
   max-width: 320px;
 }
 
+/* El B1 es requisito del título, no una asignatura: comparte la fila con la
+   mención elegida y se separa a la derecha. */
+#progress-dashboard > .progress-mencion-picker .progress-b1 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 24px;
+  margin: 0 0 0 auto;
+  font: 12px/1.4 var(--font-sans);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text);
+  cursor: pointer;
+}
+
+#progress-dashboard > .progress-mencion-picker .progress-b1 input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--accent-bg);
+}
+
+.progress-b1-hint {
+  font-size: 11px;
+  color: var(--text-light);
+}
+
 /* ─── Textos de apoyo ─────────────────────────────────────── */
 .progress-hint {
   margin: 6px 0 10px;
@@ -6831,6 +6858,33 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
 
 .progress-hint strong {
   color: var(--text);
+}
+
+/* El bloque de optativas puede pasarse del plan: se enseña el número real y el
+   exceso se avisa, sin teñir la tabla entera. */
+.progress-warn {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--warning);
+}
+
+.progress-credito-nota {
+  display: block;
+  margin: 2px 0 0;
+}
+
+/* La selección del horario en el panel de menciones: una línea, no una columna
+   más, que la tabla ya va justa de ancho. */
+.progress-mencion-sel {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--text-light);
+}
+
+.progress-mencion-sel.is-ok {
+  color: var(--success);
 }
 
 /* Aviso de solo lectura: filete y tinte de aviso, nunca un bloque de color

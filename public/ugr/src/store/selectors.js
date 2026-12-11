@@ -1,7 +1,7 @@
 import { getState } from "./commands.js";
 import { summarize, projectDegree } from "../progress/index.js";
 
-const EMPTY_PROGRESS = { credits: {}, equivalences: [], plan: { totalECTS: 240 }, mencion: "", fails: {} };
+const EMPTY_PROGRESS = { credits: {}, equivalences: [], plan: { totalECTS: 240 }, mencion: "", b1: false, fails: {} };
 
 export function getSelectedCodes() {
   const state = getState();
@@ -50,6 +50,7 @@ export function getProgress() {
     equivalences: Array.isArray(p.equivalences) ? p.equivalences : [],
     plan: { totalECTS: 240, ...(p.plan || {}) },
     mencion: typeof p.mencion === "string" ? p.mencion : "",
+    b1: p.b1 === true,
     fails: p.fails && typeof p.fails === "object" ? p.fails : {},
   };
 }

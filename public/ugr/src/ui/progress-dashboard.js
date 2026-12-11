@@ -7,7 +7,7 @@ import {
   tipoDeAsignatura,
 } from "../app/domain/plan.js";
 import { subscribe, flush, getActiveScope } from "../store/commands.js";
-import { getProgress } from "../store/selectors.js";
+import { getProgress, getSelectedCodes } from "../store/selectors.js";
 import { SCOPE_SAMPLE } from "../store/scope.js";
 import { escapeHtml } from "../app/domain/text.js";
 import {
@@ -295,6 +295,7 @@ export function setupProgressDashboard() {
   const summaryEl = document.getElementById("progress-summary");
   const emptyEl = document.getElementById("progress-empty");
   const mencionPickerEl = document.getElementById("progress-mencion");
+  const b1El = document.getElementById("progress-b1");
   const creditosEl = document.getElementById("progress-creditos");
   const mencionesEl = document.getElementById("progress-menciones");
   const barsEl = document.getElementById("progress-course-bars");
@@ -326,9 +327,19 @@ export function setupProgressDashboard() {
       if (!api || typeof api.resetProgress !== "function") return;
       const aviso =
         "¿Vaciar el progreso? Se borran las marcas de todas las asignaturas, " +
-        "los suspensos y las convalidaciones. La mención elegida se conserva.";
+        "los suspensos, las convalidaciones y el B1. La mención elegida se conserva.";
       if (typeof window !== "undefined" && window.confirm && !window.confirm(aviso)) return;
       api.resetProgress();
+    });
+  }
+
+  // ─── B1 de idioma ───────────────────────────────────────────
+  // Requisito del título, no una asignatura: se marca aparte y no toca los ECTS.
+  if (b1El) {
+    b1El.addEventListener("change", () => {
+      const api = getProgressApi();
+      if (api && typeof api.setB1 === "function") api.setB1(b1El.checked);
+      else render(true);
     });
   }
 
@@ -561,12 +572,17 @@ export function setupProgressDashboard() {
     if (el && typeof el.focus === "function") el.focus();
   }
 
-  function renderSummary(summary) {
+  function renderSummary(summary, b1Acreditado) {
     // Los suspensos son informativos (no tocan los ECTS): solo se dicen si hay.
     const suspensos =
       summary.fails > 0
         ? `<p class="progress-hint">${summary.fails} suspenso${summary.fails === 1 ? "" : "s"} anotado${summary.fails === 1 ? "" : "s"} (informativo, no resta ECTS).</p>`
         : "";
+    // El B1 es requisito para expedir el título, no una asignatura: se marca
+    // aparte y no toca los créditos.
+    const b1 = `<p class="progress-hint progress-b1-estado">B1 de idioma: <strong>${
+      b1Acreditado ? "acreditado" : "pendiente"
+    }</strong> · requisito del título, no suma ECTS.</p>`;
     // Banda: el porcentaje del grado manda y los totales van en línea. Los
     // cuatro datos de antes siguen aquí (los ECTS en curso incluidos).
     summaryEl.innerHTML = `<div class="section-band">
@@ -581,7 +597,8 @@ export function setupProgressDashboard() {
         </div>
       </div>
       <p class="progress-hint">${summary.counts.passed} asignaturas superadas · ${summary.counts.enrolled} en curso · ${summary.counts.pending} sin marcar</p>
-      ${suspensos}`;
+      ${suspensos}
+      ${b1}`;
   }
 
   /**
@@ -602,13 +619,23 @@ export function setupProgressDashboard() {
           <th scope="row">${escapeHtml(b.etiqueta)}${
             b.detalle ? ` <span class="progress-mencion-nombre">${escapeHtml(b.detalle)}</span>` : ""
           }</th>
-          <td>${b.passed}/${b.total} ECTS</td>
+          <td>${b.passed}/${b.total} ECTS${
+            b.passed > b.total
+              ? `<span class="progress-warn">${b.passed - b.total} ECTS por encima del plan</span>`
+              : ""
+          }${
+            b.otrasMenciones > 0
+              ? `<span class="progress-hint progress-credito-nota">Incluye ${b.otrasMenciones} ECTS ${
+                  b.hayMencion ? "de otras menciones" : "de materias de mención"
+                }</span>`
+              : ""
+          }</td>
           <td>${b.count}</td>
         </tr>`,
       )
       .join("");
     const criterios = importado
-      ? `<p class="progress-hint progress-criterios">El grado son <strong>240 ECTS</strong>: 60 de formación básica, 90 obligatorias, 48 de materias de mención, 30 optativas y 12 del trabajo fin de grado. Para obtener una mención hay que cursar <strong>todas</strong> las materias de su módulo: no vale sumar 48 ECTS mezclando especialidades.</p>`
+      ? `<p class="progress-hint progress-criterios">El grado son <strong>240 ECTS</strong>: 60 de formación básica, 90 obligatorias, 48 de materias de mención, 30 optativas y 12 del trabajo fin de grado. Para obtener una mención hay que cursar <strong>todas</strong> las materias de su módulo: no vale sumar 48 ECTS mezclando especialidades. Las materias de <strong>otras</strong> menciones se imputan a las optativas.</p>`
       : "";
     creditosEl.innerHTML = `<h3>Créditos del grado</h3>
       <div class="manage-table-wrapper">
@@ -691,10 +718,19 @@ export function setupProgressDashboard() {
           ? `<span class="progress-mencion-ok">Obtenida</span>`
           : `Faltan: ${escapeHtml(m.faltan.map((f) => f.code).join(", "))}`;
         const marca = m.elegida ? ' <span class="progress-mencion-elegida">elegida</span>' : "";
+        // La selección del horario: si ya tiene todas las materias del módulo,
+        // cursarlas llevaría a la mención; si no, se dice cuántas van.
+        const sel = m.seleccion;
+        const seleccion =
+          sel && sel.incluidas > 0
+            ? `<span class="progress-mencion-sel${sel.completa ? " is-ok" : ""}">${
+                sel.completa ? "La selección la cubre" : `En la selección: ${sel.incluidas}/${sel.total}`
+              }</span>`
+            : "";
         return `<tr>
           <th scope="row">${escapeHtml(m.codigo)} <span class="progress-mencion-nombre">${escapeHtml(m.nombre)}</span>${marca}</th>
           <td>${m.passed}/${m.total} ECTS</td>
-          <td>${estado}</td>
+          <td>${estado}${seleccion}</td>
         </tr>`;
       })
       .join("");
@@ -702,7 +738,7 @@ export function setupProgressDashboard() {
     // del título (o al enfocarlo con el teclado) y sigue en el árbol de
     // accesibilidad como descripción del encabezado.
     mencionesEl.innerHTML = `<h3 tabindex="0" aria-describedby="progress-menciones-ayuda">Menciones</h3>
-      <p class="progress-projection-text" id="progress-menciones-ayuda">El título lleva <strong>una</strong> mención: se obtiene cursando <strong>todas</strong> las materias de su módulo de especialidad (48 ECTS). Los 48 ECTS de mención del plan se pueden cubrir con asignaturas de cualquier mención, pero entonces no se obtiene ninguna. Las <strong>30 optativas</strong> son aparte y las eliges tú.</p>
+      <p class="progress-projection-text" id="progress-menciones-ayuda">El título lleva <strong>una</strong> mención: se obtiene cursando <strong>todas</strong> las materias de su módulo de especialidad (48 ECTS). Los 48 ECTS de mención del plan se pueden cubrir con asignaturas de cualquier mención, pero entonces no se obtiene ninguna. Las <strong>30 optativas</strong> son aparte y las eliges tú. «En la selección» dice si las asignaturas marcadas en el horario cubrirían el módulo.</p>
       <div class="manage-table-wrapper">
         <table class="manage-table progress-table">
           <caption class="progress-visually-hidden">Materias de mención y lo que falta</caption>
@@ -963,7 +999,10 @@ export function setupProgressDashboard() {
     const progress = getProgress();
     const subjects = getSubjects();
     const version = getModule("catalog")?.getVersion?.() || "";
-    const key = JSON.stringify([progress, subjects.length, version]);
+    // La selección del horario también entra en la clave: el panel de menciones
+    // dice si cubriría el módulo, así que marcarla tiene que repintarlo.
+    const seleccion = getSelectedCodes().slice().sort();
+    const key = JSON.stringify([progress, subjects.length, version, seleccion]);
     if (!force && key === lastKey) return;
     lastKey = key;
     renderResetButton();
@@ -979,11 +1018,12 @@ export function setupProgressDashboard() {
     const rows = buildSubjectRows(todos, credits, opciones);
     const summary = buildSummary(todos, credits, progress.plan, opciones);
 
-    renderSummary(summary);
+    renderSummary(summary, progress.b1 === true);
     renderMencionPicker(progress.mencion || "");
+    if (b1El) b1El.checked = progress.b1 === true;
     renderMencionFiltro();
     renderCreditos(buildCreditBreakdown(todos, credits, progress.mencion || ""), esCatalogoImportado());
-    renderMenciones(buildMenciones(subjects, credits, getMenciones(), progress.mencion || ""));
+    renderMenciones(buildMenciones(subjects, credits, getMenciones(), progress.mencion || "", seleccion));
     if (emptyEl) emptyEl.hidden = rows.length > 0;
     // Sin asignaturas no hay nada que filtrar: los mandos desaparecen y el
     // aviso de vacío ocupa su sitio.

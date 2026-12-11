@@ -79,6 +79,18 @@ describe("módulo progress: api", () => {
     expect(getState().progress.credits.FFT).toBe('sup');
   });
 
+  it('setB1 marca el requisito sin tocar los créditos', () => {
+    expect(api.getB1()).toBe(false);
+    expect(api.setB1(true)).toBe(true);
+    expect(api.getB1()).toBe(true);
+    expect(getState().progress.b1).toBe(true);
+    expect(getState().progress.credits.FFT).toBe('sup');
+    expect(api.setB1(false)).toBe(true);
+    expect(api.getB1()).toBe(false);
+    // Lo que no es booleano se ignora.
+    expect(api.setB1('sí')).toBe(false);
+  });
+
   it('setStatus rechaza estados inválidos sin tocar el store', () => {
     const rev = getState().rev;
     expect(api.setStatus('SO', 'aprobada')).toBe(false);

@@ -9,7 +9,7 @@ import {
 } from "../progress/index.js";
 import { PASSED_STATUSES, isValidStatus } from "../progress/status.js";
 
-const EMPTY_PROGRESS = { credits: {}, equivalences: [], plan: { totalECTS: 240 }, mencion: "", fails: {} };
+const EMPTY_PROGRESS = { credits: {}, equivalences: [], plan: { totalECTS: 240 }, mencion: "", b1: false, fails: {} };
 
 // Espejo de selectors.getProgress: el módulo kernel no depende de la fachada
 // legacy de selectores, pero debe tolerar userState antiguo sin progress o
@@ -24,6 +24,7 @@ function getProgress() {
     equivalences: Array.isArray(p.equivalences) ? p.equivalences : [],
     plan: { totalECTS: 240, ...(p.plan || {}) },
     mencion: typeof p.mencion === "string" ? p.mencion : "",
+    b1: p.b1 === true,
     fails: p.fails && typeof p.fails === "object" ? p.fails : {},
   };
 }
@@ -52,6 +53,17 @@ function setMencion(mencion) {
   if (typeof mencion !== "string") return false;
   dispatch({ type: "progress/setMencion", payload: { mencion } });
   return true;
+}
+
+/** B1 de idioma acreditado: requisito del título, no suma ECTS. */
+function setB1(b1) {
+  if (typeof b1 !== "boolean") return false;
+  dispatch({ type: "progress/setB1", payload: { b1 } });
+  return true;
+}
+
+function getB1() {
+  return getProgress().b1 === true;
 }
 
 function getPassedCodes() {
@@ -139,6 +151,8 @@ export function registerProgress() {
       getStatus,
       setStatus,
       setMencion,
+      setB1,
+      getB1,
       getPassedCodes,
       projectDegree,
       getConvalidaciones,

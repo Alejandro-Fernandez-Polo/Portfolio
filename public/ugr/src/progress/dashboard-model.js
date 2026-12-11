@@ -108,16 +108,17 @@ export function buildSubjectRows(subjects, credits, opciones = {}) {
  *
  * Los totales salen del catálogo (que trae carácter y créditos de cada
  * asignatura, incluidas las del plan sin horario) y suman los 240 de la
- * titulación: las materias de mención son las de **una** mención, no las de las
- * cinco, porque cada alumno cursa una.
+ * titulación: el bloque de mención cuenta las materias de **la mención elegida**
+ * (sin elegir queda en 0/48) y las de otras menciones se imputan a optativas.
  */
 const BLOQUES_DE_CREDITOS = [
   { clave: "basica", etiqueta: "Formación básica", caracteres: ["Básica"] },
   { clave: "obligatoria", etiqueta: "Obligatorias", caracteres: ["Obligatoria"] },
   { clave: "mencion", etiqueta: "Materias de mención", caracteres: ["Obligatoria de Rama"], porMencion: true },
-  // Las 30 optativas del plan se pueden cubrir con optativas de la mención o
-  // con las libres (Derecho, Ética, Prácticas de Empresa), así que el bloque
-  // cuenta todas y el total es el del plan, no la suma del catálogo.
+  // Las 30 optativas del plan se cubren con las optativas libres y, si se
+  // cursan, con las materias de mención de **otras** menciones: solo las de la
+  // mención elegida cuentan en el bloque de mención. El total es el del plan
+  // (30), no la suma del catálogo, y lo que se pase de ahí se avisa.
   { clave: "optativa", etiqueta: "Optativas", caracteres: ["Optativa"], totalPlan: 30 },
   { clave: "tfg", etiqueta: "Trabajo fin de grado", caracteres: ["Trabajo Fin de Grado"] },
 ];
@@ -155,21 +156,41 @@ export function buildCreditBreakdown(subjects, credits, mencionElegida = "") {
     const dentro = lista.filter((s) => s.mencion === clave && (s?.caracter || "") === "Obligatoria de Rama");
     acumulado.passed = superados(dentro);
   }
-  // Si no hay mención elegida se enseña la que más se lleva, pero el bloque dice
-  // cuál es: la mención se pide y se asigna una.
-  const ordenadas = [...porMencion.entries()].sort(
-    (a, b) => b[1].passed - a[1].passed || a[0].localeCompare(b[0]),
+  // La mención se pide y se asigna: hasta que no hay una elegida, el bloque de
+  // materias de mención no atribuye ninguna («sin elegir», 0/48) y todas las
+  // materias de mención superadas cuentan como optativas. El desglose una a una
+  // sigue en el panel de menciones.
+  const elegida = porMencion.has(mencionElegida) ? mencionElegida : "";
+  const deOtrasMenciones = lista.filter(
+    (s) => (s?.caracter || "") === "Obligatoria de Rama" && !esComun(s) && (!elegida || s.mencion !== elegida),
   );
-  const elegida = porMencion.has(mencionElegida) ? [mencionElegida, porMencion.get(mencionElegida)] : null;
-  const mejorMencion = elegida || ordenadas[0];
 
   return BLOQUES_DE_CREDITOS.map((bloque) => {
     if (bloque.porMencion) {
-      const [codigo, acumulado] = mejorMencion || ["", { total: 0, passed: 0, count: 0 }];
-      return { ...bloque, detalle: codigo, total: acumulado.total, passed: acumulado.passed, count: acumulado.count };
+      if (!elegida) {
+        // El total es el del módulo (48 en el plan), aunque no se atribuya
+        // ninguna materia todavía.
+        const total = Math.max(0, ...[...porMencion.values()].map((a) => a.total));
+        return { ...bloque, detalle: "sin elegir", total, passed: 0, count: 0 };
+      }
+      const acumulado = porMencion.get(elegida);
+      return { ...bloque, detalle: elegida, total: acumulado.total, passed: acumulado.passed, count: acumulado.count };
     }
     const dentro = lista.filter((s) => bloque.caracteres.includes(s?.caracter || ""));
     const total = bloque.totalPlan || dentro.reduce((sum, s) => sum + subjectEcts(s), 0);
+    if (bloque.clave === "optativa") {
+      const otras = superados(deOtrasMenciones);
+      return {
+        ...bloque,
+        detalle: "",
+        total,
+        passed: superados(dentro) + otras,
+        count: dentro.length + deOtrasMenciones.length,
+        otrasMenciones: otras,
+        // Sin mención elegida, esas materias no son «de otras»: son todas.
+        hayMencion: Boolean(elegida),
+      };
+    }
     return { ...bloque, detalle: "", total, passed: superados(dentro), count: dentro.length };
   });
 }
@@ -181,15 +202,23 @@ export function buildCreditBreakdown(subjects, credits, mencionElegida = "") {
  * una mención concreta, hay que cursar **todas** las materias de su módulo de
  * especialidad. Por eso se informa de las que faltan, no solo del total.
  *
+ * La `seleccion` es la del horario: dice si las asignaturas marcadas ahora
+ * cubrirían el módulo, que es la otra mitad de la pregunta («¿esta selección
+ * me llevaría a la mención?»).
+ *
  * @param {Array} subjects asignaturas del catálogo.
  * @param {Object} credits mapa `codigo → estado`.
  * @param {Array} [menciones] menciones del catálogo (código y nombre largo).
+ * @param {string} [mencionElegida] código de la mención elegida ('' = ninguna).
+ * @param {Array<string>} [seleccion] códigos seleccionados en el horario.
  * @returns {Array<{codigo: string, nombre: string, total: number, passed: number,
- *   faltan: Array, completa: boolean}>}
+ *   faltan: Array, completa: boolean, seleccion: {incluidas: number, total: number,
+ *   completa: boolean, faltan: Array<string>}}>}
  */
-export function buildMenciones(subjects, credits, menciones = [], mencionElegida = "") {
+export function buildMenciones(subjects, credits, menciones = [], mencionElegida = "", seleccion = []) {
   const map = asCredits(credits);
   const lista = asList(subjects);
+  const elegidos = new Set(asList(seleccion));
   return asList(menciones)
     .map((mencion) => {
       const modulo = lista.filter(
@@ -204,6 +233,7 @@ export function buildMenciones(subjects, credits, menciones = [], mencionElegida
         }));
       const total = modulo.reduce((sum, s) => sum + subjectEcts(s), 0);
       const passed = total - faltan.reduce((sum, s) => sum + s.ects, 0);
+      const faltanSeleccion = modulo.filter((s) => !elegidos.has(subjectCode(s)));
       return {
         codigo: mencion.codigo,
         nombre: mencion.nombre || "",
@@ -212,6 +242,12 @@ export function buildMenciones(subjects, credits, menciones = [], mencionElegida
         faltan,
         completa: modulo.length > 0 && faltan.length === 0,
         elegida: mencion.codigo === mencionElegida,
+        seleccion: {
+          incluidas: modulo.length - faltanSeleccion.length,
+          total: modulo.length,
+          completa: modulo.length > 0 && faltanSeleccion.length === 0,
+          faltan: faltanSeleccion.map((s) => subjectCode(s)),
+        },
       };
     })
     .filter((mencion) => mencion.total > 0);

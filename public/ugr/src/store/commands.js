@@ -122,6 +122,7 @@ function normalizeProgress(raw) {
     equivalences: normalizeConvalidaciones(sp.equivalences),
     plan: { ...plan, totalECTS },
     mencion: typeof sp.mencion === "string" ? sp.mencion : "",
+    b1: sp.b1 === true,
     fails: normalizeFails(sp.fails),
   };
 }

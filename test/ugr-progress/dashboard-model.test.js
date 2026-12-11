@@ -255,8 +255,10 @@ describe('buildCreditBreakdown', () => {
       ['optativa', 30],
       ['tfg', 12],
     ]);
-    // La mención que se enseña en el bloque es una (el desglose va aparte).
-    expect(bloques.find((b) => b.clave === 'mencion').detalle).toBe('CSI');
+    // Sin mención elegida el bloque no atribuye ninguna: «sin elegir».
+    const mencion = bloques.find((b) => b.clave === 'mencion');
+    expect(mencion.detalle).toBe('sin elegir');
+    expect(mencion.passed).toBe(0);
   });
 
   it('cuenta lo superado y deja en cero lo que no está marcado', () => {
@@ -266,10 +268,53 @@ describe('buildCreditBreakdown', () => {
       SO: STATUS.EN_CURSO,
     });
     const porClave = Object.fromEntries(bloques.map((b) => [b.clave, b]));
-    expect(porClave.mencion.passed).toBe(6);
+    // Sin mención elegida, AA (materia de mención) se imputa a optativas.
+    expect(porClave.mencion.passed).toBe(0);
+    expect(porClave.optativa.passed).toBe(6);
     expect(porClave.tfg.passed).toBe(12);
     expect(porClave.obligatoria.passed).toBe(0);
     expect(porClave.basica.passed).toBe(0);
+  });
+
+  it('las materias de otras menciones cuentan como optativas y se dicen aparte', () => {
+    // Una materia de IC cursada con CSI elegida: no entra en el bloque de
+    // mención (que es solo CSI) y sí en las optativas del plan.
+    const plan = [
+      ...PLAN,
+      { codigo: 'IC1', nombre: 'Materia de IC', creditos: 6, curso: 4, cuatrimestre: 1, caracter: 'Obligatoria de Rama', mencion: 'IC' },
+    ];
+    const porClave = Object.fromEntries(
+      buildCreditBreakdown(plan, { AA: STATUS.SUPERADA, IC1: STATUS.SUPERADA, DI: STATUS.SUPERADA }, 'CSI').map((b) => [
+        b.clave,
+        b,
+      ]),
+    );
+    expect(porClave.mencion.passed).toBe(6);
+    expect(porClave.optativa.passed).toBe(12);
+    expect(porClave.optativa.otrasMenciones).toBe(6);
+    expect(porClave.optativa.count).toBe(2);
+  });
+
+  it('deja el número real aunque las optativas pasen del plan', () => {
+    const plan = [
+      ...PLAN,
+      { codigo: 'OPT2', nombre: 'Otra optativa', creditos: 6, curso: 4, cuatrimestre: 1, caracter: 'Optativa', mencion: 'Común' },
+      { codigo: 'OPT3', nombre: 'Otra más', creditos: 6, curso: 4, cuatrimestre: 1, caracter: 'Optativa', mencion: 'Común' },
+      { codigo: 'OPT4', nombre: 'Y otra', creditos: 6, curso: 4, cuatrimestre: 1, caracter: 'Optativa', mencion: 'Común' },
+      { codigo: 'OPT5', nombre: 'La última', creditos: 6, curso: 4, cuatrimestre: 1, caracter: 'Optativa', mencion: 'Común' },
+      { codigo: 'OPT6', nombre: 'Una de más', creditos: 6, curso: 4, cuatrimestre: 1, caracter: 'Optativa', mencion: 'Común' },
+    ];
+    const optativa = buildCreditBreakdown(plan, {
+      DI: STATUS.SUPERADA,
+      OPT2: STATUS.SUPERADA,
+      OPT3: STATUS.SUPERADA,
+      OPT4: STATUS.SUPERADA,
+      OPT5: STATUS.SUPERADA,
+      OPT6: STATUS.SUPERADA,
+    }).find((b) => b.clave === 'optativa');
+    // Seis optativas de 6 = 36: el bloque no recorta el número real.
+    expect(optativa.total).toBe(30);
+    expect(optativa.passed).toBe(36);
   });
 });
 
@@ -291,6 +336,21 @@ describe('buildMenciones', () => {
 
   it('sin menciones en el catálogo no devuelve nada', () => {
     expect(buildMenciones(PLAN, {}, [])).toEqual([]);
+  });
+
+  it('dice si la selección del horario cubriría el módulo', () => {
+    const [csi] = buildMenciones(PLAN, {}, [{ codigo: 'CSI' }], 'CSI', ['AA']);
+    expect(csi.seleccion).toEqual({ incluidas: 1, total: 2, completa: false, faltan: ['TSI'] });
+  });
+
+  it('marca la selección completa cuando están todas las materias', () => {
+    const [csi] = buildMenciones(PLAN, {}, [{ codigo: 'CSI' }], 'CSI', ['AA', 'TSI', 'SO']);
+    expect(csi.seleccion).toEqual({ incluidas: 2, total: 2, completa: true, faltan: [] });
+  });
+
+  it('sin selección no incluye ninguna materia', () => {
+    const [csi] = buildMenciones(PLAN, {}, [{ codigo: 'CSI' }], 'CSI');
+    expect(csi.seleccion).toEqual({ incluidas: 0, total: 2, completa: false, faltan: ['AA', 'TSI'] });
   });
 });
 

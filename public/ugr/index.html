@@ -326,6 +326,13 @@
         <div class="progress-mencion-picker">
           <label for="progress-mencion">Mención elegida</label>
           <select id="progress-mencion" class="filter-select"></select>
+          <!-- El B1 es requisito para expedir el título, no una asignatura: se
+               marca aquí y no toca los ECTS. -->
+          <label class="progress-b1" for="progress-b1">
+            <input type="checkbox" id="progress-b1">
+            B1 acreditado
+            <span class="progress-b1-hint">requisito del título, no suma ECTS</span>
+          </label>
         </div>
         <!-- Créditos y menciones, lado a lado: dos lecturas del mismo avance
              (por bloque del plan y por especialidad). Si el catálogo no trae

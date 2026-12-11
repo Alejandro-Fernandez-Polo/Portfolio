@@ -11,6 +11,7 @@ describe('reducer: estado inicial', () => {
       equivalences: [],
       plan: { totalECTS: 240 },
       mencion: '',
+      b1: false,
       fails: {},
     });
   });
@@ -27,6 +28,19 @@ describe('reducer: progress/setMencion', () => {
     expect(reducer(s0, { type: 'progress/setMencion', payload: { mencion: 'CSI' } })).toBe(s0);
     // Y un valor que no es texto se ignora.
     expect(reducer(s0, { type: 'progress/setMencion', payload: { mencion: 7 } })).toBe(s0);
+  });
+});
+
+describe('reducer: progress/setB1', () => {
+  it('marca y desmarca el B1 sin tocar los créditos', () => {
+    const s0 = reducer(null, { type: 'progress/setB1', payload: { b1: true } });
+    expect(s0.progress.b1).toBe(true);
+    expect(s0.progress.credits).toEqual({});
+    const s1 = reducer(s0, { type: 'progress/setB1', payload: { b1: false } });
+    expect(s1.progress.b1).toBe(false);
+    // Repetir el mismo valor no toca el estado; lo que no es booleano se ignora.
+    expect(reducer(s0, { type: 'progress/setB1', payload: { b1: true } })).toBe(s0);
+    expect(reducer(s0, { type: 'progress/setB1', payload: { b1: 'sí' } })).toBe(s0);
   });
 });
 
@@ -129,17 +143,25 @@ describe('reducer: progress/reset', () => {
     return reducer(s, { type: 'progress/setMencion', payload: { mencion: 'CSI' } });
   }
 
-  it('deja todas las asignaturas sin marcar y borra suspensos y convalidaciones', () => {
-    const antes = conDatos();
+  it('deja todas las asignaturas sin marcar y borra suspensos, convalidaciones y B1', () => {
+    const antes = reducer(conDatos(), { type: 'progress/setB1', payload: { b1: true } });
     const despues = reducer(antes, { type: 'progress/reset' });
 
     expect(despues.progress.credits).toEqual({});
     expect(despues.progress.fails).toEqual({});
     expect(despues.progress.equivalences).toEqual([]);
+    expect(despues.progress.b1).toBe(false);
     expect(despues.progress.updatedAt).toBeTruthy();
     expect(despues.rev).toBeGreaterThan(antes.rev);
     // La mención es una preferencia del plan, no una marca: se conserva.
     expect(despues.progress.mencion).toBe('CSI');
+  });
+
+  it('con solo el B1 marcado también vacía', () => {
+    const s0 = reducer(null, { type: 'progress/setB1', payload: { b1: true } });
+    const s1 = reducer(s0, { type: 'progress/reset' });
+    expect(s1.progress.b1).toBe(false);
+    expect(s1.rev).toBeGreaterThan(s0.rev);
   });
 
   it('sin nada que borrar no toca el estado (no sube rev)', () => {
