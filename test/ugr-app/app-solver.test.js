@@ -269,12 +269,15 @@ describe("el panel del generador (monolito real, motor doblado)", () => {
     await flush();
 
     const viernes = document.querySelector('[data-solver-day="viernes"]');
+    viernes.focus();
     viernes.checked = true;
     viernes.dispatchEvent(new Event("change"));
     await flush();
 
     expect(filtro(app, "freeDays").value).toEqual(["viernes"]);
     expect(viernes.checked).toBe(true);
+    // El panel se repinta y el foco se queda en el mismo día.
+    expect(document.activeElement).toBe(document.querySelector('[data-solver-day="viernes"]'));
 
     viernes.checked = false;
     viernes.dispatchEvent(new Event("change"));

@@ -456,11 +456,11 @@
   </main>
 
   <!-- Modal: Editar/Añadir Asignatura -->
-  <div id="subject-modal" class="modal-overlay" style="display:none;">
+  <div id="subject-modal" class="modal-overlay" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal">
       <div class="modal-header">
         <h2 id="modal-title">Nueva Asignatura</h2>
-        <button id="modal-close" class="modal-close-btn">&times;</button>
+        <button id="modal-close" class="modal-close-btn" aria-label="Cerrar">&times;</button>
       </div>
       <div class="modal-body">
         <input type="hidden" id="modal-edit-codigo">
@@ -525,11 +525,11 @@
   </footer>
 
   <!-- Modal comparar horarios -->
-  <div id="compare-modal" class="modal-overlay" style="display:none;">
+  <div id="compare-modal" class="modal-overlay" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="compare-modal-title">
     <div class="modal" style="max-width:95vw;">
       <div class="modal-header">
-        <h2>Comparar Horarios</h2>
-        <button class="modal-close-btn" id="compare-modal-close">&times;</button>
+        <h2 id="compare-modal-title">Comparar Horarios</h2>
+        <button class="modal-close-btn" id="compare-modal-close" aria-label="Cerrar">&times;</button>
       </div>
       <div class="modal-body" style="padding:0;">
         <div id="compare-content"></div>
@@ -543,11 +543,11 @@
   </button>
 
   <!-- Modal: Asistente de importación de catálogo (5 pasos) -->
-  <div id="import-wizard-modal" class="modal-overlay">
+  <div id="import-wizard-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="wizard-title">
     <div class="modal">
       <div class="modal-header">
-        <h2>Importar catálogo de otra titulación</h2>
-        <button type="button" id="import-wizard-close" class="modal-close-btn">&times;</button>
+        <h2 id="wizard-title">Importar catálogo de otra titulación</h2>
+        <button type="button" id="import-wizard-close" class="modal-close-btn" aria-label="Cerrar">&times;</button>
       </div>
       <ol class="wizard-steps">
         <li class="wizard-step-indicator" data-step="1"><span class="wizard-step-num">1</span> Fuente</li>

@@ -87,6 +87,23 @@ describe("gestionar asignaturas (monolito real)", () => {
     expect(document.querySelector('#manage-subjects-container [data-ficha-codigo="FFT"]')).not.toBeNull();
   });
 
+  it("el modal de asignatura se abre con foco, cierra con Escape y devuelve el foco", async () => {
+    const boton = document.getElementById("btn-add-subject");
+    boton.focus();
+    boton.click();
+    await flush();
+
+    const modal = document.getElementById("subject-modal");
+    expect(modal.getAttribute("role")).toBe("dialog");
+    expect(modal.getAttribute("aria-modal")).toBe("true");
+    expect(document.activeElement).toBe(document.getElementById("modal-codigo"));
+
+    document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
+    await flush();
+    expect(modal.style.display).toBe("none");
+    expect(document.activeElement).toBe(boton);
+  });
+
   it("da de alta una asignatura desde el modal y la persiste", async () => {
     document.getElementById("btn-add-subject").click();
     await flush();

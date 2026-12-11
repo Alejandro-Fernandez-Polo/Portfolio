@@ -14,6 +14,7 @@
  */
 
 import { paginar, paginacionHtml } from "../../ui/pagination.js";
+import { focusFirst, trapFocus, releaseFocus, returnFocus } from "../../ui/modal.js";
 
 /**
  * @param {Object} deps dependencias del monolito.
@@ -154,6 +155,18 @@ export function createManageSubjectsView({
   }
 
   // ─── El modal ───────────────────────────────────────────────
+  /** Quién abrió el modal, para devolverle el foco al cerrar. */
+  let modalOpener = null;
+
+  /** Muestra el modal con foco inicial y trampa de Tab; Escape lo cierra. */
+  function abrirModal() {
+    const modal = byId("subject-modal");
+    modalOpener = document.activeElement;
+    modal.style.display = "flex";
+    focusFirst(modal, byId("modal-codigo"));
+    trapFocus(modal, close);
+  }
+
   function openAdd() {
     byId("modal-title").textContent = "Nueva Asignatura";
     byId("modal-edit-codigo").value = "";
@@ -167,7 +180,7 @@ export function createManageSubjectsView({
     modalGroups = [];
     renderGroups();
 
-    byId("subject-modal").style.display = "flex";
+    abrirModal();
   }
 
   function openEdit(codigo) {
@@ -186,11 +199,15 @@ export function createManageSubjectsView({
     modalGroups = JSON.parse(JSON.stringify(subject.grupos));
     renderGroups();
 
-    byId("subject-modal").style.display = "flex";
+    abrirModal();
   }
 
   function close() {
-    byId("subject-modal").style.display = "none";
+    const modal = byId("subject-modal");
+    releaseFocus(modal);
+    modal.style.display = "none";
+    returnFocus(modalOpener);
+    modalOpener = null;
   }
 
   /** Guarda lo que hay en el modal: alta o edición, con sus validaciones. */

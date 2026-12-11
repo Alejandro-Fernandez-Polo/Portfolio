@@ -18,6 +18,7 @@
 
 import { buildProfesorFicha, listProfesores } from "../domain/profesor.js";
 import { paginar, paginacionHtml } from "../../ui/pagination.js";
+import { focusFirst, trapFocus, releaseFocus, returnFocus } from "../../ui/modal.js";
 import {
   DIFICULTAD_OPCIONES,
   buildProfesorPrompt,
@@ -73,6 +74,9 @@ export function createProfesoresView({
 
   /** Botón que abrió la ficha, para devolverle el foco al cerrar. */
   let fichaOpener = null;
+  /** Quién abrió el formulario o el prompt, para devolverle el foco. */
+  let formOpener = null;
+  let promptOpener = null;
   /** Clave de la valoración que se está editando en el formulario ('' = alta). */
   let editingReviewKey = "";
 
@@ -194,11 +198,13 @@ export function createProfesoresView({
     };
     els.modal.hidden = false;
     if (els.close) els.close.focus();
+    trapFocus(els.modal, closeProfesorFicha);
   }
 
   function closeProfesorFicha() {
     const els = profesorModalEls();
     if (!els.modal || els.modal.hidden) return;
+    releaseFocus(els.modal);
     els.modal.hidden = true;
     // El foco vuelve a quien abrió la ficha, siempre que siga en el documento:
     // los paneles se repintan enteros, así que el botón puede haber muerto.
@@ -320,6 +326,11 @@ export function createProfesoresView({
     if (!aviso) return;
     aviso.textContent = "";
     aviso.hidden = true;
+    const name = el("profesor-form-name");
+    if (name) {
+      name.removeAttribute("aria-invalid");
+      name.removeAttribute("aria-describedby");
+    }
   }
 
   /**
@@ -345,6 +356,8 @@ export function createProfesoresView({
   function openForm(docentKey) {
     const els = formEls();
     if (!els.modal) return;
+    formOpener = document.activeElement;
+    hideFormError();
     fillFormOptions();
     const review = docentKey ? getOwnReviews().find((r) => r.docentKey === docentKey) : null;
     editingReviewKey = review ? review.docentKey : "";
@@ -361,13 +374,17 @@ export function createProfesoresView({
     hideFormError();
     els.modal.hidden = false;
     if (els.name) els.name.focus();
+    trapFocus(els.modal, closeForm);
   }
 
   function closeForm() {
     const els = formEls();
     if (!els.modal || els.modal.hidden) return;
+    releaseFocus(els.modal);
     els.modal.hidden = true;
     editingReviewKey = "";
+    returnFocus(formOpener);
+    formOpener = null;
   }
 
   /** Guarda lo que hay en el formulario (alta o edición). */
@@ -385,6 +402,11 @@ export function createProfesoresView({
     });
     if (!review) {
       showFormError("Pon un nombre y, si eliges dificultad, una de la lista.");
+      if (els.name) {
+        els.name.setAttribute("aria-invalid", "true");
+        els.name.setAttribute("aria-describedby", "profesor-form-error");
+        els.name.focus();
+      }
       return;
     }
     const previousKey = editingReviewKey;
@@ -475,15 +497,20 @@ export function createProfesoresView({
     const modal = el("profesor-prompt-modal");
     const text = el("profesor-prompt-text");
     if (!modal || !text) return;
+    promptOpener = document.activeElement;
     text.value = buildProfesorPrompt(getSubjects());
     modal.hidden = false;
     text.focus();
+    trapFocus(modal, closePrompt);
   }
 
   function closePrompt() {
     const modal = el("profesor-prompt-modal");
     if (!modal || modal.hidden) return;
+    releaseFocus(modal);
     modal.hidden = true;
+    returnFocus(promptOpener);
+    promptOpener = null;
   }
 
   async function copyPrompt() {

@@ -5,6 +5,7 @@ import { buildCatalog, rowsToRecords, REQUIRED_MAPPING_FIELDS } from "../ingest/
 import { TEMPLATE_MAPPING, buildTemplateCSV } from "../ingest/template.js";
 import { count } from "../monitoring/index.js";
 import { escapeHtml } from "../app/domain/text.js";
+import { focusFirst, trapFocus, releaseFocus, returnFocus } from "./modal.js";
 
 const FIELD_ORDER = [
   "codigo",
@@ -665,13 +666,22 @@ export function setupImportWizard() {
     renderStep();
   }
 
+  /** Quién abrió el asistente, para devolverle el foco al cerrar. */
+  let wizardOpener = null;
+
   function openWizard() {
     resetWizard();
+    wizardOpener = document.activeElement;
     modal.classList.add("wizard-open");
+    focusFirst(modal, closeBtn);
+    trapFocus(modal, closeWizard);
   }
 
   function closeWizard() {
+    releaseFocus(modal);
     modal.classList.remove("wizard-open");
+    returnFocus(wizardOpener);
+    wizardOpener = null;
   }
 
   openBtn.addEventListener("click", openWizard);

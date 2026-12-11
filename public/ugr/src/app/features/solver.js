@@ -610,6 +610,13 @@ export function createSolverView({
   function renderPanel() {
     const panel = el("solver-filters-panel");
     if (!panel) return;
+    // El panel se reescribe entero al cambiar un filtro: se guarda qué control
+    // tenía el foco para devolvérselo después del repintado.
+    const activo = document.activeElement;
+    const foco =
+      activo && panel.contains(activo)
+        ? { id: activo.id || "", dia: activo.dataset.solverDay || "", prof: activo.dataset.profName || "" }
+        : null;
 
     const maxDays = find("maxDays")?.value;
     const maxMorning = find("maxMorningDays")?.value;
@@ -869,6 +876,17 @@ export function createSolverView({
     // Lo pintado y lo seleccionado quedan en fase: el próximo
     // `onSelectionChanged` sabe si de verdad hay algo nuevo que repintar.
     seleccionPintada = seleccionFirma();
+
+    if (foco) {
+      const destino = foco.id
+        ? panel.querySelector(`#${foco.id}`)
+        : foco.dia
+          ? panel.querySelector(`[data-solver-day="${foco.dia}"]`)
+          : foco.prof
+            ? [...panel.querySelectorAll("[data-prof-name]")].find((el) => el.dataset.profName === foco.prof)
+            : null;
+      if (destino && typeof destino.focus === "function") destino.focus();
+    }
   }
 
   // ─── Montaje ────────────────────────────────────────────────

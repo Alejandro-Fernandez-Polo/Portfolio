@@ -14,6 +14,7 @@
  */
 
 import { buildAsignaturaFicha } from "../domain/asignatura.js";
+import { trapFocus, releaseFocus } from "../../ui/modal.js";
 
 /**
  * @param {Object} deps dependencias del monolito.
@@ -92,11 +93,13 @@ export function createAsignaturaFichaView({ document, getSubjects, escape, dific
     opener = openerEl || null;
     refs.modal.hidden = false;
     if (refs.close) refs.close.focus();
+    trapFocus(refs.modal, close);
   }
 
   function close() {
     const refs = els();
     if (!refs.modal || refs.modal.hidden) return;
+    releaseFocus(refs.modal);
     refs.modal.hidden = true;
     const quienAbrio = opener;
     opener = null;

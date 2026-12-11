@@ -12,6 +12,7 @@
 
 import { buildActiveSchedule } from "../domain/calendar.js";
 import { timeToMinutes } from "../domain/schedule.js";
+import { focusFirst, trapFocus, releaseFocus, returnFocus } from "../../ui/modal.js";
 
 /**
  * @param {Object} deps dependencias del monolito.
@@ -50,6 +51,8 @@ export function createCompareView({
 }) {
   const el = (id) => document.getElementById(id);
   const MAX_COMPARAR = 4;
+  /** Quién abrió la ventana, para devolverle el foco al cerrar. */
+  let modalOpener = null;
 
   /** La agenda de una configuración, sin tocar el estado de la pantalla. */
   function entriesFor(config) {
@@ -132,6 +135,8 @@ export function createCompareView({
     const allConfigs = getDisplayConfigs();
     const configs = ids.map((id) => allConfigs.find((c) => c.id === id)).filter(Boolean);
     if (configs.length < 2) return;
+    const modal = el("compare-modal");
+    modalOpener = document.activeElement;
 
     const container = el("compare-content");
     let html = `<div class="compare-grid">`;
@@ -150,10 +155,16 @@ export function createCompareView({
     });
 
     el("compare-modal").style.display = "flex";
+    focusFirst(modal, el("compare-modal-close"));
+    trapFocus(modal, close);
   }
 
   function close() {
-    el("compare-modal").style.display = "none";
+    const modal = el("compare-modal");
+    releaseFocus(modal);
+    modal.style.display = "none";
+    returnFocus(modalOpener);
+    modalOpener = null;
   }
 
   /** La ventana y el botón flotante (que abre con lo marcado y lo desmarca). */

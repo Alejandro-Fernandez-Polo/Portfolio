@@ -56,6 +56,13 @@ export function createBlockFiltersView({ document, getSubjects, getBlocks, dispa
   function render() {
     const panel = el("block-filters-panel");
     if (!panel) return;
+    // El panel se reescribe entero: se guarda qué control tenía el foco para
+    // devolvérselo después (añadir o quitar un bloqueo no debe mandarlo al body).
+    const activo = document.activeElement;
+    const foco =
+      activo && panel.contains(activo)
+        ? { id: activo.id || "", add: activo.dataset.blockAdd || "" }
+        : null;
 
     const subjects = getSubjects().filter((s) => s.grupos && s.grupos.length > 0);
     const allGroups = new Set();
@@ -196,6 +203,15 @@ export function createBlockFiltersView({ document, getSubjects, getBlocks, dispa
         onFiltersChanged();
         render();
       });
+    }
+
+    if (foco) {
+      const destino = foco.id
+        ? panel.querySelector(`#${foco.id}`)
+        : foco.add
+          ? panel.querySelector(`[data-block-add="${foco.add}"]`)
+          : null;
+      if (destino && typeof destino.focus === "function") destino.focus();
     }
   }
 
