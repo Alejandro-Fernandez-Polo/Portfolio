@@ -113,9 +113,18 @@ function conValoracion(perfil) {
 const perfiles = [];
 let anadidos = 0;
 let retirados = 0;
+let renombrados = 0;
 for (const [clave, base] of ternas) {
   const previo = yaEstaba.get(clave);
   if (previo) {
+    // La terna manda en el nombre: si el perfil se guardó con otra grafía que
+    // normaliza igual (una tilde), se corrige aquí. Si no, su clave no casaría
+    // con la asignación y el grupo se quedaría sin insignia.
+    if (previo.name !== base.name || previo.key !== base.key) {
+      previo.name = base.name;
+      previo.key = base.key;
+      renombrados++;
+    }
     perfiles.push(previo);
   } else {
     perfiles.push(conValoracion(base));
@@ -200,7 +209,7 @@ function completarAsignaturas() {
 process.stdout.write(
   [
     `asignaciones: ${asignaciones.length} · ternas: ${ternas.size}`,
-    `perfiles: ${perfiles.length} (añadidos ${anadidos}, retirados ${retirados})`,
+    `perfiles: ${perfiles.length} (añadidos ${anadidos}, retirados ${retirados}, renombrados ${renombrados})`,
     `sin valoración: ${perfiles.filter((p) => !p.dificultad).length}`,
     `wrote: ${path.relative(ROOT, FIXTURE_PATH)}`,
     ...completarAsignaturas(),

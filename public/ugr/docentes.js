@@ -4231,21 +4231,21 @@ const DOCENTES = [
   },
   {
     "key": "IV-A",
-    "name": "Juan Julián Merelo Guervos",
+    "name": "Juan Julián Merelo Guervós",
     "subjectCode": "IV",
     "groupLetter": "A",
     "modalidad": "Teoría"
   },
   {
     "key": "IV-A1",
-    "name": "Juan Julián Merelo Guervos",
+    "name": "Juan Julián Merelo Guervós",
     "subjectCode": "IV",
     "groupLetter": "A1",
     "modalidad": "Prácticas"
   },
   {
     "key": "IV-A2",
-    "name": "Juan Julián Merelo Guervos",
+    "name": "Juan Julián Merelo Guervós",
     "subjectCode": "IV",
     "groupLetter": "A2",
     "modalidad": "Prácticas"
@@ -6330,8 +6330,8 @@ const PROFESORES = [
     "comentarios": []
   },
   {
-    "key": "FFT|Teoría|José Luis Padilla De la Torre",
-    "name": "José Luis Padilla De la Torre",
+    "key": "FFT|Teoría|José Luis Padilla de la Torre",
+    "name": "José Luis Padilla de la Torre",
     "subjectCode": "FFT",
     "modalidad": "Teoría",
     "asignatura": "FFT",
@@ -7564,8 +7564,8 @@ const PROFESORES = [
     "comentarios": []
   },
   {
-    "key": "IV|Prácticas|Juan Julián Merelo Guervos",
-    "name": "Juan Julián Merelo Guervos",
+    "key": "IV|Prácticas|Juan Julián Merelo Guervós",
+    "name": "Juan Julián Merelo Guervós",
     "subjectCode": "IV",
     "modalidad": "Prácticas",
     "asignatura": "IV",
@@ -7578,8 +7578,8 @@ const PROFESORES = [
     "comentarios": []
   },
   {
-    "key": "IV|Teoría|Juan Julián Merelo Guervos",
-    "name": "Juan Julián Merelo Guervos",
+    "key": "IV|Teoría|Juan Julián Merelo Guervós",
+    "name": "Juan Julián Merelo Guervós",
     "subjectCode": "IV",
     "modalidad": "Teoría",
     "asignatura": "IV",

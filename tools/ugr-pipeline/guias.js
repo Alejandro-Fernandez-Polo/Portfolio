@@ -219,6 +219,10 @@ const CORRECCIONES_NOMBRES = {
   "Luis Lopez Escudero": "Luis López Escudero",
   "María José Rodriguez Fortiz": "María José Rodríguez Fortiz",
   "Antonio Javier Fernandez Ares": "Antonio Javier Fernández Ares",
+  // Al revés: aquí la hoja trae la tilde y la guía la perdió (F0, 2026-12-11).
+  "Juan Julián Merelo Guervos": "Juan Julián Merelo Guervós",
+  // Y aquí la guía la trae y la hoja no.
+  "Oscar Cordón García": "Óscar Cordón García",
   // Un asterisco de la hoja pegado al apellido.
   "José Antonio Jiménez Madrid*": "José Antonio Jiménez Madrid",
 };
