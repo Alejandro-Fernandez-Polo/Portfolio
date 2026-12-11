@@ -225,6 +225,44 @@ const CORRECCIONES_NOMBRES = {
   "Oscar Cordón García": "Óscar Cordón García",
   // Un asterisco de la hoja pegado al apellido.
   "José Antonio Jiménez Madrid*": "José Antonio Jiménez Madrid",
+  // F0 (2026-12-11): variantes de nombre compuesto o abreviado. La hoja escribe
+  // el nombre corto (o con iniciales) y la guía el completo; la clave es
+  // (asignatura, modalidad, nombre), así que sin esto el grupo sale sin
+  // insignia aunque la valoración exista. Son pares vistos uno a uno: no hay
+  // fuzzy matching, y los parecidos que pueden ser otra persona (Medina) no
+  // entran.
+  "Francisco Javier Fernández Baldomero": "Francisco J. Fernández Baldomero",
+  "F. Javier Fernández Baldomero": "Francisco J. Fernández Baldomero",
+  "Ana Mª Sánchez López": "Ana María Sánchez López",
+  "Carlos Cruz Corona": "Carlos Alberto Cruz Corona",
+  "Domingo Martín": "Domingo Martín Perandrés",
+  "Antonio López": "Antonio López Fernández",
+  "Eusebio Naif": "Eusebio Naif Al-Soliman Fuentes",
+  "M.ª José Rodríguez Fórtiz": "María José Rodríguez Fortiz",
+  "Miguel García Olmedo": "Francisco Miguel García Olmedo",
+  "Francisco García Olmedo": "Francisco Miguel García Olmedo",
+  "Francisco López Martín": "Francisco Juan López Martín",
+  "Pedro Manuel Martínez": "Pedro Manuel Martínez Jiménez",
+  "Francisco Araque": "Francisco de P. Araque Cuenca",
+  "Kawtar Benghazi": "Kawtar Benghazi Akhlaki Sekkate",
+  "Victoria Luzón García": "María Victoria Luzón García",
+  "Mª Del Carmen Segovia García": "María del Carmen Segovia García",
+  "David A. Pelta Mochcovsky": "David Alejandro Pelta Mochcovsky",
+  "Richard Rafael Carrillo": "Richard Rafael Carrillo Sánchez",
+  "Richard R. Carrillo Sánchez": "Richard Rafael Carrillo Sánchez",
+  "Rosa Rodríguez Sánchez": "Rosa María Rodríguez Sánchez",
+  "Rosa Rodriguez Sánchez": "Rosa María Rodríguez Sánchez",
+  "Manuel Pegalájar": "Manuel Pegalajar Cuéllar",
+  "Brunil Dálila Romero": "Brunil Dalila Romero Mariño",
+  "Begoña del Pino Prieto": "María Begoña del Pino Prieto",
+  "Marcelino J. Cabrera Cuevas": "Marcelino José Cabrera Cuevas",
+  "Luis M. de Campos Ibáñez": "Luis Miguel Campos Ibáñez",
+  "José Mª Guirao Miras": "José María Guirao Miras",
+  "Juan F. Huete Guadix": "Juan Francisco Huete Guadix",
+  "Jesús E. Díaz Verdejo": "Jesús Esteban Díaz Verdejo",
+  "Antonio F. Díaz García": "Antonio Francisco Díaz García",
+  "Samuel Fco. Romero García": "Samuel Francisco Romero García",
+  "Víctor Vázquez": "Víctor Vázquez Rodríguez",
 };
 
 /** Aplica la tabla de correcciones (idempotente). */
