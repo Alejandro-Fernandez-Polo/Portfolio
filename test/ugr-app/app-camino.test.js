@@ -309,10 +309,15 @@ describe("camino selección → calendario → configuración (monolito real)", 
     await guardarUnaSola("FFT", "Zeta");
     await guardarUnaSola("ALG", "Alfa");
 
-    document.querySelector('#saved-configs-list [data-action="favorite"]').click();
+    const favorita = document.querySelector('#saved-configs-list [data-action="favorite"]');
+    favorita.focus();
+    favorita.click();
     await flush();
     expect(document.querySelectorAll("#saved-configs-list .btn-fav.active")).toHaveLength(1);
-    expect(document.querySelector('#saved-configs-list [data-action="favorite"]').getAttribute("aria-pressed")).toBe("true");
+    const favoritaTras = document.querySelector('#saved-configs-list [data-action="favorite"]');
+    expect(favoritaTras.getAttribute("aria-pressed")).toBe("true");
+    // El repintado de la tabla no se lleva el foco al body.
+    expect(document.activeElement).toBe(favoritaTras);
 
     document.getElementById("btn-toggle-favorites").click();
     await flush();

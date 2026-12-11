@@ -93,35 +93,35 @@ export function createBlockFiltersView({ document, getSubjects, getBlocks, dispa
 
     html += '<div class="block-filters-form">';
     html += '<div class="block-filter-row">';
-    html += '<span class="block-filter-label">Asignatura:</span>';
+    html += '<label class="block-filter-label" for="block-subject-select">Asignatura:</label>';
     html += '<select id="block-subject-select" class="block-filter-select">';
     html += '<option value="">Seleccionar...</option>';
     subjects.forEach((s) => {
       html += `<option value="${s.codigo}">${s.nombre} (${s.curso}\u00BA)</option>`;
     });
     html += "</select>";
-    html += '<select id="block-subject-group" class="block-filter-select"><option value="">Grupo</option></select>';
+    html += '<select id="block-subject-group" class="block-filter-select" aria-label="Grupo de la asignatura"><option value="">Grupo</option></select>';
     html += '<button class="btn btn-sm btn-primary" data-block-add="subject">+ Bloquear</button>';
     html += '<button class="btn btn-sm btn-primary" data-block-add="subject-only">+ Bloquear Asig.</button>';
     html += "</div>";
 
     html += '<div class="block-filter-row">';
-    html += '<span class="block-filter-label">Curso:</span>';
+    html += '<label class="block-filter-label" for="block-curso-select">Curso:</label>';
     html += '<select id="block-curso-select" class="block-filter-select">';
     html += '<option value="">Seleccionar...</option>';
     [1, 2, 3, 4].forEach((c) => {
       html += `<option value="${c}">${c}\u00BA Curso</option>`;
     });
     html += "</select>";
-    html += '<select id="block-curso-group" class="block-filter-select"><option value="">Grupo</option></select>';
+    html += '<select id="block-curso-group" class="block-filter-select" aria-label="Grupo del curso"><option value="">Grupo</option></select>';
     html += '<button class="btn btn-sm btn-primary" data-block-add="curso">+ Bloquear Curso</button>';
     html += "</div>";
 
     html += '<div class="block-filter-row">';
     html += '<span class="block-filter-label">M\u00E1x d\u00EDas:</span>';
-    html += '<label class="day-filter-label">Ma\u00F1ana:</label>';
+    html += '<label class="day-filter-label" for="block-max-manana">Ma\u00F1ana:</label>';
     html += '<input type="number" id="block-max-manana" class="block-filter-input" min="0" max="5" value="' + maxManana + '">';
-    html += '<label class="day-filter-label">Tarde:</label>';
+    html += '<label class="day-filter-label" for="block-max-tarde">Tarde:</label>';
     html += '<input type="number" id="block-max-tarde" class="block-filter-input" min="0" max="5" value="' + maxTarde + '">';
     html += '<button class="btn btn-sm btn-primary" id="btn-apply-day-filter">Aplicar</button>';
     if (maxManana > 0 || maxTarde > 0) {

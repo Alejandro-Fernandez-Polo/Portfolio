@@ -601,7 +601,7 @@
           </div>
           <div class="form-field">
             <label for="wizard-text">Contenido</label>
-            <textarea id="wizard-text" rows="9" placeholder="Pega aquí el CSV, la tabla de Excel o el JSON del catálogo..."></textarea>
+            <textarea id="wizard-text" rows="9" placeholder="Pega aquí el CSV, la tabla de Excel o el JSON del catálogo..." aria-describedby="wizard-step-error"></textarea>
           </div>
           <p class="wizard-hint" id="wizard-load-info"></p>
         </section>
@@ -649,7 +649,7 @@
 
       </div>
       <div class="modal-footer">
-        <p id="wizard-step-error"></p>
+        <p id="wizard-step-error" role="alert"></p>
         <button type="button" id="wizard-back" class="btn btn-secondary">Atrás</button>
         <button type="button" id="wizard-next" class="btn btn-primary">Siguiente</button>
       </div>

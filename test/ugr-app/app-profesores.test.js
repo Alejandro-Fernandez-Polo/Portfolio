@@ -125,11 +125,14 @@ describe("la pestaña de profesores (monolito real, store de reseñas doblado)",
 
     expect(filas()).toHaveLength(1);
     expect(textOf("#profesores-container")).toContain("Pedro Cartujo");
+    // El filtro se anuncia en la región de estado.
+    expect(textOf("#profesores-status")).toContain("1 profesor para «cartujo»");
 
     buscador.value = "nadie";
     buscador.dispatchEvent(new Event("input"));
     await flush();
     expect(textOf("#profesores-container")).toContain("Ningún profesor coincide con la búsqueda.");
+    expect(textOf("#profesores-status")).toContain("0 profesores para «nadie»");
   });
 
   it("la ficha se abre al pulsar un nombre, agrupa sus asignaturas y devuelve el foco al cerrar", async () => {

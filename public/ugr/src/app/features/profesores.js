@@ -255,6 +255,14 @@ export function createProfesoresView({
       pagina = 1;
     }
     const rows = listProfesores(getProfesores(), { query: consulta });
+    // El filtro se anuncia: sin esto, teclear en el buscador cambia la tabla
+    // en silencio para quien no la ve.
+    const status = el("profesores-status");
+    if (status && !status.classList.contains("is-error")) {
+      status.textContent = consulta
+        ? `${rows.length} ${rows.length === 1 ? "profesor" : "profesores"} para «${consulta}»`
+        : `${rows.length} ${rows.length === 1 ? "profesor" : "profesores"}`;
+    }
 
     if (rows.length === 0) {
       container.innerHTML = '<p class="profesores-vacio">Ningún profesor coincide con la búsqueda.</p>';

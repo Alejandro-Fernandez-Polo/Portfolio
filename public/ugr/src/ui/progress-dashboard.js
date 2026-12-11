@@ -132,7 +132,7 @@ function statusSelect(row, canWrite) {
  */
 function failsInput(row, canWrite) {
   const id = `fails-${String(row.code).replace(/[^\w-]/g, "-")}`;
-  return `<label class="progress-visually-hidden" for="${id}">Suspensos</label>
+  return `<label class="progress-visually-hidden" for="${id}">Suspensos de ${escapeHtml(row.code)}</label>
     <input type="number" min="0" max="20" step="1" class="progress-fails" id="${id}" data-code="${escapeHtml(
       row.code,
     )}" value="${row.fails}"${canWrite ? "" : " disabled"}>`;

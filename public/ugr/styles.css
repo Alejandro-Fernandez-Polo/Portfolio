@@ -7913,6 +7913,7 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
 
 /* Micro-etiqueta: la misma voz en mayúsculas mono que el resto del panel. */
 .form-field label,
+.form-field .form-label,
 .form-section-header h3 {
   margin: 0;
   color: var(--text-light);

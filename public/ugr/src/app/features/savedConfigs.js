@@ -451,7 +451,7 @@ export function createSavedConfigsView({
     if (totalPages <= 1) return "";
     let html = '<div class="pagination">';
     html += `<button class="btn btn-sm btn-secondary" id="cfg-page-prev" ${page <= 1 ? "disabled" : ""}>\u2190 Anterior</button>`;
-    html += `<span class="page-info">P\u00e1gina ${page} de ${totalPages} (${totalEntries} entradas)</span>`;
+    html += `<span class="page-info" role="status">P\u00e1gina ${page} de ${totalPages} (${totalEntries} entradas)</span>`;
     html += `<button class="btn btn-sm btn-secondary" id="cfg-page-next" ${page >= totalPages ? "disabled" : ""}>Siguiente \u2192</button>`;
     html += "</div>";
     return html;
@@ -511,6 +511,23 @@ export function createSavedConfigsView({
   function render() {
     const container = document.getElementById("saved-configs-list");
     if (!container) return;
+    // La tabla se reescribe entera en cada acción: se guarda qué control tenía
+    // el foco para devolvérselo (si sigue existiendo) después del repintado.
+    const activo = document.activeElement;
+    const foco =
+      activo && container.contains(activo)
+        ? { action: activo.dataset.action || "", id: activo.dataset.id || "", elId: activo.id || "" }
+        : null;
+    const restaurarFoco = () => {
+      if (!foco) return;
+      const selector = foco.action
+        ? `[data-action="${foco.action}"][data-id="${foco.id}"]`
+        : foco.elId
+          ? `#${foco.elId}`
+          : "";
+      const destino = selector ? container.querySelector(selector) : null;
+      if (destino && typeof destino.focus === "function") destino.focus();
+    };
     const displayConfigs = displayedConfigs();
     const toolbar = toolbarHtml();
     if (displayConfigs.length === 0) {
@@ -518,6 +535,7 @@ export function createSavedConfigsView({
       // trabaja sobre la selección activa y es la forma de empezar desde cero.
       container.innerHTML = toolbar + '<p class="empty-state">No hay configuraciones guardadas.</p>';
       bindToolbar(container);
+      restaurarFoco();
       return;
     }
 
@@ -545,6 +563,7 @@ export function createSavedConfigsView({
     if (filtered.length === 0) {
       container.innerHTML = toolbar + '<p class="empty-state">No hay resultados con los filtros actuales.</p>';
       bindToolbar(container);
+      restaurarFoco();
       return;
     }
 
@@ -561,6 +580,7 @@ export function createSavedConfigsView({
     bindHeader(container);
     bindRows(container);
     bindPagination(container);
+    restaurarFoco();
   }
 
   return {
