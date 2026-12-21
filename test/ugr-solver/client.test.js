@@ -49,6 +49,14 @@ describe("problemHash", () => {
     expect(a).not.toBe(b);
   });
 
+  it("changes when k or apellido change", async () => {
+    const a = await problemHash(problem, catalog, undefined, { k: 10 });
+    const b = await problemHash(problem, catalog, undefined, { k: 200 });
+    const c = await problemHash(problem, catalog, undefined, { k: 10, apellido: "García" });
+    expect(a).not.toBe(b);
+    expect(a).not.toBe(c);
+  });
+
   // El hash solo cubre campos concretos (subjects/filters/domains/weights/
   // docentScores/catalogVersion): campos adicionales del problem —p. ej.
   // excludedPassed, que app.js añade solo para el mensaje de estado— no deben
@@ -84,7 +92,7 @@ describe("solveTopK", () => {
   });
 
   it("uses the cache on a hit", async () => {
-    const hash = await problemHash(problem, catalog);
+    const hash = await problemHash(problem, catalog, undefined, { k: 5 });
     const cache = {
       get: async (h) =>
         h === hash
@@ -97,6 +105,17 @@ describe("solveTopK", () => {
     expect(result.items).toHaveLength(1);
   });
 
+  it("no usa la caché de otra k: cambia la clave y recalcula", async () => {
+    const hashDiez = await problemHash(problem, catalog, undefined, { k: 10 });
+    const guardadas = new Map([
+      [hashDiez, { items: [{ cost: 1, groupChoices: {}, selectedSubjects: {} }], stats: { found: 1 } }],
+    ]);
+    const cache = { get: async (h) => guardadas.get(h) || null, put: async (h, p) => guardadas.set(h, p) };
+    const result = await solveTopK(problem, catalog, { k: 200, cache });
+    expect(result.fromCache).toBe(false);
+    expect(result.items.length).toBeGreaterThan(1);
+  });
+
   it("writes to the cache on a miss", async () => {
     const writes = [];
     const cache = { get: async () => null, put: async (h, payload) => writes.push({ h, payload }) };
@@ -105,11 +124,18 @@ describe("solveTopK", () => {
     expect(writes[0].payload.k).toBe(3);
   });
 
+  it("no guarda un resultado cortado por tiempo (truncated)", async () => {
+    const writes = [];
+    const cache = { get: async () => null, put: async (h, payload) => writes.push({ h, payload }) };
+    await solveTopK(problem, catalog, { k: 3, cache, timeBudgetMs: 0.000001 });
+    expect(writes).toHaveLength(0);
+  });
+
   // Regresión del cableado: app.js pasa `excludedPassed` dentro del
   // problem. Si el hash lo contamina, cada ejecución tendría clave propia y
   // la caché nunca daría acierto.
   it("problemHash is unchanged when the problem carries extra fields", async () => {
-    const base = await problemHash(problem, catalog);
+    const base = await problemHash(problem, catalog, undefined, { k: 3 });
     const result = await solveTopK({ ...problem, excludedPassed: ["FFT"] }, catalog, {
       k: 3,
       cache: noopCache,

@@ -40,6 +40,22 @@ const TURNO_OPTIONS = [
   ["solo-tarde", "Solo por la tarde"],
 ];
 
+/** Nombre legible de cada filtro para los avisos de «no hay horario». */
+const FILTER_LABELS = {
+  freeDays: "Días libres",
+  maxDays: "Máx. días con clase",
+  maxMorningDays: "Máx. días de mañana",
+  maxAfternoonDays: "Máx. días de tarde",
+  earliestStart: "No empezar antes de",
+  latestEnd: "No acabar después de",
+  blockGroups: "Bloquear profesores",
+  fullGroups: "Grupos llenos",
+  preferTurno: "Turno",
+  maxGaps: "Máx. huecos",
+  sameTheoryPerCourse: "Mismo grupo de teoría por curso",
+  samePracticePerCourse: "Mismo grupo de teoría y prácticas",
+};
+
 /** Clave de `localStorage` de los filtros. */
 const FILTERS_KEY = "ugr-solver-filters";
 /** Clave de `localStorage` de la estrategia. */
@@ -216,6 +232,48 @@ export function createSolverView({
 
   // ─── Comprobación de viabilidad ──────────────────────────────
 
+  /**
+   * Nombra las asignaturas que se quedan sin ningún grupo al aplicar los
+   * filtros duros (p. ej. una optativa sin clases de tarde): así el aviso dice
+   * cuál sobra en vez de culpar a toda la selección.
+   */
+  function detalleSinOpciones(problem) {
+    const bridge = window.__ugrSolver;
+    if (!bridge || typeof bridge.diagnose !== "function") return "";
+    try {
+      const r = bridge.diagnose(problem, { apellido: getState().apellido });
+      const codes = Array.isArray(r && r.withoutOptions) ? r.withoutOptions : [];
+      if (!codes.length) return "";
+      return `${codes.join(", ")} ${codes.length === 1 ? "no tiene" : "no tienen"} ningún grupo que cumpla esos filtros.`;
+    } catch {
+      return "";
+    }
+  }
+
+  /** Filtros activos con su nombre, para que el aviso diga cuál sobra. */
+  function filtrosActivosTexto() {
+    return filters
+      .map((f) => {
+        const nombre = FILTER_LABELS[f.type] || f.type;
+        if (f.type === "preferTurno") return `${nombre}: ${f.value}`;
+        if (f.type === "maxDays" || f.type === "maxMorningDays" || f.type === "maxAfternoonDays") {
+          return `${nombre}: ${f.value}`;
+        }
+        return nombre;
+      })
+      .join(", ");
+  }
+
+  function mensajeSinHorario(problem) {
+    const detalle = detalleSinOpciones(problem);
+    if (detalle) return `Ningún horario cumple esos filtros: ${detalle}`;
+    const activos = filtrosActivosTexto();
+    if (activos) {
+      return `Ningún horario cumple esos filtros. Activos: ${activos}. Prueba a quitar alguno o a cambiar la selección.`;
+    }
+    return "Ningún horario cumple esos filtros. Prueba a quitar algún filtro o cambiar la selección.";
+  }
+
   function setFeasibilityMessage(text, active) {
     const bloque = el("solver-feasibility");
     if (bloque) {
@@ -234,20 +292,22 @@ export function createSolverView({
 
   async function runFeasibilityCheck() {
     feasibilityTimer = null;
-    // Con tope de asignaturas no se comprueba la selección entera: el horario
-    // que se busca es el de un subconjunto, y decir «no hay» mirando el conjunto
-    // completo bloquearía casos que sí tienen solución. La tanda lo dirá.
-    if (leerMaxSubjects() > 0) {
-      setFeasibilityMessage("", false);
-      feasibilityKey = "";
-      return;
-    }
     const bridge = window.__ugrSolver;
     let problem;
     try {
       problem = buildProblemActual();
     } catch {
       return; // dominio aún sin montar: no hay nada que comprobar
+    }
+    // Solo con un tope que recorte la selección (tope < nº de asignaturas) se
+    // busca un subconjunto: ahí no se puede decir «no hay» mirando el conjunto
+    // completo porque bloquearía casos con solución. Si el tope no recorta
+    // nada, la comprobación sigue valiendo y evita el «0 horarios» mudo.
+    const tope = leerMaxSubjects();
+    if (tope > 0 && tope < problem.subjects.length) {
+      setFeasibilityMessage("", false);
+      feasibilityKey = "";
+      return;
     }
     if (!bridge || typeof bridge.checkFeasible !== "function" || problem.subjects.length === 0) {
       // Sin asignaturas no hay nada que generar, así que no se bloquea nada.
@@ -268,7 +328,16 @@ export function createSolverView({
     }
     if (seq !== feasibilitySeq) return; // llegó tarde: hay otra consulta en curso
     if (result && result.feasible === false) {
-      setFeasibilityMessage("Ningún horario cumple esos filtros.", true);
+      const detalle = detalleSinOpciones(problem);
+      const activos = filtrosActivosTexto();
+      setFeasibilityMessage(
+        detalle
+          ? `Ningún horario cumple esos filtros: ${detalle}`
+          : activos
+            ? `Ningún horario cumple esos filtros. Activos: ${activos}. Prueba a quitar alguno.`
+            : "Ningún horario cumple esos filtros.",
+        true,
+      );
     } else if (result && result.feasible === null) {
       setFeasibilityMessage("No se pudo comprobar si hay alguna combinación: hay demasiadas posibilidades.", false);
     } else {
@@ -444,6 +513,8 @@ export function createSolverView({
           `Ninguna de las ${plan.subsets.length} combinaciones de ${maxSubjects} asignaturas tiene horario ` +
           "con estos filtros. Prueba con menos asignaturas o quita filtros.",
         );
+      } else if (!results.length) {
+        setStatus(mensajeSinHorario(problem));
       } else {
         setStatus(`${results.length} horarios generados${approx}${tanda}${fromCache ? " · caché" : ""}${omitted}`);
       }

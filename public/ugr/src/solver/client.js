@@ -15,7 +15,7 @@ export async function solveTopK(problem, catalog, opts = {}) {
     useCache = true,
   } = opts;
 
-  const hash = await problemHash(problem, catalog, weights);
+  const hash = await problemHash(problem, catalog, weights, { k, apellido });
 
   // La caché llega **inyectada** desde el adaptador (`modules/solver.js`): el
   // solver no debe conocer el almacenamiento (Regla de Dependencia). Sin caché,
@@ -41,7 +41,9 @@ export async function solveTopK(problem, catalog, opts = {}) {
     result = solve(problem, catalog, runOpts);
   }
 
-  if (useCache && cache && result) {
+  // Una búsqueda cortada por tiempo devuelve solo parte de las soluciones:
+  // no se guarda para no servir después ese recorte como si fuera todo.
+  if (useCache && cache && result && !result.stats?.truncated) {
     await cache.put(hash, { items: result.items, stats: result.stats, k });
   }
 

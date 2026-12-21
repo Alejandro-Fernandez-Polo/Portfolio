@@ -91,6 +91,7 @@ async function bootstrap() {
     cancel: solverApi.cancel,
     explain: solverApi.explain,
     checkFeasible: solverApi.checkFeasible,
+    diagnose: solverApi.diagnose,
     getCatalog: () => {
       const catalogApi = getModule("catalog");
       return catalogApi ? catalogApi.getCatalog() : null;
@@ -109,6 +110,7 @@ async function bootstrap() {
     dispatch,
     subscribe,
     getState,
+    flush,
     listReviews,
     saveReviews,
     deleteReview,

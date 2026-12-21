@@ -23,7 +23,7 @@ export async function sha256Hex(text) {
     .join("");
 }
 
-export async function problemHash(problem, catalog, weights) {
+export async function problemHash(problem, catalog, weights, extra = {}) {
   const { domains } = buildDomains(problem, catalog);
   const domainSig = domains
     .map((d) => ({
@@ -37,6 +37,9 @@ export async function problemHash(problem, catalog, weights) {
     weight: f.weight,
     hard: f.hard,
   }));
+  // `k` y `apellido` cambian el resultado (cuántos se piden y qué subgrupos
+  // se prefieren): van en la clave para no devolver una solución cacheada de
+  // otra petición.
   const payload = canonicalJSON({
     subjects: [...(problem.subjects || [])].sort(),
     filters,
@@ -44,6 +47,8 @@ export async function problemHash(problem, catalog, weights) {
     weights: weights || {},
     docentScores: problem.docentScores || {},
     catalogVersion: problem.catalogVersion || catalogVersion(catalog),
+    k: extra.k ?? null,
+    apellido: extra.apellido || "",
   });
   return sha256Hex(payload);
 }

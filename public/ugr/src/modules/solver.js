@@ -1,6 +1,8 @@
 import { registerModule, getModule } from "../kernel/registry.js";
 import { bus } from "../kernel/bus.js";
 import { solveTopK as clientSolveTopK, explain, checkFeasible, SOLVER_VERSION } from "../solver/client.js";
+import { buildDomains } from "../solver/engine.js";
+import { splitHardSoft, pruneDomains } from "../solver/filters.js";
 import { cancel as cancelRunner, run as runSolver } from "./solverRunner.js";
 import { captureException, count } from "../monitoring/index.js";
 import { cache as solutionsCache } from "../store/solutionsCache.js";
@@ -65,11 +67,28 @@ async function check(problem, options = {}) {
   return checkFeasible(withActiveCatalogVersion(problem), catalog, options);
 }
 
+/**
+ * Diagnóstico barato para cuando no hay horarios: qué asignaturas se quedan
+ * sin ningún grupo tras aplicar los filtros duros (así el aviso puede decir
+ * cuál sobra en vez de solo «ningún horario cumple esos filtros»).
+ */
+function diagnose(problem, options = {}) {
+  const catalog = currentCatalog();
+  if (!catalog) return { withoutOptions: [], missing: [] };
+  const { hard } = splitHardSoft(problem.filters || []);
+  const { domains, missing } = buildDomains(problem, catalog);
+  pruneDomains(domains, hard, { apellido: options.apellido || "" });
+  return {
+    withoutOptions: domains.filter((d) => d.values.length === 0).map((d) => d.code),
+    missing,
+  };
+}
+
 export function registerSolver() {
   return registerModule({
     id: "solver",
     version: SOLVER_VERSION,
-    api: { solve, solveTopK: solve, explain, cancel: cancelRunner, checkFeasible: check },
+    api: { solve, solveTopK: solve, explain, cancel: cancelRunner, checkFeasible: check, diagnose },
     requires: ["catalog@^1", "store@^1"],
     publishes: ["solver:progress", "solver:solution", "solver:cancelled"],
     subscribes: [],

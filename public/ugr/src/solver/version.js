@@ -6,4 +6,4 @@
  * solución para invalidarla cuando el motor cambia). Al ser la interna, la
  * externa puede importarla — nunca al revés.
  */
-export const SOLVER_VERSION = "1.0.0";
+export const SOLVER_VERSION = "1.1.0";
