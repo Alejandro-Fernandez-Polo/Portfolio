@@ -115,6 +115,15 @@ describe('buildMergePlan: progreso', () => {
     const action = plan.actions.find((a) => a.section === 'progress');
     expect(action).toEqual({ section: 'progress', action: 'replace', data: USER_STATE_WITH_PROGRESS.progress });
   });
+
+  it('replace: un respaldo parcial solo reemplaza las secciones que trae', () => {
+    const plan = buildMergePlan(
+      { userState: USER_STATE_WITH_PROGRESS, configs: [], reviews: [] },
+      { progress: USER_STATE_WITH_PROGRESS.progress },
+      'replace',
+    );
+    expect(plan.actions.map((a) => a.section)).toEqual(['progress']);
+  });
 });
 
 describe('applyPlan: progreso', () => {

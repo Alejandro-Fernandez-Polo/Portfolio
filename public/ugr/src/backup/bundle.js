@@ -157,12 +157,20 @@ export function buildMergePlan(current, incoming, strategy) {
   const plan = { actions: [] };
 
   if (strategy === "replace") {
-    plan.actions.push({ section: "userState", action: "replace", data: incoming.userState });
-    plan.actions.push({ section: "configs", action: "replace", data: incoming.configs });
+    // Solo se reemplaza lo que trae el fichero: un respaldo parcial (solo
+    // configs, solo reviews…) no debe borrar las secciones que no incluye.
+    if (incoming.userState) {
+      plan.actions.push({ section: "userState", action: "replace", data: incoming.userState });
+    }
+    if (Array.isArray(incoming.configs)) {
+      plan.actions.push({ section: "configs", action: "replace", data: incoming.configs });
+    }
     if (incoming.progress) {
       plan.actions.push({ section: "progress", action: "replace", data: incoming.progress });
     }
-    plan.actions.push({ section: "reviews", action: "replace", data: incoming.reviews });
+    if (Array.isArray(incoming.reviews)) {
+      plan.actions.push({ section: "reviews", action: "replace", data: incoming.reviews });
+    }
     return plan;
   }
 

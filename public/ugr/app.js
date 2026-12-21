@@ -278,11 +278,22 @@
   // lista vive aquí y se le inyecta a la vista (que la usa para validar lo
   // guardado). El resto del estado del generador —filtros, estrategia,
   // resultados y viabilidad— lo posee la vista ESM.
-  const SOLVER_FILTER_TYPES = [
+  // La lista canónica vive en `src/solver/filters.js` y llega por el dominio;
+  // esta copia solo es el respaldo si la composición no está montada.
+  const FALLBACK_FILTER_TYPES = [
     'freeDays', 'maxDays', 'maxMorningDays', 'maxAfternoonDays',
     'earliestStart', 'latestEnd', 'blockGroups', 'fullGroups', 'preferTurno', 'maxGaps',
     'sameTheoryPerCourse', 'samePracticePerCourse',
   ];
+  function solverFilterTypes() {
+    try {
+      const d = getDomain();
+      if (Array.isArray(d.solverFilterTypes) && d.solverFilterTypes.length) {
+        return d.solverFilterTypes;
+      }
+    } catch (e) { /* dominio aún sin montar: se usa el respaldo */ }
+    return FALLBACK_FILTER_TYPES;
+  }
 
   const DEFAULT_SUBJECTS = JSON.parse(JSON.stringify(SUBJECTS));
 
@@ -899,17 +910,76 @@
     URL.revokeObjectURL(url);
   }
 
-  function exportAllJSON() {
-    const data = {
-      version: 1,
-      type: 'ugr-horario-full',
-      exportedAt: new Date().toISOString(),
-      subjects: SUBJECTS,
-      state: { ...state },
-      savedConfigs: getSavedConfigs(),
-    };
-    downloadJSON(data, 'ugr-horario-completo.json');
-    showToast('Configuración exportada', 'success');
+  async function flushStore() {
+    const store = typeof window !== 'undefined' ? window.__ugrStore : null;
+    if (store && typeof store.flush === 'function') {
+      try { await store.flush(); } catch (e) { /* sin store no hay nada que volcar */ }
+    }
+  }
+
+  /**
+   * Copia de seguridad completa en el formato del panel de Progreso
+   * (`backup/bundle.js`): `userState`, configuraciones, progreso y
+   * valoraciones del mundo activo. El catálogo viaja aparte («Exportar →
+   * Catálogo activo»).
+   */
+  async function exportAllJSON() {
+    try {
+      await flushStore();
+      const { exportBundle } = await import('./src/backup/bundle.js');
+      await exportBundle({ sections: ['userState', 'configs', 'progress', 'reviews'] });
+      showToast('Copia de seguridad exportada', 'success');
+    } catch (err) {
+      showToast(
+        err && err.message === 'IDB_UNSUPPORTED'
+          ? 'No se puede exportar: el almacenamiento no está disponible en esta sesión'
+          : 'Error al exportar la copia de seguridad',
+        'error'
+      );
+    }
+  }
+
+  /** Aplica un respaldo del formato actual sobre el mundo activo y recarga. */
+  async function importBundleText(text) {
+    const { importBundle, applyPlan } = await import('./src/backup/bundle.js');
+    const file = { text: async () => text };
+    let imported;
+    try {
+      imported = await importBundle(file, { strategy: 'replace' });
+    } catch (err) {
+      if (!err || err.message !== 'BAD_PASSPHRASE') throw err;
+      const passphrase = window.prompt('Este backup está cifrado. Introduce la frase de paso:');
+      if (!passphrase) {
+        showToast('Importación cancelada: el backup cifrado necesita la frase de paso', 'info');
+        return;
+      }
+      imported = await importBundle(file, { strategy: 'replace', passphrase });
+    }
+    await applyPlan(imported.plan);
+    showToast('Copia de seguridad importada. Recargando…', 'success');
+    window.location.reload();
+  }
+
+  /** Restaura una copia del formato antiguo (`ugr-horario-full`), si queda alguna. */
+  function importLegacyFull(data) {
+    if (data.subjects && Array.isArray(data.subjects)) {
+      SUBJECTS.length = 0;
+      data.subjects.forEach(s => SUBJECTS.push(s));
+      saveSubjectsToStorage();
+    }
+    if (data.state) {
+      state = { ...state, ...data.state };
+      saveState();
+    }
+    if (data.savedConfigs && Array.isArray(data.savedConfigs)) {
+      const view = getSavedConfigsView();
+      if (view) view.replaceAll(data.savedConfigs);
+    }
+    document.getElementById('apellido').value = state.apellido || '';
+    renderSavedConfigs();
+    updateAll();
+    renderSubjects();
+    showToast('Configuración importada correctamente', 'success');
   }
 
   function importAllJSON(e) {
@@ -918,42 +988,36 @@
     e.target.value = '';
 
     const reader = new FileReader();
-    reader.onload = (evt) => {
+    reader.onload = async (evt) => {
+      const texto = evt.target.result;
+      let data = null;
       try {
-        const data = JSON.parse(evt.target.result);
-
-        if (data.type !== 'ugr-horario-full') {
-          showToast('Ese archivo no es una copia de seguridad de /ugr', 'error');
-          return;
-        }
-
-        if (!confirm('Esto reemplazará toda tu configuración actual. ¿Continuar?')) return;
-
-        if (data.subjects && Array.isArray(data.subjects)) {
-          SUBJECTS.length = 0;
-          data.subjects.forEach(s => SUBJECTS.push(s));
-          saveSubjectsToStorage();
-        }
-
-        if (data.state) {
-          state = { ...state, ...data.state };
-          saveState();
-        }
-
-        if (data.savedConfigs && Array.isArray(data.savedConfigs)) {
-          const view = getSavedConfigsView();
-          if (view) view.replaceAll(data.savedConfigs);
-        }
-
-        document.getElementById('apellido').value = state.apellido || '';
-
-        renderSavedConfigs();
-        updateAll();
-        renderSubjects();
-        showToast('Configuración importada correctamente', 'success');
+        data = JSON.parse(texto);
       } catch (err) {
         showToast('Error al leer el archivo', 'error');
+        return;
       }
+      if (data && data.format === 'ugr-backup') {
+        if (!confirm('Esto reemplazará toda tu configuración actual. ¿Continuar?')) return;
+        try {
+          await flushStore();
+          await importBundleText(texto);
+        } catch (err) {
+          showToast(
+            err && err.message === 'IDB_UNSUPPORTED'
+              ? 'No se puede importar: el almacenamiento no está disponible en esta sesión'
+              : `Error al importar la copia de seguridad: ${(err && err.message) || err}`,
+            'error'
+          );
+        }
+        return;
+      }
+      if (data && data.type === 'ugr-horario-full') {
+        if (!confirm('Esto reemplazará toda tu configuración actual. ¿Continuar?')) return;
+        importLegacyFull(data);
+        return;
+      }
+      showToast('Ese archivo no es una copia de seguridad de /ugr', 'error');
     };
     reader.readAsText(file);
   }
@@ -1345,7 +1409,7 @@
     if (typeof window !== 'undefined' && window.__ugrPackage) {
       return Promise.resolve(window.__ugrPackage);
     }
-    return import('/ugr/src/package/unlockPackage.js').then(() => window.__ugrPackage);
+    return import('./src/package/unlockPackage.js').then(() => window.__ugrPackage);
   }
 
   // ─── Composición ESM ───────────────────────────────────────
@@ -1948,7 +2012,7 @@
             getState: () => state,
             getSubjects: () => SUBJECTS,
             getPassedCodes: () => (window.__ugrProgress && window.__ugrProgress.getPassedCodes ? window.__ugrProgress.getPassedCodes() : []),
-            filterTypes: SOLVER_FILTER_TYPES,
+            filterTypes: solverFilterTypes(),
             isIgnoringDocents: () => ignoreDocents,
             weekdays: DAYS,
             dayLabels: DAY_LABELS,
@@ -2020,7 +2084,7 @@
               updateAll();
             },
             notify: showToast,
-            filterTypes: SOLVER_FILTER_TYPES,
+            filterTypes: solverFilterTypes(),
             strategies: getSolverView() ? getSolverView().getStrategies() : {},
           });
           ugrShareView.setup();
