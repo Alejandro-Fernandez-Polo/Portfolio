@@ -44,6 +44,12 @@ export function createGroupConfigView({
   const el = (id) => document.getElementById(id);
 
   /**
+   * Nombre del día con respaldo: un catálogo importado puede traer un día
+   * fuera de `dayLabels`, y pintarlo tal cual es mejor que romper el panel.
+   */
+  const diaLabel = (dia) => dayLabels[dia] || dia || "";
+
+  /**
    * Materias que caben en el panel sin recortarlo. De dos en dos son tres
    * filas, y por debajo de ahí el calendario se queda a la vista.
    */
@@ -84,7 +90,7 @@ export function createGroupConfigView({
 
   /** Franjas en una línea: «Lun 9:30 · Lun 10:30». */
   function franjasTexto(sesiones) {
-    return (sesiones || []).map((s) => `${dayLabels[s.dia].substr(0, 3)} ${s.inicio}`).join(" · ");
+    return (sesiones || []).map((s) => `${diaLabel(s.dia).substr(0, 3)} ${s.inicio}`).join(" · ");
   }
 
   /** Fila de un grupo en el mismo formato para el botón y para la lista. */
@@ -93,7 +99,7 @@ export function createGroupConfigView({
     html += `<span class="group-label">${letra}${turno ? ` <span class="group-turno">${turno}</span>` : ""}</span>`;
     html += `<span class="group-schedule">`;
     (sesiones || []).forEach((s) => {
-      html += `<span class="session">${dayLabels[s.dia].substr(0, 3)} ${s.inicio}</span>`;
+      html += `<span class="session">${diaLabel(s.dia).substr(0, 3)} ${s.inicio}</span>`;
     });
     html += `</span>`;
     if (prof) {
@@ -176,7 +182,7 @@ export function createGroupConfigView({
         html += `<div class="group-label">G${group.letra} <span class="group-turno">${group.turno}</span></div>`;
         html += `<div class="group-schedule">`;
         group.teoria.forEach((s) => {
-          html += `<span class="session">${dayLabels[s.dia].substr(0, 3)} ${s.inicio}</span>`;
+          html += `<span class="session">${diaLabel(s.dia).substr(0, 3)} ${s.inicio}</span>`;
         });
         if (group.teoria.length === 0) {
           html += `<span class="session session-empty">-</span>`;
@@ -230,7 +236,7 @@ export function createGroupConfigView({
             html += `<div class="group-label">${sub} ${isAutoSelected ? '<span class="group-auto">auto</span>' : ""}</div>`;
             html += `<div class="group-schedule">`;
             sessions.forEach((s) => {
-              html += `<span class="session practice">${dayLabels[s.dia].substr(0, 3)} ${s.inicio}</span>`;
+              html += `<span class="session practice">${diaLabel(s.dia).substr(0, 3)} ${s.inicio}</span>`;
             });
             if (sessions.length === 0) {
               html += `<span class="session practice session-empty">-</span>`;

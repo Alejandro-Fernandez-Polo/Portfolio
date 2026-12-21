@@ -75,6 +75,12 @@ export function createCalendarView({
 }) {
   let mounted = false;
 
+  /**
+   * Nombre del día con respaldo: un catálogo importado puede traer un día
+   * fuera de `dayLabels`, y el calendario debe pintarlo en vez de lanzar.
+   */
+  const diaLabel = (dia) => dayLabels[dia] || dia || "";
+
   // Referencias vivas del botón y de su handler: sin la MISMA función que se
   // pasó a `addEventListener`, `removeEventListener` no hace nada.
   let compactBtnEl = null;
@@ -149,7 +155,7 @@ export function createCalendarView({
   /** `aria-label` accesible de un evento (rejilla y mini-calendarios). */
   function buildEventLabel(entry, isConflict) {
     const diffLabel = getEntryDificultadLabel(entry);
-    return `${entry.codigo} — ${entry.tipo}, ${dayLabels[entry.dia].toLowerCase()} ${entry.inicio}–${entry.fin}, ${entry.grupo}` +
+    return `${entry.codigo} — ${entry.tipo}, ${diaLabel(entry.dia).toLowerCase()} ${entry.inicio}–${entry.fin}, ${entry.grupo}` +
       `${diffLabel ? `, dificultad del profesor: ${diffLabel}` : ''}` +
       `${isConflict ? ', en conflicto: solape de horario' : ''}`;
   }
@@ -229,7 +235,7 @@ export function createCalendarView({
     tt.innerHTML = `
       <div class="tt-title">${entry.nombre}</div>
       <div>${entry.tipo} - ${entry.grupo}</div>
-      <div>${dayLabels[entry.dia]} ${entry.inicio} - ${entry.fin}</div>
+      <div>${diaLabel(entry.dia)} ${entry.inicio} - ${entry.fin}</div>
       ${conflictosHtml}
       ${prof ? `<div class="tt-prof">${prof}${diffLabel ? ` — <span style="color:${diffColor}">${diffLabel}</span>` : ''}</div>` : ''}
     `;

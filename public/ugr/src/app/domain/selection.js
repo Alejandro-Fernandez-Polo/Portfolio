@@ -104,8 +104,8 @@ export function applyTurnoPreference(choice, subject, turno) {
  * `groupChoices[codigo].practica` al subgrupo `letra + número` cuando el
  * grupo activo lo ofrece.
  *
- * Réplica del bucle de `applyApellidoRule` SIN `saveState()` — la persistencia
- * es responsabilidad del monolito. Las materias no seleccionadas, las que no
+ * Única implementación de la regla: `app.js` delega en esta función y se
+ * queda con guardar el estado. Las materias no seleccionadas, las que no
  * existen en el catálogo, las sin elección y las cuyo grupo no tiene
  * prácticas se ignoran; el subgrupo solo se cambia si ya coincide con la
  * regla, nunca se desasigna uno distinto.

@@ -30,6 +30,7 @@ import {
 } from "./domain/profesores-propios.js";
 import { buildAsignaturaFicha } from "./domain/asignatura.js";
 import { DIFFICULTY_UI_LABELS, difficultyLabel, difficultyToken } from "../solver/catalog.js";
+import { SOLVER_FILTER_TYPES } from "../solver/filters.js";
 import { escapeHtml } from "./domain/text.js";
 import {
   filterSubjectsByMention,
@@ -125,6 +126,7 @@ export function createUgrApp(dependencies) {
       DIFFICULTY_UI_LABELS,
       difficultyLabel,
       difficultyToken,
+      solverFilterTypes: SOLVER_FILTER_TYPES,
       escapeHtml,
       DIFICULTAD_OPCIONES,
       normalizeOwnReview,

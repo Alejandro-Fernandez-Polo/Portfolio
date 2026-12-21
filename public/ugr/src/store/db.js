@@ -26,10 +26,19 @@ function translateError(op, store, key, err) {
   return new StoreError("UNKNOWN", op, store, key, err);
 }
 
-export async function open() {
+/**
+ * Plazo máximo para abrir IndexedDB. Si otra pestaña está bloqueando una
+ * migración de esquema, `db.open()` puede no resolver nunca: al agotarse el
+ * plazo se suelta la conexión y la app sigue en memoria, como cuando
+ * IndexedDB no está disponible.
+ */
+export const OPEN_TIMEOUT_MS = 5000;
+
+export async function open({ timeoutMs = OPEN_TIMEOUT_MS } = {}) {
   if (storeMode === "ready") return { ok: true };
   if (storeMode === "unavailable") return { ok: false, reason: "IDB_UNSUPPORTED" };
 
+  let timer = null;
   try {
     db = new Dexie(DB_NAME);
     for (const { version, stores } of SCHEMA_VERSIONS) {
@@ -45,12 +54,30 @@ export async function open() {
       }
     }
 
-    await db.open();
+    await Promise.race([
+      db.open(),
+      new Promise((_, reject) => {
+        timer = setTimeout(() => {
+          const err = new Error("IndexedDB no abrió a tiempo");
+          err.name = "OpenTimeoutError";
+          reject(err);
+        }, timeoutMs);
+      }),
+    ]);
     storeMode = "ready";
     return { ok: true };
   } catch (err) {
+    const timedOut = err?.name === "OpenTimeoutError";
+    try {
+      if (db && typeof db.close === "function") db.close();
+    } catch {
+      /* cerrar una conexión a medio abrir no debe tapar el resultado */
+    }
+    db = null;
     storeMode = "unavailable";
-    return { ok: false, reason: "IDB_UNSUPPORTED" };
+    return { ok: false, reason: "IDB_UNSUPPORTED", ...(timedOut ? { timedOut: true } : {}) };
+  } finally {
+    if (timer) clearTimeout(timer);
   }
 }
 

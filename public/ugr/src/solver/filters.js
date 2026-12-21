@@ -131,6 +131,15 @@ export const FILTER_REGISTRY = {
   },
 };
 
+/**
+ * Tipos de filtro que la app admite y guarda: todo el registro menos
+ * `sameDayTheoryPractice`, que existe en el motor pero no se expone en la
+ * interfaz ni se persiste. Es la única lista canónica.
+ */
+export const SOLVER_FILTER_TYPES = Object.freeze(
+  Object.keys(FILTER_REGISTRY).filter((tipo) => tipo !== "sameDayTheoryPractice"),
+);
+
 export function validateFilters(filters = []) {
   const errors = [];
   if (!Array.isArray(filters)) return { ok: false, errors: ["filters debe ser un array"] };

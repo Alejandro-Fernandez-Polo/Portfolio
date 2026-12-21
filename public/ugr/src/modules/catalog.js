@@ -67,6 +67,7 @@ const remote = createCatalogRemote({
   isStoreReady: () => storeReady,
   saveCatalog,
   setActiveCatalogKey,
+  pruneCatalogs,
 });
 
 function getSubjects() {
@@ -393,6 +394,48 @@ function isVolcadoRecord(record) {
 }
 
 /**
+ * ¿Es una versión de la muestra pública (la que se descarga del manifest)?
+ * Lleva la fuente `muestra` y no es el volcado cifrado.
+ */
+function isSampleRecord(record) {
+  const sources = record && record.meta && record.meta.sources;
+  return Array.isArray(sources) && sources.includes("muestra") && !sources.includes("volcado");
+}
+
+/**
+ * Poda las versiones antiguas de la muestra pública del mismo catálogo: deja
+ * la activa y la recién descargada (`newId`) y borra las demás. No toca el
+ * volcado cifrado ni los catálogos importados por el usuario.
+ *
+ * @param {string} newId id del catálogo recién descargado.
+ * @returns {Promise<{ok: boolean, removed?: string[], error?: string}>}
+ */
+async function pruneCatalogs(newId) {
+  if (!storeReady) return { ok: false, error: "store_unavailable" };
+  if (!newId) return { ok: false, error: "not_found" };
+  try {
+    const rows = await getAll("catalogs");
+    const nuevo = rows.find((row) => row.key === newId);
+    if (!nuevo || !isSampleRecord(nuevo)) return { ok: true, removed: [] };
+    const meta = nuevo.meta || {};
+    const removed = [];
+    for (const row of rows) {
+      if (row.key === newId || row.key === activeKey) continue;
+      if (!isSampleRecord(row)) continue;
+      const otra = row.meta || {};
+      if (otra.university !== meta.university || otra.degree !== meta.degree || otra.plan !== meta.plan) {
+        continue;
+      }
+      await del("catalogs", row.key);
+      removed.push(row.key);
+    }
+    return { ok: true, removed };
+  } catch (err) {
+    return storeFailure(err);
+  }
+}
+
+/**
  * Activa el catálogo del mundo pedido: el que ese mundo tenía la última vez o,
  * si nunca hubo, el que le corresponde por naturaleza (el del volcado para los
  * datos personales, cualquiera de la muestra para el ejemplo).
@@ -480,6 +523,7 @@ export function registerCatalog() {
       isSampleDifficulties,
       saveCatalog,
       deleteCatalog,
+      pruneCatalogs,
       getCatalogById,
       exportCatalog,
       checkForUpdates: remote.checkForUpdates,

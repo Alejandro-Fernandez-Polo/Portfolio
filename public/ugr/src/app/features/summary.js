@@ -26,6 +26,9 @@ import { buildSelectionSummary } from "../domain/metrics.js";
 export function createSummaryView({ document, getState, getSubjects, getConflicts, dayLabels, onUpdateControlPanel }) {
   const el = (id) => document.getElementById(id);
 
+  /** Nombre del día con respaldo para catálogos con días desconocidos. */
+  const diaLabel = (dia) => dayLabels[dia] || dia || "";
+
   /** Conflictos que se pintan de una vez; «Mostrar más» trae otra tanda. */
   const CONFLICTS_PAGE = 50;
   /** Cuántos se están pintando ahora y con qué conflictos se decidió. */
@@ -71,7 +74,7 @@ export function createSummaryView({ document, getState, getSubjects, getConflict
       html += `<div class="conflict-icon">⚠</div>`;
       html += `<div class="conflict-details">`;
       html += `<strong>${c.nombre1}</strong> ${c.tipo1} `;
-      html += `(<span>${dayLabels[c.dia]} ${c.inicio}-${c.fin}</span>) `;
+      html += `(<span>${diaLabel(c.dia)} ${c.inicio}-${c.fin}</span>) `;
       html += `se solapa con `;
       html += `<strong>${c.nombre2}</strong> ${c.tipo2}`;
       html += `</div></div>`;

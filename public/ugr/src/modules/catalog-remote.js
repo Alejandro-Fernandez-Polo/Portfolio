@@ -218,6 +218,16 @@ export function createCatalogRemote(ctx) {
     if (!activated || !activated.ok) {
       return { ok: false, reason: "activate", error: (activated && activated.error) || "unknown" };
     }
+    // La descarga nueva deja obsoletas las versiones anteriores de la muestra
+    // pública; la poda no puede tumbar la actualización, así que se ignora su
+    // resultado (y un fallo suyo).
+    if (typeof ctx.pruneCatalogs === "function") {
+      try {
+        await ctx.pruneCatalogs(saved.id);
+      } catch {
+        /* la poda es limpieza: la descarga ya está guardada y activa */
+      }
+    }
 
     const datasetEtag = readHeader(dres, "ETag");
     await writeState({ etag, updatedAt, lastHash: hash, lastCheckAt: now, datasetEtag, datasetUrl: url });

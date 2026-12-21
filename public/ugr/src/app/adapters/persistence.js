@@ -1,5 +1,6 @@
 import { CONFIG_STORAGE_SLOTS, configSlotKey } from "../../store/configSlots.js";
 import { filterByScope, normalizeScope, otherScope } from "../../store/scope.js";
+import { SOLVER_FILTER_TYPES } from "../../solver/filters.js";
 
 /**
  * Persistencia residual legacy de `/ugr`.
@@ -23,27 +24,6 @@ const SOLVER_FILTERS_KEY = "ugr-solver-filters";
 const SUBJECTS_KEY = "ugr-horario-subjects";
 const SAVED_PROPUESTAS_KEY = "ugr-propuestas-guardadas";
 const DEGRADED_STATE_KEY = "ugr-horario-state";
-
-/**
- * Tipos de filtro admitidos al cargar — réplica exacta de `SOLVER_FILTER_TYPES`
- * (app.js L293). Se mantiene local en vez de reutilizar `FILTER_REGISTRY`
- * (src/solver/filters.js) porque el registro acepta además
- * `sameDayTheoryPractice`, que `loadSolverFilters` descarta al leer, y filtrar
- * de otra forma cambiaría el resultado que ven los features. Cuando `app.js`
- * consuma este adaptador la lista canónica deberá vivir en un solo sitio.
- */
-const SOLVER_FILTER_TYPES = [
-  "freeDays",
-  "maxDays",
-  "maxMorningDays",
-  "maxAfternoonDays",
-  "earliestStart",
-  "latestEnd",
-  "blockGroups",
-  "fullGroups",
-  "preferTurno",
-  "maxGaps",
-];
 
 /**
  * Storage por defecto. El getter de `localStorage` puede lanzar (cookies

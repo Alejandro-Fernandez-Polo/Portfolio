@@ -108,7 +108,7 @@ const FIXTURE = {
     plan: "2022",
     version: "2026-1",
     hash: hashOf(normalized.subjects, normalized.docents),
-    sources: ["legacy"],
+    sources: ["legacy", "muestra"],
   },
   subjects: normalized.subjects,
   docents: [],
@@ -305,6 +305,42 @@ describe("módulo catalog actualización remota", () => {
     const manifestAgain = fetchMock.mock.calls[2];
     expect(manifestAgain[0]).toBe(MANIFEST_URL);
     expect(manifestAgain[1].headers["If-None-Match"]).toBe('"manifest-1"');
+  });
+
+  it("poda las versiones antiguas de la muestra y conserva volcado e importados", async () => {
+    await boot(true);
+    const base = { subjects: [], docents: [], createdAt: "2025-01-01T00:00:00.000Z" };
+    await dbFacade.put("catalogs", {
+      ...base,
+      key: "UGR/GI/2025-1",
+      meta: { university: "UGR", degree: "GI", plan: "2022", version: "2025-1", hash: "viejo", sources: ["legacy", "muestra"] },
+      updatedAt: "2025-01-01T00:00:00.000Z",
+    });
+    await dbFacade.put("catalogs", {
+      ...base,
+      key: "UGR/GI/2026-1+volcado",
+      meta: { university: "UGR", degree: "GI", plan: "2022", version: "2026-1", hash: "", sources: ["volcado", "guías"] },
+      updatedAt: "2026-01-01T00:00:00.000Z",
+    });
+    await dbFacade.put("catalogs", {
+      ...base,
+      key: "UPM/GI/v1",
+      meta: { university: "UPM", degree: "GI", plan: "2024", version: "v1", hash: "" },
+      updatedAt: "2026-01-01T00:00:00.000Z",
+    });
+
+    stubFetch(
+      onlyManifest({
+        manifest: () => jsonResponse(manifestOf(FIXTURE), { etag: '"manifest-1"' }),
+        dataset: () => jsonResponse(FIXTURE),
+      }),
+    );
+    const res = await api.checkForUpdates();
+    expect(res).toMatchObject({ ok: true, reason: "updated", to: FIXTURE_ID });
+
+    const ids = (await api.listCatalogs()).map((c) => c.id).sort();
+    expect(ids).toEqual([FIXTURE_ID, "UGR/GI/2026-1+volcado", "UPM/GI/v1"].sort());
+    expect(api.getActiveCatalogKey()).toBe(FIXTURE_ID);
   });
 
   it("dataset inválido según validateCatalogJSON → invalid y no se guarda nada", async () => {

@@ -332,3 +332,15 @@ describe('createCalendarView — recorte de huecos', () => {
     expect(Object.values(filas).every(clase => clase === ' cal-hour-empty')).toBe(true);
   });
 });
+
+describe('createCalendarView — día desconocido', () => {
+  it('pinta el día tal cual en vez de reventar', () => {
+    const { feature } = setup();
+    const label = feature.buildEventLabel(
+      { codigo: 'X', tipo: 'Teoría', dia: 'sabado', inicio: '09:00', fin: '10:00', grupo: 'A' },
+      false,
+    );
+    expect(label).toContain('sabado');
+    expect(label).toContain('09:00–10:00');
+  });
+});

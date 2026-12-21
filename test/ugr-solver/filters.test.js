@@ -8,6 +8,7 @@ import {
   subgrupoForApellido,
   applyApellidoRule,
   pruneDomains,
+  SOLVER_FILTER_TYPES,
 } from "../../public/ugr/src/solver/filters.js";
 
 describe("validateFilters", () => {
@@ -332,5 +333,15 @@ describe("turno duro y grupo compartido por curso", () => {
     ];
     pruneDomains(domains, [{ type: "preferTurno", value: "solo-tarde" }], {});
     expect(domains[0].values.map((v) => v.teoria)).toEqual(["B"]);
+  });
+});
+
+describe("SOLVER_FILTER_TYPES", () => {
+  it("es el registro menos sameDayTheoryPractice", () => {
+    const esperado = Object.keys(FILTER_REGISTRY).filter((tipo) => tipo !== "sameDayTheoryPractice");
+    expect([...SOLVER_FILTER_TYPES]).toEqual(esperado);
+    expect(SOLVER_FILTER_TYPES).toContain("sameTheoryPerCourse");
+    expect(SOLVER_FILTER_TYPES).toContain("samePracticePerCourse");
+    expect(SOLVER_FILTER_TYPES).not.toContain("sameDayTheoryPractice");
   });
 });
