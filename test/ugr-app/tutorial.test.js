@@ -27,6 +27,18 @@ describe("recorrido guiado: pasos", () => {
     expect(new Set(elementos).size).toBe(elementos.length);
   });
 
+  it("explica el botón Combin. y cómo se asignan los subgrupos de prácticas en la UGR", () => {
+    const paso = TUTORIAL_STEPS.find((p) => p.element === "#saved-configs-list");
+    expect(paso).toBeTruthy();
+    const texto = `${paso.popover.title} ${paso.popover.description}`;
+    expect(texto).toContain("Combin.");
+    expect(texto).toContain("Jesús Miranda");
+    expect(texto).toContain("disponibilidad");
+    expect(texto).toContain("responsabilidad");
+    expect(texto).toContain("posibles solapes");
+    expect(texto).toContain("te la juegas");
+  });
+
   it("los textos de los botones van en castellano y el progreso se ve", () => {
     expect(TUTORIAL_CONFIG.nextBtnText).toBe("Siguiente");
     expect(TUTORIAL_CONFIG.prevBtnText).toBe("Anterior");

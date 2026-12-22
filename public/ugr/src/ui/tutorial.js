@@ -60,6 +60,14 @@ export const TUTORIAL_STEPS = Object.freeze([
         "Una combinación que te guste se guarda con nombre, se compara con otra y se exporta. Todo eso viaja en el respaldo del mundo en el que estés.",
     },
   },
+  {
+    element: "#saved-configs-list",
+    popover: {
+      title: "Combina los subgrupos de prácticas",
+      description:
+        "Cada configuración de la lista trae un botón «Combin.» que genera todos los repartos de subgrupos de prácticas que no se solapan con sus grupos de teoría. En el Grado en Ingeniería Informática de la UGR los subgrupos de prácticas los elige Jesús Miranda según disponibilidad, no el alumno: por eso recomendamos escoger un horario con más de una configuración de subgrupos posible, siempre bajo tu responsabilidad. Jesús Miranda mira por el beneficio del estudiante y, si está en su mano, te pondrá un buen horario; pero si eliges uno con posibles solapes, ten claro que te la juegas.",
+    },
+  },
 ]);
 
 /** Ajustes del recorrido: textos en castellano y progreso visible. */
