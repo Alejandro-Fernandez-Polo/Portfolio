@@ -12,6 +12,7 @@
 
 import { buildSelectionSummary } from "../domain/metrics.js";
 import { requireViewDeps } from "./deps.js";
+import { escapeHtml } from "../domain/text.js";
 
 /**
  * @param {Object} deps dependencias del monolito.
@@ -76,10 +77,10 @@ export function createSummaryView({ document, getState, getSubjects, getConflict
       html += `<div class="conflict-item">`;
       html += `<div class="conflict-icon">⚠</div>`;
       html += `<div class="conflict-details">`;
-      html += `<strong>${c.nombre1}</strong> ${c.tipo1} `;
-      html += `(<span>${diaLabel(c.dia)} ${c.inicio}-${c.fin}</span>) `;
+      html += `<strong>${escapeHtml(c.nombre1)}</strong> ${escapeHtml(c.tipo1)} `;
+      html += `(<span>${escapeHtml(diaLabel(c.dia))} ${escapeHtml(c.inicio)}-${escapeHtml(c.fin)}</span>) `;
       html += `se solapa con `;
-      html += `<strong>${c.nombre2}</strong> ${c.tipo2}`;
+      html += `<strong>${escapeHtml(c.nombre2)}</strong> ${escapeHtml(c.tipo2)}`;
       html += `</div></div>`;
     });
 

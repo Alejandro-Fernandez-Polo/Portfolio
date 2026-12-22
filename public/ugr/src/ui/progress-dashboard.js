@@ -135,7 +135,7 @@ function failsInput(row, canWrite) {
   return `<label class="progress-visually-hidden" for="${id}">Suspensos de ${escapeHtml(row.code)}</label>
     <input type="number" min="0" max="20" step="1" class="progress-fails" id="${id}" data-code="${escapeHtml(
       row.code,
-    )}" value="${row.fails}"${canWrite ? "" : " disabled"}>`;
+    )}" value="${escapeHtml(row.fails)}"${canWrite ? "" : " disabled"}>`;
 }
 
 /**
@@ -854,10 +854,10 @@ export function setupProgressDashboard() {
         return `<tr>
           <td class="td-codigo">${escapeHtml(row.code)}</td>
           <td>${escapeHtml(row.name)}</td>
-          <td class="td-tipo${clave ? ` td-tipo-${clave}` : ""}"><span class="tipo-pill">${
+          <td class="td-tipo${clave ? ` td-tipo-${escapeHtml(clave)}` : ""}"><span class="tipo-pill">${
             tipo ? escapeHtml(tipo) : "—"
           }</span></td>
-          <td>${row.ects}</td>
+          <td>${escapeHtml(row.ects)}</td>
           <td>${escapeHtml(termLabel(row.term))}</td>
           <td class="progress-status-cell">${statusSelect(row, canWrite)}${failsInput(row, canWrite)}</td>
         </tr>`;
@@ -889,7 +889,7 @@ export function setupProgressDashboard() {
         (d) =>
           `<span class="convalidaciones-destino${d.fueraDelCatalogo ? " is-fuera" : ""}">${escapeHtml(
             d.name,
-          )}${d.ects ? ` (${d.ects} ECTS)` : ""}${d.fueraDelCatalogo ? " — fuera del catálogo" : ""}</span>`,
+          )}${d.ects ? ` (${escapeHtml(d.ects)} ECTS)` : ""}${d.fueraDelCatalogo ? " — fuera del catálogo" : ""}</span>`,
       )
       .join(", ");
     const origenes = c.origenes.map(escapeHtml).join(", ");
@@ -909,7 +909,7 @@ export function setupProgressDashboard() {
       <div class="convalidaciones-fila-main">
         <div><strong>Origen:</strong> ${origenes}</div>
         <div><strong>Destinos:</strong> ${destinos}</div>
-        <div><strong>Créditos:</strong> ${c.creditos || "—"}${
+        <div><strong>Créditos:</strong> ${c.creditos ? escapeHtml(c.creditos) : "—"}${
           c.calificacion ? ` · <strong>Calificación:</strong> ${escapeHtml(c.calificacion)}` : ""
         }</div>
       </div>
@@ -954,9 +954,9 @@ export function setupProgressDashboard() {
             if (!code) return "";
             const nombre = s.nombre || s.name || code;
             const curso = courseLabel(subjectCourse(s));
-            return `<option value="${escapeHtml(code)}" data-nombre="${escapeHtml(nombre)}" data-ects="${subjectEcts(
+            return `<option value="${escapeHtml(code)}" data-nombre="${escapeHtml(nombre)}" data-ects="${escapeHtml(subjectEcts(
               s,
-            )}">${escapeHtml(nombre)} (${escapeHtml(curso)})</option>`;
+            ))}">${escapeHtml(nombre)} (${escapeHtml(curso)})</option>`;
           })
           .join("");
       if (elegido) {

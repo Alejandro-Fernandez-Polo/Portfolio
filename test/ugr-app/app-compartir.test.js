@@ -176,4 +176,33 @@ describe("compartir enlace cifrado (monolito real, cifrado de verdad)", () => {
     expect(globalThis.location.hash).not.toContain("#data=");
     expect(app.legacy.getState().selectedSubjects).toEqual({});
   });
+
+  it("al restaurar descarta filtros inválidos y claves peligrosas del estado", async () => {
+    // Estado manipulado a propósito: una clave `__proto__` y `constructor`,
+    // filtros con valores fuera del registro y un tipo desconocido.
+    const raw =
+      '{"v":1,"selectedSubjects":{"FFT":true,"__proto__":{"hack":true},"constructor":true},' +
+      '"groupChoices":{"FFT":{"teoria":"A"},"__proto__":{"teoria":"A"}},' +
+      '"solverFilters":[{"type":"maxDays","value":"no-es-un-numero"},' +
+      '{"type":"freeDays","value":["lunes"]},{"type":"inventado","value":1}],' +
+      '"solverStrategy":"balanced"}';
+    const fragment = await encryptToFragment(raw, "frase-secreta");
+    const app = await boot({ hash: `#data=${fragment}` });
+    await flush();
+
+    document.getElementById("share-passphrase").value = "frase-secreta";
+    document.getElementById("share-submit").click();
+    await esperarCifrado();
+
+    const s = app.legacy.getState();
+    expect(s.selectedSubjects).toEqual({ FFT: true });
+    expect(Object.prototype.hasOwnProperty.call(s.selectedSubjects, "__proto__")).toBe(false);
+    expect(Object.prototype.hasOwnProperty.call(s.selectedSubjects, "constructor")).toBe(false);
+    expect(Object.prototype.hasOwnProperty.call(s.groupChoices, "__proto__")).toBe(false);
+    expect(Object.getPrototypeOf(s.groupChoices)).toBe(Object.prototype);
+    expect(JSON.parse(globalThis.localStorage.getItem("ugr-solver-filters") || "[]")).toEqual([
+      { type: "freeDays", value: ["lunes"], weight: 1 },
+    ]);
+    expect(abierto()).toBe(false);
+  });
 });

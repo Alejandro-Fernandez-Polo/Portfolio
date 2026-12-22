@@ -11,6 +11,7 @@
  */
 
 import { buildBlockPayload } from "../domain/configs.js";
+import { escapeHtml } from "../domain/text.js";
 import { requireViewDeps } from "./deps.js";
 
 /**
@@ -70,7 +71,7 @@ export function createBlockFiltersView({ document, getSubjects, getBlocks, dispa
     const subjects = getSubjects().filter((s) => s.grupos && s.grupos.length > 0);
     const allGroups = new Set();
     subjects.forEach((s) => s.grupos.forEach((g) => allGroups.add(g.letra)));
-    const groupOptions = [...allGroups].sort().map((g) => `<option value="${g}">${g}</option>`).join("");
+    const groupOptions = [...allGroups].sort().map((g) => `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`).join("");
 
     const cursoGroups = {};
     subjects.forEach((s) => {
@@ -96,7 +97,8 @@ export function createBlockFiltersView({ document, getSubjects, getBlocks, dispa
         } else {
           label = `${f.curso}\u00BA Curso \u00D7 Grupo ${f.letra}`;
         }
-        html += `<span class="block-chip">${label}<button class="block-chip-remove" data-block-idx="${i}" aria-label="Quitar el bloqueo ${label}" title="Quitar el bloqueo ${label}">\u00D7</button></span>`;
+        const labelSeguro = escapeHtml(label);
+        html += `<span class="block-chip">${labelSeguro}<button class="block-chip-remove" data-block-idx="${i}" aria-label="Quitar el bloqueo ${labelSeguro}" title="Quitar el bloqueo ${labelSeguro}">\u00D7</button></span>`;
       });
       html += "</div>";
     }
@@ -107,7 +109,7 @@ export function createBlockFiltersView({ document, getSubjects, getBlocks, dispa
     html += '<select id="block-subject-select" class="block-filter-select">';
     html += '<option value="">Seleccionar...</option>';
     subjects.forEach((s) => {
-      html += `<option value="${s.codigo}">${s.nombre} (${s.curso}\u00BA)</option>`;
+      html += `<option value="${escapeHtml(s.codigo)}">${escapeHtml(s.nombre)} (${escapeHtml(s.curso)}\u00BA)</option>`;
     });
     html += "</select>";
     html += '<select id="block-subject-group" class="block-filter-select" aria-label="Grupo de la asignatura"><option value="">Grupo</option></select>';
@@ -130,9 +132,9 @@ export function createBlockFiltersView({ document, getSubjects, getBlocks, dispa
     html += '<div class="block-filter-row">';
     html += '<span class="block-filter-label">M\u00E1x d\u00EDas:</span>';
     html += '<label class="day-filter-label" for="block-max-manana">Ma\u00F1ana:</label>';
-    html += '<input type="number" id="block-max-manana" class="block-filter-input" min="0" max="5" value="' + maxManana + '">';
+    html += '<input type="number" id="block-max-manana" class="block-filter-input" min="0" max="5" value="' + escapeHtml(maxManana) + '">';
     html += '<label class="day-filter-label" for="block-max-tarde">Tarde:</label>';
-    html += '<input type="number" id="block-max-tarde" class="block-filter-input" min="0" max="5" value="' + maxTarde + '">';
+    html += '<input type="number" id="block-max-tarde" class="block-filter-input" min="0" max="5" value="' + escapeHtml(maxTarde) + '">';
     html += '<button class="btn btn-sm btn-primary" id="btn-apply-day-filter">Aplicar</button>';
     if (maxManana > 0 || maxTarde > 0) {
       html += '<button class="btn btn-sm btn-danger" id="btn-clear-day-filter">Limpiar</button>';
@@ -165,7 +167,7 @@ export function createBlockFiltersView({ document, getSubjects, getBlocks, dispa
         const subj = subjects.find((s) => s.codigo === subjectSelect.value);
         if (subj) {
           subjectGroup.innerHTML = '<option value="">Grupo</option>' +
-            subj.grupos.map((g) => `<option value="${g.letra}">${g.letra} (${g.turno})</option>`).join("");
+            subj.grupos.map((g) => `<option value="${escapeHtml(g.letra)}">${escapeHtml(g.letra)} (${escapeHtml(g.turno)})</option>`).join("");
         } else {
           subjectGroup.innerHTML = '<option value="">Grupo</option>';
         }
@@ -179,7 +181,7 @@ export function createBlockFiltersView({ document, getSubjects, getBlocks, dispa
         const c = parseInt(cursoSelect.value);
         if (c && cursoGroups[c]) {
           cursoGroup.innerHTML = '<option value="">Grupo</option>' +
-            [...cursoGroups[c]].sort().map((g) => `<option value="${g}">${g}</option>`).join("");
+            [...cursoGroups[c]].sort().map((g) => `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`).join("");
         } else {
           cursoGroup.innerHTML = '<option value="">Grupo</option>';
         }

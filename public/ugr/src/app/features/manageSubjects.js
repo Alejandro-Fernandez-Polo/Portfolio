@@ -112,19 +112,19 @@ export function createManageSubjectsView({
       const clave = getDomain().tipoClave(s);
       html += "<tr>";
       html += `<td><button type="button" class="ficha-name-btn" data-ficha-codigo="${escape(s.codigo)}">${escape(s.nombre)}</button></td>`;
-      html += `<td class="td-tipo${clave ? ` td-tipo-${clave}` : ""}"><span class="tipo-pill${
+      html += `<td class="td-tipo${clave ? ` td-tipo-${escape(clave)}` : ""}"><span class="tipo-pill${
         tipo ? "" : " tipo-pill-vacio"
       }">${tipo ? escape(tipo) : "—"}</span></td>`;
-      html += `<td>${s.curso}º</td>`;
-      html += `<td>${s.cuatrimestre}</td>`;
+      html += `<td>${escape(s.curso)}º</td>`;
+      html += `<td>${escape(s.cuatrimestre)}</td>`;
       // Las del plan sin horario no traen ECTS ni grupos, y no se editan aquí:
       // no están en el catálogo con el que se resuelven los horarios.
-      html += `<td>${s.enCatalogo ? s.creditos : '<span class="td-tipo-vacio">—</span>'}</td>`;
-      html += `<td>${s.enCatalogo ? s.grupos.length : '<span class="td-tipo-vacio">—</span>'}</td>`;
+      html += `<td>${s.enCatalogo ? escape(s.creditos) : '<span class="td-tipo-vacio">—</span>'}</td>`;
+      html += `<td>${s.enCatalogo ? escape(s.grupos.length) : '<span class="td-tipo-vacio">—</span>'}</td>`;
       html += '<td class="td-actions">';
       if (s.enCatalogo) {
-        html += `<button class="btn btn-sm btn-secondary" data-action="edit" data-codigo="${s.codigo}">Editar</button> `;
-        html += `<button class="btn btn-sm btn-danger" data-action="delete" data-codigo="${s.codigo}">Eliminar</button>`;
+        html += `<button class="btn btn-sm btn-secondary" data-action="edit" data-codigo="${escape(s.codigo)}">Editar</button> `;
+        html += `<button class="btn btn-sm btn-danger" data-action="delete" data-codigo="${escape(s.codigo)}">Eliminar</button>`;
       } else {
         html += '<span class="td-solo-plan" title="Asignatura del plan sin horario: no entra en los horarios, así que no se edita aquí">Solo plan</span>';
       }
@@ -331,7 +331,7 @@ export function createManageSubjectsView({
     modalGroups.forEach((g, gi) => {
       html += '<div class="modal-group-item">';
       html += '<div class="modal-group-header">';
-      html += `<span class="modal-group-title">Grupo ${g.letra}</span>`;
+      html += `<span class="modal-group-title">Grupo ${escape(g.letra)}</span>`;
       html += `<button class="btn btn-sm btn-danger" data-gi="${gi}">Eliminar</button>`;
       html += "</div>";
 
@@ -349,15 +349,15 @@ export function createManageSubjectsView({
       html += `<div class="modal-sessions" data-gi="${gi}" data-type="teoria">`;
       (g.teoria || []).forEach((s, si) => {
         html += '<div class="modal-session-row">';
-        html += `<select data-gi="${gi}" data-type="teoria" data-si="${si}" data-field="dia" aria-label="Día de la sesión ${si + 1} de teoría del grupo ${g.letra}">`;
+        html += `<select data-gi="${gi}" data-type="teoria" data-si="${si}" data-field="dia" aria-label="Día de la sesión ${si + 1} de teoría del grupo ${escape(g.letra)}">`;
         days.forEach((d) => {
           html += `<option value="${d}" ${s.dia === d ? "selected" : ""}>${dayLabels[d]}</option>`;
         });
         html += "</select>";
-        html += `<input type="time" value="${s.inicio}" data-gi="${gi}" data-type="teoria" data-si="${si}" data-field="inicio" aria-label="Inicio de la sesión ${si + 1} de teoría del grupo ${g.letra}">`;
+        html += `<input type="time" value="${escape(s.inicio)}" data-gi="${gi}" data-type="teoria" data-si="${si}" data-field="inicio" aria-label="Inicio de la sesión ${si + 1} de teoría del grupo ${escape(g.letra)}">`;
         html += "<span>-</span>";
-        html += `<input type="time" value="${s.fin}" data-gi="${gi}" data-type="teoria" data-si="${si}" data-field="fin" aria-label="Fin de la sesión ${si + 1} de teoría del grupo ${g.letra}">`;
-        html += `<button class="btn btn-sm btn-danger" data-gi="${gi}" data-type="teoria" data-si="${si}" aria-label="Quitar la sesión ${si + 1} de teoría del grupo ${g.letra}">X</button>`;
+        html += `<input type="time" value="${escape(s.fin)}" data-gi="${gi}" data-type="teoria" data-si="${si}" data-field="fin" aria-label="Fin de la sesión ${si + 1} de teoría del grupo ${escape(g.letra)}">`;
+        html += `<button class="btn btn-sm btn-danger" data-gi="${gi}" data-type="teoria" data-si="${si}" aria-label="Quitar la sesión ${si + 1} de teoría del grupo ${escape(g.letra)}">X</button>`;
         html += "</div>";
       });
       html += `<button class="btn btn-sm btn-secondary" data-gi="${gi}" data-add="teoria">+ Añadir</button>`;
@@ -369,19 +369,19 @@ export function createManageSubjectsView({
       if (subs.length > 0) {
         subs.forEach((sub) => {
           html += '<div class="modal-subgroup">';
-          html += `<div class="modal-subgroup-header"><strong>${sub}</strong></div>`;
-          html += `<div class="modal-sessions" data-gi="${gi}" data-sub="${sub}">`;
+          html += `<div class="modal-subgroup-header"><strong>${escape(sub)}</strong></div>`;
+          html += `<div class="modal-sessions" data-gi="${gi}" data-sub="${escape(sub)}">`;
           (g.practicas[sub] || []).forEach((s, si) => {
             html += '<div class="modal-session-row">';
-            html += `<select data-gi="${gi}" data-sub="${sub}" data-si="${si}" data-field="dia" aria-label="Día de la sesión ${si + 1} del subgrupo ${sub}">`;
+            html += `<select data-gi="${gi}" data-sub="${escape(sub)}" data-si="${si}" data-field="dia" aria-label="Día de la sesión ${si + 1} del subgrupo ${escape(sub)}">`;
             days.forEach((d) => {
               html += `<option value="${d}" ${s.dia === d ? "selected" : ""}>${dayLabels[d]}</option>`;
             });
             html += "</select>";
-            html += `<input type="time" value="${s.inicio}" data-gi="${gi}" data-sub="${sub}" data-si="${si}" data-field="inicio" aria-label="Inicio de la sesión ${si + 1} del subgrupo ${sub}">`;
+            html += `<input type="time" value="${escape(s.inicio)}" data-gi="${gi}" data-sub="${escape(sub)}" data-si="${si}" data-field="inicio" aria-label="Inicio de la sesión ${si + 1} del subgrupo ${escape(sub)}">`;
             html += "<span>-</span>";
-            html += `<input type="time" value="${s.fin}" data-gi="${gi}" data-sub="${sub}" data-si="${si}" data-field="fin" aria-label="Fin de la sesión ${si + 1} del subgrupo ${sub}">`;
-            html += `<button class="btn btn-sm btn-danger" data-gi="${gi}" data-sub="${sub}" data-si="${si}" aria-label="Quitar la sesión ${si + 1} del subgrupo ${sub}">X</button>`;
+            html += `<input type="time" value="${escape(s.fin)}" data-gi="${gi}" data-sub="${escape(sub)}" data-si="${si}" data-field="fin" aria-label="Fin de la sesión ${si + 1} del subgrupo ${escape(sub)}">`;
+            html += `<button class="btn btn-sm btn-danger" data-gi="${gi}" data-sub="${escape(sub)}" data-si="${si}" aria-label="Quitar la sesión ${si + 1} del subgrupo ${escape(sub)}">X</button>`;
             html += "</div>";
           });
           html += "</div>";

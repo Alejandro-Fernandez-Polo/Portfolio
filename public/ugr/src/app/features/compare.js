@@ -13,6 +13,7 @@
 import { buildActiveSchedule } from "../domain/calendar.js";
 import { timeToMinutes } from "../domain/schedule.js";
 import { focusFirst, trapFocus, releaseFocus, returnFocus } from "../../ui/modal.js";
+import { escapeHtml } from "../domain/text.js";
 import { requireViewDeps } from "./deps.js";
 
 /**
@@ -92,7 +93,7 @@ export function createCompareView({
       eventDiv.setAttribute("aria-label", buildEventLabel ? buildEventLabel(entry, false) : "");
       eventDiv.style.top = topOffset + "%";
       eventDiv.style.height = height + "%";
-      eventDiv.innerHTML = `<div class="event-label">${entry.codigo}</div><div class="event-type">${entry.tipo}</div>`;
+      eventDiv.innerHTML = `<div class="event-label">${escapeHtml(entry.codigo)}</div><div class="event-type">${escapeHtml(entry.tipo)}</div>`;
       if (entry.letra) {
         // Con «Ignorar profesores» tampoco se pinta el punto de dificultad en
         // las miniaturas: el modo es «no influye» **y** «no se muestra».
@@ -146,15 +147,16 @@ export function createCompareView({
     let html = `<div class="compare-grid">`;
     configs.forEach((cfg) => {
       html += `<div class="compare-side">`;
-      html += `<div class="compare-label">${cfg.name}</div>`;
-      html += `<div class="compare-calendar-wrap"><div class="compare-cal mini-calendar" data-cfg-id="${cfg.id}"></div></div>`;
+      html += `<div class="compare-label">${escapeHtml(cfg.name)}</div>`;
+      html += `<div class="compare-calendar-wrap"><div class="compare-cal mini-calendar" data-cfg-id="${escapeHtml(cfg.id)}"></div></div>`;
       html += `</div>`;
     });
     html += "</div>";
     container.innerHTML = html;
 
     configs.forEach((cfg) => {
-      const calEl = container.querySelector(`.compare-cal[data-cfg-id="${cfg.id}"]`);
+      const calEl = Array.from(container.querySelectorAll(".compare-cal"))
+        .find((node) => node.dataset.cfgId === String(cfg.id));
       if (calEl) miniCalendar(calEl, entriesFor(cfg));
     });
 

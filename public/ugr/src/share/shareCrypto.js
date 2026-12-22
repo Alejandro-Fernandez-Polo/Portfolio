@@ -5,6 +5,9 @@ const DEC = new TextDecoder();
 const SALT_LENGTH = 16;
 const IV_LENGTH = 12;
 const FORMAT_VERSION = "v1";
+// Un estado compartido ocupa unos pocos KB; un fragmento enorme no puede ser
+// un enlace legítimo y se rechaza antes de decodificarlo.
+const MAX_FRAGMENT_LENGTH = 256 * 1024;
 
 function bytesToB64url(bytes) {
   let bin = "";
@@ -23,6 +26,7 @@ function b64urlToBytes(value) {
 export function parseFragment(hash) {
   const raw = typeof hash === "string" && hash.startsWith("#") ? hash.slice(1) : hash;
   if (typeof raw !== "string" || !raw.startsWith("data=")) return null;
+  if (raw.length > "data=".length + MAX_FRAGMENT_LENGTH) return null;
   const parts = raw.slice("data=".length).split(".");
   if (parts.length !== 4) return null;
   const [version, saltPart, ivPart, ctPart] = parts;

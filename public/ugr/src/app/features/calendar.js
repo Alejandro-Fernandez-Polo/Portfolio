@@ -33,6 +33,7 @@
 
 import { buildConflictSet } from '../domain/calendar.js';
 import { timeToMinutes } from '../domain/schedule.js';
+import { escapeHtml } from '../domain/text.js';
 import { requireViewDeps } from "./deps.js";
 
 /**
@@ -232,15 +233,15 @@ export function createCalendarView({
     const conflictos = conflictsOf(entry);
     const conflictosHtml = conflictos.length
       ? `<div class="tt-conflicts"><strong>En conflicto con:</strong> ${conflictos
-          .map((c) => `${c.nombre} (${c.tipo}, ${c.inicio}–${c.fin})`)
+          .map((c) => `${escapeHtml(c.nombre)} (${escapeHtml(c.tipo)}, ${escapeHtml(c.inicio)}–${escapeHtml(c.fin)})`)
           .join(' · ')}</div>`
       : '';
     tt.innerHTML = `
-      <div class="tt-title">${entry.nombre}</div>
-      <div>${entry.tipo} - ${entry.grupo}</div>
-      <div>${diaLabel(entry.dia)} ${entry.inicio} - ${entry.fin}</div>
+      <div class="tt-title">${escapeHtml(entry.nombre)}</div>
+      <div>${escapeHtml(entry.tipo)} - ${escapeHtml(entry.grupo)}</div>
+      <div>${escapeHtml(diaLabel(entry.dia))} ${escapeHtml(entry.inicio)} - ${escapeHtml(entry.fin)}</div>
       ${conflictosHtml}
-      ${prof ? `<div class="tt-prof">${prof}${diffLabel ? ` — <span style="color:${diffColor}">${diffLabel}</span>` : ''}</div>` : ''}
+      ${prof ? `<div class="tt-prof">${escapeHtml(prof)}${diffLabel ? ` — <span style="color:${escapeHtml(diffColor)}">${escapeHtml(diffLabel)}</span>` : ''}</div>` : ''}
     `;
     tt.style.display = 'block';
     const rect = e.target.getBoundingClientRect();
@@ -321,8 +322,8 @@ export function createCalendarView({
     eventDiv.style.top = topOffset + '%';
     eventDiv.style.height = height + '%';
     eventDiv.innerHTML = `
-      <div class="event-label">${entry.codigo}</div>
-      <div class="event-type">${entry.grupo}</div>
+      <div class="event-label">${escapeHtml(entry.codigo)}</div>
+      <div class="event-type">${escapeHtml(entry.grupo)}</div>
     `;
 
     if (entry.letra) {

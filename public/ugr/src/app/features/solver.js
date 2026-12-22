@@ -18,6 +18,7 @@
 
 import { blockedEmptySubjects, buildProblem, feasibilitySignature } from "../domain/problem.js";
 import { SUBSET_CAP, buildSubsets, mergeResults } from "../domain/subconjuntos.js";
+import { escapeHtml } from "../domain/text.js";
 import { requireViewDeps } from "./deps.js";
 
 /** Estrategias del generador: etiqueta y pesos que recibe el motor. */
@@ -636,7 +637,7 @@ export function createSolverView({
         .map((letra) => {
           const grupo = subject.grupos.find((g) => g.letra === letra);
           const turno = grupo && grupo.turno ? ` (${grupo.turno})` : "";
-          return `<option value="${letra}">${letra}${turno}</option>`;
+          return `<option value="${escapeHtml(letra)}">${escapeHtml(letra)}${escapeHtml(turno)}</option>`;
         })
         .join("");
   }
@@ -730,9 +731,9 @@ export function createSolverView({
     html += "</div>";
 
     html += '<div class="solver-filter-row">';
-    html += `<label>Máx. días con clase <input type="number" id="solver-max-days" min="0" max="5" value="${maxDays ?? ""}"></label>`;
-    html += `<label>Máx. días de mañana <input type="number" id="solver-max-morning" min="0" max="5" value="${maxMorning ?? ""}"></label>`;
-    html += `<label>Máx. días de tarde <input type="number" id="solver-max-afternoon" min="0" max="5" value="${maxAfternoon ?? ""}"></label>`;
+    html += `<label>Máx. días con clase <input type="number" id="solver-max-days" min="0" max="5" value="${escapeHtml(maxDays ?? "")}"></label>`;
+    html += `<label>Máx. días de mañana <input type="number" id="solver-max-morning" min="0" max="5" value="${escapeHtml(maxMorning ?? "")}"></label>`;
+    html += `<label>Máx. días de tarde <input type="number" id="solver-max-afternoon" min="0" max="5" value="${escapeHtml(maxAfternoon ?? "")}"></label>`;
     html += "</div>";
 
     html += '<div class="solver-filter-row">';
@@ -741,8 +742,8 @@ export function createSolverView({
       html += `<option value="${value}" ${turno === value ? "selected" : ""}>${label}</option>`;
     });
     html += "</select></label>";
-    html += `<label>No empezar antes de <input type="time" id="solver-earliest-start" value="${earliestStart}"></label>`;
-    html += `<label>No acabar después de <input type="time" id="solver-latest-end" value="${latestEnd}"></label>`;
+    html += `<label>No empezar antes de <input type="time" id="solver-earliest-start" value="${escapeHtml(earliestStart)}"></label>`;
+    html += `<label>No acabar después de <input type="time" id="solver-latest-end" value="${escapeHtml(latestEnd)}"></label>`;
     html += "</div>";
 
     // Mismo grupo por curso. El segundo check exige el primero, así que se queda
@@ -772,7 +773,7 @@ export function createSolverView({
       html += '<select id="full-group-subject" aria-label="Asignatura con grupos llenos">';
       html += '<option value="">Asignatura…</option>';
       candidatas.forEach((s) => {
-        html += `<option value="${s.codigo}">${s.nombre} (${s.curso}º)</option>`;
+        html += `<option value="${escapeHtml(s.codigo)}">${escapeHtml(s.nombre)} (${escapeHtml(s.curso)}º)</option>`;
       });
       html += "</select>";
       html += `<select id="full-group-value" aria-label="Grupo de teoría lleno">${fullGroupOptions(grupoLlenoAsignatura)}</select>`;
@@ -781,8 +782,8 @@ export function createSolverView({
       if (llenos.length) {
         html += '<div class="block-filters-active">';
         llenos.forEach((key) => {
-          const label = fullGroupLabel(key);
-          html += `<span class="block-chip">${label}<button type="button" class="block-chip-remove" data-full-group-remove="${key}" aria-label="Quitar ${label}" title="Quitar ${label}">\u00D7</button></span>`;
+          const label = escapeHtml(fullGroupLabel(key));
+          html += `<span class="block-chip">${label}<button type="button" class="block-chip-remove" data-full-group-remove="${escapeHtml(key)}" aria-label="Quitar ${label}" title="Quitar ${label}">\u00D7</button></span>`;
         });
         html += "</div>";
       }
@@ -805,11 +806,13 @@ export function createSolverView({
           const isBlocked = o.keys.every((k) => blocked.has(k));
           const subjects = [...o.subjects].sort().join(", ");
           const diff = o.dificultad ? difficultyToken(o.dificultad) : "";
-          html += `<label class="solver-prof-item" data-search="${o.name.toLowerCase()} ${subjects.toLowerCase()}">`;
-          html += `<input type="checkbox" data-prof-name="${o.name}" ${isBlocked ? "checked" : ""}>`;
-          html += `<span class="solver-prof-diff" style="background:${diff}"></span>`;
-          html += `<span class="solver-prof-name">${o.name}</span>`;
-          html += `<span class="solver-prof-meta">${subjects}</span>`;
+          const nombreSeguro = escapeHtml(o.name);
+          const subjectsSeguro = escapeHtml(subjects);
+          html += `<label class="solver-prof-item" data-search="${escapeHtml(o.name.toLowerCase())} ${escapeHtml(subjects.toLowerCase())}">`;
+          html += `<input type="checkbox" data-prof-name="${nombreSeguro}" ${isBlocked ? "checked" : ""}>`;
+          html += `<span class="solver-prof-diff" style="background:${escapeHtml(diff)}"></span>`;
+          html += `<span class="solver-prof-name">${nombreSeguro}</span>`;
+          html += `<span class="solver-prof-meta">${subjectsSeguro}</span>`;
           html += "</label>";
         });
       }

@@ -294,12 +294,6 @@ main {
 }
 .panel-header h2 { margin-bottom: 0; border-bottom: none; padding-bottom: 0; }
 
-/* ─── Config ──────────────────────────────────────────────── */
-.config-row {
-  display: flex;
-  gap: 2rem;
-  flex-wrap: wrap;
-}
 .config-field {
   display: flex;
   flex-direction: column;
@@ -519,10 +513,6 @@ main {
   align-items: center;
   flex-wrap: wrap;
   gap: 0.5rem;
-}
-.cal-view-toggle {
-  display: inline-flex;
-  gap: 0.25rem;
 }
 .btn-view {
   padding: 0.35rem 0.8rem;
@@ -771,10 +761,6 @@ main {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
 }
-#calendar-list {
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-}
 #calendar {
   display: grid;
   grid-template-columns: 60px repeat(5, 1fr);
@@ -783,10 +769,10 @@ main {
   border-radius: var(--radius);
   overflow: hidden;
 }
-#calendar[hidden],
-#calendar-list[hidden] {
+#calendar[hidden] {
   display: none;
 }
+
 .cal-header {
   background: var(--primary);
   color: var(--text-inverse);
@@ -870,69 +856,6 @@ main {
 @keyframes pulse-conflict {
   0%, 100% { outline-color: var(--danger); }
   50% { outline-color: #ff6b6b; }
-}
-
-/* ─── Calendar list view (fallback accesible) ─────────────── */
-.cal-list {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-.cal-list-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.85rem;
-}
-.cal-list-table caption {
-  text-align: left;
-  font-weight: 700;
-  font-size: 0.95rem;
-  color: var(--primary);
-  padding: 0.4rem 0.3rem;
-  border-bottom: 2px solid var(--primary);
-}
-.cal-list-table th,
-.cal-list-table td {
-  border: 1px solid var(--border);
-  padding: 0.4rem 0.6rem;
-  text-align: left;
-  vertical-align: top;
-}
-.cal-list-table thead th {
-  background: var(--primary);
-  color: var(--text-inverse);
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-}
-.cal-list-table tbody th[scope="row"] {
-  background: var(--bg-alt);
-  color: var(--text);
-  font-weight: 600;
-  white-space: nowrap;
-}
-.cal-list-time { white-space: nowrap; }
-.cal-list-code {
-  font-weight: 700;
-  color: var(--text);
-  margin-right: 0.35rem;
-}
-.cal-list-name { color: var(--text-light); }
-.cal-list-tag {
-  display: inline-block;
-  margin-left: 0.4rem;
-  padding: 0 0.3rem;
-  border: 1px solid var(--danger);
-  border-radius: var(--radius-sm);
-  background: var(--surface);
-  color: var(--text);
-  font-size: 0.7rem;
-  font-weight: 700;
-}
-.cal-list-table tr.is-conflict { background: var(--danger-tint); }
-.cal-list-table .cal-list-empty td {
-  color: var(--text-light);
-  font-style: italic;
 }
 
 /* Subject colors */
@@ -1034,21 +957,6 @@ main {
 .summary-stat .stat-label {
   font-size: 0.8rem;
   color: var(--text-light);
-}
-.summary-subjects {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin-top: 0.5rem;
-}
-.summary-subject-tag {
-  padding: 0.2rem 0.6rem;
-  border-radius: 12px;
-  font-size: 0.75rem;
-  font-weight: 500;
-  /* Los colores venían en un `style` inline en cada etiqueta; viven aquí. */
-  background: #e8f4fd;
-  color: #003366;
 }
 .turno-badge {
   display: inline-block;
@@ -1364,17 +1272,6 @@ main {
   flex: 1 1 320px;
   min-width: 240px;
 }
-.catalog-actions {
-  display: flex;
-  gap: 0.5rem;
-  flex-wrap: wrap;
-  align-items: center;
-}
-.catalog-actions a.btn {
-  display: inline-flex;
-  align-items: center;
-  text-decoration: none;
-}
 .saved-configs-header-actions {
   display: flex;
   gap: 0.3rem;
@@ -1523,14 +1420,6 @@ main {
 .subject-card.mencion-ic .subject-mencion { background: var(--mencion-ic); }
 
 /* ─── Paquete cifrado del autor (panel de catálogo) ─────────── */
-.package-row {
-  display: flex;
-  align-items: flex-start;
-  gap: 1rem;
-  flex-wrap: wrap;
-  margin-top: 0.9rem;
-}
-.package-row .catalog-field { flex: 1 1 340px; }
 .package-status {
   margin: 0.5rem 0 0;
   font-size: 0.85rem;
@@ -2084,7 +1973,6 @@ footer {
   header h1 { font-size: 1.3rem; }
   .panel-header { flex-direction: column; align-items: flex-start; }
   .subjects-grid { grid-template-columns: 1fr; }
-  .config-row { flex-direction: column; gap: 1rem; }
   .summary-grid { grid-template-columns: 1fr 1fr; }
   #calendar { min-width: 500px; }
   .cal-event { font-size: 0.6rem; }
@@ -2109,33 +1997,18 @@ footer {
   .data-actions .btn { width: 100%; }
   .catalog-row { flex-direction: column; align-items: stretch; gap: 0.7rem; }
   .catalog-field { flex: 0 0 auto; }
-  .catalog-actions .btn { flex: 1 1 auto; text-align: center; }
   .saved-configs-header-actions { flex-wrap: wrap; }
   .pagination { flex-wrap: wrap; gap: 0.5rem; font-size: 0.8rem; }
   .saved-configs-toolbar { flex-wrap: wrap; }
   #saved-configs-list { overflow-x: auto; }
 }
 
-/* ─── Convalidaciones ──────────────────────────────────────── */
-.convalidaciones-creditos {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 0.8rem;
-  margin-bottom: 1rem;
-}
 .filter-select {
   padding: 0.35rem 0.6rem;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   font-size: 0.8rem;
   margin-left: auto;
-}
-
-.diff-divergente { background: #fff5f5; border-left: 3px solid #e74c3c; }
-.diff-coincide { background: #f0fdf4; }
-
-@media (max-width: 768px) {
-
 }
 
 /* ─── Compare modal ─────────────────────────────────────── */
@@ -2211,10 +2084,6 @@ footer {
 @media (max-width: 480px) {
   .tabs { flex-direction: column; }
   .tab { text-align: center; }
-  .catalog-actions { flex-direction: column; align-items: stretch; }
-  .catalog-actions .btn { width: 100%; }
-  .cal-list-table { font-size: 0.78rem; }
-  .cal-list-table th, .cal-list-table td { padding: 0.3rem 0.4rem; }
 }
 
 /* ─── Panel de control unificado ──────────────────────────── */
@@ -2733,32 +2602,6 @@ footer {
   margin: 1rem 0 0.6rem;
 }
 
-/* ─── Resumen (KPIs) ─────────────────────────────────────── */
-.progress-kpis {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.75rem;
-  margin-top: 0.75rem;
-}
-.progress-kpi {
-  background: var(--surface-muted);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 0.6rem 0.75rem;
-  min-width: 0;
-}
-.progress-kpi-value {
-  display: block;
-  font-size: 1.4rem;
-  font-weight: 700;
-  color: var(--primary);
-  line-height: 1.2;
-}
-.progress-kpi-label {
-  display: block;
-  font-size: 0.75rem;
-  color: var(--muted);
-}
 .progress-hint {
   font-size: 0.8rem;
   color: var(--muted);
@@ -3147,21 +2990,12 @@ footer {
 
 /* ─── Responsive ─────────────────────────────────────────── */
 @media (max-width: 768px) {
-  .progress-kpis {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
   .progress-bar-head {
     flex-wrap: wrap;
     gap: 0.2rem;
   }
 }
 @media (max-width: 480px) {
-  .progress-kpis {
-    grid-template-columns: 1fr;
-  }
-  .progress-kpi-value {
-    font-size: 1.2rem;
-  }
   .progress-bar-meta {
     white-space: normal;
   }
@@ -3238,19 +3072,6 @@ header h1 {
   font-size: 15px;
   font-weight: 650;
   letter-spacing: 0;
-}
-
-/* La marca es un cuadrado de acento con la inicial: decorativa, así que va en
-   un span con aria-hidden (no en un ::before, que sí se anuncia). */
-header .brand-mark {
-  display: inline-grid;
-  place-items: center;
-  width: 26px;
-  height: 26px;
-  border-radius: var(--radius-sm);
-  background: var(--accent-bg);
-  color: var(--on-accent);
-  font: 800 14px/1 var(--font-sans);
 }
 
 header p {
@@ -3498,7 +3319,6 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
 .filter-select { min-height: 32px; font-size: 12px; }
 
 /* Campos etiquetados de la configuración y de los formularios. */
-.config-row { display: flex; flex-wrap: wrap; gap: 14px; }
 
 .config-field {
   display: flex;
@@ -4726,10 +4546,9 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
   overflow: hidden;
 }
 
-/* El JS alterna semana/lista con el atributo `hidden`: sin este guardia, el
-   `display: grid` se lo comería. */
-#calendar[hidden],
-#calendar-list[hidden] {
+/* El JS puede ocultar la rejilla con el atributo `hidden`: sin este guardia,
+   el `display: grid` se lo comería. */
+#calendar[hidden] {
   display: none;
 }
 
@@ -5784,12 +5603,6 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
   border-color: var(--accent);
 }
 
-#group-config .group-picker-value {
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-
 #group-config .group-picker-caret {
   position: absolute;
   top: 8px;
@@ -6016,7 +5829,6 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
 
 /* ─── Toolbars y acciones ──────────────────────────────────── */
 
-.catalog-actions,
 .data-actions,
 .profesores-actions,
 .manage-subjects-actions {
@@ -6042,7 +5854,6 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
 
 /* Separador vertical fino entre acciones: filete de 1 px, sin cajas ni
    sombras. Se mantiene al envolver, que es lo que pide el diseño. */
-.catalog-actions > * + *,
 .data-actions > * + *,
 .profesores-actions > * + *,
 .manage-subjects-actions > * + *,
@@ -6052,7 +5863,6 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
 }
 
 /* Objetivo táctil mínimo de 32 px en cualquier control de esta vista. */
-.catalog-actions .btn,
 .data-actions .btn,
 .profesores-actions .btn,
 .manage-subjects-actions .btn {
@@ -6060,16 +5870,6 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
   border-radius: var(--radius-sm);
 }
 
-/* La plantilla CSV es un enlace con clase de botón: centrado para que el
-   objetivo de 32 px sea real. */
-.catalog-actions a.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 32px;
-  border-radius: var(--radius-sm);
-  text-decoration: none;
-}
 
 .profesores-ignore {
   display: inline-flex;
@@ -6123,7 +5923,6 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
 #package-password:focus-visible,
 #profesores-search:focus-visible,
 #manage-subjects-mencion:focus-visible,
-.catalog-actions .btn:focus-visible,
 .data-actions .btn:focus-visible,
 .profesores-actions .btn:focus-visible,
 .manage-subjects-actions .btn:focus-visible,
@@ -6731,7 +6530,6 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
     min-width: 0;
   }
 
-  .catalog-actions,
   .data-actions,
   .manage-subjects-actions,
   .profesores-actions {
@@ -6751,7 +6549,6 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
     border-left: 0;
   }
 
-  .catalog-actions .btn,
   .data-actions .btn {
     flex: 1 1 auto;
     justify-content: center;

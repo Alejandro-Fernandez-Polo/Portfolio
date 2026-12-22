@@ -9,10 +9,13 @@
  * módulo de cifrado). El estado y los filtros siguen siendo del llamante, que
  * los cede por getters y los aplica por intents.
  */
+import { validateFilters } from "../../solver/filters.js";
 import { requireViewDeps } from "./deps.js";
 
 
 const SHARE_HASH_PREFIX = "#data=";
+/** Claves que no deben entrar como códigos en los mapas del estado. */
+const UNSAFE_KEYS = new Set(["__proto__", "constructor", "prototype"]);
 
 /**
  * @param {Object} deps dependencias del monolito.
@@ -173,6 +176,7 @@ export function createShareView({
     const selectedSubjects = {};
     if (data.selectedSubjects && typeof data.selectedSubjects === "object" && !Array.isArray(data.selectedSubjects)) {
       Object.keys(data.selectedSubjects).forEach((codigo) => {
+        if (UNSAFE_KEYS.has(codigo)) return;
         if (data.selectedSubjects[codigo]) selectedSubjects[codigo] = true;
       });
     }
@@ -181,6 +185,7 @@ export function createShareView({
     const groupChoices = {};
     if (data.groupChoices && typeof data.groupChoices === "object" && !Array.isArray(data.groupChoices)) {
       Object.keys(data.groupChoices).forEach((codigo) => {
+        if (UNSAFE_KEYS.has(codigo)) return;
         const choice = data.groupChoices[codigo];
         if (!choice || typeof choice !== "object" || Array.isArray(choice)) return;
         if (typeof choice.teoria !== "string" || !choice.teoria) return;
@@ -193,7 +198,14 @@ export function createShareView({
 
     const solverFilters = Array.isArray(data.solverFilters)
       ? data.solverFilters
-          .filter((f) => f && typeof f === "object" && !Array.isArray(f) && filterTypes.includes(f.type))
+          .filter(
+            (f) =>
+              f &&
+              typeof f === "object" &&
+              !Array.isArray(f) &&
+              filterTypes.includes(f.type) &&
+              validateFilters([f]).ok,
+          )
           .map((f) => ({ type: f.type, value: f.value, weight: typeof f.weight === "number" ? f.weight : 1 }))
       : [];
 

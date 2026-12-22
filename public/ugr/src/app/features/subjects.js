@@ -16,6 +16,7 @@
  */
 import { buildGroupChoice, applyTurnoPreference } from "../domain/selection.js";
 import { filterSubjectsByMention, mencionClave, mencionOptions } from "../domain/plan.js";
+import { escapeHtml } from "../domain/text.js";
 import { requireViewDeps } from "./deps.js";
 
 /**
@@ -72,7 +73,7 @@ export function createSubjectsView({
       opciones
         .map((o) => {
           const etiqueta = o.nombre ? `${o.codigo} — ${o.nombre}` : o.codigo;
-          return `<option value="${o.codigo}">${etiqueta}</option>`;
+          return `<option value="${escapeHtml(o.codigo)}">${escapeHtml(etiqueta)}</option>`;
         })
         .join("");
     select.value = opciones.some((o) => o.codigo === mencionElegida) ? mencionElegida : "";
@@ -168,6 +169,8 @@ export function createSubjectsView({
   function subjectDiffHtml(subject) {
     const d = subject.dificultad;
     if (!d) return "";
+    // Se pintan las dificultades presentes; la clase se valida como token
+    // simple para no romper el atributo con un valor arbitrario del catálogo.
     const items = [];
     if (d.teoria) items.push(["T", "Teoría", d.teoria]);
     if (d.practicas) items.push(["P", "Prácticas", d.practicas]);
@@ -175,14 +178,16 @@ export function createSubjectsView({
     const etiqueta = (modalidad, clave) =>
       `${modalidad}: ${typeof getDificultadLabel === "function" ? getDificultadLabel(clave) : clave}`;
     return (
-      `<button type="button" class="subject-diff" data-diff-codigo="${subject.codigo}"`
-      + ` aria-label="Ver dificultad y descripción de ${subject.codigo}" title="Ver dificultad y descripción de ${subject.codigo}">`
+      `<button type="button" class="subject-diff" data-diff-codigo="${escapeHtml(subject.codigo)}"`
+      + ` aria-label="Ver dificultad y descripción de ${escapeHtml(subject.codigo)}" title="Ver dificultad y descripción de ${escapeHtml(subject.codigo)}">`
       + items
-        .map(
-          ([sigla, modalidad, clave]) =>
-            `<span class="subject-diff-item" title="${etiqueta(modalidad, clave)}">`
-            + `<span class="subject-diff-dot diff-${clave}"></span>${sigla}</span>`,
-        )
+        .map(([sigla, modalidad, clave]) => {
+          // Las claves de la escala son tokens conocidos; cualquier otra cosa
+          // cae a `gris` tanto en la clase como en la etiqueta.
+          const claveSegura = /^[a-z]+$/.test(String(clave)) ? String(clave) : "gris";
+          return `<span class="subject-diff-item" title="${escapeHtml(etiqueta(modalidad, clave))}">`
+            + `<span class="subject-diff-dot diff-${claveSegura}"></span>${sigla}</span>`;
+        })
         .join("")
       + "</button>"
     );
@@ -196,29 +201,32 @@ export function createSubjectsView({
     // La mención va en la clase (color de la tarjeta) y en una etiqueta con
     // su código: el color solo no basta para leerlo.
     const mencion = mencionClave(s);
+    // La mención va en la clase: si el catálogo trae una cadena que no es un
+    // token simple, cae a `comun` para no romper el atributo.
+    const mencionClase = /^[a-z0-9-]+$/.test(mencion) ? mencion : "comun";
     const cls = [
       'subject-card',
-      `mencion-${mencion}`,
+      `mencion-${mencionClase}`,
       isSelected ? 'selected' : '',
       hasConflict ? 'has-conflict' : '',
       isPassed ? 'is-passed' : ''
     ].filter(Boolean).join(' ');
 
-    let html = `<div class="${cls}" data-codigo="${s.codigo}" role="checkbox" aria-checked="${isSelected ? 'true' : 'false'}" tabindex="0">`;
+    let html = `<div class="${cls}" data-codigo="${escapeHtml(s.codigo)}" role="checkbox" aria-checked="${isSelected ? 'true' : 'false'}" tabindex="0">`;
     html += `<div class="check-indicator ${isSelected ? 'checked' : 'unchecked'}" aria-hidden="true">${isSelected ? '✓' : ''}</div>`;
     // El tipo va primero (qué es la asignatura) y la mención después.
     const etiquetas = [];
-    if (s.caracter) etiquetas.push(`<span class="subject-tipo">${s.caracter}</span>`);
-    if (mencion !== 'comun') etiquetas.push(`<span class="subject-mencion">${s.mencion}</span>`);
+    if (s.caracter) etiquetas.push(`<span class="subject-tipo">${escapeHtml(s.caracter)}</span>`);
+    if (mencion !== 'comun') etiquetas.push(`<span class="subject-mencion">${escapeHtml(s.mencion)}</span>`);
     if (isPassed) {
       etiquetas.push('<span class="subject-superada" title="Marcada como superada en Progreso">superada</span>');
     }
     if (etiquetas.length) html += `<div class="subject-etiquetas">${etiquetas.join('')}</div>`;
-    html += `<div class="subject-code">${s.codigo}</div>`;
-    html += `<div class="subject-name">${s.nombre}</div>`;
+    html += `<div class="subject-code">${escapeHtml(s.codigo)}</div>`;
+    html += `<div class="subject-name">${escapeHtml(s.nombre)}</div>`;
     const diff = subjectDiffHtml(s);
     if (diff) html += diff;
-    html += `<div class="subject-credits">${s.creditos} ECTS</div>`;
+    html += `<div class="subject-credits">${escapeHtml(s.creditos)} ECTS</div>`;
     html += `</div>`;
     return html;
   }

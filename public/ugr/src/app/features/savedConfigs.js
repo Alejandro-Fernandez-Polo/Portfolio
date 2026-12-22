@@ -413,7 +413,7 @@ export function createSavedConfigsView({
     const favorited = isConfigFavorited(config);
     const comparing = getCompareIds().includes(config.id);
     let html = "<tr>";
-    html += `<td class="col-fav"><button class="btn-fav ${favorited ? "active" : ""}" data-action="favorite" data-id="${config.id}" aria-pressed="${favorited}" aria-label="${favorited ? "Quitar de favoritas" : "Marcar como favorita"}" title="${favorited ? "Quitar de favoritas" : "Marcar como favorita"}">${favorited ? "\u2605" : "\u2606"}</button></td>`;
+    html += `<td class="col-fav"><button class="btn-fav ${favorited ? "active" : ""}" data-action="favorite" data-id="${escape(config.id)}" aria-pressed="${favorited}" aria-label="${favorited ? "Quitar de favoritas" : "Marcar como favorita"}" title="${favorited ? "Quitar de favoritas" : "Marcar como favorita"}">${favorited ? "\u2605" : "\u2606"}</button></td>`;
     // Los horarios generados con tope de asignaturas dicen qué se quedó fuera:
     // es lo que distingue una fila de otra cuando las dos son de N materias.
     const fuera = Array.isArray(config.excluded) && config.excluded.length
@@ -421,7 +421,7 @@ export function createSavedConfigsView({
       : "";
     html += `<td class="col-name">${escape(config.name)}${fuera}</td>`;
     html += `<td class="col-count">${count}</td>`;
-    html += `<td class="col-turno">${config.turnoPreferente}</td>`;
+    html += `<td class="col-turno">${escape(config.turnoPreferente)}</td>`;
     html += `<td class="col-manana">${dayCounts.manana}</td>`;
     html += `<td class="col-tarde">${dayCounts.tarde}</td>`;
     // Días sin ninguna clase, con las iniciales L,M,X,J,V; guion si no hay
@@ -437,14 +437,14 @@ export function createSavedConfigsView({
     html += `<td class="col-prof">${metrics.profCount ? `${metrics.profScore}/${metrics.profCount * MAX_DIFFICULTY_SCORE}` : "\u2014"}</td>`;
     html += `<td class="col-group ${metrics.sameGroupPerYear ? "group-ok" : "group-warn"}">${metrics.sameGroupPerYear ? "\u2713 Uniforme" : "\u2717 Mixtos"}</td>`;
     html += '<td class="col-actions">';
-    html += `<button class="btn btn-sm btn-secondary" data-action="load" data-id="${config.id}">Cargar</button>`;
-    html += `<button class="btn btn-sm btn-secondary" data-action="combinations" data-id="${config.id}" title="Todos los repartos de subgrupos de prácticas con esta teoría">Combin.</button>`;
-    html += `<button class="btn btn-sm ${comparing ? "btn-danger" : "btn-secondary"}" data-action="compare" data-id="${config.id}">${comparing ? "Quitar" : "Comparar"}</button>`;
-    html += `<button class="btn btn-sm btn-secondary" data-action="export-config" data-id="${config.id}">Exportar</button>`;
+    html += `<button class="btn btn-sm btn-secondary" data-action="load" data-id="${escape(config.id)}">Cargar</button>`;
+    html += `<button class="btn btn-sm btn-secondary" data-action="combinations" data-id="${escape(config.id)}" title="Todos los repartos de subgrupos de prácticas con esta teoría">Combin.</button>`;
+    html += `<button class="btn btn-sm ${comparing ? "btn-danger" : "btn-secondary"}" data-action="compare" data-id="${escape(config.id)}">${comparing ? "Quitar" : "Comparar"}</button>`;
+    html += `<button class="btn btn-sm btn-secondary" data-action="export-config" data-id="${escape(config.id)}">Exportar</button>`;
     if (config.solver) {
-      html += `<button class="btn btn-sm btn-primary" data-action="save-solver" data-id="${config.id}">Guardar</button>`;
+      html += `<button class="btn btn-sm btn-primary" data-action="save-solver" data-id="${escape(config.id)}">Guardar</button>`;
     } else {
-      html += `<button class="btn btn-sm btn-danger" data-action="delete" data-id="${config.id}">Eliminar</button>`;
+      html += `<button class="btn btn-sm btn-danger" data-action="delete" data-id="${escape(config.id)}">Eliminar</button>`;
     }
     html += "</td></tr>";
     return html;

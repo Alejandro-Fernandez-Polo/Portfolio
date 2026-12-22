@@ -100,14 +100,14 @@ export function createGroupConfigView({
   /** Fila de un grupo en el mismo formato para el botón y para la lista. */
   function filaHtml({ letra, turno, sesiones, prof, diff }) {
     let html = `<span class="group-picker-radio" aria-hidden="true"></span>`;
-    html += `<span class="group-label">${letra}${turno ? ` <span class="group-turno">${turno}</span>` : ""}</span>`;
+    html += `<span class="group-label">${escape(letra)}${turno ? ` <span class="group-turno">${escape(turno)}</span>` : ""}</span>`;
     html += `<span class="group-schedule">`;
     (sesiones || []).forEach((s) => {
-      html += `<span class="session">${diaLabel(s.dia).substr(0, 3)} ${s.inicio}</span>`;
+      html += `<span class="session">${escape(diaLabel(s.dia).substr(0, 3))} ${escape(s.inicio)}</span>`;
     });
     html += `</span>`;
     if (prof) {
-      html += `<span class="group-picker-prof"><span class="prof-name">${prof}</span>${diff ? dificultadBadgeHtml(diff) : ""}</span>`;
+      html += `<span class="group-picker-prof"><span class="prof-name">${escape(prof)}</span>${diff ? dificultadBadgeHtml(diff) : ""}</span>`;
     }
     return html;
   }
@@ -117,7 +117,7 @@ export function createGroupConfigView({
     let html = '<div class="group-profesor">';
     if (hasFicha(nombre)) {
       html += `<button type="button" class="prof-name-btn" data-prof-name="${escape(nombre)}"`
-        + ` data-prof-codigo="${codigo}" data-prof-modalidad="${modalidad}">${escape(nombre)}</button>`;
+        + ` data-prof-codigo="${escape(codigo)}" data-prof-modalidad="${escape(modalidad)}">${escape(nombre)}</button>`;
     } else {
       html += `<span class="prof-name">${escape(nombre)}</span>`;
     }
@@ -153,7 +153,7 @@ export function createGroupConfigView({
       const choice = state.groupChoices[codigo];
 
       html += `<div class="group-config-item">`;
-      html += `<h3>${subject.codigo}</h3>`;
+      html += `<h3>${escape(subject.codigo)}</h3>`;
       html += `<div class="group-config-columns">`;
 
       // Columna de teoría: un grupo por letra, con su profesor y su dificultad.
@@ -169,8 +169,8 @@ export function createGroupConfigView({
             diff: getDificultad(codigo, grupoElegido.letra),
           })
         : '<span class="group-picker-vacio">Elige grupo…</span>';
-      html += `<div class="group-picker" data-type="teoria" data-codigo="${codigo}">`;
-      html += `<button type="button" class="group-picker-btn" aria-expanded="false" aria-label="Grupo de teoría de ${subject.codigo}">`;
+      html += `<div class="group-picker" data-type="teoria" data-codigo="${escape(codigo)}">`;
+      html += `<button type="button" class="group-picker-btn" aria-expanded="false" aria-label="Grupo de teoría de ${escape(subject.codigo)}">`;
       html += `${contenidoTeoria}<span class="group-picker-caret" aria-hidden="true">▾</span></button>`;
       html += `<div class="group-list" hidden>`;
       subject.grupos.forEach((group) => {
@@ -178,15 +178,15 @@ export function createGroupConfigView({
         const isPreferred = state.turnoPreferente !== "indiferente" && group.turno === state.turnoPreferente;
 
         html += `<div class="group-option ${isSelected ? "selected" : ""} ${isPreferred ? "preferred" : ""}" `;
-        html += `data-codigo="${codigo}" data-letra="${group.letra}" data-type="teoria">`;
-        html += `<input type="radio" name="teoria-${codigo}" id="grupo-teoria-${codigo}-${group.letra}" aria-label="Grupo ${group.letra}, ${group.turno}" ${isSelected ? "checked" : ""}>`;
+        html += `data-codigo="${escape(codigo)}" data-letra="${escape(group.letra)}" data-type="teoria">`;
+        html += `<input type="radio" name="teoria-${escape(codigo)}" id="grupo-teoria-${escape(codigo)}-${escape(group.letra)}" aria-label="Grupo ${escape(group.letra)}, ${escape(group.turno)}" ${isSelected ? "checked" : ""}>`;
         html += `<div class="group-info">`;
         const profName = getProfName(codigo, group.letra);
 
-        html += `<div class="group-label">G${group.letra} <span class="group-turno">${group.turno}</span></div>`;
+        html += `<div class="group-label">G${escape(group.letra)} <span class="group-turno">${escape(group.turno)}</span></div>`;
         html += `<div class="group-schedule">`;
         group.teoria.forEach((s) => {
-          html += `<span class="session">${diaLabel(s.dia).substr(0, 3)} ${s.inicio}</span>`;
+          html += `<span class="session">${escape(diaLabel(s.dia).substr(0, 3))} ${escape(s.inicio)}</span>`;
         });
         if (group.teoria.length === 0) {
           html += `<span class="session session-empty">-</span>`;
@@ -222,8 +222,8 @@ export function createGroupConfigView({
                 diff: getDificultad(codigo, subElegido),
               })
             : '<span class="group-picker-vacio">Elige subgrupo…</span>';
-          html += `<div class="group-picker" data-type="practica" data-codigo="${codigo}">`;
-          html += `<button type="button" class="group-picker-btn" aria-expanded="false" aria-label="Subgrupo de prácticas de ${subject.codigo}">`;
+          html += `<div class="group-picker" data-type="practica" data-codigo="${escape(codigo)}">`;
+          html += `<button type="button" class="group-picker-btn" aria-expanded="false" aria-label="Subgrupo de prácticas de ${escape(subject.codigo)}">`;
           html += `${contenidoPractica}<span class="group-picker-caret" aria-hidden="true">▾</span></button>`;
           html += `<div class="group-list" hidden>`;
           selectedGroup.practicas.subgrupos.forEach((sub) => {
@@ -234,13 +234,13 @@ export function createGroupConfigView({
             const isAutoSelected = apellidoNum && subgrupoNum === apellidoNum;
 
             html += `<div class="group-option ${isCurrentPractica ? "selected" : ""} ${isAutoSelected ? "preferred-practica" : ""}" `;
-            html += `data-codigo="${codigo}" data-sub="${sub}" data-type="practica">`;
-            html += `<input type="radio" name="practica-${codigo}" id="grupo-practica-${codigo}-${sub}" aria-label="Subgrupo ${sub}" ${isCurrentPractica ? "checked" : ""}>`;
+            html += `data-codigo="${escape(codigo)}" data-sub="${escape(sub)}" data-type="practica">`;
+            html += `<input type="radio" name="practica-${escape(codigo)}" id="grupo-practica-${escape(codigo)}-${escape(sub)}" aria-label="Subgrupo ${escape(sub)}" ${isCurrentPractica ? "checked" : ""}>`;
             html += `<div class="group-info">`;
-            html += `<div class="group-label">${sub} ${isAutoSelected ? '<span class="group-auto">auto</span>' : ""}</div>`;
+            html += `<div class="group-label">${escape(sub)} ${isAutoSelected ? '<span class="group-auto">auto</span>' : ""}</div>`;
             html += `<div class="group-schedule">`;
             sessions.forEach((s) => {
-              html += `<span class="session practice">${diaLabel(s.dia).substr(0, 3)} ${s.inicio}</span>`;
+              html += `<span class="session practice">${escape(diaLabel(s.dia).substr(0, 3))} ${escape(s.inicio)}</span>`;
             });
             if (sessions.length === 0) {
               html += `<span class="session practice session-empty">-</span>`;
