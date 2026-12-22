@@ -33,31 +33,6 @@
   color: var(--text-light);
 }
 
-/* Botón sin clase `.btn` en el marcado: se viste aquí entero. */
-.course-group-header .btn-select-all {
-  display: inline-flex;
-  align-items: center;
-  min-height: 32px;
-  padding: 5px 10px;
-  background: transparent;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  color: var(--text);
-  font: 600 11px/1.2 var(--font-sans);
-  cursor: pointer;
-  transition: background var(--transition), border-color var(--transition), color var(--transition);
-}
-
-.course-group-header .btn-select-all:hover {
-  background: var(--bg-alt);
-  border-color: var(--text-light);
-}
-
-.course-group-header .btn-select-all:focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 2px;
-}
-
 .subjects-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
@@ -593,10 +568,9 @@
   border-radius: var(--radius-sm);
 }
 
-#solver-prof-search {
+input.solver-prof-search {
   width: 100%;
   margin-bottom: 8px;
-  font-size: 12px;
 }
 
 .solver-prof-list {
@@ -765,6 +739,10 @@
   gap: 10px;
   margin-bottom: 12px;
 }
+
+/* La capa base da margen inferior a todos los h2 de panel; aquí la fila ya
+   separa con su propio margen y el título debe quedar centrado con los botones. */
+.calendar-header-row h2 { margin: 0; }
 
 .calendar-header-actions {
   display: flex;
@@ -1340,12 +1318,6 @@
   gap: 6px;
 }
 
-/* Los botones de esta sección llegan como `.btn-sm` (28 px en la capa base):
-   aquí se les devuelve el alto táctil. */
-#saved-configs .btn {
-  min-height: 32px;
-}
-
 .config-filter-blocks {
   margin-bottom: 10px;
 }
@@ -1400,7 +1372,7 @@
   top: 0;
   z-index: 1;
   padding: 8px 10px;
-  background: var(--bg-alt);
+  background: var(--card-bg);
   border-bottom: 1px solid var(--text);
   font: 700 10px/1.4 var(--font-mono);
   letter-spacing: 0.12em;
@@ -1551,6 +1523,7 @@
   font: 10px/1.4 var(--font-mono);
   letter-spacing: 0.04em;
   white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 
 /* Filas y cabeceras plegadas: el atributo `hidden` las saca del flujo y del
@@ -1609,6 +1582,7 @@
 .config-preview-title {
   color: var(--text);
   font-size: 12px;
+  overflow-wrap: anywhere;
 }
 
 .config-preview-groups {
@@ -1909,7 +1883,7 @@
   gap: 6px;
   min-height: 0;
   font: 700 10px/1.4 var(--font-mono);
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--text-light);
 }

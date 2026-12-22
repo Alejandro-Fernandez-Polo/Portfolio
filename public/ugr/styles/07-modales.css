@@ -16,6 +16,7 @@
   justify-content: center;
   padding: 16px;
   background: rgba(0, 0, 0, 0.6);
+  overscroll-behavior: contain;
 }
 
 .modal {
@@ -112,6 +113,7 @@
   min-height: 0;
   padding: 16px;
   overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .modal-footer {
@@ -178,7 +180,7 @@
   display: flex;
   flex: 1 1 140px;
   flex-direction: column;
-  gap: 6px;
+  gap: 4px;
   min-width: 140px;
 }
 
@@ -190,7 +192,7 @@
   color: var(--text-light);
   font-family: var(--font-mono);
   font-size: 10px;
-  font-weight: 500;
+  font-weight: 700;
   letter-spacing: 0.14em;
   line-height: 1.4;
   text-transform: uppercase;
@@ -209,20 +211,6 @@
 .form-field select,
 .form-field textarea {
   width: 100%;
-  min-height: 34px;
-  padding: 6px 10px;
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  color: var(--text);
-  font-family: var(--font-sans);
-  font-size: 13px;
-  line-height: 1.4;
-  transition: border-color var(--transition), background var(--transition);
-}
-.form-field input:not([type="checkbox"]):not([type="radio"]),
-.form-field select {
-  padding: 0 10px;
 }
 .form-field textarea {
   min-height: 72px;
@@ -239,7 +227,7 @@
   width: 16px;
   height: 16px;
   margin: 0;
-  accent-color: var(--accent-dark);
+  accent-color: var(--accent-bg);
 }
 
 .form-section {
@@ -327,23 +315,6 @@
   color: var(--text-light);
   font-size: 12px;
 }
-.modal-session-row select,
-.modal-session-row input[type="time"] {
-  min-height: 32px;
-  padding: 0 8px;
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  color: var(--text);
-  font-family: var(--font-sans);
-  font-size: 12px;
-}
-.modal-session-row select:focus-visible,
-.modal-session-row input[type="time"]:focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 2px;
-}
-
 /* ─── Enlace cifrado (compartir) ─────────────────────────────── */
 .share-form {
   display: flex;
@@ -522,7 +493,7 @@
   width: 16px;
   height: 16px;
   margin: 2px 0 0;
-  accent-color: var(--accent-dark);
+  accent-color: var(--accent-bg);
 }
 
 .wizard-source-title {
@@ -593,32 +564,17 @@
 .wizard-map-field {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 4px;
 }
 
 .wizard-map-field label {
   color: var(--text-light);
   font-family: var(--font-mono);
   font-size: 10px;
-  font-weight: 500;
+  font-weight: 700;
   letter-spacing: 0.14em;
   line-height: 1.4;
   text-transform: uppercase;
-}
-
-.wizard-map-field select {
-  min-height: 34px;
-  padding: 0 8px;
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  color: var(--text);
-  font-family: var(--font-sans);
-  font-size: 13px;
-}
-.wizard-map-field select:focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 2px;
 }
 
 /* Avisos que no bloquean y errores que sí: tinte + filete de 3 px. */

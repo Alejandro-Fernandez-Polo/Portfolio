@@ -237,7 +237,7 @@ export function createSubjectsView({
     let html = `<div class="course-group">`;
     html += `<div class="course-group-header">`;
     html += `<h3>${curso}º Curso</h3>`;
-    html += `<button class="btn-select-all" data-curso="${curso}" data-cuatrimestre="${ctx.cuat}">Seleccionar todo</button>`;
+    html += `<button class="btn btn-sm btn-secondary btn-select-all" data-curso="${curso}" data-cuatrimestre="${ctx.cuat}">Seleccionar todo</button>`;
     html += `</div>`;
     html += `<div class="subjects-grid">`;
     courseSubjects.forEach(s => { html += subjectCardHtml(s, ctx); });

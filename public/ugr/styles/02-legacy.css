@@ -56,20 +56,6 @@
 
 .panel-header h2 { margin-bottom: 0; border-bottom: none; padding-bottom: 0; }
 
-.config-field input,
-.config-field select {
-  padding: 0.6rem 0.8rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  font-size: 0.95rem;
-  transition: border var(--transition);
-}
-.config-field input:focus,
-.config-field select:focus {
-  outline: none;
-  border-color: var(--accent);
-  box-shadow: var(--focus-halo);
-}
 
 /* ─── Summary bar ─────────────────────────────────────────── */
 
@@ -90,13 +76,7 @@
   color: var(--text-light);
   border-bottom: 2px solid transparent;
   margin-bottom: -2px;
-  transition: all var(--transition);
-}
-
-.tab.active {
-  color: var(--primary);
-  border-bottom-color: var(--primary);
-  font-weight: 600;
+  transition: color var(--transition), border-color var(--transition), background-color var(--transition);
 }
 
 /* ─── Subject cards ───────────────────────────────────────── */
@@ -189,7 +169,7 @@
   font-size: 0.8rem;
   font-weight: 500;
   white-space: nowrap;
-  transition: all var(--transition);
+  transition: background-color var(--transition), border-color var(--transition), color var(--transition);
 }
 .btn-view:hover {
   background: var(--accent-dark);
@@ -509,19 +489,8 @@
 
 /* ─── Saved Configs ──────────────────────────────────────── */
 
-.save-config-row input {
-  flex: 1;
-  padding: 0.5rem 0.8rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  font-size: 0.9rem;
-  transition: border var(--transition);
-}
-.save-config-row input:focus {
-  outline: none;
-  border-color: var(--accent);
-  box-shadow: var(--focus-halo);
-}
+.save-config-row input { flex: 1; min-width: 0; }
+
 
 .saved-configs-table th,
 .saved-configs-table td {
@@ -573,7 +542,7 @@
   cursor: pointer;
   border: none;
   font-weight: 500;
-  transition: all var(--transition);
+  transition: background-color var(--transition), border-color var(--transition), color var(--transition);
 }
 .btn-sm.btn-secondary {
   background: var(--accent);
@@ -648,15 +617,9 @@
   font-weight: 500;
   color: var(--text-light);
   border-bottom: 3px solid transparent;
-  transition: all var(--transition);
+  transition: color var(--transition), border-color var(--transition), background-color var(--transition);
   flex: 1;
   text-align: center;
-}
-
-.nav-tab.active {
-  color: var(--primary);
-  border-bottom-color: var(--primary);
-  font-weight: 600;
 }
 
 /* ─── Manage Table ─────────────────────────────────────────── */
@@ -779,11 +742,6 @@
   resize: vertical;
 }
 
-.form-field textarea:focus {
-  outline: none;
-  border-color: var(--accent);
-  box-shadow: var(--focus-halo);
-}
 
 .form-error {
   margin: 0.4rem 0 0;
@@ -834,20 +792,6 @@
 
 /* ─── Form Fields ──────────────────────────────────────────── */
 
-.form-field input,
-.form-field select {
-  padding: 0.5rem 0.7rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  font-size: 0.9rem;
-  transition: border var(--transition);
-}
-.form-field input:focus,
-.form-field select:focus {
-  outline: none;
-  border-color: var(--accent);
-  box-shadow: var(--focus-halo);
-}
 
 .text-muted {
   color: var(--text-light);
@@ -951,13 +895,6 @@
   #saved-configs-list { overflow-x: auto; }
 }
 
-.filter-select {
-  padding: 0.35rem 0.6rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  font-size: 0.8rem;
-  margin-left: auto;
-}
 
 /* ─── Compare modal ─────────────────────────────────────── */
 
@@ -1031,24 +968,6 @@
 
 /* ─── Solver / Generación de horarios ─────────────────────── */
 
-#solver-panel #solver-topk,
-#solver-panel #solver-max-subjects {
-  width: 5rem;
-  padding: 0.35rem 0.5rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--surface);
-  color: var(--text);
-}
-
-.solver-filter-row input[type="number"] {
-  width: 4rem;
-  padding: 0.3rem 0.4rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--surface);
-  color: var(--text);
-}
 
 .solver-day-check {
   font-size: 0.85rem;
@@ -1085,26 +1004,6 @@
   min-height: 1.1rem;
 }
 
-/* Solver: bloqueo de profesores */
-
-#solver-prof-search {
-  width: 100%;
-  padding: 0.4rem 0.6rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--surface-muted);
-  color: var(--text);
-  margin-bottom: 0.5rem;
-}
-
-/* Solver: select de preferencia */
-#solver-strategy {
-  padding: 0.3rem 0.5rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--surface);
-  color: var(--text);
-}
 
 /* ─── Asistente de importación de catálogo ──────────────────── */
 #import-wizard-modal {
@@ -1143,35 +1042,6 @@
   display: block;
 }
 
-.wizard-panel textarea {
-  width: 100%;
-  padding: 0.6rem 0.7rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.8rem;
-  resize: vertical;
-  transition: border var(--transition);
-}
-.wizard-panel textarea:focus {
-  outline: none;
-  border-color: var(--accent);
-  box-shadow: var(--focus-halo);
-}
-
-.wizard-map-field select {
-  padding: 0.45rem 0.6rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  font-size: 0.85rem;
-  background: var(--surface);
-  transition: border var(--transition);
-}
-.wizard-map-field select:focus {
-  outline: none;
-  border-color: var(--accent);
-  box-shadow: var(--focus-halo);
-}
 
 .wizard-sample table {
   width: 100%;
@@ -1279,25 +1149,6 @@
   border-bottom: 1px solid var(--border);
 }
 
-.progress-status-select {
-  padding: 0.35rem 0.5rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  background: var(--surface);
-  color: var(--text);
-  font-size: 0.85rem;
-  transition: border-color var(--transition);
-}
-.progress-status-select:focus {
-  outline: none;
-  border-color: var(--accent);
-  box-shadow: var(--focus-halo);
-}
-.progress-status-select:disabled {
-  background: var(--surface-muted);
-  color: var(--muted);
-  cursor: not-allowed;
-}
 /* ─── Convalidaciones ─────────────────────────────────────── */
 /* La sección vive dentro de Progreso y se despliega con su botón: el
    contenedor es el marco y el panel el bloque que se muestra u oculta. */
@@ -1312,48 +1163,6 @@
    lista de lo ya añadido, para que la rejilla no separe el control de su
    etiqueta. Se alinean arriba porque las listas de chips dan alturas distintas. */
 
-.convalidaciones-campos label {
-  display: block;
-  font-size: 0.85rem;
-  font-weight: 600;
-  margin-bottom: 0.3rem;
-  /* Dos líneas reservadas: así los controles de la misma fila quedan alineados
-     aunque una etiqueta larga ocupe más que las demás. */
-  min-height: 2.6em;
-}
-.convalidaciones-campos input,
-.convalidaciones-campos select {
-  width: 100%;
-  padding: 0.4rem 0.6rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  background: var(--surface);
-  color: var(--text);
-  font-size: 0.85rem;
-}
-.convalidaciones-campos input:focus,
-.convalidaciones-campos select:focus {
-  outline: none;
-  border-color: var(--accent);
-  box-shadow: var(--focus-halo);
-}
-/* Créditos: cuando los suma la app el campo está bloqueado, y atenuado se lee
-   como «esto lo pone la aplicación, no lo escribas tú». */
-.convalidaciones-campos input.is-readonly,
-.convalidaciones-campos input[readonly] {
-  background: var(--surface-muted);
-  cursor: default;
-}
-/* Control + botón «Añadir» en la misma fila: el botón mete al control lo que
-   tenga dentro, así que se leen como una sola unidad. El input/select cede el
-   ancho (`min-width: 0`) para que el botón no se comprima. */
-
-.convalidaciones-anadir .btn {
-  flex: 0 0 auto;
-  padding: 0.4rem 0.8rem;
-  font-size: 0.82rem;
-  white-space: nowrap;
-}
 /* Lista de lo ya añadido (orígenes y destinos): chips con su botón de quitar.
    Vacía no ocupa ni pinta nada, para que el formulario no salga con huecos. */
 
@@ -1364,17 +1173,6 @@
    su `aria-label` dice qué quita. El foco visible lo pone el :focus-visible
    global, pero aquí se refuerza en :hover para que sea un objetivo claro. */
 
-/* Botones de estado más pequeños que los de la fila: van en grupo. */
-.btn-small {
-  padding: 0.35rem 0.7rem;
-  font-size: 0.78rem;
-}
-/* El botón del estado actual se marca con borde y fondo: el color no es la
-   única señal — además lleva aria-pressed. */
-.btn-small.is-activo {
-  background: var(--primary);
-  color: var(--text-inverse);
-}
 /* Grupos de convalidaciones (pendientes / rechazadas / aprobadas). */
 
 /* Cada fila: tarjeta con borde y sombra suave, con los datos arriba y los
@@ -1397,16 +1195,6 @@
 /* El input de suspensos va junto al selector de estado: más estrecho y
    alineado con él. */
 
-.progress-fails:focus {
-  outline: none;
-  border-color: var(--accent);
-  box-shadow: var(--focus-halo);
-}
-.progress-fails:disabled {
-  background: var(--surface-muted);
-  color: var(--muted);
-  cursor: not-allowed;
-}
 
 /* ─── Backup / restore ────────────────────────────────────── */
 .progress-backup {
@@ -1418,9 +1206,6 @@
 /* Qué incluye el respaldo: la etiqueta y el desplegable van juntos para que el
    texto se lea como parte del control. */
 
-.progress-backup-sections .filter-select {
-  padding: 0.3rem 0.5rem;
-}
 /* Altura reservada: sin ella, cada mensaje de estado desplaza la tabla. */
 
 /* ─── Accesibilidad ──────────────────────────────────────── */

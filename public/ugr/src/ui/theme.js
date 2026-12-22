@@ -21,6 +21,9 @@ const TEXTS = {
   light: { label: "Claro", icon: "☀", title: "Cambiar a tema oscuro" },
 };
 
+/** Color de la barra del navegador para cada tema (el fondo real, no el acento). */
+const THEME_COLORS = { dark: "#0e1015", light: "#f6f6f1" };
+
 /**
  * Tema activo, leído de un almacén tipo `localStorage`. Cualquier cosa que no
  * sea `"light"` cae en oscuro, que es el de por defecto.
@@ -82,6 +85,10 @@ export function createThemeToggle({ document, storage } = {}) {
     const next = theme === "light" ? "light" : "dark";
     const texts = TEXTS[next];
     if (root && root.dataset) root.dataset.theme = next;
+    if (document && typeof document.querySelector === "function") {
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta && typeof meta.setAttribute === "function") meta.setAttribute("content", THEME_COLORS[next]);
+    }
 
     const parts = elements();
     if (parts) {

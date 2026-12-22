@@ -39,11 +39,14 @@ function makeDoc() {
   const boton = makeElement("btn-theme");
   boton._children[".theme-lbl"] = makeElement("lbl");
   boton._children[".theme-ico"] = makeElement("ico");
+  const meta = makeElement("meta-theme");
   const mapa = { "btn-theme": boton };
   return {
     documentElement: html,
     mapa,
+    meta,
     getElementById: (id) => mapa[id] || null,
+    querySelector: (selector) => (selector === 'meta[name="theme-color"]' ? meta : null),
   };
 }
 
@@ -97,6 +100,15 @@ describe("theme: pintado", () => {
     createThemeToggle({ document: doc, storage: makeStorage() }).apply("dark");
     expect(doc.mapa["btn-theme"].getAttribute("aria-label")).toMatch(/Tema oscuro activo/);
     expect(doc.mapa["btn-theme"]._children[".theme-ico"].textContent).toBe("☾");
+  });
+
+  it("sincroniza el color de la barra del navegador con el tema aplicado", () => {
+    const doc = makeDoc();
+    const toggle = createThemeToggle({ document: doc, storage: makeStorage() });
+    toggle.apply("light");
+    expect(doc.meta.getAttribute("content")).toBe("#f6f6f1");
+    toggle.apply("dark");
+    expect(doc.meta.getAttribute("content")).toBe("#0e1015");
   });
 });
 

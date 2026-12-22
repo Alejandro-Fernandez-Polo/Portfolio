@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0e1015">
   <title>UGR Horario - Planificador de Horarios</title>
   <link rel="stylesheet" href="/ugr/vendor/driver.css">
   <link rel="stylesheet" href="/ugr/styles/01-tokens.css">
@@ -24,10 +25,13 @@
         /* almacén bloqueado: se queda el oscuro */
       }
       document.documentElement.dataset.theme = theme;
+      var metaTema = document.querySelector('meta[name="theme-color"]');
+      if (metaTema) metaTema.setAttribute("content", theme === "light" ? "#f6f6f1" : "#0e1015");
     })();
   </script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
   <header>
     <div class="header-content">
       <h1>UGR Horario</h1>
@@ -45,10 +49,10 @@
   </header>
 
   <!-- Navegación principal -->
-  <nav id="main-nav">
-    <button class="nav-tab active" data-view="horario">Horario</button>
-    <button class="nav-tab" data-view="datos">Datos</button>
-    <button class="nav-tab" data-view="progreso">Progreso</button>
+  <nav id="main-nav" aria-label="Vistas principales">
+    <button type="button" class="nav-tab active" data-view="horario" aria-current="page">Horario</button>
+    <button type="button" class="nav-tab" data-view="datos">Datos</button>
+    <button type="button" class="nav-tab" data-view="progreso">Progreso</button>
   </nav>
 
   <!--
@@ -61,7 +65,7 @@
   </div>
   <p id="world-status" class="world-status" role="status"></p>
 
-  <main>
+  <main id="main" tabindex="-1">
     <!-- ═══ VISTA: HORARIO ═══ -->
     <div id="view-horario" class="view active">
       <!-- Selección de asignaturas. La barra de mandos (cuatrimestre, mención
@@ -86,7 +90,7 @@
                  recuperarlo si la app cubre otras titulaciones. -->
             <div class="config-field" hidden>
               <label for="apellido">Apellido</label>
-              <input type="text" id="apellido" placeholder="Ej: García" autocomplete="off">
+              <input type="text" id="apellido" name="apellido" placeholder="Ej.: García…" autocomplete="off">
               <small>Para auto-asignar subgrupos de práctica</small>
             </div>
           </div>
@@ -115,18 +119,18 @@
           <div id="solver-filters-panel"></div>
           <div class="solver-actions">
             <label for="solver-topk">Nº de horarios</label>
-            <input type="number" id="solver-topk" min="1" max="500" value="200" title="Cuántos horarios devuelve el generador (más cantidad tarda más)">
+            <input type="number" id="solver-topk" name="solver-topk" min="1" max="500" value="200" autocomplete="off" title="Cuántos horarios devuelve el generador (más cantidad tarda más)">
             <!-- 0 = sin tope: entran todas las seleccionadas. Con un tope N, el
                  generador busca el mejor horario de N de ellas. -->
             <label for="solver-max-subjects">Máx. asignaturas</label>
-            <input type="number" id="solver-max-subjects" min="0" max="30" value="0" title="0 = entran todas las seleccionadas">
+            <input type="number" id="solver-max-subjects" name="solver-max-subjects" min="0" max="30" value="0" autocomplete="off" title="0 = entran todas las seleccionadas">
             <button id="btn-solver-generate" class="btn btn-primary">Generar horarios</button>
             <button id="btn-solver-cancel" class="btn btn-danger" style="display:none;">Cancelar</button>
           </div>
           <div id="solver-progress" class="solver-progress" style="display:none;">
             <div id="solver-progress-fill"></div>
           </div>
-          <div id="solver-status" class="solver-status"></div>
+          <div id="solver-status" class="solver-status" role="status" aria-live="polite"></div>
           <!-- Mensaje de la comprobación de viabilidad (¿hay alguna
                combinación?): lo escribe src/ui/... vía app.js; si falta, la
                comprobación no pinta nada y el botón no se bloquea. -->
@@ -143,7 +147,7 @@
             <button id="btn-share" class="btn btn-secondary" disabled title="Copia un enlace cifrado con tu horario">Compartir Enlace</button>
             <button type="button" id="btn-view-compact" class="btn-view" aria-pressed="false" title="Quita de la semana las horas sin clase para que ocupe menos">Compactar huecos</button>
             <button id="toggle-group-config" class="btn-toggle" style="display:none;" title="Elegir el grupo de teoría y el subgrupo de prácticas de cada asignatura">
-              <span class="toggle-icon">&#9660;</span> Configurar grupos
+              <span class="toggle-icon" aria-hidden="true">&#9660;</span> Configurar grupos
             </button>
             <button id="btn-clear-selected" class="btn btn-danger" title="Quita las asignaturas marcadas de la selección">Eliminar Seleccionadas</button>
           </div>
@@ -221,7 +225,7 @@
         </div>
       </div>
       <div class="save-config-row">
-        <input type="text" id="config-name" placeholder="Nombre de la configuración" aria-label="Nombre de la configuración" autocomplete="off">
+        <input type="text" id="config-name" name="config-name" placeholder="Nombre de la configuración…" aria-label="Nombre de la configuración" autocomplete="off">
         <button id="btn-save-config" class="btn btn-primary">Guardar</button>
       </div>
       <div id="block-filters-panel"></div>
@@ -238,14 +242,14 @@
           <h2>Catálogo</h2>
           <div class="catalog-toolbar">
             <div class="action-menu">
-              <button type="button" class="btn btn-secondary" id="btn-export-menu" aria-haspopup="true" aria-expanded="false" aria-controls="export-menu-list">Exportar ▾</button>
+              <button type="button" class="btn btn-secondary" id="btn-export-menu" aria-haspopup="true" aria-expanded="false" aria-controls="export-menu-list">Exportar <span aria-hidden="true">▾</span></button>
               <div class="action-menu-list" id="export-menu-list" role="menu" hidden>
                 <button type="button" role="menuitem" id="btn-catalog-export">Catálogo activo</button>
                 <button type="button" role="menuitem" id="btn-export-json">Copia de seguridad (.ugrbackup)</button>
               </div>
             </div>
             <div class="action-menu">
-              <button type="button" class="btn btn-primary" id="btn-import-menu" aria-haspopup="true" aria-expanded="false" aria-controls="import-menu-list">Importar ▾</button>
+              <button type="button" class="btn btn-primary" id="btn-import-menu" aria-haspopup="true" aria-expanded="false" aria-controls="import-menu-list">Importar <span aria-hidden="true">▾</span></button>
               <div class="action-menu-list" id="import-menu-list" role="menu" hidden>
                 <button type="button" role="menuitem" id="btn-open-import-wizard">Catálogo (CSV, tabla o JSON)</button>
                 <button type="button" role="menuitem" id="btn-import-json">Copia de seguridad (.ugrbackup o JSON)</button>
@@ -262,7 +266,7 @@
           <div class="catalog-row">
             <div class="config-field catalog-field">
               <label for="catalog-select">Catálogo activo</label>
-              <select id="catalog-select" disabled></select>
+              <select id="catalog-select" name="catalog-select" disabled></select>
             </div>
           </div>
         </div>
@@ -285,7 +289,7 @@
         <div class="panel-header">
           <h2>Gestionar Asignaturas</h2>
           <div class="manage-subjects-actions">
-            <select id="manage-subjects-mencion" class="filter-select" aria-label="Ver solo una mención"></select>
+            <select id="manage-subjects-mencion" name="manage-subjects-mencion" class="filter-select" aria-label="Ver solo una mención"></select>
             <button id="btn-add-subject" class="btn btn-primary">+ Añadir Asignatura</button>
           </div>
         </div>
@@ -295,8 +299,9 @@
       <section class="panel">
         <div class="panel-header">
           <h2>Profesores</h2>
-          <input type="search" id="profesores-search" class="filter-select profesores-search"
-                 placeholder="Buscar por nombre o asignatura" aria-label="Buscar profesor">
+          <input type="search" id="profesores-search" name="profesores-search" class="filter-select profesores-search"
+                 placeholder="Buscar por nombre o asignatura…" aria-label="Buscar profesor"
+                 autocomplete="off" spellcheck="false">
         </div>
         <div class="profesores-toolbar">
           <div class="profesores-actions">
@@ -333,11 +338,11 @@
         <p class="empty-state" id="progress-empty" hidden>No hay asignaturas en el catálogo activo. Importa un catálogo (pestaña Asignaturas) o restaura tus datos para empezar a marcar tu progreso.</p>
         <div class="progress-mencion-picker">
           <label for="progress-mencion">Mención elegida</label>
-          <select id="progress-mencion" class="filter-select"></select>
+          <select id="progress-mencion" name="progress-mencion" class="filter-select"></select>
           <!-- El B1 es requisito para expedir el título, no una asignatura: se
                marca aquí y no toca los ECTS. -->
           <label class="progress-b1" for="progress-b1">
-            <input type="checkbox" id="progress-b1">
+            <input type="checkbox" id="progress-b1" name="progress-b1">
             B1 acreditado
             <span class="progress-b1-hint">requisito del título, no suma ECTS</span>
           </label>
@@ -366,7 +371,7 @@
             <div class="progress-subjects-toolbar">
               <div class="progress-mencion-picker" id="progress-subjects-filter" hidden>
                 <label for="progress-subjects-mencion">Filtrar por mención</label>
-                <select id="progress-subjects-mencion" class="filter-select"></select>
+                <select id="progress-subjects-mencion" name="progress-subjects-mencion" class="filter-select"></select>
               </div>
               <span id="progress-subjects-count" class="progress-subjects-count" role="status"></span>
             </div>
@@ -403,7 +408,7 @@
                 <div class="convalidaciones-campo">
                   <label for="convalidacion-origen">Lo que has cursado (origen)</label>
                   <div class="convalidaciones-anadir">
-                    <input type="text" id="convalidacion-origen" placeholder="p. ej. Cálculo I (Univ. de Sevilla)" autocomplete="off">
+                    <input type="text" id="convalidacion-origen" name="convalidacion-origen" placeholder="p. ej.: Cálculo I (Univ. de Sevilla)…" autocomplete="off">
                     <button type="button" class="btn btn-secondary" id="convalidacion-origen-anadir">Añadir</button>
                   </div>
                   <ul class="convalidaciones-chips" id="convalidaciones-origenes-lista" aria-label="Orígenes añadidos"></ul>
@@ -411,7 +416,7 @@
                 <div class="convalidaciones-campo">
                   <label for="convalidacion-destinos">Asignaturas de esta titulación que te lo reconocen</label>
                   <div class="convalidaciones-anadir">
-                    <select id="convalidacion-destinos"></select>
+                    <select id="convalidacion-destinos" name="convalidacion-destinos"></select>
                     <button type="button" class="btn btn-secondary" id="convalidacion-destinos-anadir">Añadir</button>
                   </div>
                   <ul class="convalidaciones-chips" id="convalidaciones-destinos-lista" aria-label="Destinos añadidos"></ul>
@@ -421,13 +426,13 @@
                   <!-- Bloqueado por defecto: los créditos los suma el módulo a
                        partir de los destinos. Solo se puede escribir si en la
                        lista hay «Créditos libres». -->
-                  <input type="number" id="convalidacion-creditos" min="0" max="99" step="0.5" value="0"
-                    readonly aria-readonly="true" aria-describedby="convalidacion-creditos-nota" class="is-readonly">
+                  <input type="number" id="convalidacion-creditos" name="convalidacion-creditos" min="0" max="99" step="0.5" value="0"
+                    inputmode="decimal" autocomplete="off" readonly aria-readonly="true" aria-describedby="convalidacion-creditos-nota" class="is-readonly">
                   <p class="progress-hint" id="convalidacion-creditos-nota">Se suman solos los créditos de las asignaturas que elijas.</p>
                 </div>
                 <div class="convalidaciones-campo">
                   <label for="convalidacion-calificacion">Calificación (opcional)</label>
-                  <input type="text" id="convalidacion-calificacion" placeholder="p. ej. 7,5" autocomplete="off">
+                  <input type="text" id="convalidacion-calificacion" name="convalidacion-calificacion" placeholder="p. ej.: 7,5…" autocomplete="off" inputmode="decimal">
                 </div>
                 <button type="submit" class="btn btn-primary">Añadir convalidación</button>
               </div>
@@ -450,7 +455,7 @@
           <div class="progress-backup-actions">
             <label class="progress-backup-sections" for="progress-export-sections">
               Qué incluir
-              <select id="progress-export-sections" class="filter-select">
+              <select id="progress-export-sections" name="progress-export-sections" class="filter-select">
                 <option value="all">Todo</option>
                 <option value="progress">Solo el progreso</option>
                 <option value="reviews">Solo los profesores</option>
@@ -520,23 +525,23 @@
         <button id="modal-close" class="modal-close-btn" aria-label="Cerrar">&times;</button>
       </div>
       <div class="modal-body">
-        <input type="hidden" id="modal-edit-codigo">
+        <input type="hidden" id="modal-edit-codigo" name="modal-edit-codigo">
 
         <div class="form-row">
           <div class="form-field">
             <label for="modal-codigo">Código</label>
-            <input type="text" id="modal-codigo" placeholder="Ej: FTP" maxlength="10">
+            <input type="text" id="modal-codigo" name="modal-codigo" placeholder="Ej.: FTP…" maxlength="10" autocomplete="off" spellcheck="false">
           </div>
           <div class="form-field">
             <label for="modal-nombre">Nombre</label>
-            <input type="text" id="modal-nombre" placeholder="Ej: Fundamentos de Tecnología de la Programación">
+            <input type="text" id="modal-nombre" name="modal-nombre" placeholder="Ej.: Fundamentos de Tecnología de la Programación…" autocomplete="off">
           </div>
         </div>
 
         <div class="form-row">
           <div class="form-field">
             <label for="modal-curso">Curso</label>
-            <select id="modal-curso">
+            <select id="modal-curso" name="modal-curso">
               <option value="1">1º</option>
               <option value="2">2º</option>
               <option value="3">3º</option>
@@ -545,14 +550,14 @@
           </div>
           <div class="form-field">
             <label for="modal-cuatrimestre">Cuatrimestre</label>
-            <select id="modal-cuatrimestre">
+            <select id="modal-cuatrimestre" name="modal-cuatrimestre">
               <option value="1">1er Cuatrimestre</option>
               <option value="2">2º Cuatrimestre</option>
             </select>
           </div>
           <div class="form-field">
             <label for="modal-creditos">Créditos ECTS</label>
-            <input type="number" id="modal-creditos" min="1" max="30" value="6">
+            <input type="number" id="modal-creditos" name="modal-creditos" min="1" max="30" value="6" autocomplete="off">
           </div>
         </div>
 
@@ -565,7 +570,7 @@
         </div>
       </div>
       <div class="modal-footer">
-        <button id="modal-cancel" class="btn btn-danger">Cancelar</button>
+        <button id="modal-cancel" class="btn btn-secondary">Cancelar</button>
         <button id="modal-save" class="btn btn-primary">Guardar</button>
       </div>
     </div>
@@ -654,11 +659,11 @@
         <section class="wizard-panel" data-panel="2">
           <div class="wizard-dropzone" id="wizard-dropzone">
             <p>Arrastra aquí el archivo o selecciónalo:</p>
-            <input type="file" id="wizard-file" accept=".csv,.tsv,.txt">
+            <input type="file" id="wizard-file" name="wizard-file" accept=".csv,.tsv,.txt">
           </div>
           <div class="form-field">
             <label for="wizard-text">Contenido</label>
-            <textarea id="wizard-text" rows="9" placeholder="Pega aquí el CSV, la tabla de Excel o el JSON del catálogo..." aria-describedby="wizard-step-error"></textarea>
+            <textarea id="wizard-text" name="wizard-text" rows="9" placeholder="Pega aquí el CSV, la tabla de Excel o el JSON del catálogo…" autocomplete="off" spellcheck="false" aria-describedby="wizard-step-error"></textarea>
           </div>
           <p class="wizard-hint" id="wizard-load-info"></p>
         </section>
@@ -683,21 +688,21 @@
           <div class="form-row">
             <div class="form-field">
               <label for="wizard-university">Universidad</label>
-              <input type="text" id="wizard-university" placeholder="Ej: Universidad de Granada" autocomplete="off">
+              <input type="text" id="wizard-university" name="wizard-university" placeholder="Ej.: Universidad de Granada…" autocomplete="off">
             </div>
             <div class="form-field">
               <label for="wizard-degree">Titulación</label>
-              <input type="text" id="wizard-degree" placeholder="Ej: Grado en Ingeniería Informática" autocomplete="off">
+              <input type="text" id="wizard-degree" name="wizard-degree" placeholder="Ej.: Grado en Ingeniería Informática…" autocomplete="off">
             </div>
           </div>
           <div class="form-row">
             <div class="form-field">
               <label for="wizard-plan">Plan</label>
-              <input type="text" id="wizard-plan" value="custom" autocomplete="off">
+              <input type="text" id="wizard-plan" name="wizard-plan" value="custom" autocomplete="off">
             </div>
             <div class="form-field">
               <label for="wizard-version">Versión</label>
-              <input type="text" id="wizard-version" autocomplete="off">
+              <input type="text" id="wizard-version" name="wizard-version" autocomplete="off">
             </div>
           </div>
           <p class="wizard-hint">Se guardará como un catálogo nuevo con id «universidad/titulación/versión» y quedará activo para el generador de horarios.</p>
@@ -726,14 +731,14 @@
           <p id="share-modal-desc" class="share-desc"></p>
           <div class="form-field">
             <label for="share-passphrase">Frase de paso</label>
-            <input type="password" id="share-passphrase" autocomplete="new-password"
+            <input type="password" id="share-passphrase" name="share-passphrase" autocomplete="new-password"
                    aria-describedby="share-modal-desc share-hint share-error" required>
           </div>
           <p id="share-hint" class="share-hint">La frase de paso no viaja en el enlace: compártela por un canal aparte. Si la olvidas, el enlace no se puede descifrar.</p>
           <p id="share-error" class="share-error" role="alert" hidden></p>
           <div id="share-result" class="form-field share-result" hidden>
             <label for="share-link">Enlace cifrado</label>
-            <input type="text" id="share-link" readonly>
+            <input type="text" id="share-link" name="share-link" readonly>
           </div>
         </div>
         <div class="modal-footer">
@@ -756,7 +761,7 @@
         <p class="share-desc">Con la contraseña se importan las valoraciones reales del volcado —profesores, opiniones y comentarios— como un catálogo propio. La contraseña no se guarda.</p>
         <div class="form-field">
           <label for="package-password">Contraseña</label>
-          <input type="password" id="package-password" placeholder="Contraseña" autocomplete="off" aria-describedby="package-hint">
+          <input type="password" id="package-password" name="package-password" placeholder="Contraseña…" autocomplete="off" aria-describedby="package-hint">
         </div>
         <p id="package-hint" class="share-hint">La contraseña no se guarda en ningún sitio: se pide cada vez que quieras importar el paquete.</p>
         <p id="package-status" class="package-status" role="status"></p>
@@ -836,27 +841,27 @@
       <div class="modal-body">
         <div class="form-field">
           <label for="profesor-form-name">Nombre</label>
-          <input type="text" id="profesor-form-name" class="filter-select" autocomplete="off"
-                 placeholder="Nombre y apellidos">
+          <input type="text" id="profesor-form-name" name="profesor-form-name" autocomplete="off"
+                 placeholder="Nombre y apellidos…">
         </div>
         <div class="form-field">
           <label for="profesor-form-subject">Asignatura <span class="form-hint">(opcional)</span></label>
-          <select id="profesor-form-subject" class="filter-select"></select>
+          <select id="profesor-form-subject" name="profesor-form-subject"></select>
         </div>
         <div class="form-field">
           <label for="profesor-form-modalidad">Modalidad</label>
-          <select id="profesor-form-modalidad" class="filter-select">
+          <select id="profesor-form-modalidad" name="profesor-form-modalidad">
             <option value="Teoría">Teoría</option>
             <option value="Prácticas">Prácticas</option>
           </select>
         </div>
         <div class="form-field">
           <label for="profesor-form-dificultad">Dificultad</label>
-          <select id="profesor-form-dificultad" class="filter-select"></select>
+          <select id="profesor-form-dificultad" name="profesor-form-dificultad"></select>
         </div>
         <div class="form-field">
           <label for="profesor-form-opinions">Opiniones <span class="form-hint">(una por línea)</span></label>
-          <textarea id="profesor-form-opinions" class="filter-select" rows="4"></textarea>
+          <textarea id="profesor-form-opinions" name="profesor-form-opinions" rows="4" autocomplete="off"></textarea>
         </div>
         <p id="profesor-form-error" class="form-error" role="alert" hidden></p>
         <div class="modal-actions">
@@ -880,7 +885,7 @@
       <div class="modal-body">
         <p class="profesor-prompt-hint">Copia el texto, pásaselo a tu IA favorita y guarda su respuesta
           como un <code>.json</code>: se importa con «Importar JSON».</p>
-        <textarea id="profesor-prompt-text" class="filter-select profesor-prompt-text" rows="14" readonly></textarea>
+        <textarea id="profesor-prompt-text" name="profesor-prompt-text" class="filter-select profesor-prompt-text" rows="14" readonly aria-label="Prompt para valoraciones"></textarea>
         <div class="modal-actions">
           <button type="button" id="profesor-prompt-copy" class="btn btn-primary">Copiar</button>
         </div>

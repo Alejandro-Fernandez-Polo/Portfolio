@@ -373,10 +373,10 @@ export function createSavedConfigsView({
         ([field, label]) => `<option value="${field}"${sortField === field ? " selected" : ""}>${label}</option>`,
       ).join("");
     return '<div class="saved-configs-toolbar">'
-      + `<button class="btn btn-sm ${showFavoritesOnly ? "btn-primary" : "btn-secondary"}" id="btn-toggle-favorites">\u2605 Favoritos${showFavoritesOnly ? " (activado)" : ""}</button>`
+      + `<button class="btn btn-sm ${showFavoritesOnly ? "btn-primary" : "btn-secondary"}" id="btn-toggle-favorites" aria-pressed="${showFavoritesOnly}">\u2605 Favoritos${showFavoritesOnly ? " (activado)" : ""}</button>`
       + '<label class="saved-configs-sort" for="config-sort-field">Ordenar por '
       + `<select id="config-sort-field" class="filter-select">${options}</select></label>`
-      + `<button type="button" class="btn btn-sm btn-secondary" id="config-sort-dir" aria-label="Cambiar dirección del orden" title="${sortDir === "asc" ? "Ascendente" : "Descendente"}">${sortDir === "asc" ? "\u2191" : "\u2193"}</button>`
+      + `<button type="button" class="btn btn-sm btn-secondary" id="config-sort-dir" aria-label="Cambiar dirección del orden (ahora ${sortDir === "asc" ? "ascendente" : "descendente"})" title="${sortDir === "asc" ? "Ascendente" : "Descendente"}">${sortDir === "asc" ? "\u2191" : "\u2193"}</button>`
       + "</div>";
   }
 
@@ -731,7 +731,7 @@ export function createSavedConfigsView({
     const displayConfigs = displayedConfigs();
     const toolbar = toolbarHtml();
     if (displayConfigs.length === 0) {
-      container.innerHTML = toolbar + '<p class="empty-state">No hay configuraciones guardadas.</p>';
+      container.innerHTML = toolbar + '<p class="empty-state" role="status">No hay configuraciones guardadas.</p>';
       bindToolbar(container);
       restaurarFoco();
       return;
@@ -766,7 +766,7 @@ export function createSavedConfigsView({
     const filtered = visibles.filter((c) => !isConfigHiddenByFilters(c, { fullGroups, blockGroups }));
 
     if (filtered.length === 0) {
-      container.innerHTML = toolbar + '<p class="empty-state">No hay resultados con los filtros actuales.</p>';
+      container.innerHTML = toolbar + '<p class="empty-state" role="status">No hay resultados con los filtros actuales.</p>';
       bindToolbar(container);
       restaurarFoco();
       return;

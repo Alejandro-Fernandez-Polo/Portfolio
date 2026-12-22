@@ -706,7 +706,7 @@ export function createSolverView({
   function fullGroupsBlockHtml(prefix, ctx) {
     const id = (name) => blockId(name, prefix);
     let html = '<div class="solver-prof-block">';
-    html += `<button type="button" class="btn btn-sm btn-secondary" id="${id("btn-toggle-full-groups")}" title="Apunta grupos sin plazas: el generador no los usará">Grupos llenos${ctx.llenos.length ? ` (${ctx.llenos.length})` : ""}</button>`;
+    html += `<button type="button" class="btn btn-sm btn-secondary" id="${id("btn-toggle-full-groups")}" aria-expanded="${gruposLlenosAbiertos ? "true" : "false"}" title="Apunta grupos sin plazas: el generador no los usará">Grupos llenos${ctx.llenos.length ? ` (${ctx.llenos.length})` : ""}</button>`;
     html += `<div class="solver-prof-body" id="${id("solver-full-groups-body")}" style="display:${gruposLlenosAbiertos ? "block" : "none"}">`;
     if (ctx.candidatas.length === 0) {
       html += '<p class="empty-state">Selecciona asignaturas para poder marcar sus grupos como llenos.</p>';
@@ -737,9 +737,9 @@ export function createSolverView({
   function profBlockHtml(prefix, ctx) {
     const id = (name) => blockId(name, prefix);
     let html = '<div class="solver-prof-block">';
-    html += `<button type="button" class="btn btn-sm btn-secondary" id="${id("btn-toggle-solver-profs")}" data-prof-toggle title="Quita del horario los grupos de los profesores que marques">Bloquear profesores${ctx.blockedCount ? ` (${ctx.blockedCount})` : ""}</button>`;
+    html += `<button type="button" class="btn btn-sm btn-secondary" id="${id("btn-toggle-solver-profs")}" data-prof-toggle aria-expanded="false" title="Quita del horario los grupos de los profesores que marques">Bloquear profesores${ctx.blockedCount ? ` (${ctx.blockedCount})` : ""}</button>`;
     html += `<div class="solver-prof-body" id="${id("solver-profs-body")}" style="display:none">`;
-    html += `<input type="search" id="${id("solver-prof-search")}" placeholder="Buscar profesor o asignatura...">`;
+    html += `<input type="search" class="solver-prof-search" id="${id("solver-prof-search")}" placeholder="Buscar profesor o asignatura…" aria-label="Buscar profesor o asignatura" autocomplete="off" spellcheck="false">`;
     html += `<div class="solver-prof-list" id="${id("solver-prof-list")}">`;
     if (ctx.profOptions.length === 0) {
       html += '<p class="empty-state">No hay datos de profesores.</p>';
@@ -814,6 +814,7 @@ export function createSolverView({
       fullToggle.addEventListener("click", () => {
         gruposLlenosAbiertos = fullBody.style.display === "none";
         fullBody.style.display = gruposLlenosAbiertos ? "block" : "none";
+        fullToggle.setAttribute("aria-expanded", String(gruposLlenosAbiertos));
       });
     }
     const fullSubject = q("full-group-subject");
@@ -849,7 +850,9 @@ export function createSolverView({
     const profBody = q("solver-profs-body");
     if (profToggle && profBody) {
       profToggle.addEventListener("click", () => {
-        profBody.style.display = profBody.style.display === "none" ? "block" : "none";
+        const abierto = profBody.style.display === "none";
+        profBody.style.display = abierto ? "block" : "none";
+        profToggle.setAttribute("aria-expanded", String(abierto));
       });
     }
     const profSearch = q("solver-prof-search");

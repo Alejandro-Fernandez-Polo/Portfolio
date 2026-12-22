@@ -26,6 +26,36 @@ body {
   color: var(--on-accent);
 }
 
+/* Enlace de salto: fuera de pantalla hasta que el teclado lo enfoca. */
+.skip-link {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: var(--z-toast);
+  padding: 8px 12px;
+  background: var(--accent-bg);
+  color: var(--on-accent);
+  border-radius: var(--radius-sm);
+  font: 700 12px/1.2 var(--font-sans);
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+.skip-link:focus { transform: translateY(0); }
+
+/* Los títulos equilibran sus líneas para evitar viudas. */
+h1, h2, h3 { text-wrap: balance; }
+
+/* Evita el retardo del doble toque en los controles táctiles. */
+button,
+a,
+input,
+select,
+textarea,
+summary,
+[role="button"] {
+  touch-action: manipulation;
+}
+
 /* ─── Cabecera ────────────────────────────────────────────── */
 header {
   display: flex;
@@ -252,7 +282,7 @@ main {
 .btn.btn-danger { background: transparent; border-color: var(--danger); color: var(--danger); }
 .btn.btn-danger:hover:not(:disabled) { background: var(--danger-tint); border-color: var(--danger); }
 
-.btn.btn-sm { min-height: 28px; padding: 4px 10px; font-size: 11px; }
+.btn.btn-sm { min-height: 32px; padding: 4px 10px; font-size: 11px; }
 
 /* El JS esconde botones con el atributo `hidden`, y un `display` de autor lo
    anula: sin esta regla, «Vaciar el progreso» o el filtro de mención se verían
@@ -265,6 +295,7 @@ input[type="number"],
 input[type="password"],
 input[type="email"],
 input[type="url"],
+input[type="time"],
 select,
 textarea {
   min-height: 32px;
@@ -277,6 +308,10 @@ textarea {
   transition: border-color var(--transition), box-shadow var(--transition);
 }
 
+/* El reloj nativo de los campos de hora ocupa algo más que una línea de
+   texto: con el padding vertical reducido mantiene los 32 px del resto. */
+input[type="time"] { padding-top: 4px; padding-bottom: 4px; }
+
 /* El anillo de foco lo pone la regla global `:focus-visible`; aquí solo se
    tiñe el filete del campo, sin quitar ningún indicador. */
 input[type="text"]:focus,
@@ -285,6 +320,7 @@ input[type="number"]:focus,
 input[type="password"]:focus,
 input[type="email"]:focus,
 input[type="url"]:focus,
+input[type="time"]:focus,
 select:focus,
 textarea:focus {
   border-color: var(--focus-ring);
@@ -294,9 +330,7 @@ input::placeholder,
 textarea::placeholder { color: var(--text-light); }
 
 input[type="checkbox"],
-input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px; }
-
-.filter-select { min-height: 32px; font-size: 12px; }
+input[type="radio"] { accent-color: var(--accent-bg); width: 16px; height: 16px; }
 
 /* Campos etiquetados de la configuración y de los formularios. */
 
@@ -311,7 +345,7 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
 .config-field label,
 .form-field label {
   font: 700 10px/1.4 var(--font-mono);
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--text-light);
 }
@@ -342,7 +376,7 @@ input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px;
   border-bottom: 2px solid transparent;
   border-radius: 0;
   font: 700 10px/1.4 var(--font-mono);
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--text-light);
   cursor: pointer;

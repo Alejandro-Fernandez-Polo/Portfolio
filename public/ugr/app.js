@@ -1066,8 +1066,12 @@
     document.querySelectorAll('.nav-tab').forEach(tab => {
       tab.addEventListener('click', () => {
         const view = tab.dataset.view;
-        document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.nav-tab').forEach(t => {
+          t.classList.remove('active');
+          t.removeAttribute('aria-current');
+        });
         tab.classList.add('active');
+        tab.setAttribute('aria-current', 'page');
         document.querySelectorAll('.view').forEach(v => {
           v.style.display = 'none';
           v.classList.remove('active');

@@ -62,6 +62,56 @@ describe("hojas de estilos de /ugr", () => {
     expect(bloque).toContain("color:");
   });
 
+  it("el pulido base está en el marcado: salto al contenido, tema del navegador y pestaña actual", () => {
+    expect(HTML).toContain('<a class="skip-link" href="#main">Saltar al contenido</a>');
+    expect(HTML).toContain('<main id="main" tabindex="-1">');
+    expect(HTML).toMatch(/<meta name="theme-color" content="#0e1015">/);
+    expect(HTML).toMatch(/class="nav-tab active"[^>]*aria-current="page"/);
+  });
+
+  it("el CSS de pulido evita transiciones globales y contiene los modales", () => {
+    for (const hoja of HOJAS) {
+      const css = readFileSync(path.join(UGR, hoja), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+      expect(css, hoja).not.toMatch(/transition:\s*all\b/);
+      expect(css, hoja).not.toMatch(/#solver-prof-search\b/);
+    }
+    const base = readFileSync(path.join(UGR, "styles/03-base.css"), "utf8");
+    expect(base).toContain(".skip-link");
+    expect(base).toContain("touch-action: manipulation");
+    const modales = readFileSync(path.join(UGR, "styles/07-modales.css"), "utf8");
+    expect(modales).toMatch(/\.modal-overlay\s*\{[^}]*overscroll-behavior:\s*contain/);
+    expect(modales).toMatch(/\.modal-body\s*\{[^}]*overscroll-behavior:\s*contain/);
+  });
+
+  it("los controles, botones y etiquetas comparten la misma piel base", () => {
+    const base = readFileSync(path.join(UGR, "styles/03-base.css"), "utf8");
+    expect(base).toMatch(/input\[type="time"\],\s*\nselect,/);
+    expect(base).toMatch(/\.btn\.btn-sm\s*\{[^}]*min-height:\s*32px/);
+    expect(base).toMatch(/\.config-field label,\s*\n\.form-field label\s*\{[^}]*letter-spacing:\s*0\.14em/);
+    expect(base).toContain("touch-action: manipulation");
+
+    const legacy = readFileSync(path.join(UGR, "styles/02-legacy.css"), "utf8");
+    expect(legacy).not.toMatch(/\.filter-select\s*\{/);
+    expect(legacy).not.toMatch(/#solver-strategy\s*\{/);
+    expect(legacy).not.toMatch(/\.form-field input,\s*\n\.form-field select\s*\{/);
+    expect(legacy).not.toMatch(/\.solver-prof-search\s*\{/);
+    expect(legacy).not.toMatch(/\.nav-tab\.active\s*\{/);
+    expect(legacy).not.toMatch(/\.tab\.active\s*\{/);
+    expect(legacy).not.toMatch(/outline:\s*none/);
+
+    const modales = readFileSync(path.join(UGR, "styles/07-modales.css"), "utf8");
+    expect(modales).toMatch(/\.form-field label,\s*\n\.form-field \.form-label,\s*\n\.form-section-header h3\s*\{[^}]*font-weight:\s*700/);
+    expect(modales).not.toContain("min-height: 34px");
+
+    const horario = readFileSync(path.join(UGR, "styles/04-horario.css"), "utf8");
+    expect(horario).toMatch(/\.calendar-header-row h2\s*\{[^}]*margin:\s*0/);
+
+    const datos = readFileSync(path.join(UGR, "styles/05-datos.css"), "utf8");
+    expect(datos).toMatch(/\.manage-table thead th\s*\{[^}]*font-weight:\s*700[^}]*letter-spacing:\s*0\.12em/);
+    expect(datos).toMatch(/\.manage-table\s*\{[^}]*font-size:\s*12px/);
+    expect(datos).not.toMatch(/\.manage-subjects-actions > \* \+ \*/);
+  });
+
   it("los tokens de los dos temas viven en 01-tokens.css", () => {
     const tokens = readFileSync(path.join(UGR, "styles/01-tokens.css"), "utf8");
     expect(tokens).toContain(":root");
