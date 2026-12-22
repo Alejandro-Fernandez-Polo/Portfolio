@@ -153,8 +153,6 @@
 
 .calendar-header-row h2 { margin-bottom: 0; border-bottom: none; padding-bottom: 0; }
 
-.btn-toggle:hover { background: var(--accent); color: var(--text-inverse); }
-.btn-toggle .toggle-icon { font-size: 0.65rem; margin-right: 0.2rem; }
 .btn-toggle.open .toggle-icon { transform: rotate(180deg); }
 
 /* ─── Calendar view toggle (semana / lista) ───────────────── */
