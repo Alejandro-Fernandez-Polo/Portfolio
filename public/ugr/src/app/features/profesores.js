@@ -26,6 +26,7 @@ import {
   ownReviewsToJSON,
   parseOwnReviewsJSON,
 } from "../domain/profesores-propios.js";
+import { requireViewDeps } from "./deps.js";
 
 /**
  * @param {Object} deps dependencias del monolito.
@@ -68,6 +69,8 @@ export function createProfesoresView({
   confirmFn,
   onChanged,
 }) {
+  requireViewDeps("createProfesoresView", { document, window, getSubjects, getProfesores, getOwnReviews, reloadOwnReviews, saveReviews, deleteReview, onToggleIgnoreDocents, syncIgnoreDocentsInputs, dificultadBadgeHtml, escape, download, confirmFn, onChanged });
+
   /** Página de la tabla del claustro y con qué búsqueda se calculó. */
   let pagina = 1;
   let consultaDeLaPagina = null;

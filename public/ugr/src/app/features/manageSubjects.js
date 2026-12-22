@@ -15,6 +15,7 @@
 
 import { paginar, paginacionHtml } from "../../ui/pagination.js";
 import { focusFirst, trapFocus, releaseFocus, returnFocus } from "../../ui/modal.js";
+import { requireViewDeps } from "./deps.js";
 
 /**
  * @param {Object} deps dependencias del monolito.
@@ -53,6 +54,8 @@ export function createManageSubjectsView({
   days,
   dayLabels,
 }) {
+  requireViewDeps("createManageSubjectsView", { document, getSubjects, getState, getDomain, getExtraSubjects, getMenciones, escape, notify, confirmFn, persist, onBoard, onChanged, onOpenAsignatura, days, dayLabels });
+
   /** Grupos que se están editando en el modal (antes, un global de `window`). */
   let modalGroups = [];
 

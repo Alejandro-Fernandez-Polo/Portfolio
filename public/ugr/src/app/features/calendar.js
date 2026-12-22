@@ -33,6 +33,7 @@
 
 import { buildConflictSet } from '../domain/calendar.js';
 import { timeToMinutes } from '../domain/schedule.js';
+import { requireViewDeps } from "./deps.js";
 
 /**
  * Crea la vista del calendario inyectada por `app.js`.
@@ -73,6 +74,8 @@ export function createCalendarView({
   getDificultadColor,
   getProfName,
 }) {
+  requireViewDeps("createCalendarView", { document, window, storage, getConflicts, getActiveSchedule, days, dayLabels, startHour, endHour, getDificultad, getDificultadLabel, getDificultadColor, getProfName });
+
   let mounted = false;
 
   /**
@@ -260,28 +263,23 @@ export function createCalendarView({
 
   // ─── Render semana ──────────────────────────────────────────
 
-  /** Re-construye la rejilla `#calendar` y termina re-aplicando la vista. */
-  function render() {
-    const cal = document.getElementById('calendar');
-    const entries = getActiveSchedule();
-    const conflictSet = buildConflictSet(getConflicts());
+  /**
+   * HTML de la rejilla semanal: cabecera de días y filas de horas. Se recortan
+   * solo los huecos de fuera del horario (antes de la primera clase y después
+   * de la última); los de en medio se quedan pintados porque son la pausa
+   * entre asignaturas.
+   */
+  function buildWeekGridHtml(entries) {
     const busyHours = getBusyHours(entries);
-    // Se recortan solo los huecos de fuera del horario: antes de la primera
-    // clase de la semana y después de la última. Los de en medio se quedan
-    // pintados porque son la pausa entre asignaturas y le dan aire al día.
     const horasOcupadas = [...busyHours];
     const primeraHora = horasOcupadas.length ? Math.min(...horasOcupadas) : null;
     const ultimaHora = horasOcupadas.length ? Math.max(...horasOcupadas) : null;
 
-    let html = '';
-
-    // Header row
-    html += `<div class="cal-header"></div>`;
+    let html = `<div class="cal-header"></div>`;
     days.forEach(d => {
       html += `<div class="cal-header">${dayLabels[d]}</div>`;
     });
 
-    // Time rows
     for (let h = startHour; h < endHour; h++) {
       const fueraDeHorario = primeraHora === null || h < primeraHora || h > ultimaHora;
       const rowClass = fueraDeHorario
@@ -292,61 +290,69 @@ export function createCalendarView({
         html += `<div class="cal-cell${rowClass}" data-dia="${dia}" data-hour="${h}"></div>`;
       });
     }
+    return html;
+  }
 
-    cal.innerHTML = html;
+  /** Coloca un evento en su celda de la rejilla, con tooltip y dificultad. */
+  function createEventDiv(cal, entry, conflictSet) {
+    const startMin = timeToMinutes(entry.inicio);
+    const endMin = timeToMinutes(entry.fin);
+    if (days.indexOf(entry.dia) === -1) return;
 
-    // Place events
-    entries.forEach(entry => {
-      const startMin = timeToMinutes(entry.inicio);
-      const endMin = timeToMinutes(entry.fin);
-      const dayIndex = days.indexOf(entry.dia);
-      if (dayIndex === -1) return;
+    const startRow = Math.floor((startMin - startHour * 60) / 60);
+    const topOffset = ((startMin - startHour * 60) % 60) / 60 * 100;
+    const height = ((endMin - startMin) / 60) * 100;
 
-      const startRow = Math.floor((startMin - startHour * 60) / 60);
-      const topOffset = ((startMin - startHour * 60) % 60) / 60 * 100;
-      const height = ((endMin - startMin) / 60) * 100;
+    const cellSelector = `.cal-cell[data-dia="${entry.dia}"][data-hour="${startHour + startRow}"]`;
+    const cell = cal.querySelector(cellSelector);
+    if (!cell) return;
 
-      const cellSelector = `.cal-cell[data-dia="${entry.dia}"][data-hour="${startHour + startRow}"]`;
-      const cell = cal.querySelector(cellSelector);
-      if (!cell) return;
+    const isConflict = conflictSet.has(`${entry.codigo}-${entry.dia}-${entry.inicio}`);
+    // La modalidad se pinta con una clase: el filete izquierdo del evento es
+    // del acento en teoría y violeta en práctica (ver `styles.css`).
+    const tipoClase = entry.tipo === 'Práctica' ? 'is-practice' : 'is-theory';
 
-      const isConflict = conflictSet.has(`${entry.codigo}-${entry.dia}-${entry.inicio}`);
-      // La modalidad se pinta con una clase: el filete izquierdo del evento es
-      // del acento en teoría y violeta en práctica (ver `styles.css`).
-      const tipoClase = entry.tipo === 'Práctica' ? 'is-practice' : 'is-theory';
+    const eventDiv = document.createElement('div');
+    eventDiv.className = `cal-event ${tipoClase}${isConflict ? ' conflict' : ''}`;
+    eventDiv.dataset.subject = entry.codigo;
+    eventDiv.tabIndex = 0;
+    eventDiv.setAttribute('role', 'group');
+    eventDiv.setAttribute('aria-label', buildEventLabel(entry, isConflict));
+    eventDiv.style.top = topOffset + '%';
+    eventDiv.style.height = height + '%';
+    eventDiv.innerHTML = `
+      <div class="event-label">${entry.codigo}</div>
+      <div class="event-type">${entry.grupo}</div>
+    `;
 
-      const eventDiv = document.createElement('div');
-      eventDiv.className = `cal-event ${tipoClase}${isConflict ? ' conflict' : ''}`;
-      eventDiv.dataset.subject = entry.codigo;
-      eventDiv.tabIndex = 0;
-      eventDiv.setAttribute('role', 'group');
-      eventDiv.setAttribute('aria-label', buildEventLabel(entry, isConflict));
-      eventDiv.style.top = topOffset + '%';
-      eventDiv.style.height = height + '%';
-      eventDiv.innerHTML = `
-        <div class="event-label">${entry.codigo}</div>
-        <div class="event-type">${entry.grupo}</div>
-      `;
-
-      if (entry.letra) {
-        const diff = getDificultad(entry.codigo, entry.letra);
-        if (diff) {
-          const dot = document.createElement('span');
-          dot.className = `event-diff-dot diff-${diff}`;
-          dot.title = getDificultadLabel(diff);
-          eventDiv.appendChild(dot);
-        }
+    if (entry.letra) {
+      const diff = getDificultad(entry.codigo, entry.letra);
+      if (diff) {
+        const dot = document.createElement('span');
+        dot.className = `event-diff-dot diff-${diff}`;
+        dot.title = getDificultadLabel(diff);
+        eventDiv.appendChild(dot);
       }
+    }
 
-      // Tooltip
-      eventDiv.addEventListener('mouseenter', (e) => showTooltip(e, entry));
-      eventDiv.addEventListener('mouseleave', hideTooltip);
-      eventDiv.addEventListener('focus', (e) => showTooltip(e, entry));
-      eventDiv.addEventListener('blur', hideTooltip);
+    // Tooltip
+    eventDiv.addEventListener('mouseenter', (e) => showTooltip(e, entry));
+    eventDiv.addEventListener('mouseleave', hideTooltip);
+    eventDiv.addEventListener('focus', (e) => showTooltip(e, entry));
+    eventDiv.addEventListener('blur', hideTooltip);
 
-      cell.style.position = 'relative';
-      cell.appendChild(eventDiv);
-    });
+    cell.style.position = 'relative';
+    cell.appendChild(eventDiv);
+  }
+
+  /** Re-construye la rejilla `#calendar` y termina re-aplicando la vista. */
+  function render() {
+    const cal = document.getElementById('calendar');
+    const entries = getActiveSchedule();
+    const conflictSet = buildConflictSet(getConflicts());
+
+    cal.innerHTML = buildWeekGridHtml(entries);
+    entries.forEach(entry => createEventDiv(cal, entry, conflictSet));
   }
 
 

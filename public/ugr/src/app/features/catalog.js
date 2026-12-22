@@ -11,6 +11,8 @@
  * resolver el `import()` y el atajo de pruebas es el llamante. Lo que sí decide
  * aquí es **el flujo y su texto**, que es lo que el usuario lee.
  */
+import { requireViewDeps } from "./deps.js";
+
 
 /**
  * @param {Object} deps dependencias del monolito.
@@ -40,6 +42,8 @@ export function createCatalogView({
   exportAll,
   getPackageModule,
 }) {
+  requireViewDeps("createCatalogView", { document, getCatalogApi, escape, notify, confirmFn, download, onCatalogChanged, exportAll, getPackageModule });
+
   let bound = false;
 
   /**

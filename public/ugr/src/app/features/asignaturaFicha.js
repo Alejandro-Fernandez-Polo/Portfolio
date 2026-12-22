@@ -15,6 +15,7 @@
 
 import { buildAsignaturaFicha } from "../domain/asignatura.js";
 import { trapFocus, releaseFocus } from "../../ui/modal.js";
+import { requireViewDeps } from "./deps.js";
 
 /**
  * @param {Object} deps dependencias del monolito.
@@ -26,6 +27,8 @@ import { trapFocus, releaseFocus } from "../../ui/modal.js";
  *   la vista.
  */
 export function createAsignaturaFichaView({ document, getSubjects, escape, dificultadBadgeHtml }) {
+  requireViewDeps("createAsignaturaFichaView", { document, getSubjects, escape, dificultadBadgeHtml });
+
   /** Botón que abrió la ficha, para devolverle el foco al cerrar. */
   let opener = null;
 

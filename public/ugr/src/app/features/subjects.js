@@ -16,6 +16,7 @@
  */
 import { buildGroupChoice, applyTurnoPreference } from "../domain/selection.js";
 import { filterSubjectsByMention, mencionClave, mencionOptions } from "../domain/plan.js";
+import { requireViewDeps } from "./deps.js";
 
 /**
  * Crea la vista de materias inyectada por `app.js`.
@@ -48,6 +49,8 @@ export function createSubjectsView({
   getDificultadLabel,
   getPassedCodes,
 }) {
+  requireViewDeps("createSubjectsView", { document, getState, getSubjects, getConflicts, saveState, updateAll });
+
   /** Mención elegida en el desplegable: vacío es «todas». */
   let mencionElegida = "";
 
@@ -185,90 +188,60 @@ export function createSubjectsView({
     );
   }
 
-  /** Pinta `subjects-container` con las materias del cuatrimestre activo. */
-  function render() {
-    const state = getState();
-    const subjectsCatalog = getSubjects();
-    const conflictsList = getConflicts();
-    const container = document.getElementById('subjects-container');
-    const cuat = state.cuatrimestreActivo;
-    renderMencionSelect();
-    // El filtro de mención es el mismo que el de la lista de datos: elegir una
-    // mención solo deja invisibles las asignaturas de las otras, nunca las
-    // básicas ni las obligatorias comunes.
-    const subjects = subjectsVisibles().filter(s => s.cuatrimestre === cuat);
-    // Progreso es la única fuente de «superada». Aquí solo se marca la tarjeta:
-    // la asignatura sigue seleccionable y, si ya estaba en el horario activo,
-    // sus horas siguen en el calendario. Quien la omite de verdad es el
-    // generador, que recibe los códigos por su propia vía.
-    const passedList = typeof getPassedCodes === "function" ? getPassedCodes() : [];
-    const passedCodes = new Set(Array.isArray(passedList) ? passedList : []);
+  /** Tarjeta de una asignatura (con sus etiquetas, dificultad y estado). */
+  function subjectCardHtml(s, { state, conflictsList, passedCodes }) {
+    const isSelected = state.selectedSubjects[s.codigo];
+    const hasConflict = conflictsList.some(c => c.codigo1 === s.codigo || c.codigo2 === s.codigo);
+    const isPassed = passedCodes.has(s.codigo);
+    // La mención va en la clase (color de la tarjeta) y en una etiqueta con
+    // su código: el color solo no basta para leerlo.
+    const mencion = mencionClave(s);
+    const cls = [
+      'subject-card',
+      `mencion-${mencion}`,
+      isSelected ? 'selected' : '',
+      hasConflict ? 'has-conflict' : '',
+      isPassed ? 'is-passed' : ''
+    ].filter(Boolean).join(' ');
 
-    // Group by course
-    const byCourse = {};
-    subjects.forEach(s => {
-      if (!byCourse[s.curso]) byCourse[s.curso] = [];
-      byCourse[s.curso].push(s);
-    });
+    let html = `<div class="${cls}" data-codigo="${s.codigo}" role="checkbox" aria-checked="${isSelected ? 'true' : 'false'}" tabindex="0">`;
+    html += `<div class="check-indicator ${isSelected ? 'checked' : 'unchecked'}" aria-hidden="true">${isSelected ? '✓' : ''}</div>`;
+    // El tipo va primero (qué es la asignatura) y la mención después.
+    const etiquetas = [];
+    if (s.caracter) etiquetas.push(`<span class="subject-tipo">${s.caracter}</span>`);
+    if (mencion !== 'comun') etiquetas.push(`<span class="subject-mencion">${s.mencion}</span>`);
+    if (isPassed) {
+      etiquetas.push('<span class="subject-superada" title="Marcada como superada en Progreso">superada</span>');
+    }
+    if (etiquetas.length) html += `<div class="subject-etiquetas">${etiquetas.join('')}</div>`;
+    html += `<div class="subject-code">${s.codigo}</div>`;
+    html += `<div class="subject-name">${s.nombre}</div>`;
+    const diff = subjectDiffHtml(s);
+    if (diff) html += diff;
+    html += `<div class="subject-credits">${s.creditos} ECTS</div>`;
+    html += `</div>`;
+    return html;
+  }
 
-    const totalSubjects = subjectsCatalog.length;
-    document.getElementById('total-subjects').textContent = totalSubjects;
+  /** Bloque de un curso con su botón «Seleccionar todo» y sus tarjetas. */
+  function courseHtml(curso, courseSubjects, ctx) {
+    if (!courseSubjects || !courseSubjects.length) return '';
+    let html = `<div class="course-group">`;
+    html += `<div class="course-group-header">`;
+    html += `<h3>${curso}º Curso</h3>`;
+    html += `<button class="btn-select-all" data-curso="${curso}" data-cuatrimestre="${ctx.cuat}">Seleccionar todo</button>`;
+    html += `</div>`;
+    html += `<div class="subjects-grid">`;
+    courseSubjects.forEach(s => { html += subjectCardHtml(s, ctx); });
+    html += `</div></div>`;
+    return html;
+  }
 
-    let html = '';
-    [1, 2, 3, 4].forEach(curso => {
-      const courseSubjects = byCourse[curso];
-      if (!courseSubjects || !courseSubjects.length) return;
-
-      html += `<div class="course-group">`;
-      html += `<div class="course-group-header">`;
-      html += `<h3>${curso}º Curso</h3>`;
-      html += `<button class="btn-select-all" data-curso="${curso}" data-cuatrimestre="${cuat}">Seleccionar todo</button>`;
-      html += `</div>`;
-      html += `<div class="subjects-grid">`;
-
-      courseSubjects.forEach(s => {
-        const isSelected = state.selectedSubjects[s.codigo];
-        const hasConflict = conflictsList.some(c => c.codigo1 === s.codigo || c.codigo2 === s.codigo);
-        const isPassed = passedCodes.has(s.codigo);
-        // La mención va en la clase (color de la tarjeta) y en una etiqueta con
-        // su código: el color solo no basta para leerlo.
-        const mencion = mencionClave(s);
-        const cls = [
-          'subject-card',
-          `mencion-${mencion}`,
-          isSelected ? 'selected' : '',
-          hasConflict ? 'has-conflict' : '',
-          isPassed ? 'is-passed' : ''
-        ].filter(Boolean).join(' ');
-
-        html += `<div class="${cls}" data-codigo="${s.codigo}" role="checkbox" aria-checked="${isSelected ? 'true' : 'false'}" tabindex="0">`;
-        html += `<div class="check-indicator ${isSelected ? 'checked' : 'unchecked'}" aria-hidden="true">${isSelected ? '✓' : ''}</div>`;
-        // El tipo va primero (qué es la asignatura) y la mención después.
-        const etiquetas = [];
-        if (s.caracter) etiquetas.push(`<span class="subject-tipo">${s.caracter}</span>`);
-        if (mencion !== 'comun') etiquetas.push(`<span class="subject-mencion">${s.mencion}</span>`);
-        if (isPassed) {
-          etiquetas.push('<span class="subject-superada" title="Marcada como superada en Progreso">superada</span>');
-        }
-        if (etiquetas.length) html += `<div class="subject-etiquetas">${etiquetas.join('')}</div>`;
-        html += `<div class="subject-code">${s.codigo}</div>`;
-        html += `<div class="subject-name">${s.nombre}</div>`;
-        const diff = subjectDiffHtml(s);
-        if (diff) html += diff;
-        html += `<div class="subject-credits">${s.creditos} ECTS</div>`;
-        html += `</div>`;
-      });
-
-      html += `</div></div>`;
-    });
-
-    container.innerHTML = html;
-
-    // Bind click events
+  /** Engancha clic, teclado, ficha y «Seleccionar todo» de las tarjetas. */
+  function bindSubjectEvents(container) {
     container.querySelectorAll('.subject-card').forEach(card => {
       card.addEventListener('click', () => {
-        const codigo = card.dataset.codigo;
-        toggleSubject(codigo);
+        toggleSubject(card.dataset.codigo);
       });
     });
 
@@ -294,15 +267,44 @@ export function createSubjectsView({
       });
     });
 
-    // Bind select all buttons
     container.querySelectorAll('.btn-select-all').forEach(btn => {
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
-        const curso = parseInt(btn.dataset.curso);
-        const cuatrimestre = parseInt(btn.dataset.cuatrimestre);
-        selectCourse(curso, cuatrimestre);
+        selectCourse(parseInt(btn.dataset.curso), parseInt(btn.dataset.cuatrimestre));
       });
     });
+  }
+
+  /** Pinta `subjects-container` con las materias del cuatrimestre activo. */
+  function render() {
+    const state = getState();
+    const subjectsCatalog = getSubjects();
+    const conflictsList = getConflicts();
+    const container = document.getElementById('subjects-container');
+    const cuat = state.cuatrimestreActivo;
+    renderMencionSelect();
+    // El filtro de mención es el mismo que el de la lista de datos: elegir una
+    // mención solo deja invisibles las asignaturas de las otras, nunca las
+    // básicas ni las obligatorias comunes.
+    const subjects = subjectsVisibles().filter(s => s.cuatrimestre === cuat);
+    // Progreso es la única fuente de «superada». Aquí solo se marca la tarjeta:
+    // la asignatura sigue seleccionable y, si ya estaba en el horario activo,
+    // sus horas siguen en el calendario. Quien la omite de verdad es el
+    // generador, que recibe los códigos por su propia vía.
+    const passedList = typeof getPassedCodes === "function" ? getPassedCodes() : [];
+    const passedCodes = new Set(Array.isArray(passedList) ? passedList : []);
+
+    const byCourse = {};
+    subjects.forEach(s => {
+      if (!byCourse[s.curso]) byCourse[s.curso] = [];
+      byCourse[s.curso].push(s);
+    });
+
+    document.getElementById('total-subjects').textContent = subjectsCatalog.length;
+
+    const ctx = { state, conflictsList, passedCodes, cuat };
+    container.innerHTML = [1, 2, 3, 4].map(curso => courseHtml(curso, byCourse[curso], ctx)).join('');
+    bindSubjectEvents(container);
   }
 
   return { render, toggleSubject, selectCourse };

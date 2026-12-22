@@ -9,6 +9,8 @@
  * módulo de cifrado). El estado y los filtros siguen siendo del llamante, que
  * los cede por getters y los aplica por intents.
  */
+import { requireViewDeps } from "./deps.js";
+
 
 const SHARE_HASH_PREFIX = "#data=";
 
@@ -43,6 +45,8 @@ export function createShareView({
   filterTypes,
   strategies,
 }) {
+  requireViewDeps("createShareView", { document, window, getState, getFilters, getStrategy, onApplyFilters, onProfileChanged, onPruneSelections, onStateApplied, notify, filterTypes, strategies });
+
   let mode = null;
   let returnFocus = null;
   let fragment = null;

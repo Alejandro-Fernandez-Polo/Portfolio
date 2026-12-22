@@ -705,11 +705,6 @@
     if (view) view.updateSummaryBar();
   }
 
-  function updateButtons() {
-    const view = getSummaryView();
-    if (view) view.updateButtons();
-  }
-
   // ─── Buttons ────────────────────────────────────────────────
   function updateButtons() {
     const selectedCodes = Object.keys(state.selectedSubjects).filter(c => state.selectedSubjects[c]);

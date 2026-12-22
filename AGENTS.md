@@ -9,7 +9,7 @@ npm run dev        # Vite dev server (HMR)
 npm run build      # Production build → dist/
 npm run preview    # Serves dist/ (also runs the /ugr middleware)
 npm run preview:stop # Mata cualquier `vite preview` colgado (4173/4174)
-npm test           # vitest run — 82 files, 1027 tests, in test/
+npm test           # vitest run — 83 files, 1029 tests, in test/
 npm run test:watch # vitest in watch mode
 ```
 

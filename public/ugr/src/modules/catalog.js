@@ -4,6 +4,7 @@ import { open, get, put, del, getAll, isAvailable } from "../store/db.js";
 import { getActiveScope } from "../store/commands.js";
 import { normalizeScope } from "../store/scope.js";
 import { createCatalogRemote } from "./catalog-remote.js";
+import { count } from "../monitoring/index.js";
 import {
   fromLegacySubjects,
   getSubject,
@@ -526,7 +527,15 @@ export function registerCatalog() {
       pruneCatalogs,
       getCatalogById,
       exportCatalog,
-      checkForUpdates: remote.checkForUpdates,
+      checkForUpdates: () =>
+        remote.checkForUpdates().then((res) => {
+          // Correlación en Sentry: cada fallo de comprobación remota queda con
+          // su motivo tipado (network, http, parse, invalid, store…).
+          if (!res || res.ok === false) {
+            count("ugr.catalog_check_failed", { reason: (res && res.reason) || "unknown" });
+          }
+          return res;
+        }),
       getCatalogStatus: remote.getCatalogStatus,
     },
     requires: [],

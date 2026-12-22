@@ -11,6 +11,7 @@
  */
 
 import { buildSelectionSummary } from "../domain/metrics.js";
+import { requireViewDeps } from "./deps.js";
 
 /**
  * @param {Object} deps dependencias del monolito.
@@ -24,6 +25,8 @@ import { buildSelectionSummary } from "../domain/metrics.js";
  *   la vista.
  */
 export function createSummaryView({ document, getState, getSubjects, getConflicts, dayLabels, onUpdateControlPanel }) {
+  requireViewDeps("createSummaryView", { document, getState, getSubjects, getConflicts, dayLabels, onUpdateControlPanel });
+
   const el = (id) => document.getElementById(id);
 
   /** Nombre del día con respaldo para catálogos con días desconocidos. */

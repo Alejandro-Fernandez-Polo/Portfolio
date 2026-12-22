@@ -13,6 +13,7 @@
 import { buildActiveSchedule } from "../domain/calendar.js";
 import { timeToMinutes } from "../domain/schedule.js";
 import { focusFirst, trapFocus, releaseFocus, returnFocus } from "../../ui/modal.js";
+import { requireViewDeps } from "./deps.js";
 
 /**
  * @param {Object} deps dependencias del monolito.
@@ -49,6 +50,9 @@ export function createCompareView({
   isIgnoringDocents,
   buildEventLabel,
 }) {
+  // `buildEventLabel` puede llegar null si el calendario aún no está montado.
+  requireViewDeps("createCompareView", { document, getSubjects, getDisplayConfigs, getCompareIds, onCompareChanged, onCompareDone, dayLabels, weekdays, startHour, endHour, getDificultad, getDificultadLabel, isIgnoringDocents });
+
   const el = (id) => document.getElementById(id);
   const MAX_COMPARAR = 4;
   /** Quién abrió la ventana, para devolverle el foco al cerrar. */

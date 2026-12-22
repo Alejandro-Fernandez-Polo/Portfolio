@@ -3,6 +3,6 @@ export function captureException(error) {
   globalThis.window?.__UGRMonitoring?.captureException(error)
 }
 
-export function count(name) {
-  globalThis.window?.__UGRMonitoring?.count(name)
+export function count(name, attributes) {
+  globalThis.window?.__UGRMonitoring?.count(name, attributes)
 }

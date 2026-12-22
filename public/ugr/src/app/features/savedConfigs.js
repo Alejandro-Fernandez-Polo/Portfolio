@@ -40,6 +40,7 @@ import {
   configSignature,
 } from "../domain/combinaciones.js";
 import { MAX_DIFFICULTY_SCORE } from "../../solver/catalog.js";
+import { requireViewDeps } from "./deps.js";
 
 /** Configuraciones por página: las mismas 10 que las tablas de Datos. */
 const PAGE_SIZE = 10;
@@ -101,6 +102,8 @@ export function createSavedConfigsView({
   onExport,
   onCompare,
 }) {
+  requireViewDeps("createSavedConfigsView", { document, getState, persistence, notify, confirmFn, onConfigLoaded, download, escape, getSubjects, getExtraConfigs, weekdays, getBlocks, getCeilings, getCompareIds, getDificultad, difficultyScore, dayShort, onLoad, onSaveSolver, onExport, onCompare });
+
   let configs = [];
   let page = 1;
   let sortField = "name";

@@ -18,6 +18,7 @@
 
 import { blockedEmptySubjects, buildProblem, feasibilitySignature } from "../domain/problem.js";
 import { SUBSET_CAP, buildSubsets, mergeResults } from "../domain/subconjuntos.js";
+import { requireViewDeps } from "./deps.js";
 
 /** Estrategias del generador: etiqueta y pesos que recibe el motor. */
 const STRATEGIES = {
@@ -107,6 +108,8 @@ export function createSolverView({
   onSaveResult,
   notify,
 }) {
+  requireViewDeps("createSolverView", { document, window, getState, getSubjects, getPassedCodes, filterTypes, isIgnoringDocents, weekdays, dayLabels, getDocentInfo, getProfesorInfo, getDificultad, difficultyToken, difficultyScore, hasSelectedInTerm, onResultsCleared, onResultsReady, onSaveResult, notify });
+
   // Filtros y estrategia: se leen al montar (el IIFE ya no los lee antes).
   let filters = leerFiltros();
   let strategy = leerEstrategia();

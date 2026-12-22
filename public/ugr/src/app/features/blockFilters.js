@@ -11,6 +11,7 @@
  */
 
 import { buildBlockPayload } from "../domain/configs.js";
+import { requireViewDeps } from "./deps.js";
 
 /**
  * @param {Object} deps dependencias del monolito.
@@ -22,6 +23,8 @@ import { buildBlockPayload } from "../domain/configs.js";
  * @returns {{render: () => void, setup: () => void, getCeilings: () => Object}} la vista.
  */
 export function createBlockFiltersView({ document, getSubjects, getBlocks, dispatchBlock, onFiltersChanged }) {
+  requireViewDeps("createBlockFiltersView", { document, getSubjects, getBlocks, dispatchBlock, onFiltersChanged });
+
   /** Topes de días por turno: los pone esta lista y los lee la tabla. */
   let maxManana = 0;
   let maxTarde = 0;

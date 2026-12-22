@@ -53,8 +53,8 @@
     captureException(error) {
       sdk.captureException(error)
     },
-    count(name) {
-      sdk.metrics.count(name, 1, { attributes: { app: "ugr" } })
+    count(name, attributes) {
+      sdk.metrics.count(name, 1, { attributes: { app: "ugr", ...(attributes || {}) } })
     },
   }
 

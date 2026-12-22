@@ -10,6 +10,8 @@
  *
  * `document` es inyectable (el del IIFE; simulado en tests).
  */
+import { requireViewDeps } from "./deps.js";
+
 
 /**
  * @param {Object} deps dependencias del monolito.
@@ -41,6 +43,8 @@ export function createGroupConfigView({
   getSubgrupoForApellido,
   onGroupChosen,
 }) {
+  requireViewDeps("createGroupConfigView", { document, getState, getSubjects, dayLabels, getProfName, getDificultad, dificultadBadgeHtml, hasFicha, isIgnoringDocents, escape, getSubgrupoForApellido, onGroupChosen });
+
   const el = (id) => document.getElementById(id);
 
   /**
