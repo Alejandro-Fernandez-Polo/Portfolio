@@ -2,7 +2,7 @@ import { registerModule } from "../kernel/registry.js";
 import { bus } from "../kernel/bus.js";
 import { open, get, put, del, getAll, isAvailable } from "../store/db.js";
 import { getActiveScope } from "../store/commands.js";
-import { normalizeScope } from "../store/scope.js";
+import { SCOPE_PERSONAL, SCOPE_SAMPLE, normalizeScope } from "../store/scope.js";
 import { createCatalogRemote } from "./catalog-remote.js";
 import { count } from "../monitoring/index.js";
 import {
@@ -152,6 +152,14 @@ function buildLegacyCatalog(legacy, docentes, profesores) {
   return built;
 }
 
+/** Catálogo de fábrica en memoria (`data.js` + `docentes.js`), marcado como muestra. */
+function buildFactoryCatalog() {
+  const legacy = typeof SUBJECTS !== "undefined" ? SUBJECTS : null;
+  const docentes = typeof DOCENTES !== "undefined" ? DOCENTES : [];
+  const profesores = typeof PROFESORES !== "undefined" ? PROFESORES : [];
+  return Array.isArray(legacy) ? buildLegacyCatalog(legacy, docentes, profesores) : null;
+}
+
 function catalogRecordId(meta) {
   if (!meta || typeof meta !== "object") return "";
   const { university, degree, version } = meta;
@@ -185,10 +193,40 @@ async function loadFromStore() {
     stored = null;
   }
   const storedKey = typeof stored?.value === "string" ? stored.value : "";
-  const record =
-    rows.find((row) => row.key === storedKey) ||
-    rows.find((row) => row.key === LEGACY_CATALOG_ID) ||
-    rows[0];
+  const byKey = new Map(rows.map((row) => [row.key, row]));
+  const scope = normalizeScope(getActiveScope());
+
+  let record = null;
+  if (scope === SCOPE_SAMPLE) {
+    // El mundo de muestra nunca puede cargar el volcado privado, ni aunque una
+    // importación anterior lo hubiera dejado recordado como activo aquí.
+    const candidato = storedKey && storedKey !== LEGACY_CATALOG_ID ? byKey.get(storedKey) : null;
+    if (candidato && !isVolcadoRecord(candidato)) record = candidato;
+    if (!record) {
+      const recordados = await readScopeCatalogs();
+      const recordado = recordados[SCOPE_SAMPLE] ? byKey.get(recordados[SCOPE_SAMPLE]) : null;
+      if (recordado && !isVolcadoRecord(recordado)) record = recordado;
+    }
+    if (!record) record = rows.find((row) => !isVolcadoRecord(row)) || null;
+    if (!record) {
+      // Solo hay volcado guardado: la muestra cae al catálogo de fábrica en
+      // memoria y se recuerda para no volver a intentar cargar el volcado.
+      catalog = null;
+      activeKey = LEGACY_CATALOG_ID;
+      if (storedKey !== LEGACY_CATALOG_ID) {
+        await put("meta", { key: ACTIVE_CATALOG_META_KEY, value: LEGACY_CATALOG_ID, updatedAt: nowIso() });
+      }
+      return false;
+    }
+  } else {
+    record =
+      byKey.get(storedKey) ||
+      rows.find((row) => isVolcadoRecord(row)) ||
+      rows.find((row) => row.key === LEGACY_CATALOG_ID) ||
+      rows[0] ||
+      null;
+  }
+  if (!record) return false;
   catalog = recordToCatalog(record);
   activeKey = record.key;
   if (storedKey !== activeKey) {
@@ -201,10 +239,6 @@ async function start() {
   await open().catch(() => ({ ok: false }));
   storeReady = isAvailable();
 
-  const legacy = typeof SUBJECTS !== "undefined" ? SUBJECTS : null;
-  const docentes = typeof DOCENTES !== "undefined" ? DOCENTES : [];
-  const profesores = typeof PROFESORES !== "undefined" ? PROFESORES : [];
-
   let loaded = false;
   if (storeReady) {
     try {
@@ -214,9 +248,12 @@ async function start() {
     }
   }
 
-  if (!loaded && Array.isArray(legacy)) {
-    catalog = buildLegacyCatalog(legacy, docentes, profesores);
-    activeKey = LEGACY_CATALOG_ID;
+  if (!loaded) {
+    const built = buildFactoryCatalog();
+    if (built) {
+      catalog = built;
+      activeKey = LEGACY_CATALOG_ID;
+    }
   }
 
   if (!catalog) {
@@ -459,10 +496,34 @@ async function activateCatalogForScope(scope) {
     return { ok: true, id: activeKey, changed: false };
   }
 
+  const admite = (row) => objetivo !== SCOPE_SAMPLE || !isVolcadoRecord(row);
   const recordados = await readScopeCatalogs();
-  let destino = rows.find((row) => row.key === recordados[objetivo]) || null;
-  if (!destino) {
-    destino = rows.find((row) => isVolcadoRecord(row) === (objetivo === "personal")) || null;
+  let destino = rows.find((row) => row.key === recordados[objetivo] && admite(row)) || null;
+  if (!destino && objetivo === SCOPE_SAMPLE) {
+    destino = rows.find((row) => !isVolcadoRecord(row)) || null;
+  }
+  if (!destino && objetivo === SCOPE_PERSONAL) {
+    destino = rows.find((row) => isVolcadoRecord(row)) || null;
+  }
+
+  if (!destino && objetivo === SCOPE_SAMPLE) {
+    // No hay muestra guardada (solo el volcado de «Mis datos»): se activa la
+    // de fábrica en memoria, que lleva las valoraciones inventadas.
+    const factory = buildFactoryCatalog();
+    if (!factory) return { ok: false, error: "catalog_unavailable" };
+    const changed = activeKey !== LEGACY_CATALOG_ID;
+    catalog = factory;
+    activeKey = LEGACY_CATALOG_ID;
+    try {
+      await put("meta", { key: ACTIVE_CATALOG_META_KEY, value: LEGACY_CATALOG_ID, updatedAt: nowIso() });
+      await rememberScopeCatalog(objetivo, LEGACY_CATALOG_ID);
+    } catch {
+      /* sin meta, la sesión ya tiene la muestra de fábrica */
+    }
+    if (changed) {
+      bus.emit("catalog:updated", { id: activeKey, version: getVersion(), count: getSubjects().length }, "catalog");
+    }
+    return { ok: true, id: activeKey, changed };
   }
   if (!destino) return { ok: true, id: activeKey, changed: false };
   if (destino.key === activeKey) {
@@ -470,12 +531,26 @@ async function activateCatalogForScope(scope) {
     return { ok: true, id: activeKey, changed: false };
   }
 
-  const activado = await setActiveCatalogKey(destino.key);
-  return {
-    ok: !!(activado && activado.ok),
-    id: (activado && activado.id) || activeKey,
-    changed: true,
-  };
+  try {
+    await activateRecord(destino, objetivo);
+    return { ok: true, id: activeKey, changed: true };
+  } catch (err) {
+    return storeFailure(err);
+  }
+}
+
+/** Activa un registro guardado y lo recuerda como el catálogo de `scope`. */
+async function activateRecord(record, scope) {
+  await put("meta", { key: ACTIVE_CATALOG_META_KEY, value: record.key, updatedAt: nowIso() });
+  await rememberScopeCatalog(scope || getActiveScope(), record.key);
+  catalog = recordToCatalog(record);
+  activeKey = record.key;
+  bus.emit(
+    "catalog:updated",
+    { id: activeKey, version: getVersion(), count: getSubjects().length },
+    "catalog",
+  );
+  return { ok: true, id: activeKey };
 }
 
 async function setActiveCatalogKey(id) {
@@ -484,16 +559,11 @@ async function setActiveCatalogKey(id) {
   try {
     const record = await get("catalogs", id);
     if (!record) return { ok: false, error: "not_found" };
-    await put("meta", { key: ACTIVE_CATALOG_META_KEY, value: record.key, updatedAt: nowIso() });
-    await rememberScopeCatalog(getActiveScope(), record.key);
-    catalog = recordToCatalog(record);
-    activeKey = record.key;
-    bus.emit(
-      "catalog:updated",
-      { id: activeKey, version: getVersion(), count: getSubjects().length },
-      "catalog",
-    );
-    return { ok: true, id: activeKey };
+    // El volcado privado es de «Mis datos»: en la muestra no se puede activar.
+    if (normalizeScope(getActiveScope()) === SCOPE_SAMPLE && isVolcadoRecord(record)) {
+      return { ok: false, error: "scope_conflict" };
+    }
+    return await activateRecord(record, getActiveScope());
   } catch (err) {
     return storeFailure(err);
   }

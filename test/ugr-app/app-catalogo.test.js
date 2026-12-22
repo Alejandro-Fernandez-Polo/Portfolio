@@ -206,6 +206,28 @@ describe("catálogo activo y paquete cifrado (monolito real)", () => {
     expect(document.getElementById("package-password").value).toBe("");
   });
 
+  it("si el mundo no deja activar el volcado (muestra), lo guarda y explica que es de Mis datos", async () => {
+    const catalog = fakeCatalog();
+    catalog.setActiveCatalogKey = async (id) => {
+      catalog.llamadas.setActive.push(id);
+      return { ok: false, error: "scope_conflict" };
+    };
+    const pkg = fakePackage({ exito: true, catalogo: catalogoDelPaquete });
+    respuestas = [false, true]; // copia: no · importar: sí
+    app = await bootUgrApp({ subjects: [], catalog, package: pkg });
+    await flush();
+
+    document.getElementById("package-password").value = "1234";
+    document.getElementById("btn-package-unlock").click();
+    await flush();
+
+    expect(catalog.llamadas.save).toHaveLength(1);
+    expect(catalog.llamadas.setActive).toEqual([CATALOGO_VOLCADO.id]);
+    expect(textOf("#package-status")).toContain("Mis datos");
+    expect(textOf("#package-status")).toContain("no se puede activar en la muestra");
+    expect(document.getElementById("package-password").value).toBe("");
+  });
+
   it("declinar la importación no guarda ni activa nada", async () => {
     const catalog = fakeCatalog();
     const pkg = fakePackage({ exito: true, catalogo: catalogoDelPaquete });

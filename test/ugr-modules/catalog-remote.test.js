@@ -4,6 +4,7 @@ import { registerCatalog } from "../../public/ugr/src/modules/catalog.js";
 import { MANIFEST_URL } from "../../public/ugr/src/modules/catalog-remote.js";
 import { TIMEOUTS } from "../../public/ugr/src/modules/http.js";
 import { startAll } from "../../public/ugr/src/kernel/registry.js";
+import { initStore, setActiveScope } from "../../public/ugr/src/store/commands.js";
 import { bus } from "../../public/ugr/src/kernel/bus.js";
 import { fromLegacySubjects } from "../../public/ugr/src/solver/catalog.js";
 import { EC_SUBJECTS } from "../ugr-solver/fixtures.js";
@@ -240,6 +241,9 @@ describe("módulo catalog actualización remota", () => {
     // tratara como la muestra, al arrancar lo cambiaría por el dataset y se
     // perdería lo importado.
     await boot(true);
+    // El volcado vive en «Mis datos»: se entra en ese mundo para activarlo.
+    await initStore({ hasLegacyData: false });
+    await setActiveScope("personal");
     const importado = {
       ...FIXTURE,
       meta: { ...FIXTURE.meta, sources: ["volcado", "guías"] },
@@ -258,6 +262,7 @@ describe("módulo catalog actualización remota", () => {
     expect(fetchMock).not.toHaveBeenCalled();
     expect(api.getActiveCatalogKey()).toBe(IMPORTADO_ID);
     expect(api.getSubjects()).toHaveLength(FIXTURE.subjects.length);
+    await setActiveScope("sample");
   });
 
   it("nueva versión → fetch del dataset, guardado, activación y catalog:updated", async () => {

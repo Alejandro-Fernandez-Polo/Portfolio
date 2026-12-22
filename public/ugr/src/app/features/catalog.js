@@ -124,7 +124,12 @@ export function createCatalogView({
         if (!api || !id || typeof api.setActiveCatalogKey !== "function") return;
         const res = await api.setActiveCatalogKey(id);
         if (!res || !res.ok) {
-          notify("No se pudo activar ese catálogo", "error");
+          notify(
+            res && res.error === "scope_conflict"
+              ? "Ese catálogo es de «Mis datos»: cambia de mundo para usarlo."
+              : "No se pudo activar ese catálogo",
+            "error",
+          );
           renderSelector();
           return;
         }
@@ -237,6 +242,15 @@ export function createCatalogView({
       }
       const activado = await api.setActiveCatalogKey(guardado.id);
       if (!activado || !activado.ok) {
+        if (activado && activado.error === "scope_conflict") {
+          input.value = "";
+          setStatus(
+            "El catálogo se guardó para «Mis datos», pero no se puede activar en la muestra. Cambia a «Usar mis datos» para usarlo.",
+            "error",
+          );
+          notify("Catálogo guardado para Mis datos", "success");
+          return;
+        }
         setStatus("El catálogo se guardó, pero no se pudo activar.", "error");
         return;
       }
