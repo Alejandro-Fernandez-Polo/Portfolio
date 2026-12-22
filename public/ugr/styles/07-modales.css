@@ -875,7 +875,12 @@
   text-transform: uppercase;
 }
 .mini-calendar .cal-header {
+  background: var(--bg-alt);
   border-bottom: 1px solid var(--border);
+  color: var(--text);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
 }
 
 .mini-calendar .cal-cell {
@@ -896,6 +901,14 @@
   line-height: 1.2;
   overflow: hidden;
 }
+.mini-calendar .cal-event.is-theory {
+  border-left-color: var(--accent);
+}
+
+.mini-calendar .cal-event.is-practice {
+  border-left-color: var(--violet);
+}
+
 .mini-calendar .cal-event:focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: 1px;

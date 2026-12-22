@@ -31,6 +31,91 @@ export function isConfigFavorited(config) {
 }
 
 /**
+ * Reparto de grupos de una configuración, asignatura a asignatura.
+ *
+ * Recorre solo las asignaturas seleccionadas (ordenadas por código) y devuelve
+ * el código, la teoría, la práctica y una etiqueta legible. La práctica ya
+ * incluye la letra del grupo (`A1`), así que si empieza por la teoría se usa
+ * sola; si no, se muestran las dos (`B/A1`) para no perder información.
+ *
+ * @param {Object} config configuración guardada o resultado del solver.
+ * @returns {Array<{code: string, teoria: string, practica: string, label: string}>}
+ */
+export function configAssignmentParts(config) {
+  const selected = (config && config.selectedSubjects) || {};
+  const choices = (config && config.groupChoices) || {};
+  return Object.keys(selected)
+    .filter((code) => selected[code])
+    .sort()
+    .map((code) => {
+      const choice = choices[code] || {};
+      const teoria = typeof choice.teoria === "string" ? choice.teoria : "";
+      const practica = typeof choice.practica === "string" ? choice.practica : "";
+      let grupo;
+      if (practica && teoria && !practica.startsWith(teoria)) grupo = `${teoria}/${practica}`;
+      else grupo = practica || teoria || "?";
+      return { code, teoria, practica, label: `${code}-${grupo}` };
+    });
+}
+
+/**
+ * Reparto completo en una línea (`ALEM-A1 · FFT-A · SO-B2`).
+ *
+ * @param {Object} config configuración.
+ * @returns {string}
+ */
+export function configAssignmentLabel(config) {
+  return configAssignmentParts(config).map((part) => part.label).join(" · ");
+}
+
+/**
+ * Clave de agrupado por **grupos de teoría**: dos configuraciones comparten
+ * grupo si tienen las mismas asignaturas seleccionadas y la misma letra de
+ * teoría en cada una; la práctica (subgrupo) no entra en la clave.
+ *
+ * @param {Object} config configuración.
+ * @returns {string}
+ */
+export function configTheoryKey(config) {
+  return configAssignmentParts(config)
+    .map((part) => `${part.code}:${part.teoria || "?"}`)
+    .join("|");
+}
+
+/**
+ * Reparto de teoría legible para la cabecera de un grupo.
+ *
+ * @param {Object} config configuración.
+ * @returns {string}
+ */
+export function configTheoryLabel(config) {
+  return configAssignmentParts(config)
+    .map((part) => `${part.code}-${part.teoria || "?"}`)
+    .join(" · ");
+}
+
+/**
+ * Agrupa configuraciones por su reparto de teoría, conservando el orden de
+ * primera aparición (que es el orden ya filtrado y ordenado por la tabla).
+ *
+ * @param {Array<Object>} configs configuraciones visibles y ordenadas.
+ * @returns {Array<{key: string, theoryLabel: string, configs: Array<Object>}>}
+ */
+export function groupConfigsByTheory(configs) {
+  const groups = new Map();
+  (Array.isArray(configs) ? configs : []).forEach((config) => {
+    const key = configTheoryKey(config);
+    let group = groups.get(key);
+    if (!group) {
+      group = { key, theoryLabel: configTheoryLabel(config), configs: [] };
+      groups.set(key, group);
+    }
+    group.configs.push(config);
+  });
+  return [...groups.values()];
+}
+
+/**
  * Busca una configuración guardada equivalente a la que se va a crear.
  *
  * Réplica exacta de `app.js` `findDuplicateConfig`, con la diferencia de que
@@ -350,6 +435,34 @@ export function isConfigBlocked(blocks, config, subjects) {
 }
 
 /**
+ * ¿La configuración usa algún grupo marcado como lleno (`fullGroups`) o
+ * bloqueado por profesor (`blockGroups`)? Es el mismo criterio que aplica el
+ * motor a la generación, trasladado a la tabla de configuraciones.
+ *
+ * @param {Object} config configuración guardada o resultado del solver.
+ * @param {Object} [filtros] listas de claves `CODIGO-LETRA`/`CODIGO-SUBGRUPO`.
+ * @param {string[]} [filtros.fullGroups] grupos de teoría llenos.
+ * @param {string[]} [filtros.blockGroups] grupos/subgrupos bloqueados.
+ * @returns {boolean}
+ */
+export function isConfigHiddenByFilters(config, { fullGroups = [], blockGroups = [] } = {}) {
+  const full = Array.isArray(fullGroups) ? fullGroups : [];
+  const blocked = Array.isArray(blockGroups) ? blockGroups : [];
+  if (!full.length && !blocked.length) return false;
+  const selected = (config && config.selectedSubjects) || {};
+  const choices = (config && config.groupChoices) || {};
+  return Object.keys(selected).some((code) => {
+    if (!selected[code]) return false;
+    const choice = choices[code];
+    if (!choice) return false;
+    const theoryKey = `${code}-${choice.teoria || ''}`;
+    if (full.includes(theoryKey) || blocked.includes(theoryKey)) return true;
+    if (choice.practica && blocked.includes(`${code}-${choice.practica}`)) return true;
+    return false;
+  });
+}
+
+/**
  * Traduce la selección cruda de los selects del panel a un payload de bloqueo.
  *
  * Réplica de la validación de `app.js` `addBlockFilter`: la parte impura
@@ -447,6 +560,27 @@ export function selectVisibleConfigs(
     });
   }
   return visible;
+}
+
+/**
+ * Ordena los grupos de configuraciones por un criterio de grupo: el reparto de
+ * teoría (`reparto`) o cuántas configuraciones tiene (`groupCount`). Para el
+ * resto de campos, el orden sale de ordenar las configuraciones antes de
+ * agruparlas (`selectVisibleConfigs`).
+ *
+ * @param {Array<{key: string, theoryLabel: string, configs: Array<Object>}>} groups grupos ya formados.
+ * @param {{field?: string, dir?: 'asc'|'desc'}} [opts] criterio y dirección.
+ * @returns {Array<Object>} copia ordenada de los grupos.
+ */
+export function sortConfigGroups(groups, { field = 'reparto', dir = 'asc' } = {}) {
+  const out = [...(Array.isArray(groups) ? groups : [])];
+  const sign = dir === 'desc' ? -1 : 1;
+  if (field === 'reparto') {
+    out.sort((a, b) => sign * String(a.theoryLabel || '').localeCompare(String(b.theoryLabel || '')));
+  } else if (field === 'groupCount') {
+    out.sort((a, b) => sign * ((a.configs || []).length - (b.configs || []).length));
+  }
+  return out;
 }
 
 /**

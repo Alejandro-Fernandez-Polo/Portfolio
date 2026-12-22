@@ -107,6 +107,7 @@ export function createSolverView({
   onResultsCleared,
   onResultsReady,
   onSaveResult,
+  onFilterChange = () => {},
   notify,
 }) {
   requireViewDeps("createSolverView", { document, window, getState, getSubjects, getPassedCodes, filterTypes, isIgnoringDocents, weekdays, dayLabels, getDocentInfo, getProfesorInfo, getDificultad, difficultyToken, difficultyScore, hasSelectedInTerm, onResultsCleared, onResultsReady, onSaveResult, notify });
@@ -190,6 +191,7 @@ export function createSolverView({
     // Cualquier cambio de filtro puede dejar el problema sin solución: se
     // comprueba (con debounce) para avisar y bloquear el botón si no hay nada.
     scheduleFeasibility();
+    if (typeof onFilterChange === "function") onFilterChange();
   }
 
   /** Aplica filtros y estrategia de golpe (los trae la restauración de un enlace). */
@@ -200,6 +202,7 @@ export function createSolverView({
     // mañana/tarde»): se cae a «Equilibrado» en vez de quedarse sin preset.
     strategy = STRATEGIES[nuevaEstrategia] ? nuevaEstrategia : "balanced";
     guardarEstrategia();
+    if (typeof onFilterChange === "function") onFilterChange();
   }
 
   /** La estrategia de profesores depende de datos que el modo apagado retira. */
@@ -682,6 +685,190 @@ export function createSolverView({
     renderPanel();
   }
 
+  /** Datos que comparten los dos paneles de filtros (generador y configuraciones). */
+  function blockContext() {
+    const ignoring = isIgnoringDocents();
+    const profOptions = ignoring ? [] : professorOptions();
+    const blocked = new Set(find("blockGroups")?.value || []);
+    const blockedCount = profOptions.filter((o) => o.keys.every((k) => blocked.has(k))).length;
+    return {
+      ignoring,
+      profOptions,
+      blocked,
+      blockedCount,
+      llenos: find("fullGroups")?.value || [],
+      candidatas: subjectsWithGroups(),
+    };
+  }
+
+  const blockId = (base, prefix) => (prefix ? `${base}-${prefix}` : base);
+
+  function fullGroupsBlockHtml(prefix, ctx) {
+    const id = (name) => blockId(name, prefix);
+    let html = '<div class="solver-prof-block">';
+    html += `<button type="button" class="btn btn-sm btn-secondary" id="${id("btn-toggle-full-groups")}" title="Apunta grupos sin plazas: el generador no los usará">Grupos llenos${ctx.llenos.length ? ` (${ctx.llenos.length})` : ""}</button>`;
+    html += `<div class="solver-prof-body" id="${id("solver-full-groups-body")}" style="display:${gruposLlenosAbiertos ? "block" : "none"}">`;
+    if (ctx.candidatas.length === 0) {
+      html += '<p class="empty-state">Selecciona asignaturas para poder marcar sus grupos como llenos.</p>';
+    } else {
+      html += '<div class="solver-filter-row">';
+      html += `<select id="${id("full-group-subject")}" aria-label="Asignatura con grupos llenos">`;
+      html += '<option value="">Asignatura…</option>';
+      ctx.candidatas.forEach((s) => {
+        html += `<option value="${escapeHtml(s.codigo)}">${escapeHtml(s.nombre)} (${escapeHtml(s.curso)}º)</option>`;
+      });
+      html += "</select>";
+      html += `<select id="${id("full-group-value")}" aria-label="Grupo de teoría lleno">${fullGroupOptions(grupoLlenoAsignatura)}</select>`;
+      html += `<button type="button" class="btn btn-sm btn-secondary" id="${id("btn-add-full-group")}">+ Añadir</button>`;
+      html += "</div>";
+      if (ctx.llenos.length) {
+        html += '<div class="block-filters-active">';
+        ctx.llenos.forEach((key) => {
+          const label = escapeHtml(fullGroupLabel(key));
+          html += `<span class="block-chip">${label}<button type="button" class="block-chip-remove" data-full-group-remove="${escapeHtml(key)}" aria-label="Quitar ${label}" title="Quitar ${label}">\u00D7</button></span>`;
+        });
+        html += "</div>";
+      }
+    }
+    html += "</div></div>";
+    return html;
+  }
+
+  function profBlockHtml(prefix, ctx) {
+    const id = (name) => blockId(name, prefix);
+    let html = '<div class="solver-prof-block">';
+    html += `<button type="button" class="btn btn-sm btn-secondary" id="${id("btn-toggle-solver-profs")}" data-prof-toggle title="Quita del horario los grupos de los profesores que marques">Bloquear profesores${ctx.blockedCount ? ` (${ctx.blockedCount})` : ""}</button>`;
+    html += `<div class="solver-prof-body" id="${id("solver-profs-body")}" style="display:none">`;
+    html += `<input type="search" id="${id("solver-prof-search")}" placeholder="Buscar profesor o asignatura...">`;
+    html += `<div class="solver-prof-list" id="${id("solver-prof-list")}">`;
+    if (ctx.profOptions.length === 0) {
+      html += '<p class="empty-state">No hay datos de profesores.</p>';
+    } else {
+      ctx.profOptions.forEach((o) => {
+        const isBlocked = o.keys.every((k) => ctx.blocked.has(k));
+        const subjects = [...o.subjects].sort().join(", ");
+        const diff = o.dificultad ? difficultyToken(o.dificultad) : "";
+        const nombreSeguro = escapeHtml(o.name);
+        const subjectsSeguro = escapeHtml(subjects);
+        html += `<label class="solver-prof-item" data-search="${escapeHtml(o.name.toLowerCase())} ${escapeHtml(subjects.toLowerCase())}">`;
+        html += `<input type="checkbox" data-prof-name="${nombreSeguro}" ${isBlocked ? "checked" : ""}>`;
+        html += `<span class="solver-prof-diff" style="background:${escapeHtml(diff)}"></span>`;
+        html += `<span class="solver-prof-name">${nombreSeguro}</span>`;
+        html += `<span class="solver-prof-meta">${subjectsSeguro}</span>`;
+        html += "</label>";
+      });
+    }
+    html += "</div></div></div>";
+    return html;
+  }
+
+  /** Actualiza las etiquetas y las casillas de los dos paneles tras bloquear. */
+  function syncProfessorBlocks() {
+    const ctx = blockContext();
+    for (const panel of [el("solver-filters-panel"), el("block-filters-panel")]) {
+      if (!panel) continue;
+      const toggle = panel.querySelector("[data-prof-toggle]");
+      if (toggle) {
+        toggle.textContent = `Bloquear profesores${ctx.blockedCount ? ` (${ctx.blockedCount})` : ""}`;
+      }
+      panel.querySelectorAll("[data-prof-name]").forEach((cb) => {
+        const option = ctx.profOptions.find((o) => o.name === cb.dataset.profName);
+        if (option) cb.checked = option.keys.every((k) => ctx.blocked.has(k));
+      });
+    }
+  }
+
+  /** Los mismos dos bloques de filtros, también en la sección de configuraciones. */
+  function renderFilterBlocksTarget() {
+    const target = el("block-filters-panel");
+    if (!target) return;
+    const activo = document.activeElement;
+    const foco =
+      activo && target.contains(activo)
+        ? { id: activo.id || "", prof: activo.dataset.profName || "" }
+        : null;
+    const ctx = blockContext();
+    target.innerHTML =
+      '<div class="config-filter-blocks">' +
+      fullGroupsBlockHtml("cfg", ctx) +
+      (ctx.ignoring ? "" : profBlockHtml("cfg", ctx)) +
+      "</div>";
+    bindBlockPanel(target, "cfg", ctx);
+    if (foco) {
+      const destino = foco.prof
+        ? [...target.querySelectorAll("[data-prof-name]")].find((node) => node.dataset.profName === foco.prof)
+        : foco.id
+          ? target.querySelector(`#${foco.id}`)
+          : null;
+      if (destino && typeof destino.focus === "function") destino.focus();
+    }
+  }
+
+  function bindBlockPanel(panel, prefix, ctx) {
+    const id = (name) => blockId(name, prefix);
+    const q = (name) => panel.querySelector(`#${id(name)}`);
+
+    const fullToggle = q("btn-toggle-full-groups");
+    const fullBody = q("solver-full-groups-body");
+    if (fullToggle && fullBody) {
+      fullToggle.addEventListener("click", () => {
+        gruposLlenosAbiertos = fullBody.style.display === "none";
+        fullBody.style.display = gruposLlenosAbiertos ? "block" : "none";
+      });
+    }
+    const fullSubject = q("full-group-subject");
+    const fullValue = q("full-group-value");
+    if (fullSubject) {
+      fullSubject.value = grupoLlenoAsignatura;
+      fullSubject.addEventListener("change", () => {
+        grupoLlenoAsignatura = fullSubject.value;
+        if (fullValue) fullValue.innerHTML = fullGroupOptions(grupoLlenoAsignatura);
+      });
+    }
+    const fullAdd = q("btn-add-full-group");
+    if (fullAdd) {
+      fullAdd.addEventListener("click", () => {
+        const codigo = fullSubject ? fullSubject.value : "";
+        const grupo = fullValue ? fullValue.value : "";
+        if (!codigo || !grupo) return; // sin los dos lados no hay nada que añadir
+        grupoLlenoAsignatura = codigo;
+        gruposLlenosAbiertos = true;
+        updateFullGroups((set) => set.add(`${codigo}-${grupo}`));
+        renderPanel();
+      });
+    }
+    panel.querySelectorAll("[data-full-group-remove]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        gruposLlenosAbiertos = true;
+        updateFullGroups((set) => set.delete(btn.dataset.fullGroupRemove));
+        renderPanel();
+      });
+    });
+
+    const profToggle = q("btn-toggle-solver-profs");
+    const profBody = q("solver-profs-body");
+    if (profToggle && profBody) {
+      profToggle.addEventListener("click", () => {
+        profBody.style.display = profBody.style.display === "none" ? "block" : "none";
+      });
+    }
+    const profSearch = q("solver-prof-search");
+    if (profSearch) {
+      profSearch.addEventListener("input", () => {
+        const qtext = profSearch.value.trim().toLowerCase();
+        panel.querySelectorAll(".solver-prof-item").forEach((item) => {
+          item.style.display = !qtext || item.dataset.search.includes(qtext) ? "" : "none";
+        });
+      });
+    }
+    panel.querySelectorAll("[data-prof-name]").forEach((cb) => {
+      cb.addEventListener("change", () => {
+        toggleProfessorBlock(cb.dataset.profName, cb.checked, ctx.profOptions);
+        syncProfessorBlocks();
+      });
+    });
+  }
+
   function renderPanel() {
     const panel = el("solver-filters-panel");
     if (!panel) return;
@@ -699,14 +886,12 @@ export function createSolverView({
     const turno = find("preferTurno")?.value || "indiferente";
     const earliestStart = find("earliestStart")?.value || "";
     const latestEnd = find("latestEnd")?.value || "";
-    const blocked = new Set(find("blockGroups")?.value || []);
     const sameTheory = find("sameTheoryPerCourse")?.value === true;
     const samePractice = find("samePracticePerCourse")?.value === true;
     // Con «Ignorar profesores» no se construyen las opciones: ni se pinta el
     // bloque ni se ofrece el preset «Mejores profesores».
-    const ignoring = isIgnoringDocents();
-    const profOptions = ignoring ? [] : professorOptions();
-    const blockedCount = profOptions.filter((o) => o.keys.every((k) => blocked.has(k))).length;
+    const ctx = blockContext();
+    const ignoring = ctx.ignoring;
 
     let html = "";
     html += '<div class="solver-filter-row">';
@@ -753,71 +938,10 @@ export function createSolverView({
     html += `<label class="solver-same-group"><input type="checkbox" id="solver-same-practice"${samePractice ? " checked" : ""}${sameTheory ? "" : " disabled"}> Mismo grupo de teoría y de prácticas por curso</label>`;
     html += "</div>";
 
-    // «Grupos llenos»: plazas que ya no se pueden coger. Se elige la asignatura
-    // y la letra de teoría —las prácticas van con su grupo—, y entra en una
-    // lista de la que se puede quitar. El motor descarta esos repartos.
-    // El plegable reutiliza los estilos del panel de profesores
-    // (`.solver-prof-block` / `.solver-prof-body`): es el único plegable con
-    // estilos en la columna del generador.
-    const llenos = find("fullGroups")?.value || [];
-    const candidatas = subjectsWithGroups();
-    html += '<div class="solver-prof-block">';
-    html += `<button type="button" class="btn btn-sm btn-secondary" id="btn-toggle-full-groups" title="Apunta grupos sin plazas: el generador no los usará">Grupos llenos${llenos.length ? ` (${llenos.length})` : ""}</button>`;
-    html += `<div class="solver-prof-body" id="solver-full-groups-body" style="display:${gruposLlenosAbiertos ? "block" : "none"}">`;
-    if (candidatas.length === 0) {
-      // La lista solo tiene sentido sobre lo que se va a cursar: sin selección
-      // no hay grupos que marcar.
-      html += '<p class="empty-state">Selecciona asignaturas para poder marcar sus grupos como llenos.</p>';
-    } else {
-      html += '<div class="solver-filter-row">';
-      html += '<select id="full-group-subject" aria-label="Asignatura con grupos llenos">';
-      html += '<option value="">Asignatura…</option>';
-      candidatas.forEach((s) => {
-        html += `<option value="${escapeHtml(s.codigo)}">${escapeHtml(s.nombre)} (${escapeHtml(s.curso)}º)</option>`;
-      });
-      html += "</select>";
-      html += `<select id="full-group-value" aria-label="Grupo de teoría lleno">${fullGroupOptions(grupoLlenoAsignatura)}</select>`;
-      html += '<button type="button" class="btn btn-sm btn-secondary" id="btn-add-full-group">+ Añadir</button>';
-      html += "</div>";
-      if (llenos.length) {
-        html += '<div class="block-filters-active">';
-        llenos.forEach((key) => {
-          const label = escapeHtml(fullGroupLabel(key));
-          html += `<span class="block-chip">${label}<button type="button" class="block-chip-remove" data-full-group-remove="${escapeHtml(key)}" aria-label="Quitar ${label}" title="Quitar ${label}">\u00D7</button></span>`;
-        });
-        html += "</div>";
-      }
-    }
-    html += "</div></div>";
-
-    // El panel «Bloquear profesores» solo existe con los profesores activos:
-    // con el modo encendido el bloqueo no se aplica, y mostrar el botón
-    // invitaría a usar algo que el motor ignora.
-    if (!ignoring) {
-      html += '<div class="solver-prof-block">';
-      html += `<button type="button" class="btn btn-sm btn-secondary" id="btn-toggle-solver-profs" title="Quita del horario los grupos de los profesores que marques">Bloquear profesores${blockedCount ? ` (${blockedCount})` : ""}</button>`;
-      html += '<div class="solver-prof-body" id="solver-profs-body" style="display:none">';
-      html += '<input type="search" id="solver-prof-search" placeholder="Buscar profesor o asignatura...">';
-      html += '<div class="solver-prof-list" id="solver-prof-list">';
-      if (profOptions.length === 0) {
-        html += '<p class="empty-state">No hay datos de profesores.</p>';
-      } else {
-        profOptions.forEach((o) => {
-          const isBlocked = o.keys.every((k) => blocked.has(k));
-          const subjects = [...o.subjects].sort().join(", ");
-          const diff = o.dificultad ? difficultyToken(o.dificultad) : "";
-          const nombreSeguro = escapeHtml(o.name);
-          const subjectsSeguro = escapeHtml(subjects);
-          html += `<label class="solver-prof-item" data-search="${escapeHtml(o.name.toLowerCase())} ${escapeHtml(subjects.toLowerCase())}">`;
-          html += `<input type="checkbox" data-prof-name="${nombreSeguro}" ${isBlocked ? "checked" : ""}>`;
-          html += `<span class="solver-prof-diff" style="background:${escapeHtml(diff)}"></span>`;
-          html += `<span class="solver-prof-name">${nombreSeguro}</span>`;
-          html += `<span class="solver-prof-meta">${subjectsSeguro}</span>`;
-          html += "</label>";
-        });
-      }
-      html += "</div></div></div>";
-    }
+    // Los dos plegables de filtros (Grupos llenos y Bloquear profesores) se
+    // pintan también en la sección de configuraciones desde el mismo estado.
+    html += fullGroupsBlockHtml("", ctx);
+    if (!ctx.ignoring) html += profBlockHtml("", ctx);
 
     panel.innerHTML = html;
 
@@ -885,70 +1009,7 @@ export function createSolverView({
       });
     }
 
-    const fullToggle = panel.querySelector("#btn-toggle-full-groups");
-    const fullBody = panel.querySelector("#solver-full-groups-body");
-    if (fullToggle && fullBody) {
-      fullToggle.addEventListener("click", () => {
-        gruposLlenosAbiertos = fullBody.style.display === "none";
-        fullBody.style.display = gruposLlenosAbiertos ? "block" : "none";
-      });
-    }
-    const fullSubject = panel.querySelector("#full-group-subject");
-    const fullValue = panel.querySelector("#full-group-value");
-    if (fullSubject) {
-      fullSubject.value = grupoLlenoAsignatura;
-      fullSubject.addEventListener("change", () => {
-        grupoLlenoAsignatura = fullSubject.value;
-        if (fullValue) fullValue.innerHTML = fullGroupOptions(grupoLlenoAsignatura);
-      });
-    }
-    const fullAdd = panel.querySelector("#btn-add-full-group");
-    if (fullAdd) {
-      fullAdd.addEventListener("click", () => {
-        const codigo = fullSubject ? fullSubject.value : "";
-        const grupo = fullValue ? fullValue.value : "";
-        if (!codigo || !grupo) return; // sin los dos lados no hay nada que añadir
-        grupoLlenoAsignatura = codigo;
-        gruposLlenosAbiertos = true;
-        updateFullGroups((set) => set.add(`${codigo}-${grupo}`));
-        renderPanel();
-      });
-    }
-    panel.querySelectorAll("[data-full-group-remove]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        gruposLlenosAbiertos = true;
-        updateFullGroups((set) => set.delete(btn.dataset.fullGroupRemove));
-        renderPanel();
-      });
-    });
-
-    const profToggle = panel.querySelector("#btn-toggle-solver-profs");
-    // Por id: los dos plegables comparten la clase `.solver-prof-body`, y
-    // `querySelector` devolvería el primero (el de «Grupos llenos»).
-    const profBody = panel.querySelector("#solver-profs-body");
-    if (profToggle && profBody) {
-      profToggle.addEventListener("click", () => {
-        profBody.style.display = profBody.style.display === "none" ? "block" : "none";
-      });
-    }
-    const profSearch = panel.querySelector("#solver-prof-search");
-    if (profSearch) {
-      profSearch.addEventListener("input", () => {
-        const q = profSearch.value.trim().toLowerCase();
-        panel.querySelectorAll(".solver-prof-item").forEach((item) => {
-          item.style.display = !q || item.dataset.search.includes(q) ? "" : "none";
-        });
-      });
-    }
-    panel.querySelectorAll("[data-prof-name]").forEach((cb) => {
-      cb.addEventListener("change", () => {
-        toggleProfessorBlock(cb.dataset.profName, cb.checked, profOptions);
-        const size = (find("blockGroups")?.value || []).length;
-        if (profToggle) {
-          profToggle.textContent = `Bloquear profesores${size ? ` (${profOptions.filter((o) => o.keys.every((k) => (find("blockGroups")?.value || []).includes(k))).length})` : ""}`;
-        }
-      });
-    });
+    bindBlockPanel(panel, "", ctx);
 
     // Lo pintado y lo seleccionado quedan en fase: el próximo
     // `onSelectionChanged` sabe si de verdad hay algo nuevo que repintar.
@@ -964,6 +1025,7 @@ export function createSolverView({
             : null;
       if (destino && typeof destino.focus === "function") destino.focus();
     }
+    renderFilterBlocksTarget();
   }
 
   // ─── Montaje ────────────────────────────────────────────────

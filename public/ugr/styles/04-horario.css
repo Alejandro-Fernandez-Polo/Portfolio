@@ -273,25 +273,32 @@
    color y texto, y con un selector tan ancho se quedaba sin letra legible. */
 #view-horario .legend-dot.diff-cyan,
 #view-horario .subject-diff-dot.diff-cyan,
-#calendar .event-diff-dot.diff-cyan { background-color: var(--diff-cyan-vivo); }
+#calendar .event-diff-dot.diff-cyan,
+.mini-calendar .event-diff-dot.diff-cyan { background-color: var(--diff-cyan-vivo); }
 #view-horario .legend-dot.diff-verde,
 #view-horario .subject-diff-dot.diff-verde,
-#calendar .event-diff-dot.diff-verde { background-color: var(--diff-verde-vivo); }
+#calendar .event-diff-dot.diff-verde,
+.mini-calendar .event-diff-dot.diff-verde { background-color: var(--diff-verde-vivo); }
 #view-horario .legend-dot.diff-amarillo,
 #view-horario .subject-diff-dot.diff-amarillo,
-#calendar .event-diff-dot.diff-amarillo { background-color: var(--diff-amarillo-vivo); }
+#calendar .event-diff-dot.diff-amarillo,
+.mini-calendar .event-diff-dot.diff-amarillo { background-color: var(--diff-amarillo-vivo); }
 #view-horario .legend-dot.diff-naranja,
 #view-horario .subject-diff-dot.diff-naranja,
-#calendar .event-diff-dot.diff-naranja { background-color: var(--diff-naranja-vivo); }
+#calendar .event-diff-dot.diff-naranja,
+.mini-calendar .event-diff-dot.diff-naranja { background-color: var(--diff-naranja-vivo); }
 #view-horario .legend-dot.diff-rojo,
 #view-horario .subject-diff-dot.diff-rojo,
-#calendar .event-diff-dot.diff-rojo { background-color: var(--diff-rojo-vivo); }
+#calendar .event-diff-dot.diff-rojo,
+.mini-calendar .event-diff-dot.diff-rojo { background-color: var(--diff-rojo-vivo); }
 #view-horario .legend-dot.diff-negro,
 #view-horario .subject-diff-dot.diff-negro,
-#calendar .event-diff-dot.diff-negro { background-color: var(--diff-negro-vivo); }
+#calendar .event-diff-dot.diff-negro,
+.mini-calendar .event-diff-dot.diff-negro { background-color: var(--diff-negro-vivo); }
 #view-horario .legend-dot.diff-gris,
 #view-horario .subject-diff-dot.diff-gris,
-#calendar .event-diff-dot.diff-gris { background-color: var(--diff-gris-vivo); }
+#calendar .event-diff-dot.diff-gris,
+.mini-calendar .event-diff-dot.diff-gris { background-color: var(--diff-gris-vivo); }
 
 /* ─── Pie de paginación de las configuraciones ────────────── */
 /* Mismo pie que las tablas de Datos: «‹ Anterior · Página X de Y · Siguiente ›». */
@@ -1339,6 +1346,14 @@
   min-height: 32px;
 }
 
+.config-filter-blocks {
+  margin-bottom: 10px;
+}
+
+.config-filter-blocks .solver-prof-block {
+  margin-top: 8px;
+}
+
 .save-config-row {
   display: flex;
   flex-wrap: wrap;
@@ -1354,8 +1369,20 @@
 .saved-configs-toolbar {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 8px;
   margin-bottom: 10px;
+}
+
+.saved-configs-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  color: var(--text-light);
+  font: 10px/1.4 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .saved-configs-table {
@@ -1431,11 +1458,167 @@
   color: var(--accent);
 }
 
-.col-name {
-  max-width: 220px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  font-weight: 600;
+/* El nombre es un botón de ayuda: al pasar por encima o enfocarlo abre la
+   vista previa con el mini-calendario; el aspecto sigue siendo el del nombre. */
+.config-title {
+  display: inline;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: help;
+  text-decoration: underline dotted transparent;
+  text-underline-offset: 2px;
+}
+
+.config-title:hover,
+.config-title:focus-visible {
+  text-decoration-color: var(--text-light);
+}
+
+.config-title:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Reparto completo de grupos (teoría y prácticas) por fila. */
+.col-groups {
+  max-width: 260px;
+  min-width: 150px;
+  color: var(--text-light);
+  font: 10px/1.5 var(--font-mono);
+  letter-spacing: 0.03em;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.col-groups .config-title {
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+/* Cabecera plegable de un grupo de configuraciones con la misma teoría. */
+.config-group-header td {
+  padding: 0;
+  background: var(--bg-alt);
+  border-bottom: 1px solid var(--border);
+}
+
+.config-group-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 36px;
+  padding: 7px 10px;
+  background: transparent;
+  border: 0;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.config-group-toggle:hover {
+  background: var(--border);
+}
+
+.config-group-toggle:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+}
+
+.config-group-caret {
+  flex: none;
+  width: 12px;
+  color: var(--text-light);
+  font-size: 11px;
+}
+
+.config-group-theory {
+  font: 700 10px/1.4 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.config-group-count {
+  margin-left: auto;
+  color: var(--text-light);
+  font: 10px/1.4 var(--font-mono);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+/* Filas y cabeceras plegadas: el atributo `hidden` las saca del flujo y del
+   árbol de accesibilidad; la cabecera del grupo sigue siendo el único control. */
+.config-row[hidden],
+.config-summary-head[hidden],
+.config-detail-head[hidden] {
+  display: none;
+}
+
+/* Cuando todo está plegado, la cabecera de la tabla enseña solo las dos
+   columnas que resumen cada grupo (reparto y nº de configuraciones). */
+.saved-configs-table .config-summary-head th {
+  padding-left: 30px;
+  color: var(--text-light);
+}
+
+.saved-configs-table .config-summary-head .col-summary-count {
+  padding-left: 10px;
+  padding-right: 10px;
+  text-align: right;
+}
+
+.saved-configs-table .config-summary-head .col-summary-count .th-sort {
+  width: 100%;
+  justify-content: flex-end;
+}
+
+/* La fila de detalle va dentro del grupo abierto, pegada a sus filas; no se
+   queda pegada a la ventana para no apilarse con la de otro grupo abierto. */
+.saved-configs-table .config-group .config-detail-head th {
+  position: static;
+}
+
+/* Vista previa flotante del mini-calendario. */
+.config-preview {
+  position: fixed;
+  z-index: var(--z-tooltip);
+  max-width: min(620px, calc(100vw - 16px));
+  padding: 10px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  pointer-events: none;
+}
+
+.config-preview-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 10px;
+  margin-bottom: 8px;
+}
+
+.config-preview-title {
+  color: var(--text);
+  font-size: 12px;
+}
+
+.config-preview-groups {
+  color: var(--text-light);
+  font: 10px/1.4 var(--font-mono);
+  letter-spacing: 0.03em;
+}
+
+.config-preview-cal {
+  overflow-x: auto;
 }
 
 .config-excluded {

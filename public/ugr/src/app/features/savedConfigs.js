@@ -22,17 +22,22 @@ import {
   calculateConfigFreeDays,
   calculateConfigMetrics,
 } from "../domain/metrics.js";
+import { buildActiveSchedule } from "../domain/calendar.js";
 import {
   applyConfigToState,
   buildBatchConfigExport,
   buildConfigFromState,
   buildSingleConfigExport,
+  configAssignmentLabel,
   configFilename,
   findDuplicateConfig,
+  groupConfigsByTheory,
   isConfigFavorited,
+  isConfigHiddenByFilters,
   paginateConfigs,
   removeConfigById,
   selectVisibleConfigs,
+  sortConfigGroups,
 } from "../domain/configs.js";
 import {
   COMBINATION_CAP,
@@ -40,6 +45,7 @@ import {
   configSignature,
 } from "../domain/combinaciones.js";
 import { MAX_DIFFICULTY_SCORE } from "../../solver/catalog.js";
+import { renderMiniCalendar } from "../../ui/mini-calendar.js";
 import { requireViewDeps } from "./deps.js";
 
 /** Configuraciones por página: las mismas 10 que las tablas de Datos. */
@@ -64,9 +70,8 @@ const PAGE_SIZE = 10;
  *   aquí y que la tabla enseña igual (los resultados del solver, con su botón
  *   «Guardar»); las mutaciones de esta vista solo tocan las guardadas.
  * @param {string[]} deps.weekdays días laborables, para «Días libres».
- * @param {() => Array} deps.getBlocks lee los bloqueos del store.
- * @param {() => Object} deps.getCeilings lee los techos de días de mañana/tarde
- *   del panel de bloqueos (`{maxManana, maxTarde}`).
+ * @param {() => Array} [deps.getSolverFilters] filtros del generador
+ *   (`fullGroups`/`blockGroups`) que también filtran la lista.
  * @param {() => Array} deps.getCompareIds lee los ids en comparación.
  * @param {(codigo: string, letra: string) => ?} deps.getDificultad dificultad.
  * @param {(d: ?) => ?} deps.difficultyScore puntuación de una dificultad.
@@ -91,8 +96,6 @@ export function createSavedConfigsView({
   getSubjects,
   getExtraConfigs,
   weekdays,
-  getBlocks,
-  getCeilings,
   getCompareIds,
   getDificultad,
   difficultyScore,
@@ -101,14 +104,24 @@ export function createSavedConfigsView({
   onSaveSolver,
   onExport,
   onCompare,
+  dayLabels = {},
+  startHour = 8,
+  endHour = 21,
+  getDificultadLabel = (d) => String(d ?? ""),
+  isIgnoringDocents = () => false,
+  buildEventLabel = null,
+  getSolverFilters = () => [],
 }) {
-  requireViewDeps("createSavedConfigsView", { document, getState, persistence, notify, confirmFn, onConfigLoaded, download, escape, getSubjects, getExtraConfigs, weekdays, getBlocks, getCeilings, getCompareIds, getDificultad, difficultyScore, dayShort, onLoad, onSaveSolver, onExport, onCompare });
+  requireViewDeps("createSavedConfigsView", { document, getState, persistence, notify, confirmFn, onConfigLoaded, download, escape, getSubjects, getExtraConfigs, weekdays, getCompareIds, getDificultad, difficultyScore, dayShort, onLoad, onSaveSolver, onExport, onCompare });
 
   let configs = [];
   let page = 1;
-  let sortField = "name";
+  let sortField = "reparto";
   let sortDir = "asc";
   let showFavoritesOnly = false;
+  /** Grupos de teoría desplegados en la tabla (por defecto, todos plegados). */
+  const expandedGroups = new Set();
+  let previewBound = false;
 
   /** La página vuelve a la primera cuando cambia la lista (alta o borrado). */
   function resetPage() {
@@ -226,7 +239,7 @@ export function createSavedConfigsView({
    */
   function generate(sourceId = null) {
     const state = getState();
-    const config = sourceId != null ? configs.find((c) => c.id === sourceId) : null;
+    const config = sourceId != null ? displayedConfigs().find((c) => c.id === sourceId) : null;
     if (sourceId != null && !config) return null;
 
     const subjects = getSubjects();
@@ -354,11 +367,30 @@ export function createSavedConfigsView({
   }
 
   function toolbarHtml() {
+    const enLista = SORT_FIELDS.some(([field]) => field === sortField);
+    const options = (enLista ? "" : '<option value="" selected>Por defecto</option>')
+      + SORT_FIELDS.map(
+        ([field, label]) => `<option value="${field}"${sortField === field ? " selected" : ""}>${label}</option>`,
+      ).join("");
     return '<div class="saved-configs-toolbar">'
       + `<button class="btn btn-sm ${showFavoritesOnly ? "btn-primary" : "btn-secondary"}" id="btn-toggle-favorites">\u2605 Favoritos${showFavoritesOnly ? " (activado)" : ""}</button>`
-      + '<button class="btn btn-sm btn-secondary" id="btn-generar-combinaciones" title="Con los grupos de teoría de la selección, guarda todos los repartos de subgrupos de prácticas que no se solapan">Generar combinaciones</button>'
+      + '<label class="saved-configs-sort" for="config-sort-field">Ordenar por '
+      + `<select id="config-sort-field" class="filter-select">${options}</select></label>`
+      + `<button type="button" class="btn btn-sm btn-secondary" id="config-sort-dir" aria-label="Cambiar dirección del orden" title="${sortDir === "asc" ? "Ascendente" : "Descendente"}">${sortDir === "asc" ? "\u2191" : "\u2193"}</button>`
       + "</div>";
   }
+
+  const SORT_FIELDS = [
+    ["count", "N. Asig"],
+    ["turno", "Turno"],
+    ["manana", "D\u00EDas ma\u00F1ana"],
+    ["tarde", "D\u00EDas tarde"],
+    ["freeDays", "D\u00EDas libres"],
+    ["deadHours", "Huecos"],
+    ["profScore", "Profesores"],
+    ["sameGroup", "Grupo"],
+  ];
+  const GROUP_SORT_FIELDS = new Set(["reparto", "groupCount"]);
 
   function arrow(field) {
     if (sortField !== field) return "";
@@ -371,34 +403,49 @@ export function createSavedConfigsView({
     return sortDir === "asc" ? "ascending" : "descending";
   }
 
-  function headerHtml(freeDaysSortable) {
+  /** Fila de columnas de detalle: va dentro de cada grupo, bajo su cabecera. */
+  function detailHeaderRowHtml(freeDaysSortable) {
     // Cada cabecera ordenable lleva un botón de verdad (enfocable y con
     // Enter/Espacio) y el `aria-sort` que anuncia el orden actual.
     const col = (field, label) =>
       `<th scope="col" data-sort="${field}" aria-sort="${ariaSort(field)}" class="sortable${sortField === field ? " sort-active" : ""}">` +
       `<button type="button" class="th-sort" data-sort="${field}">${label}${arrow(field)}</button></th>`;
-    let html = "<thead><tr>";
-    html += '<th class="col-fav-head" scope="col">\u2605</th>';
-    html += col("name", "Nombre");
-    html += col("count", "N. Asig");
-    html += col("turno", "Turno");
-    html += col("manana", "D\u00EDas M");
-    html += col("tarde", "D\u00EDas T");
+    let detail = '<tr class="config-detail-head" hidden>';
+    detail += '<th class="col-fav-head" scope="col">\u2605</th>';
+    detail += '<th scope="col" class="col-groups-head">Reparto</th>';
+    detail += col("count", "N. Asig");
+    detail += col("turno", "Turno");
+    detail += col("manana", "D\u00EDas M");
+    detail += col("tarde", "D\u00EDas T");
     // La columna «Días libres» solo es ordenable si hay algo que ordenar: con
     // todas las configuraciones con los mismos días libres, el clic no movería
     // nada y la cabecera no debe invitar a pulsarla.
-    html += freeDaysSortable
+    detail += freeDaysSortable
       ? col("freeDays", "D\u00EDas libres")
       : '<th scope="col" class="col-freedays">D\u00EDas libres</th>';
-    html += col("deadHours", "Huecos");
-    html += col("profScore", "Prof");
-    html += col("sameGroup", "Grupo");
-    html += '<th class="col-actions-head" scope="col">Acciones</th>';
-    html += "</tr></thead>";
-    return html;
+    detail += col("deadHours", "Huecos");
+    detail += col("profScore", "Prof");
+    detail += col("sameGroup", "Grupo");
+    detail += '<th class="col-actions-head" scope="col">Acciones</th>';
+    detail += "</tr>";
+    return detail;
   }
 
-  function rowHtml(config, subjects) {
+  function headerHtml() {
+    // La cabecera resumen (reparto y cuántas configuraciones) está siempre
+    // visible y es ordenable sin necesidad de abrir ningún grupo.
+    const col = (field, label, colspan, extra) =>
+      `<th scope="col" colspan="${colspan}" data-sort="${field}" aria-sort="${ariaSort(field)}" class="sortable${sortField === field ? " sort-active" : ""}${extra ? ` ${extra}` : ""}">` +
+      `<button type="button" class="th-sort" data-sort="${field}">${label}${arrow(field)}</button></th>`;
+    const summary =
+      '<tr class="config-summary-head">' +
+      col("reparto", "Reparto", 10) +
+      col("groupCount", "N\u00ba configuraciones", 1, "col-summary-count") +
+      "</tr>";
+    return `<thead>${summary}</thead>`;
+  }
+
+  function rowHtml(config, subjects, open = false) {
     const count = Object.keys(config.selectedSubjects).filter(c => config.selectedSubjects[c]).length;
     const metrics = calculateConfigMetrics(config.selectedSubjects, config.groupChoices, {
       subjects,
@@ -412,14 +459,15 @@ export function createSavedConfigsView({
     });
     const favorited = isConfigFavorited(config);
     const comparing = getCompareIds().includes(config.id);
-    let html = "<tr>";
+    let html = `<tr class="config-row"${open ? "" : " hidden"}>`;
     html += `<td class="col-fav"><button class="btn-fav ${favorited ? "active" : ""}" data-action="favorite" data-id="${escape(config.id)}" aria-pressed="${favorited}" aria-label="${favorited ? "Quitar de favoritas" : "Marcar como favorita"}" title="${favorited ? "Quitar de favoritas" : "Marcar como favorita"}">${favorited ? "\u2605" : "\u2606"}</button></td>`;
     // Los horarios generados con tope de asignaturas dicen qué se quedó fuera:
     // es lo que distingue una fila de otra cuando las dos son de N materias.
     const fuera = Array.isArray(config.excluded) && config.excluded.length
       ? `<span class="config-excluded">Fuera: ${escape(config.excluded.join(", "))}</span>`
       : "";
-    html += `<td class="col-name">${escape(config.name)}${fuera}</td>`;
+    const reparto = configAssignmentLabel(config);
+    html += `<td class="col-groups"><button type="button" class="config-title" data-preview-id="${escape(config.id)}" aria-label="Vista previa de ${escape(config.name)}">${reparto ? escape(reparto) : "\u2014"}</button>${fuera}</td>`;
     html += `<td class="col-count">${count}</td>`;
     html += `<td class="col-turno">${escape(config.turnoPreferente)}</td>`;
     html += `<td class="col-manana">${dayCounts.manana}</td>`;
@@ -450,13 +498,37 @@ export function createSavedConfigsView({
     return html;
   }
 
-  function paginationHtml(totalEntries, totalPages) {
+  function paginationHtml(totalGroups, totalPages, totalConfigs) {
     if (totalPages <= 1) return "";
+    const grupos = `${totalGroups} ${totalGroups === 1 ? "grupo" : "grupos"}`;
+    const configsLabel = `${totalConfigs} ${totalConfigs === 1 ? "configuraci\u00f3n" : "configuraciones"}`;
     let html = '<div class="pagination">';
     html += `<button class="btn btn-sm btn-secondary" id="cfg-page-prev" ${page <= 1 ? "disabled" : ""}>\u2190 Anterior</button>`;
-    html += `<span class="page-info" role="status">P\u00e1gina ${page} de ${totalPages} (${totalEntries} entradas)</span>`;
+    html += `<span class="page-info" role="status">P\u00e1gina ${page} de ${totalPages} (${grupos} \u00b7 ${configsLabel})</span>`;
     html += `<button class="btn btn-sm btn-secondary" id="cfg-page-next" ${page >= totalPages ? "disabled" : ""}>Siguiente \u2192</button>`;
     html += "</div>";
+    return html;
+  }
+
+  /** Un grupo de teoría: cabecera plegable, su cabecera de detalle y filas. */
+  function groupHtml(group, subjects, freeDaysSortable) {
+    const open = expandedGroups.has(group.key);
+    const total = group.configs.length;
+    const countLabel = `${total} ${total === 1 ? "configuraci\u00f3n" : "configuraciones"}`;
+    let html = `<tbody class="config-group" data-group-key="${escape(group.key)}">`;
+    html += '<tr class="config-group-header"><td colspan="11">';
+    html += `<button type="button" class="config-group-toggle" data-group-key="${escape(group.key)}" aria-expanded="${open}">`;
+    html += `<span class="config-group-caret" aria-hidden="true">${open ? "\u25be" : "\u25b8"}</span>`;
+    html += `<span class="config-group-theory">${escape(group.theoryLabel || "sin grupos")}</span>`;
+    html += `<span class="config-group-count">${countLabel}</span>`;
+    html += "</button></td></tr>";
+    // La fila de columnas aparece justo debajo de la cabecera del grupo, no
+    // arriba del todo: así se lee pegada a las filas que describe.
+    html += detailHeaderRowHtml(freeDaysSortable).replace('class="config-detail-head" hidden', `class="config-detail-head"${open ? "" : " hidden"}`);
+    group.configs.forEach((config) => {
+      html += rowHtml(config, subjects, open);
+    });
+    html += "</tbody>";
     return html;
   }
 
@@ -468,10 +540,114 @@ export function createSavedConfigsView({
           sortDir = sortDir === "asc" ? "desc" : "asc";
         } else {
           sortField = field;
-          sortDir = field === "name" || field === "turno" ? "asc" : "desc";
+          sortDir = field === "name" || field === "turno" || field === "reparto" ? "asc" : "desc";
         }
         page = 1;
         render();
+      });
+    });
+  }
+
+  // ─── Vista previa del mini-calendario al pasar por el título ─────────
+  function previewElement() {
+    return document.getElementById("config-preview");
+  }
+
+  function hidePreview() {
+    const preview = previewElement();
+    if (!preview) return;
+    preview.hidden = true;
+    preview.innerHTML = "";
+  }
+
+  function showPreview(id, target) {
+    const preview = previewElement();
+    if (!preview) return;
+    const config = displayedConfigs().find((c) => c.id === id);
+    if (!config) return;
+    const reparto = configAssignmentLabel(config);
+    preview.innerHTML =
+      '<div class="config-preview-head">' +
+        `<strong class="config-preview-title">${escape(config.name)}</strong>` +
+        `<span class="config-preview-groups">${escape(reparto)}</span>` +
+      '</div>' +
+      '<div class="config-preview-cal mini-calendar"></div>';
+    const cal = preview.querySelector(".config-preview-cal");
+    if (cal) {
+      renderMiniCalendar(
+        cal,
+        buildActiveSchedule(config.selectedSubjects, config.groupChoices, getSubjects()),
+        {
+          document,
+          weekdays,
+          dayLabels,
+          startHour,
+          endHour,
+          getDificultad,
+          getDificultadLabel,
+          isIgnoringDocents,
+          buildEventLabel,
+        },
+      );
+    }
+    preview.hidden = false;
+    preview.style.position = "fixed";
+    const win = document.defaultView || (typeof window !== "undefined" ? window : null);
+    const rect = target && typeof target.getBoundingClientRect === "function"
+      ? target.getBoundingClientRect()
+      : { left: 0, right: 0, top: 0, bottom: 0 };
+    const box = typeof preview.getBoundingClientRect === "function"
+      ? preview.getBoundingClientRect()
+      : { width: 0, height: 0 };
+    const vw = win && win.innerWidth ? win.innerWidth : 1024;
+    const vh = win && win.innerHeight ? win.innerHeight : 768;
+    const width = box.width || 560;
+    const height = box.height || 360;
+    let left = rect.right + 12;
+    if (left + width > vw - 8) left = Math.max(8, rect.left - width - 12);
+    let top = rect.top;
+    if (top + height > vh - 8) top = Math.max(8, vh - height - 8);
+    preview.style.left = `${Math.round(left)}px`;
+    preview.style.top = `${Math.round(top)}px`;
+  }
+
+  function bindGroups(container) {
+    container.querySelectorAll(".config-group-toggle").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.groupKey;
+        const abierto = !expandedGroups.has(key);
+        if (abierto) expandedGroups.add(key);
+        else expandedGroups.delete(key);
+        btn.setAttribute("aria-expanded", String(abierto));
+        const caret = btn.querySelector(".config-group-caret");
+        if (caret) caret.textContent = abierto ? "\u25be" : "\u25b8";
+        const tbody = btn.closest("tbody");
+        if (tbody) {
+          tbody.querySelectorAll(".config-row, .config-detail-head").forEach((tr) => {
+            tr.hidden = !abierto;
+          });
+        }
+        hidePreview();
+      });
+    });
+  }
+
+  function bindPreview(container) {
+    const win = document.defaultView || (typeof window !== "undefined" ? window : null);
+    if (!previewBound && win && typeof win.addEventListener === "function") {
+      previewBound = true;
+      win.addEventListener("scroll", hidePreview, true);
+      win.addEventListener("resize", hidePreview);
+    }
+    container.querySelectorAll(".config-title").forEach((btn) => {
+      const id = parseInt(btn.dataset.previewId);
+      btn.addEventListener("mouseenter", () => showPreview(id, btn));
+      btn.addEventListener("mouseleave", hidePreview);
+      btn.addEventListener("focus", () => showPreview(id, btn));
+      btn.addEventListener("blur", hidePreview);
+      btn.addEventListener("click", () => showPreview(id, btn));
+      btn.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") hidePreview();
       });
     });
   }
@@ -500,8 +676,28 @@ export function createSavedConfigsView({
         render();
       });
     }
-    const generarBtn = container.querySelector("#btn-generar-combinaciones");
-    if (generarBtn) generarBtn.addEventListener("click", () => generate());
+    const sortSelect = container.querySelector("#config-sort-field");
+    if (sortSelect) {
+      sortSelect.addEventListener("change", () => {
+        if (sortSelect.value === "") {
+          sortField = "reparto";
+          sortDir = "asc";
+        } else {
+          sortField = SORT_FIELDS.some(([field]) => field === sortSelect.value) ? sortSelect.value : "reparto";
+          sortDir = ["turno", "reparto"].includes(sortField) ? "asc" : "desc";
+        }
+        page = 1;
+        render();
+      });
+    }
+    const sortDirBtn = container.querySelector("#config-sort-dir");
+    if (sortDirBtn) {
+      sortDirBtn.addEventListener("click", () => {
+        sortDir = sortDir === "asc" ? "desc" : "asc";
+        page = 1;
+        render();
+      });
+    }
   }
 
   function bindPagination(container) {
@@ -514,6 +710,7 @@ export function createSavedConfigsView({
   function render() {
     const container = document.getElementById("saved-configs-list");
     if (!container) return;
+    hidePreview();
     // La tabla se reescribe entera en cada acción: se guarda qué control tenía
     // el foco para devolvérselo (si sigue existiendo) después del repintado.
     const activo = document.activeElement;
@@ -534,8 +731,6 @@ export function createSavedConfigsView({
     const displayConfigs = displayedConfigs();
     const toolbar = toolbarHtml();
     if (displayConfigs.length === 0) {
-      // La barra se pinta también sin configuraciones: «Generar combinaciones»
-      // trabaja sobre la selección activa y es la forma de empezar desde cero.
       container.innerHTML = toolbar + '<p class="empty-state">No hay configuraciones guardadas.</p>';
       bindToolbar(container);
       restaurarFoco();
@@ -548,20 +743,27 @@ export function createSavedConfigsView({
     );
     const freeDaysSortable = freeDaysCounts.size > 1;
 
-    // Orden + filtros (bloqueos, favoritos, techos de días) son reglas del
-    // dominio; aquí solo se inyecta el catálogo y los lookups legacy.
-    const ceilings = getCeilings() || {};
-    const filtered = selectVisibleConfigs(displayConfigs, {
-      sortField,
-      sortDir,
+    // Orden + filtros (favoritos y filtros activos del generador) son reglas
+    // del dominio; aquí solo se inyectan el catálogo y los lookups legacy. Los
+    // criterios de grupo (reparto y nº de configuraciones) ordenan los grupos
+    // después de agrupar; el resto ordena las configuraciones antes.
+    const porGrupo = GROUP_SORT_FIELDS.has(sortField);
+    const solverFilters = typeof getSolverFilters === "function" ? getSolverFilters() : [];
+    const valorFiltro = (tipo) => {
+      const f = Array.isArray(solverFilters) ? solverFilters.find((x) => x && x.type === tipo) : null;
+      return f && Array.isArray(f.value) ? f.value : [];
+    };
+    const fullGroups = valorFiltro("fullGroups");
+    const blockGroups = isIgnoringDocents() ? [] : valorFiltro("blockGroups");
+    const visibles = selectVisibleConfigs(displayConfigs, {
+      sortField: porGrupo ? "name" : sortField,
+      sortDir: porGrupo ? "asc" : sortDir,
       showFavoritesOnly,
-      maxManana: ceilings.maxManana,
-      maxTarde: ceilings.maxTarde,
-      blocks: getBlocks(),
       subjects,
       dificultad: getDificultad,
       difficultyScore,
     });
+    const filtered = visibles.filter((c) => !isConfigHiddenByFilters(c, { fullGroups, blockGroups }));
 
     if (filtered.length === 0) {
       container.innerHTML = toolbar + '<p class="empty-state">No hay resultados con los filtros actuales.</p>';
@@ -570,18 +772,22 @@ export function createSavedConfigsView({
       return;
     }
 
-    const { totalEntries, totalPages, page: safePage, entries } = paginateConfigs(filtered, page, PAGE_SIZE);
+    let groups = groupConfigsByTheory(filtered);
+    if (porGrupo) groups = sortConfigGroups(groups, { field: sortField, dir: sortDir });
+    const { totalEntries: totalGroups, totalPages, page: safePage, entries: pageGroups } = paginateConfigs(groups, page, PAGE_SIZE);
     page = safePage;
-
     container.innerHTML = toolbar
       + '<table class="saved-configs-table">'
-      + headerHtml(freeDaysSortable)
-      + `<tbody>${entries.map(c => rowHtml(c, subjects)).join("")}</tbody></table>`
-      + paginationHtml(totalEntries, totalPages);
+      + headerHtml()
+      + pageGroups.map((group) => groupHtml(group, subjects, freeDaysSortable)).join("")
+      + '</table>'
+      + paginationHtml(totalGroups, totalPages, filtered.length);
 
     bindToolbar(container);
     bindHeader(container);
+    bindGroups(container);
     bindRows(container);
+    bindPreview(container);
     bindPagination(container);
     restaurarFoco();
   }

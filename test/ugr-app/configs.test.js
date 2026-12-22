@@ -14,6 +14,11 @@ import {
   buildBlockPayload,
   selectVisibleConfigs,
   paginateConfigs,
+  configAssignmentLabel,
+  configTheoryKey,
+  configTheoryLabel,
+  groupConfigsByTheory,
+  sortConfigGroups,
 } from '../../public/ugr/src/app/domain/configs.js';
 
 // Caracterización de las reglas de configuraciones guardadas: fijan el
@@ -893,5 +898,62 @@ describe('paginateConfigs', () => {
     const r = paginateConfigs(list, 1, 3);
     expect(r.entries).not.toBe(list);
     expect(list.map(c => c.id)).toEqual([1, 2, 3, 4, 5, 6, 7]);
+  });
+});
+
+describe('agrupado por reparto de teoría', () => {
+  const cfg = (id, code, teoria, practica) => ({
+    id,
+    name: `C${id}`,
+    selectedSubjects: { [code]: true },
+    groupChoices: { [code]: { teoria, practica } },
+  });
+
+  it('la etiqueta del reparto completo prioriza la práctica y muestra la teoría si no hay', () => {
+    expect(configAssignmentLabel({
+      selectedSubjects: { SO: true, FFT: true, ED: true },
+      groupChoices: {
+        SO: { teoria: 'A', practica: 'A1' },
+        FFT: { teoria: 'B', practica: null },
+        ED: { teoria: 'C', practica: 'A2' },
+      },
+    })).toBe('ED-C/A2 · FFT-B · SO-A1');
+  });
+
+  it('la clave de teoría ignora la práctica y la etiqueta nombra la teoría', () => {
+    const a = cfg(1, 'SO', 'A', 'A1');
+    const b = cfg(2, 'SO', 'A', 'A2');
+    const c = cfg(3, 'SO', 'B', 'B1');
+    expect(configTheoryKey(a)).toBe(configTheoryKey(b));
+    expect(configTheoryKey(a)).not.toBe(configTheoryKey(c));
+    expect(configTheoryLabel(a)).toBe('SO-A');
+  });
+
+  it('agrupa por teoría conservando el orden y separa asignaturas distintas', () => {
+    const a = { id: 1, name: 'A', selectedSubjects: { SO: true, ED: true }, groupChoices: { SO: { teoria: 'A', practica: 'A1' }, ED: { teoria: 'B', practica: 'B1' } } };
+    const b = { id: 2, name: 'B', selectedSubjects: { SO: true, ED: true }, groupChoices: { SO: { teoria: 'A', practica: 'A2' }, ED: { teoria: 'B', practica: 'B2' } } };
+    const c = { id: 3, name: 'C', selectedSubjects: { SO: true, ED: true }, groupChoices: { SO: { teoria: 'C', practica: 'C1' }, ED: { teoria: 'B', practica: 'B1' } } };
+    const groups = groupConfigsByTheory([a, b, c]);
+    expect(groups).toHaveLength(2);
+    expect(groups[0].theoryLabel).toBe('ED-B · SO-A');
+    expect(groups[0].configs.map((x) => x.id)).toEqual([1, 2]);
+    expect(groups[1].configs.map((x) => x.id)).toEqual([3]);
+  });
+});
+
+describe('orden de los grupos', () => {
+  const groups = [
+    { key: 'b', theoryLabel: 'FFT-A', configs: [{ id: 1 }] },
+    { key: 'a', theoryLabel: 'ALEM-A · FFT-A', configs: [{ id: 2 }, { id: 3 }, { id: 4 }] },
+    { key: 'c', theoryLabel: 'SO-A', configs: [{ id: 5 }, { id: 6 }] },
+  ];
+
+  it('ordena por reparto de teoría y por número de configuraciones en los dos sentidos', () => {
+    expect(sortConfigGroups(groups, { field: 'reparto', dir: 'asc' }).map((g) => g.key)).toEqual(['a', 'b', 'c']);
+    expect(sortConfigGroups(groups, { field: 'reparto', dir: 'desc' }).map((g) => g.key)).toEqual(['c', 'b', 'a']);
+    expect(sortConfigGroups(groups, { field: 'groupCount', dir: 'desc' }).map((g) => g.key)).toEqual(['a', 'c', 'b']);
+    expect(sortConfigGroups(groups, { field: 'groupCount', dir: 'asc' }).map((g) => g.key)).toEqual(['b', 'c', 'a']);
+    // No muta la lista original.
+    expect(groups.map((g) => g.key)).toEqual(['b', 'a', 'c']);
   });
 });

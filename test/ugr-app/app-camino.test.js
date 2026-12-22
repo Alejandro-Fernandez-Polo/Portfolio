@@ -208,7 +208,10 @@ describe("camino selección → calendario → configuración (monolito real)", 
     expect(guardadas[0].selectedSubjects).toEqual({ FFT: true });
     expect(guardadas[0].groupChoices).toEqual({ FFT: { teoria: "A", practica: "A1" } });
     expect(typeof guardadas[0].id).toBe("number");
-    expect(textOf("#saved-configs-list")).toContain("Mi horario");
+    expect(textOf("#saved-configs-list")).toContain("FFT-A1");
+    // El nombre ya no ocupa una columna, pero sigue en el estado y en la vista previa.
+    expect(textOf("#saved-configs-list")).not.toContain("Mi horario");
+    expect(document.querySelector("#saved-configs-list .config-title").getAttribute("aria-label")).toContain("Mi horario");
     // El campo de nombre se vacía tras guardar.
     expect(document.getElementById("config-name").value).toBe("");
   });
@@ -268,40 +271,45 @@ describe("camino selección → calendario → configuración (monolito real)", 
     await flush();
   }
 
-  const nombresEnTabla = () =>
-    [...document.querySelectorAll("#saved-configs-list .col-name")].map((td) => td.textContent);
+  const conteosEnTabla = () =>
+    [...document.querySelectorAll("#saved-configs-list tr.config-row .col-count")].map((td) => td.textContent);
 
   it("la tabla ordena al pulsar una cabecera y marca la columna activa", async () => {
-    // Ojo con la columna «Nombre»: ordena por el **sufijo `#N`** del nombre
-    // (la convención de los nombres automáticos), no alfabéticamente. El orden
-    // de partida ya es ascendente numérico: 2 < 10.
+    // Sin columna Nombre: se ordena por N. Asig con dos configuraciones de
+    // distinto número de asignaturas.
     await guardarUnaSola("FFT", "Conf #10");
-    await guardarUnaSola("ALG", "Conf #2");
-    expect(nombresEnTabla()).toEqual(["Conf #2", "Conf #10"]);
-
-    document.querySelector('#saved-configs-list th[data-sort="name"]').click();
+    clickSubject("FFT");
+    clickSubject("ALG");
     await flush();
+    document.getElementById("config-name").value = "Conf #2";
+    document.getElementById("btn-save-config").click();
+    await flush();
+    expect(conteosEnTabla()).toEqual(["2", "1"]);
 
-    // Primer clic en la columna activa: invierte a descendente.
-    expect(nombresEnTabla()).toEqual(["Conf #10", "Conf #2"]);
-    const thTras = document.querySelector('#saved-configs-list th[data-sort="name"]');
+    // La cabecera de detalle solo aparece al desplegar un grupo.
+    document.querySelector("#saved-configs-list .config-group-toggle").click();
+    expect(document.querySelector("#saved-configs-list .config-detail-head").hidden).toBe(false);
+    const th = document.querySelector('#saved-configs-list th[data-sort="count"]');
+    th.click();
+    await flush();
+    // Primer clic en una columna nueva: descendente; la cabecera queda activa.
+    expect(conteosEnTabla()).toEqual(["2", "1"]);
+    const thTras = document.querySelector('#saved-configs-list th[data-sort="count"]');
     expect(thTras.className).toContain("sort-active");
     expect(thTras.textContent).toContain("\u25BC");
-    // La cabecera es un botón real y anuncia el orden.
     expect(thTras.getAttribute("aria-sort")).toBe("descending");
     expect(thTras.querySelector(".th-sort")).not.toBeNull();
 
-    // Y el siguiente vuelve a ascendente.
+    // El siguiente clic vuelve a ascendente.
     thTras.click();
     await flush();
-    expect(nombresEnTabla()).toEqual(["Conf #2", "Conf #10"]);
+    expect(conteosEnTabla()).toEqual(["1", "2"]);
   });
 
   it("la columna «Días libres» usa las iniciales y el guion cuando no hay ninguno", async () => {
     await guardarUnaSola("FFT", "Zeta");
     // FFT ocupa lunes (teoría) y martes (práctica A1) → libres: X, J, V.
-    const fila = [...document.querySelectorAll("#saved-configs-list tbody tr")]
-      .find((tr) => tr.querySelector(".col-name")?.textContent === "Zeta");
+    const fila = document.querySelector("#saved-configs-list tr.config-row");
     expect(fila.querySelector(".col-freedays").textContent).toBe("X, J, V");
   });
 
@@ -310,6 +318,9 @@ describe("camino selección → calendario → configuración (monolito real)", 
     await guardarUnaSola("ALG", "Alfa");
 
     const favorita = document.querySelector('#saved-configs-list [data-action="favorite"]');
+    // Las filas nacen plegadas dentro de su grupo de teoría: se despliega antes
+    // de enfocarlas, como haría el usuario.
+    favorita.closest("tbody").querySelector(".config-group-toggle").click();
     favorita.focus();
     favorita.click();
     await flush();
@@ -321,7 +332,7 @@ describe("camino selección → calendario → configuración (monolito real)", 
 
     document.getElementById("btn-toggle-favorites").click();
     await flush();
-    expect(nombresEnTabla()).toHaveLength(1);
+    expect(document.querySelectorAll("#saved-configs-list tr.config-row")).toHaveLength(1);
     expect(document.getElementById("btn-toggle-favorites").textContent).toContain("activado");
   });
 });

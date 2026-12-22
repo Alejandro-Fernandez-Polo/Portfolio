@@ -152,10 +152,23 @@ describe("S02 · escapado de datos en innerHTML", () => {
     sinInyeccion("#solver-filters-panel");
     expect(textOf("#solver-filters-panel")).toContain(XSS);
 
-    // Tabla de configuraciones guardadas: nombre y exclusiones.
+    // Tabla de configuraciones guardadas: la fila solo enseña el Reparto y las
+    // exclusiones; el nombre ya no vive aquí.
     sinInyeccion("#saved-configs-list");
-    expect(textOf("#saved-configs-list")).toContain(XSS);
-    expect(textOf("#saved-configs-list")).toContain(SVG);
+    expect(textOf("#saved-configs-list")).toContain("SO-A1");
+    expect(textOf("#saved-configs-list")).toContain("ED-A");
+
+    // La vista previa del reparto (mini-calendario) escapa el nombre que sí usa
+    // en su cabecera y en el aria-label del botón. El grupo de SO-A1 es el que
+    // lleva el nombre con XSS.
+    const grupoSo = [...document.querySelectorAll("#saved-configs-list tbody.config-group")]
+      .find((g) => g.querySelector(".config-group-theory").textContent === "SO-A");
+    grupoSo.querySelector(".config-group-toggle").click();
+    const tituloPreview = grupoSo.querySelector(".config-title");
+    tituloPreview.dispatchEvent(new MouseEvent("mouseenter"));
+    sinInyeccion("#config-preview");
+    expect(textOf("#config-preview")).toContain(XSS);
+    tituloPreview.dispatchEvent(new MouseEvent("mouseleave"));
 
     // Comparación: nombres de las configuraciones en las miniaturas.
     const marcar = () => [...document.querySelectorAll('#saved-configs-list [data-action="compare"]')];

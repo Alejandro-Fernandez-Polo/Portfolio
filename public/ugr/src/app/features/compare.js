@@ -11,8 +11,8 @@
  */
 
 import { buildActiveSchedule } from "../domain/calendar.js";
-import { timeToMinutes } from "../domain/schedule.js";
 import { focusFirst, trapFocus, releaseFocus, returnFocus } from "../../ui/modal.js";
+import { renderMiniCalendar } from "../../ui/mini-calendar.js";
 import { escapeHtml } from "../domain/text.js";
 import { requireViewDeps } from "./deps.js";
 
@@ -64,49 +64,18 @@ export function createCompareView({
     return buildActiveSchedule(config.selectedSubjects, config.groupChoices, getSubjects());
   }
 
+  /** La agenda de una configuración, pintada en un contenedor mini-calendario. */
   function miniCalendar(container, entries) {
-    let html = '<div class="cal-header"></div>';
-    weekdays.forEach((d) => {
-      html += `<div class="cal-header">${dayLabels[d]}</div>`;
-    });
-    for (let h = startHour; h < endHour; h++) {
-      html += `<div class="cal-time">${h}:00</div>`;
-      weekdays.forEach((dia) => {
-        html += `<div class="cal-cell" data-dia="${dia}" data-hour="${h}"></div>`;
-      });
-    }
-    container.innerHTML = html;
-
-    entries.forEach((entry) => {
-      const startMin = timeToMinutes(entry.inicio);
-      const endMin = timeToMinutes(entry.fin);
-      const startRow = Math.floor((startMin - startHour * 60) / 60);
-      const topOffset = ((startMin - startHour * 60) % 60) / 60 * 100;
-      const height = ((endMin - startMin) / 60) * 100;
-      const cell = container.querySelector(`.cal-cell[data-dia="${entry.dia}"][data-hour="${startHour + startRow}"]`);
-      if (!cell) return;
-      const eventDiv = document.createElement("div");
-      eventDiv.className = "cal-event";
-      eventDiv.dataset.subject = entry.codigo;
-      eventDiv.tabIndex = 0;
-      eventDiv.setAttribute("role", "group");
-      eventDiv.setAttribute("aria-label", buildEventLabel ? buildEventLabel(entry, false) : "");
-      eventDiv.style.top = topOffset + "%";
-      eventDiv.style.height = height + "%";
-      eventDiv.innerHTML = `<div class="event-label">${escapeHtml(entry.codigo)}</div><div class="event-type">${escapeHtml(entry.tipo)}</div>`;
-      if (entry.letra) {
-        // Con «Ignorar profesores» tampoco se pinta el punto de dificultad en
-        // las miniaturas: el modo es «no influye» **y** «no se muestra».
-        const diff = isIgnoringDocents() ? null : getDificultad(entry.codigo, entry.letra);
-        if (diff) {
-          const dot = document.createElement("span");
-          dot.className = `event-diff-dot mini diff-${diff}`;
-          dot.title = getDificultadLabel(diff);
-          eventDiv.appendChild(dot);
-        }
-      }
-      cell.style.position = "relative";
-      cell.appendChild(eventDiv);
+    renderMiniCalendar(container, entries, {
+      document,
+      weekdays,
+      dayLabels,
+      startHour,
+      endHour,
+      getDificultad,
+      getDificultadLabel,
+      isIgnoringDocents,
+      buildEventLabel,
     });
   }
 

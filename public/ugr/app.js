@@ -38,47 +38,6 @@
   // El orden, la página y «solo favoritos» de la tabla de configuraciones viven
   // en su vista (`src/app/features/savedConfigs.js`); este bloque solo guarda lo
   // que el adaptador de persistencia y las mutaciones necesitan.
-  // Bloqueos de configuraciones: viven en el store (persistidos en IDB).
-  // Fallback local si el store no está disponible (modo degradado).
-  let localBlockFilters = [];
-  let blockStoreSubscribed = false;
-
-  function getBlocks() {
-    if (window.__ugrStore && typeof window.__ugrStore.getState === 'function') {
-      const state = window.__ugrStore.getState();
-      return state && Array.isArray(state.blocks) ? state.blocks : [];
-    }
-    return localBlockFilters;
-  }
-
-  function dispatchBlock(cmd) {
-    if (window.__ugrStore && typeof window.__ugrStore.dispatch === 'function') {
-      window.__ugrStore.dispatch(cmd);
-    } else {
-      // Fallback: aplicar localmente y re-renderizar
-      if (cmd.type === 'blocks/add') {
-        localBlockFilters.push(cmd.payload);
-      } else if (cmd.type === 'blocks/remove') {
-        localBlockFilters.splice(cmd.payload.index, 1);
-      } else if (cmd.type === 'blocks/setAll') {
-        localBlockFilters = cmd.payload.blocks || [];
-      }
-      renderBlockFilters();
-      renderSavedConfigs();
-    }
-  }
-
-  function ensureBlockStoreSubscription() {
-    if (blockStoreSubscribed) return;
-    if (window.__ugrStore && typeof window.__ugrStore.subscribe === 'function') {
-      window.__ugrStore.subscribe(() => {
-        renderBlockFilters();
-        renderSavedConfigs();
-      });
-      blockStoreSubscribed = true;
-    }
-  }
-
   // ─── Perfil en el store ────────────────────────────────────
   // `state.apellido`/`state.turnoPreferente` siguen siendo la caché que lee el
   // render: el store es la capa de persistencia (C3) y la verdad que viaja a
@@ -317,8 +276,7 @@
     await ensureCatalogView();
     // Y la de asignaturas: la lista se pinta desde ella y el modal es suyo.
     await ensureManageSubjectsView();
-    // Los bloqueos y la comparación: sus paneles y sus ventanas.
-    await ensureBlockFiltersView();
+    // La comparación: su ventana.
     await ensureCompareView();
     // El resumen de la selección: contadores, conflictos y barra.
     await ensureSummaryView();
@@ -371,8 +329,6 @@
     setupCatalogView();
     updateAll();
     checkUrlShare();
-    renderBlockFilters();
-    ensureBlockStoreSubscription();
   }
 
   // ─── Persistencia ───────────────────────────────────────────
@@ -514,20 +470,6 @@
   // Las métricas de una configuración (créditos, horas, días libres) las calcula
   // el dominio y las pide la vista de configuraciones, que lo importa él mismo:
   // aquí ya no queda nada que delegar.
-
-  // ─── Bloqueos ───────────────────────────────────────────────
-  // El panel de bloqueos (grupos y topes de días) vive en la vista ESM; aquí
-  // quedan el disparador que usa el resto del monolito y la lectura de sus topes.
-  function renderBlockFilters() {
-    const view = getBlockFiltersView();
-    if (view) view.render();
-  }
-
-  /** Topes de días por turno: los posee la vista de bloqueos. */
-  function getConfigCeilings() {
-    const view = getBlockFiltersView();
-    return view ? view.getCeilings() : { maxManana: 0, maxTarde: 0 };
-  }
 
   // ─── Comparación ────────────────────────────────────────────
   // La ventana con los mini-calendarios vive en su vista ESM; aquí quedan los
@@ -1628,14 +1570,22 @@
             getSubjects: () => SUBJECTS,
             getExtraConfigs: () => (getSolverView() ? getSolverView().getResults() : []),
             weekdays: DAYS,
-            getBlocks,
-            getCeilings: getConfigCeilings,
+            getSolverFilters: () => (getSolverView() ? getSolverView().getFilters() : []),
             getCompareIds: () => compareIds,
             // Con «Ignorar profesores» se inyecta un lookup vacío, igual que en
             // el resto de la app: la columna «Prof» queda a hueco.
             getDificultad: (codigo, letra) => (ignoreDocents ? null : getDificultad(codigo, letra)),
             difficultyScore: getDifficultyScore,
             dayShort: DAY_SHORT,
+            dayLabels: DAY_LABELS,
+            startHour: START_HOUR,
+            endHour: END_HOUR,
+            getDificultadLabel,
+            isIgnoringDocents: () => ignoreDocents,
+            buildEventLabel: (entry, mini) => {
+              const view = getCalendarViewFeature();
+              return view ? view.buildEventLabel(entry, mini) : '';
+            },
             onLoad: loadConfig,
             onSaveSolver: saveSolverResult,
             onExport: exportSingleConfig,
@@ -1725,42 +1675,6 @@
         });
     }
     return ugrDocentInitPromise;
-  }
-
-  // ─── Features ESM: los bloqueos ────────────────────────────
-  // Mismo patrón: import dinámico con instancia y promesa cacheadas.
-  let ugrBlockFiltersView = null;
-  let ugrBlockFiltersInitPromise = null;
-
-  function getBlockFiltersView() {
-    return ugrBlockFiltersView;
-  }
-
-  function ensureBlockFiltersView() {
-    if (ugrBlockFiltersView) return Promise.resolve(ugrBlockFiltersView);
-    if (!ugrBlockFiltersInitPromise) {
-      ugrBlockFiltersInitPromise = import('./src/app/features/blockFilters.js')
-        .then(({ createBlockFiltersView }) => {
-          ugrBlockFiltersView = createBlockFiltersView({
-            document,
-            getSubjects: () => SUBJECTS,
-            getBlocks,
-            dispatchBlock,
-            onFiltersChanged: () => {
-              resetConfigsPage();
-              renderSavedConfigs();
-            },
-          });
-          ugrBlockFiltersView.setup();
-          return ugrBlockFiltersView;
-        })
-        .catch((err) => {
-          console.error('[ugr] block filters view no pudo iniciarse', err);
-          ugrBlockFiltersInitPromise = null;
-          return null;
-        });
-    }
-    return ugrBlockFiltersInitPromise;
   }
 
   // ─── Features ESM: la comparación ──────────────────────────
@@ -2019,6 +1933,9 @@
             hasSelectedInTerm,
             onResultsCleared: resetConfigsPage,
             onResultsReady: renderSavedConfigs,
+            onFilterChange: () => {
+              renderSavedConfigs();
+            },
             onSaveResult: (cfg) => {
               const view = getSavedConfigsView();
               if (view) {

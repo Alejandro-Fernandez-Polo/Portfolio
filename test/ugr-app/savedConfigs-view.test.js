@@ -80,7 +80,7 @@ function config(overrides) {
 }
 
 /** Vista con dobles de todo lo que el monolito inyecta. */
-function makeView({ persisted = [], extra = [], subjects = SUBJECTS, state = null } = {}) {
+function makeView({ persisted = [], extra = [], subjects = SUBJECTS, state = null, solverFilters = [] } = {}) {
   const saved = [...persisted];
   const calls = { notify: [], downloaded: [], loaded: 0, confirmed: true, confirmations: [] };
   const view = createSavedConfigsView({
@@ -102,8 +102,7 @@ function makeView({ persisted = [], extra = [], subjects = SUBJECTS, state = nul
     getSubjects: () => subjects,
     getExtraConfigs: () => extra,
     weekdays: ["lunes", "martes", "miercoles", "jueves", "viernes"],
-    getBlocks: () => [],
-    getCeilings: () => ({ maxManana: 0, maxTarde: 0 }),
+    getSolverFilters: () => solverFilters,
     getCompareIds: () => [],
     getDificultad: () => null,
     difficultyScore: () => null,
@@ -118,25 +117,32 @@ function makeView({ persisted = [], extra = [], subjects = SUBJECTS, state = nul
   return { view, calls, saved };
 }
 
-const filas = () => [...document.querySelectorAll("#saved-configs-list tbody tr")];
+const filas = () => [...document.querySelectorAll("#saved-configs-list tr.config-row")];
 
 beforeEach(() => {
   document.body.innerHTML = `
     <input id="config-name">
     <input id="apellido">
-    <div id="saved-configs-list"></div>`;
+    <div id="saved-configs-list"></div>
+    <div id="config-preview" class="config-preview" role="tooltip" hidden></div>`;
   vi.restoreAllMocks();
 });
 
 describe("vista de configuraciones (unidad)", () => {
-  it("la tabla enseña las guardadas **y** los resultados del solver, con su botón Guardar", () => {
+  it("la tabla enseña las guardadas **y** los resultados del solver, solo con Reparto y sin columna Nombre", () => {
     const { view } = makeView({
       persisted: [config({ id: 1, name: "Guardada" })],
       extra: [config({ id: 2, name: "Solver", solver: true })],
     });
     view.render();
 
-    expect(filas().map((tr) => tr.querySelector(".col-name").textContent)).toEqual(["Guardada", "Solver"]);
+    expect(filas()).toHaveLength(2);
+    expect(document.querySelector('#saved-configs-list th[data-sort="name"]')).toBeNull();
+    const cabeceras = [...document.querySelectorAll("#saved-configs-list thead th")]
+      .map((th) => th.textContent.replace(/[\u25B2\u25BC]/g, "").trim());
+    expect(cabeceras).toContain("Reparto");
+    expect(cabeceras).not.toContain("Nombre");
+    expect(filas().map((tr) => tr.querySelector(".col-groups .config-title").textContent)).toEqual(["FFT-A", "FFT-A"]);
     const solverRow = filas()[1];
     expect(solverRow.querySelector('[data-action="save-solver"]')).not.toBeNull();
     // La guardada, en cambio, se borra.
@@ -206,13 +212,19 @@ describe("vista de configuraciones (unidad)", () => {
     expect(calls.downloaded[1].filename).toBe("ugr-horario-configs.json");
   });
 
-  it("el nombre que escribe el usuario se escapa al pintarlo", () => {
+  it("el nombre que escribe el usuario se escapa en la vista previa (ya no hay columna Nombre)", () => {
     const { view } = makeView({ persisted: [config({ id: 1, name: '<img src=x onerror="boom">' })] });
     view.render();
 
-    const celda = document.querySelector("#saved-configs-list .col-name");
-    expect(celda.innerHTML).toContain("&lt;img");
-    expect(celda.querySelector("img")).toBeNull();
+    // La fila no enseña el nombre; sí lo usa el aria-label de su botón de reparto.
+    expect(document.querySelector("#saved-configs-list").textContent).not.toContain("img");
+    document.querySelector("#saved-configs-list .config-group-toggle").click();
+    const titulo = document.querySelector("#saved-configs-list .config-title");
+    titulo.dispatchEvent(new MouseEvent("mouseenter"));
+    const preview = document.getElementById("config-preview");
+    expect(preview.innerHTML).toContain("&lt;img");
+    expect(preview.querySelector("img")).toBeNull();
+    expect(titulo.getAttribute("aria-label")).toContain("Vista previa de");
   });
 
   it("un horario generado con tope enseña en su fila qué asignaturas deja fuera", () => {
@@ -253,8 +265,7 @@ describe("vista de configuraciones (unidad)", () => {
       getSubjects: () => SUBJECTS,
       getExtraConfigs: () => [],
       weekdays: ["lunes", "martes", "miercoles", "jueves", "viernes"],
-      getBlocks: () => [],
-      getCeilings: () => ({}),
+      getSolverFilters: () => [],
       getCompareIds: () => [],
       getDificultad: () => "cyan",
       difficultyScore: () => 6,
@@ -274,11 +285,17 @@ describe("vista de configuraciones (unidad)", () => {
 // configuración guardada). El dominio ya está probado aparte; aquí se fija lo
 // que toca a la interfaz: dónde está, qué guarda y qué avisa.
 describe("combinaciones de prácticas desde la vista", () => {
-  it("la barra se pinta sin configuraciones guardadas y ofrece generar", () => {
+  it("la barra se pinta sin configuraciones guardadas y ya no ofrece Generar combinaciones", () => {
     const { view } = makeView();
     view.render();
 
-    expect(document.getElementById("btn-generar-combinaciones")).not.toBeNull();
+    expect(document.getElementById("btn-generar-combinaciones")).toBeNull();
+    expect(document.getElementById("config-sort-field")).not.toBeNull();
+    const opciones = [...document.querySelectorAll("#config-sort-field option")].map((o) => o.textContent);
+    expect(opciones).not.toContain("Reparto");
+    expect(opciones).not.toContain("Nº configuraciones");
+    expect(opciones).toContain("Profesores");
+    expect(opciones).not.toContain("Prof");
     expect(document.getElementById("saved-configs-list").textContent).toContain("No hay configuraciones guardadas");
   });
 
@@ -292,7 +309,7 @@ describe("combinaciones de prácticas desde la vista", () => {
   it("guardar una configuración por reparto que no se solapa, con nombre derivado", () => {
     const { view, saved, calls } = makeView({ subjects: SUBJECTS_CON_PRACTICAS, state: ESTADO_CON_PRACTICAS });
     view.render();
-    document.getElementById("btn-generar-combinaciones").click();
+    view.generate();
 
     // 2 × 2 repartos, uno se pisa (SO-A1 con ED-A1 en martes 9:00).
     expect(saved).toHaveLength(3);
@@ -328,6 +345,42 @@ describe("combinaciones de prácticas desde la vista", () => {
     expect(calls.notify.at(-1).mensaje).toContain("ya están guardad");
   });
 
+  it("la acción Combin. de una fila funciona también en un resultado del solver", () => {
+    const { view, saved, calls } = makeView({
+      subjects: SUBJECTS_CON_PRACTICAS,
+      state: ESTADO_CON_PRACTICAS,
+      extra: [
+        config({
+          id: 21,
+          name: "Generado",
+          solver: true,
+          selectedSubjects: { SO: true, ED: true },
+          groupChoices: ESTADO_CON_PRACTICAS.groupChoices,
+        }),
+      ],
+    });
+    calls.confirmed = true;
+    view.render();
+
+    filas()[0].querySelector('[data-action="combinations"]').click();
+    expect(saved.length).toBeGreaterThan(1);
+    expect(saved[0].name).not.toBe("Generado");
+  });
+
+  it("oculta las configuraciones que usan grupos llenos o profesores bloqueados", () => {
+    const C1 = config({ id: 1, name: "Con SO-A", selectedSubjects: { SO: true }, groupChoices: { SO: { teoria: "A", practica: "A1" } } });
+    const C2 = config({ id: 2, name: "Con SO-B", selectedSubjects: { SO: true }, groupChoices: { SO: { teoria: "B", practica: "B1" } } });
+    const conFiltro = (solverFilters) => {
+      const { view } = makeView({ subjects: SUBJECTS_CON_PRACTICAS, persisted: [C1, C2], solverFilters });
+      view.render();
+      return filas().map((tr) => tr.querySelector(".col-groups").textContent);
+    };
+
+    expect(conFiltro([{ type: "fullGroups", value: ["SO-A"], weight: 1 }])).toEqual(["SO-B1"]);
+    expect(conFiltro([{ type: "blockGroups", value: ["SO-A1"], weight: 1 }])).toEqual(["SO-B1"]);
+    expect(conFiltro([])).toEqual(["SO-A1", "SO-B1"].sort((a, b) => a.localeCompare(b)));
+  });
+
   it("la acción de una fila parte de esa configuración, no de la selección activa", () => {
     const { view, saved, calls } = makeView({
       persisted: [
@@ -361,5 +414,181 @@ describe("combinaciones de prácticas desde la vista", () => {
     expect(calls.confirmations).toHaveLength(0);
     expect(calls.notify.at(-1).mensaje).toContain("prácticas");
     expect(calls.notify.at(-1).tipo).toBe("error");
+  });
+});
+
+describe("agrupado por teoría, reparto y vista previa", () => {
+  const conPracticas = (id, name, { so = "A1", ed = "A1", teoria = "A" } = {}) =>
+    config({
+      id,
+      name,
+      selectedSubjects: { SO: true, ED: true },
+      groupChoices: { SO: { teoria, practica: so }, ED: { teoria, practica: ed } },
+    });
+
+  it("agrupa por los mismos grupos de teoría, con todos los grupos plegados al cargar", () => {
+    const { view } = makeView({
+      subjects: SUBJECTS_CON_PRACTICAS,
+      persisted: [
+        conPracticas(1, "Variante A1", { so: "A1", ed: "A1" }),
+        conPracticas(2, "Variante A2", { so: "A2", ed: "A2" }),
+        conPracticas(3, "Otra teoría", { so: "B1", ed: "B1", teoria: "B" }),
+      ],
+    });
+    view.render();
+
+    const grupos = [...document.querySelectorAll("#saved-configs-list tbody.config-group")];
+    expect(grupos).toHaveLength(2);
+    expect(grupos[0].querySelector(".config-group-theory").textContent).toBe("ED-A · SO-A");
+    expect(grupos[0].querySelector(".config-group-count").textContent).toBe("2 configuraciones");
+    expect(grupos[1].querySelector(".config-group-theory").textContent).toBe("ED-B · SO-B");
+
+    // Todos plegados: ningún grupo expandido, filas ocultas y cabecera resumen
+    // (solo Reparto y nº de configuraciones); la cabecera de detalle no se ve.
+    const toggles = [...document.querySelectorAll(".config-group-toggle")];
+    expect(toggles.every((b) => b.getAttribute("aria-expanded") === "false")).toBe(true);
+    expect(filas().every((tr) => tr.hidden === true)).toBe(true);
+    const resumen = document.querySelector("#saved-configs-list .config-summary-head");
+    const detalle = document.querySelector("#saved-configs-list .config-detail-head");
+    expect(resumen.hidden).toBe(false);
+    expect(detalle.hidden).toBe(true);
+    expect([...resumen.querySelectorAll("th")].map((th) => th.textContent.replace(/[\u25B2\u25BC]/g, "").trim()))
+      .toEqual(["Reparto", "Nº configuraciones"]);
+
+    // Abrir el primer grupo enseña sus filas y la cabecera de detalle debajo
+    // de su cabecera; la cabecera resumen sigue siempre visible.
+    toggles[0].click();
+    expect(toggles[0].getAttribute("aria-expanded")).toBe("true");
+    expect(filas().filter((tr) => tr.closest("tbody") === grupos[0]).every((tr) => tr.hidden === false)).toBe(true);
+    expect(filas().filter((tr) => tr.closest("tbody") === grupos[1]).every((tr) => tr.hidden === true)).toBe(true);
+    expect(resumen.hidden).toBe(false);
+    expect(detalle.hidden).toBe(false);
+    expect(detalle.previousElementSibling.classList.contains("config-group-header")).toBe(true);
+
+    // Cerrar vuelve a ocultar las filas y la cabecera de detalle; la resumen sigue.
+    toggles[0].click();
+    expect(filas().filter((tr) => tr.closest("tbody") === grupos[0]).every((tr) => tr.hidden === true)).toBe(true);
+    expect(resumen.hidden).toBe(false);
+    expect(detalle.hidden).toBe(true);
+  });
+
+  it("permite ordenar los grupos sin abrir ninguno: cabecera resumen y selector de orden", () => {
+    const { view } = makeView({
+      subjects: SUBJECTS_CON_PRACTICAS,
+      persisted: [
+        conPracticas(1, "Uno", { so: "A1", ed: "A1" }),
+        conPracticas(2, "Dos", { so: "A2", ed: "A2" }),
+        config({ id: 3, name: "Otra", selectedSubjects: { FFT: true }, groupChoices: { FFT: { teoria: "B" } } }),
+      ],
+    });
+    view.render();
+
+    const grupos = () => [...document.querySelectorAll("#saved-configs-list tbody.config-group")]
+      .map((tb) => tb.querySelector(".config-group-theory").textContent);
+    // Por defecto, orden por reparto ascendente: FFT-A va antes que FFT-B... y ED-A · SO-A antes que FFT-B.
+    expect(grupos()).toEqual(["ED-A · SO-A", "FFT-B"]);
+
+    // Cabecera resumen ordenable por nº de configuraciones: primero el grupo de 2.
+    const thCount = document.querySelector('#saved-configs-list .config-summary-head th[data-sort="groupCount"]');
+    expect(thCount).not.toBeNull();
+    thCount.querySelector("button").click();
+    expect(grupos()).toEqual(["ED-A · SO-A", "FFT-B"]);
+    document.querySelector('#saved-configs-list .config-summary-head th[data-sort="groupCount"] button').click();
+    expect(grupos()).toEqual(["FFT-B", "ED-A · SO-A"]);
+
+    // Selector siempre visible: ordenar por N. Asig (desc por defecto) y cambiar dirección.
+    const select = document.getElementById("config-sort-field");
+    expect(select).not.toBeNull();
+    select.value = "count";
+    select.dispatchEvent(new Event("change"));
+    // N. Asig empieza en descendente: el grupo con filas de 2 asignaturas va antes.
+    expect(grupos()).toEqual(["ED-A · SO-A", "FFT-B"]);
+    document.getElementById("config-sort-dir").click();
+    expect(grupos()).toEqual(["FFT-B", "ED-A · SO-A"]);
+    // Cambiar el criterio en el selector no necesita abrir ningún grupo.
+    select.value = "reparto";
+    select.dispatchEvent(new Event("change"));
+    expect(grupos()).toEqual(["ED-A · SO-A", "FFT-B"]);
+  });
+
+  it("muestra el reparto completo de cada fila como único identificador y botón enfocable", () => {
+    const { view } = makeView({
+      subjects: SUBJECTS_CON_PRACTICAS,
+      persisted: [conPracticas(1, "Mi configuración", { so: "A1", ed: "A2" })],
+    });
+    view.render();
+
+    expect(document.querySelector("#saved-configs-list .col-groups").textContent).toBe("ED-A2 · SO-A1");
+    const titulo = document.querySelector("#saved-configs-list .config-title");
+    expect(titulo.tagName).toBe("BUTTON");
+    expect(titulo.textContent).toBe("ED-A2 · SO-A1");
+    expect(titulo.getAttribute("aria-label")).toBe("Vista previa de Mi configuración");
+  });
+
+  it("el mini-calendario recorta las horas de fuera y conserva los huecos de en medio", () => {
+    const CON_HUECOS = [
+      {
+        codigo: "A",
+        nombre: "A",
+        curso: 1,
+        cuatrimestre: 1,
+        creditos: 6,
+        grupos: [
+          {
+            letra: "A",
+            turno: "mañana",
+            teoria: [
+              { dia: "lunes", inicio: "09:00", fin: "10:00" },
+              { dia: "lunes", inicio: "12:00", fin: "13:00" },
+            ],
+            practicas: { subgrupos: [] },
+          },
+        ],
+      },
+    ];
+    const { view } = makeView({
+      subjects: CON_HUECOS,
+      persisted: [config({ id: 1, name: "Con huecos", selectedSubjects: { A: true }, groupChoices: { A: { teoria: "A" } } })],
+    });
+    view.render();
+    document.querySelector("#saved-configs-list .config-group-toggle").click();
+    document.querySelector("#saved-configs-list .config-title").dispatchEvent(new MouseEvent("mouseenter"));
+
+    const horas = [...document.querySelectorAll("#config-preview .mini-calendar .cal-time")].map((el) => el.textContent);
+    // 9 y 12 son las clases; 10 y 11 quedan como huecos de en medio; 8 y 13–20 sobran.
+    expect(horas).toEqual(["9:00", "10:00", "11:00", "12:00"]);
+    expect(document.querySelector('#config-preview .cal-cell[data-hour="8"]')).toBeNull();
+    expect(document.querySelector('#config-preview .cal-cell[data-hour="13"]')).toBeNull();
+  });
+
+  it("al pasar por el título o enfocarlo enseña el mini-calendario sin cargar la configuración", () => {
+    const { view, calls } = makeView({
+      subjects: SUBJECTS_CON_PRACTICAS,
+      persisted: [conPracticas(1, "Preview", { so: "A1", ed: "A1" })],
+    });
+    view.render();
+    const titulo = document.querySelector("#saved-configs-list .config-title");
+    const preview = document.getElementById("config-preview");
+    expect(preview.hidden).toBe(true);
+
+    titulo.dispatchEvent(new MouseEvent("mouseenter"));
+    expect(preview.hidden).toBe(false);
+    expect(preview.querySelector(".config-preview-title").textContent).toBe("Preview");
+    expect(preview.querySelector(".config-preview-groups").textContent).toBe("ED-A1 · SO-A1");
+    expect(preview.querySelectorAll(".mini-calendar .cal-event").length).toBeGreaterThan(0);
+    // Teoría y práctica se distinguen por clase (el filete va en el CSS).
+    expect(preview.querySelectorAll(".mini-calendar .cal-event.is-theory").length).toBeGreaterThan(0);
+    expect(preview.querySelectorAll(".mini-calendar .cal-event.is-practice").length).toBeGreaterThan(0);
+    expect(calls.loaded).toBe(0);
+
+    titulo.dispatchEvent(new MouseEvent("mouseleave"));
+    expect(preview.hidden).toBe(true);
+
+    titulo.focus();
+    titulo.dispatchEvent(new FocusEvent("focus"));
+    expect(preview.hidden).toBe(false);
+    titulo.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
+    expect(preview.hidden).toBe(true);
+    expect(calls.loaded).toBe(0);
   });
 });

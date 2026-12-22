@@ -46,7 +46,7 @@ function fakeSolver(cuantos = 1) {
   };
 }
 
-const filas = () => [...document.querySelectorAll("#saved-configs-list tbody tr")];
+const filas = () => [...document.querySelectorAll("#saved-configs-list tr.config-row")];
 const botonesGuardar = () => document.querySelectorAll('#saved-configs-list [data-action="save-solver"]').length;
 const botonesBorrar = () => document.querySelectorAll('#saved-configs-list [data-action="delete"]').length;
 
@@ -399,7 +399,7 @@ describe("el panel del generador (monolito real, motor doblado)", () => {
   it("la búsqueda esconde los profesores que no encajan", async () => {    await bootPanel();
     await flush();
 
-    const items = () => [...document.querySelectorAll(".solver-prof-item")];
+    const items = () => [...document.querySelectorAll("#solver-filters-panel .solver-prof-item")];
     expect(items()).toHaveLength(2);
 
     const buscador = document.getElementById("solver-prof-search");

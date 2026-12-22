@@ -65,59 +65,68 @@ const guardarComo = async (nombre) => {
   await flush();
 };
 
-describe("los bloqueos y la comparación (monolito real)", () => {
-  it("el panel de bloqueos se pliega y despliega", async () => {
+describe("los filtros de configuraciones y la comparación (monolito real)", () => {
+  const panelFiltros = () => document.getElementById("block-filters-panel");
+
+  it("sustituye el antiguo botón de Bloqueos por Grupos llenos y Bloquear profesores", async () => {
     await bootUgrApp({ subjects: [FFT, CA] });
     await flush();
 
-    const body = desplegar();
-    expect(body.style.display).toBe("block");
-    panelBloqueos().querySelector("#btn-toggle-block-filters").click();
-    expect(panelBloqueos().querySelector(".block-filters-body").style.display).toBe("none");
+    const panel = panelFiltros();
+    expect(panel.querySelector("#btn-toggle-block-filters")).toBeNull();
+    expect(textOf("#block-filters-panel")).toContain("Grupos llenos");
+    expect(textOf("#block-filters-panel")).toContain("Bloquear profesores");
+
+    // Los dos plegables del panel de configuraciones se abren y cierran.
+    const fullBtn = panel.querySelector("#btn-toggle-full-groups-cfg");
+    const fullBody = panel.querySelector("#solver-full-groups-body-cfg");
+    expect(fullBody.style.display).toBe("none");
+    fullBtn.click();
+    expect(fullBody.style.display).toBe("block");
+    fullBtn.click();
+    expect(fullBody.style.display).toBe("none");
+
+    const profBtn = panel.querySelector("#btn-toggle-solver-profs-cfg");
+    const profBody = panel.querySelector("#solver-profs-body-cfg");
+    expect(profBody.style.display).toBe("none");
+    profBtn.click();
+    expect(profBody.style.display).toBe("block");
   });
 
-  it("bloquear una asignatura y un grupo deja su ficha, cuenta y se puede quitar", async () => {
+  it("los filtros de ambos paneles comparten estado y filtran las configuraciones guardadas", async () => {
     const app = await bootUgrApp({ subjects: [FFT, CA] });
     await flush();
-    desplegar();
+    clickSubject("FFT");
+    await flush();
+    await guardarComo("Con FFT");
+    expect(document.querySelectorAll("#saved-configs-list tr.config-row")).toHaveLength(1);
 
-    // El desplegable de grupos se rellena al elegir asignatura.
-    const sel = panelBloqueos().querySelector("#block-subject-select");
+    const panel = panelFiltros();
+    panel.querySelector("#btn-toggle-full-groups-cfg").click();
+    const sel = panel.querySelector("#full-group-subject-cfg");
     sel.value = "FFT";
     sel.dispatchEvent(new Event("change"));
-    const grupos = [...panelBloqueos().querySelectorAll("#block-subject-group option")].map((o) => o.value);
-    expect(grupos).toEqual(["", "A", "B"]);
-
-    elegirBloqueo("FFT", "B");
+    const grupo = panel.querySelector("#full-group-value-cfg");
+    grupo.value = "A";
+    panel.querySelector("#btn-add-full-group-cfg").click();
     await flush();
 
-    expect(app.store.dispatched.some((c) => c.type === "blocks/add" && c.payload.letra === "B")).toBe(true);
-    expect(textOf("#block-filters-panel")).toContain("FFT × Grupo B");
-    expect(textOf("#btn-toggle-block-filters")).toContain("Bloqueos (1)");
+    expect(JSON.parse(app.storage.getItem("ugr-solver-filters") || "[]")).toEqual([
+      { type: "fullGroups", value: ["FFT-A"], weight: 1 },
+    ]);
+    // El panel del generador refleja el mismo filtro.
+    expect(document.getElementById("btn-toggle-full-groups").textContent).toContain("(1)");
+    expect(textOf("#solver-filters-panel .block-filters-active")).toContain("FFT × Grupo A");
+    // Y la configuración guardada que usa ese grupo se oculta.
+    expect(document.querySelectorAll("#saved-configs-list tr.config-row")).toHaveLength(0);
+    expect(textOf("#saved-configs-list")).toContain("No hay resultados con los filtros actuales");
 
-    // La X del chip lo quita.
-    panelBloqueos().querySelector(".block-chip-remove").click();
+    // Quitar el chip desde el panel de configuración devuelve la fila.
+    panel.querySelector('[data-full-group-remove="FFT-A"]').click();
     await flush();
-    expect(app.store.dispatched.some((c) => c.type === "blocks/remove")).toBe(true);
-    expect(textOf("#btn-toggle-block-filters")).toContain("Bloqueos");
-  });
-
-  it("los topes de días se aplican, se recuerdan al repintar y se limpian", async () => {
-    const app = await bootUgrApp({ subjects: [FFT, CA] });
-    await flush();
-    const body = desplegar();
-
-    body.querySelector("#block-max-manana").value = "3";
-    body.querySelector("#block-max-tarde").value = "1";
-    body.querySelector("#btn-apply-day-filter").click();
-    await flush();
-
-    // El panel se repinta con los topes puestos y ofrece limpiarlos.
-    const repintado = panelBloqueos().querySelector(".block-filters-body");
-    expect(repintado.querySelector("#block-max-manana").value).toBe("3");
-    expect(repintado.querySelector("#block-max-tarde").value).toBe("1");
-    expect(repintado.querySelector("#btn-clear-day-filter")).not.toBeNull();
-    expect(app.legacy.getState().selectedSubjects).toEqual({});
+    expect(JSON.parse(app.storage.getItem("ugr-solver-filters") || "[]")).toEqual([]);
+    expect(document.getElementById("btn-toggle-full-groups").textContent).toBe("Grupos llenos");
+    expect(document.querySelectorAll("#saved-configs-list tr.config-row")).toHaveLength(1);
   });
 
   it("la comparación marca hasta cuatro horarios y pinta sus mini-calendarios", async () => {
