@@ -158,6 +158,35 @@ header p {
   background: transparent;
 }
 
+/* Acción auxiliar del nav: no cambia de vista, abre el modal de sugerencias. */
+.nav-action {
+  flex: 0 0 auto;
+  align-self: center;
+  margin-left: auto;
+  min-height: 32px;
+  padding: 5px 10px;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--accent);
+  font: 700 10px/1.4 var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background var(--transition), border-color var(--transition), color var(--transition);
+}
+
+.nav-action:hover {
+  background: var(--bg-alt);
+  border-color: currentColor;
+}
+
+.nav-action:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
 /* ─── Avisos de mundo ─────────────────────────────────────── */
 .sample-banner {
   max-width: 1440px;

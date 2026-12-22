@@ -291,6 +291,8 @@
     await ensureProfesoresView();
     // La de compartir: monta el diálogo y mira si la URL trae un enlace.
     await ensureShareView();
+    // El modal de sugerencias: su botón vive en el nav y se enlaza al montarlo.
+    await ensureSuggestionsView();
     const savedConfigsView = getSavedConfigsView();
     if (savedConfigsView) savedConfigsView.loadFromStorage();
     // La vista de materias vive en ESM (features/subjects.js). Se monta
@@ -2013,6 +2015,39 @@
         });
     }
     return ugrShareInitPromise;
+  }
+
+  // ─── Features ESM: modal de sugerencias ────────────────────
+  // Mismo patrón que las demás: import dinámico, instancia y promesa cacheadas.
+  // El botón del nav y su ventana son HTML estático; la vista los enlaza y
+  // envía por EmailJS con las claves públicas que inyecta Vite.
+  let ugrSuggestionsView = null;
+  let ugrSuggestionsInitPromise = null;
+
+  function getSuggestionsView() {
+    return ugrSuggestionsView;
+  }
+
+  function ensureSuggestionsView() {
+    if (ugrSuggestionsView) return Promise.resolve(ugrSuggestionsView);
+    if (!ugrSuggestionsInitPromise) {
+      ugrSuggestionsInitPromise = import('./src/ui/suggestions.js')
+        .then(({ createSuggestions }) => {
+          ugrSuggestionsView = createSuggestions({
+            document,
+            window,
+            notify: showToast,
+          });
+          ugrSuggestionsView.setup();
+          return ugrSuggestionsView;
+        })
+        .catch((err) => {
+          console.error('[ugr] suggestions view no pudo iniciarse', err);
+          ugrSuggestionsInitPromise = null;
+          return null;
+        });
+    }
+    return ugrSuggestionsInitPromise;
   }
 
   // ─── Features ESM: vista del catálogo y del paquete ────────

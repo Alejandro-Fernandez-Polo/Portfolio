@@ -39,6 +39,7 @@
    marcado o en una clase propia; se respeta y no se redecide aquí. */
 #import-wizard-modal .modal { max-width: 780px; }
 #share-modal .modal { max-width: 480px; }
+#suggestions-modal .modal { max-width: 520px; }
 #package-modal .modal { max-width: 520px; }
 .profesor-modal { max-width: 620px; }
 .asignatura-modal { max-width: 560px; }
@@ -316,14 +317,16 @@
   font-size: 12px;
 }
 /* ─── Enlace cifrado (compartir) ─────────────────────────────── */
-.share-form {
+.share-form,
+.suggestions-form {
   display: flex;
   flex: 1 1 auto;
   flex-direction: column;
   min-height: 0;
 }
 
-.share-desc {
+.share-desc,
+.suggestions-desc {
   margin: 0 0 12px;
   color: var(--text-light);
   font-size: 12px;

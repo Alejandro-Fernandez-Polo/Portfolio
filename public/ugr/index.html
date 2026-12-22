@@ -53,6 +53,7 @@
     <button type="button" class="nav-tab active" data-view="horario" aria-current="page">Horario</button>
     <button type="button" class="nav-tab" data-view="datos">Datos</button>
     <button type="button" class="nav-tab" data-view="progreso">Progreso</button>
+    <button type="button" id="btn-suggestions" class="nav-action" aria-haspopup="dialog" aria-controls="suggestions-modal">Sugerencias</button>
   </nav>
 
   <!--
@@ -749,6 +750,31 @@
     </div>
   </div>
 
+  <!-- Modal: sugerencias y consejos (mismo envío EmailJS que el contacto del portfolio) -->
+  <div id="suggestions-modal" class="modal-overlay" role="dialog" aria-modal="true"
+       aria-labelledby="suggestions-title" aria-describedby="suggestions-desc" hidden>
+    <div class="modal suggestions-modal">
+      <div class="modal-header">
+        <h2 id="suggestions-title">Sugerencias</h2>
+        <button type="button" class="modal-close-btn" id="suggestions-close" aria-label="Cerrar">&times;</button>
+      </div>
+      <form id="suggestions-form" class="suggestions-form" novalidate>
+        <div class="modal-body">
+          <p id="suggestions-desc" class="suggestions-desc">¿Algo que mejorar en la aplicación o en los datos? Cuéntamelo y me llegará directo al correo. Es anónima: no hace falta nombre ni email.</p>
+          <div class="form-field">
+            <label for="suggestions-message">Tu sugerencia</label>
+            <textarea id="suggestions-message" name="message" rows="6" maxlength="4000" placeholder="Cuéntame qué mejorarías…" required></textarea>
+          </div>
+          <p id="suggestions-error" class="form-error" role="alert" hidden></p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="suggestions-cancel">Cancelar</button>
+          <button type="submit" class="btn btn-primary" id="suggestions-submit">Enviar sugerencia</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Modal: paquete cifrado del autor -->
   <div id="package-modal" class="modal-overlay" role="dialog" aria-modal="true"
        aria-labelledby="package-modal-title" aria-describedby="package-hint" hidden>
@@ -897,6 +923,7 @@
   <script src="/ugr/vendor/driver.js"></script>
   <script src="/ugr/src/monitoring/config.js"></script>
   <script src="/ugr/src/monitoring/init.js"></script>
+  <script src="/ugr/src/contact/config.js"></script>
   <script src="/ugr/data.js"></script>
   <script src="/ugr/docentes.js"></script>
   <script src="/ugr/app.js"></script>
