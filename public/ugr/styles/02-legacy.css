@@ -1,0 +1,1444 @@
+/* ═══════════════════════════════════════════════════════════════
+   UGR Horario - Hoja heredada (solo las reglas que aún ganan)
+   Las reglas totalmente sobrescritas por las capas 03–07 se retiraron;
+   lo que queda es lo que esas capas todavía no redefinen.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ─── Header ──────────────────────────────────────────────── */
+
+/* Conmutador de mundo (datos de muestra ⇄ personales). Vive en la cabecera
+   para que el aviso de «de muestra» se vea en todas las vistas. */
+.header-world {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.8rem;
+}
+
+.sample-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 0.75rem;
+  max-width: 1600px;
+  margin: 0.75rem auto 0;
+  padding: 0.5rem 0.75rem;
+  background: var(--warning-tint);
+  border: 1px solid var(--warning);
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+}
+.sample-banner[hidden] { display: none; }
+.world-status {
+  max-width: 1600px;
+  margin: 0.5rem auto 0;
+  padding: 0 0.25rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-align: center;
+}
+.world-status:empty { display: none; }
+
+/* ─── Main ────────────────────────────────────────────────── */
+
+/* ─── Panel ───────────────────────────────────────────────── */
+
+.panel h2 {
+  font-size: 1.1rem;
+  color: var(--primary);
+  margin-bottom: 0.6rem;
+  border-bottom: 2px solid var(--primary);
+  padding-bottom: 0.4rem;
+}
+
+.panel-header h2 { margin-bottom: 0; border-bottom: none; padding-bottom: 0; }
+
+.config-field input,
+.config-field select {
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 0.95rem;
+  transition: border var(--transition);
+}
+.config-field input:focus,
+.config-field select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: var(--focus-halo);
+}
+
+/* ─── Summary bar ─────────────────────────────────────────── */
+
+/* ─── Tabs ────────────────────────────────────────────────── */
+.tabs {
+  display: flex;
+  gap: 0;
+  margin-bottom: 1rem;
+  border-bottom: 2px solid var(--border);
+}
+.tab {
+  padding: 0.6rem 1.2rem;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-light);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  transition: all var(--transition);
+}
+
+.tab.active {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+  font-weight: 600;
+}
+
+/* ─── Subject cards ───────────────────────────────────────── */
+
+.course-group-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0;
+  margin-bottom: 0.5rem;
+}
+.course-group-header h3 {
+  font-size: 1rem;
+  color: var(--primary);
+}
+
+.course-group-header .btn-select-all:hover {
+  background: var(--primary);
+  color: var(--text-inverse);
+}
+
+.subject-card:hover {
+  border-color: var(--accent);
+  box-shadow: 0 2px 8px rgba(0,102,204,0.15);
+}
+
+.subject-card.has-conflict {
+  border-color: var(--danger);
+  background: var(--danger-tint);
+}
+
+/* Dificultad de la asignatura (T = teoría, P = prácticas): dos puntos con su
+   inicial. El bloque es un botón que abre la ficha, pero se lee como dato. */
+.subject-card .subject-diff {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.3rem;
+  padding: 0;
+  background: none;
+  border: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+.subject-diff-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+  font-size: 0.62rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.subject-card .check-indicator {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  color: var(--text-inverse);
+}
+
+.subject-card .check-indicator.unchecked {
+  background: var(--border);
+}
+
+/* ─── Calendar header row ─────────────────────────────────── */
+
+.calendar-header-row h2 { margin-bottom: 0; border-bottom: none; padding-bottom: 0; }
+
+.btn-toggle:hover { background: var(--accent); color: var(--text-inverse); }
+.btn-toggle .toggle-icon { font-size: 0.65rem; margin-right: 0.2rem; }
+.btn-toggle.open .toggle-icon { transform: rotate(180deg); }
+
+/* ─── Calendar view toggle (semana / lista) ───────────────── */
+
+.btn-view {
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--accent);
+  background: var(--surface);
+  color: var(--accent);
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: all var(--transition);
+}
+.btn-view:hover {
+  background: var(--accent-dark);
+  border-color: var(--accent-dark);
+  color: var(--text-inverse);
+}
+.btn-view[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--text-inverse);
+  font-weight: 700;
+}
+
+/* ─── Calendar compact mode (zoom por hueco) ─────────────── */
+
+#btn-view-compact[hidden] {
+  display: none;
+}
+#calendar.is-compact .cal-hour-empty {
+  display: none;
+}
+
+/* ─── Group configuration (compact) ──────────────────────── */
+
+.group-option:hover {
+  background: var(--surface-hover);
+}
+
+.group-option input[type="radio"] {
+  margin: 0;
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+}
+
+.group-option .group-schedule {
+  font-size: 0.6rem;
+  color: var(--text-light);
+  margin-top: 0.05rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem;
+}
+
+.group-option .group-schedule .session.practice {
+  background: var(--warning-tint);
+}
+
+.prof-name {
+  font-size: 0.68rem;
+  color: var(--text);
+  font-weight: 500;
+}
+/* El nombre abre la ficha: es un botón, pero se lee como texto, con un
+   subrayado punteado como única pista de que se puede pulsar. */
+.prof-name-btn {
+  font-family: inherit;
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: var(--primary);
+  background: none;
+  border: none;
+  border-bottom: 1px dotted var(--accent);
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+}
+.prof-name-btn:hover { color: var(--accent); }
+
+/* El nombre de la asignatura en la lista de datos abre su ficha: mismo patrón
+   que el nombre del profesor. */
+.ficha-name-btn {
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--primary);
+  background: none;
+  border: none;
+  border-bottom: 1px dotted var(--accent);
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+}
+.ficha-name-btn:hover { color: var(--accent); }
+
+.dificultad-badge {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: var(--radius);
+  font-size: 0.55rem;
+  font-weight: 600;
+  color: var(--text-inverse);
+  margin-left: 0.2rem;
+  vertical-align: middle;
+}
+
+.dificultad-legend .legend-item { display: flex; align-items: center; gap: 0.25rem; }
+.dificultad-legend .legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  border: 1px solid var(--text-light);
+  flex-shrink: 0;
+}
+.legend-conflict-swatch {
+  width: 14px;
+  height: 10px;
+  border: 2px solid var(--danger);
+  background: var(--danger-tint);
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+.diff-cyan    { background-color: var(--diff-cyan); }
+.diff-verde   { background-color: var(--diff-verde); }
+.diff-amarillo{ background-color: var(--diff-amarillo); }
+.diff-naranja { background-color: var(--diff-naranja); }
+.diff-rojo    { background-color: var(--diff-rojo); }
+.diff-negro   { background-color: var(--diff-negro); }
+.diff-gris    { background-color: var(--diff-gris); }
+
+/* ─── Calendar ────────────────────────────────────────────── */
+
+.cal-header {
+  background: var(--primary);
+  color: var(--text-inverse);
+  padding: 0.5rem;
+  text-align: center;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+.cal-time {
+  background: var(--bg-alt);
+  padding: 0.3rem 0.4rem;
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--text-light);
+  border-bottom: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+}
+.cal-cell {
+  border-bottom: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  min-height: 40px;
+  position: relative;
+}
+.cal-event {
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  border-radius: var(--radius-sm);
+  padding: 2px 4px;
+  font-size: 0.65rem;
+  overflow: hidden;
+  cursor: pointer;
+  z-index: 1;
+  line-height: 1.2;
+  transition: opacity var(--transition);
+  min-height: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+}
+.cal-event:hover {
+  opacity: 0.85;
+  z-index: 10;
+}
+.cal-event:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+  z-index: 20;
+}
+.event-diff-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.event-diff-dot.mini {
+  width: 5px;
+  height: 5px;
+}
+.cal-event .event-label {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cal-event .event-type {
+  font-size: 0.6rem;
+  opacity: 0.8;
+}
+.cal-event.conflict {
+  outline: 2px solid var(--danger);
+  outline-offset: -1px;
+  animation: pulse-conflict 1.5s infinite;
+}
+@keyframes pulse-conflict {
+  0%, 100% { outline-color: var(--danger); }
+  50% { outline-color: #ff6b6b; }
+}
+
+/* Subject colors */
+.cal-event[data-subject="FFT"]  { background: #e3f2fd; color: #1565c0; border-left: 3px solid #1565c0; }
+.cal-event[data-subject="ALEM"] { background: #f3e5f5; color: #7b1fa2; border-left: 3px solid #7b1fa2; }
+.cal-event[data-subject="SO"]   { background: #e8f5e9; color: #2e7d32; border-left: 3px solid #2e7d32; }
+.cal-event[data-subject="SCD"]  { background: #fff3e0; color: #e65100; border-left: 3px solid #e65100; }
+.cal-event[data-subject="DDSI"] { background: #e0f7fa; color: #00695c; border-left: 3px solid #00695c; }
+.cal-event[data-subject="IG"]   { background: #fce4ec; color: #c62828; border-left: 3px solid #c62828; }
+.cal-event[data-subject="ISE"]  { background: #f1f8e9; color: #558b2f; border-left: 3px solid #558b2f; }
+.cal-event[data-subject="IA"]   { background: #ede7f6; color: #4527a0; border-left: 3px solid #4527a0; }
+.cal-event[data-subject="DSD"]  { background: #e1f5fe; color: #0277bd; border-left: 3px solid #0277bd; }
+.cal-event[data-subject="DS"]   { background: #f3e5f5; color: #6a1b9a; border-left: 3px solid #6a1b9a; }
+.cal-event[data-subject="DIU"]  { background: #e8f5e9; color: #1b5e20; border-left: 3px solid #1b5e20; }
+.cal-event[data-subject="SG"]   { background: #fff3e0; color: #ef6c00; border-left: 3px solid #ef6c00; }
+.cal-event[data-subject="SIBW"] { background: #e0f7fa; color: #00838f; border-left: 3px solid #00838f; }
+.cal-event[data-subject="DBA"]  { background: #fce4ec; color: #d32f2f; border-left: 3px solid #d32f2f; }
+.cal-event[data-subject="DGP"]  { background: #f1f8e9; color: #689f38; border-left: 3px solid #689f38; }
+.cal-event[data-subject="LP"]   { background: #ede7f6; color: #5e35b1; border-left: 3px solid #5e35b1; }
+.cal-event[data-subject="MDA"]  { background: #e8eaf6; color: #3949ab; border-left: 3px solid #3949ab; }
+.cal-event[data-subject="PGV"]  { background: #fff8e1; color: #ffa000; border-left: 3px solid #ffa000; }
+.cal-event[data-subject="SSO"]  { background: #e0f2f1; color: #00796b; border-left: 3px solid #00796b; }
+.cal-event[data-subject="CEGE"] { background: #f3e5f5; color: #7b1fa2; border-left: 3px solid #7b1fa2; }
+.cal-event[data-subject="DI"]   { background: #e8f5e9; color: #2e7d32; border-left: 3px solid #2e7d32; }
+.cal-event[data-subject="EISI"] { background: #e0f7fa; color: #00695c; border-left: 3px solid #00695c; }
+.cal-event[data-subject="AO"]   { background: #f3e5f5; color: #9c27b0; border-left: 3px solid #9c27b0; }
+.cal-event[data-subject="NTP"]  { background: #e8f5e9; color: #388e3c; border-left: 3px solid #388e3c; }
+.cal-event[data-subject="PPR"]  { background: #fff3e0; color: #f57c00; border-left: 3px solid #f57c00; }
+.cal-event[data-subject="CA"]   { background: #e8eaf6; color: #283593; border-left: 3px solid #283593; }
+.cal-event[data-subject="FP"]   { background: #f9fbe7; color: #827717; border-left: 3px solid #827717; }
+.cal-event[data-subject="FS"]   { background: #fce4ec; color: #880e4f; border-left: 3px solid #880e4f; }
+.cal-event[data-subject="ES"]   { background: #e0f7fa; color: #006064; border-left: 3px solid #006064; }
+.cal-event[data-subject="IES"]  { background: #fff8e1; color: #f57f17; border-left: 3px solid #f57f17; }
+.cal-event[data-subject="LMD"]  { background: #f3e5f5; color: #4a148c; border-left: 3px solid #4a148c; }
+.cal-event[data-subject="MP"]   { background: #e8f5e9; color: #1b5e20; border-left: 3px solid #1b5e20; }
+.cal-event[data-subject="TOC"]  { background: #e1f5fe; color: #01579b; border-left: 3px solid #01579b; }
+.cal-event[data-subject="EC"]   { background: #fff3e0; color: #bf360c; border-left: 3px solid #bf360c; }
+.cal-event[data-subject="ED"]   { background: #ede7f6; color: #311b92; border-left: 3px solid #311b92; }
+.cal-event[data-subject="PDOO"] { background: #e0f2f1; color: #004d40; border-left: 3px solid #004d40; }
+.cal-event[data-subject="ALG"]  { background: #ffebee; color: #b71c1c; border-left: 3px solid #b71c1c; }
+.cal-event[data-subject="AC"]   { background: #f1f8e9; color: #33691e; border-left: 3px solid #33691e; }
+.cal-event[data-subject="FBD"]  { background: #e3f2fd; color: #0d47a1; border-left: 3px solid #0d47a1; }
+.cal-event[data-subject="FIS"]  { background: #fce4ec; color: #c2185b; border-left: 3px solid #c2185b; }
+.cal-event[data-subject="FR"]   { background: #fffde7; color: #f9a825; border-left: 3px solid #f9a825; }
+.cal-event[data-subject="MC"]   { background: #efebe9; color: #3e2723; border-left: 3px solid #3e2723; }
+
+/* ─── Conflicts ───────────────────────────────────────────── */
+#conflicts-panel {
+  border-left: 4px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding-left: 0.7rem;
+}
+#conflicts-panel.has-conflicts {
+  border-left-color: var(--danger);
+}
+
+.conflict-icon {
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+/* ─── Summary ─────────────────────────────────────────────── */
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.summary-stat {
+  text-align: center;
+  padding: 0.8rem;
+  background: var(--bg-alt);
+  border-radius: var(--radius);
+}
+
+.turno-badge.mañana { background: var(--warning-tint); color: #856404; }
+.turno-badge.tarde { background: #d1ecf1; color: #0c5460; }
+.turno-badge.mixed { background: #e2e3e5; color: #383d41; }
+.empty-state {
+  color: var(--muted);
+  font-style: italic;
+  text-align: center;
+  padding: 1rem;
+}
+
+/* ─── Buttons ─────────────────────────────────────────────── */
+
+.btn-primary {
+  background: var(--primary);
+  color: var(--text-inverse);
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--primary-light);
+}
+.btn-secondary {
+  background: var(--accent);
+  color: var(--text-inverse);
+}
+.btn-secondary:hover:not(:disabled) {
+  background: var(--accent-dark);
+}
+.btn-danger {
+  background: transparent;
+  color: var(--danger);
+  border: 1px solid var(--danger);
+}
+.btn-danger:hover {
+  background: var(--danger);
+  color: var(--text-inverse);
+}
+
+/* ─── Saved Configs ──────────────────────────────────────── */
+
+.save-config-row input {
+  flex: 1;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+  transition: border var(--transition);
+}
+.save-config-row input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: var(--focus-halo);
+}
+
+.saved-configs-table th,
+.saved-configs-table td {
+  padding: 0.45rem 0.6rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.saved-configs-table tbody tr {
+  transition: background var(--transition);
+}
+
+/* Qué asignaturas deja fuera un horario generado con tope: va bajo el nombre,
+   en la misma celda, para poder comparar dos filas de un vistazo. */
+
+.col-count, .col-manana, .col-tarde, .col-prof {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.col-freedays {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.col-actions {
+  display: flex;
+  gap: 0.3rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+.pagination .btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-fav:hover {
+  transform: scale(1.2);
+}
+.btn-sm {
+  padding: 0.3rem 0.6rem;
+  font-size: 0.75rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  border: none;
+  font-weight: 500;
+  transition: all var(--transition);
+}
+.btn-sm.btn-secondary {
+  background: var(--accent);
+  color: var(--text-inverse);
+}
+.btn-sm.btn-secondary:hover {
+  background: var(--accent-dark);
+}
+.btn-sm.btn-danger {
+  background: transparent;
+  color: var(--danger);
+  border: 1px solid var(--danger);
+}
+.btn-sm.btn-danger:hover {
+  background: var(--danger);
+  color: var(--text-inverse);
+}
+
+/* ─── Block Filters ─────────────────────────────────────────── */
+
+.block-filters-toggle {
+  font-size: 0.78rem;
+}
+
+.block-chip-remove:hover {
+  color: #a71d2a;
+}
+
+.block-filter-select {
+  padding: 0.3rem 0.4rem;
+  font-size: 0.78rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+.block-filter-input {
+  width: 50px;
+  padding: 0.3rem 0.4rem;
+  font-size: 0.78rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  text-align: center;
+}
+
+/* ─── Data Section ─────────────────────────────────────────── */
+
+.catalog-row {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  margin-bottom: 0.9rem;
+}
+
+.saved-configs-header-actions {
+  display: flex;
+  gap: 0.3rem;
+  flex-shrink: 0;
+}
+
+/* ─── Navigation ───────────────────────────────────────────── */
+
+.nav-tab {
+  padding: 0.7rem 1.5rem;
+  border: none;
+  background: var(--surface);
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-light);
+  border-bottom: 3px solid transparent;
+  transition: all var(--transition);
+  flex: 1;
+  text-align: center;
+}
+
+.nav-tab.active {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+  font-weight: 600;
+}
+
+/* ─── Manage Table ─────────────────────────────────────────── */
+.manage-table-wrapper {
+  overflow-x: auto;
+}
+/* Cabecera pegajosa en las tablas largas: las marca src/ui/sticky-headers.js
+   midiendo la tabla contra la ventana. El contenedor deja de desplazar
+   (`is-tall`) para que la cabecera se pegue a la ventana, o se queda con el
+   scroll y un tope de alto (`is-tall-scroll`) cuando la tabla no cabe a lo
+   ancho; el porqué, en el comentario de ese módulo. */
+.manage-table-wrapper.is-tall { overflow: visible; }
+.manage-table-wrapper.is-tall-scroll {
+  max-height: calc(100vh - 2rem);
+  overflow: auto;
+}
+.is-tall thead th,
+.is-tall-scroll thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.manage-table th {
+  background: var(--primary);
+  color: var(--text-inverse);
+  padding: 0.6rem 0.8rem;
+  text-align: left;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.manage-table td {
+  padding: 0.5rem 0.8rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+.manage-table tr:hover td {
+  background: var(--surface-hover);
+}
+
+/* ─── Progreso: créditos del grado y menciones ──────────────── */
+.progress-mencion-picker {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.75rem 0;
+}
+
+/* ─── Menciones en la parrilla de asignaturas ───────────────── */
+/* Un color por mención: una franja a la izquierda de la tarjeta y una etiqueta
+   con el código. El color solo no basta (no se lee), así que la etiqueta lo
+   dice; la franja del núcleo común va en gris para que las menciones destaquen. */
+
+/* ─── Paquete cifrado del autor (panel de catálogo) ─────────── */
+
+/* ─── Lista de asignaturas: tipo y filtro por mención ───────── */
+/* Un color por mención y, dentro de cada una, un tono claro para sus optativas
+   y otro más oscuro para sus obligatorias (que en el plan son «Obligatoria de
+   Rama»). El núcleo común —básicas y obligatorias de todos— va en gris, para
+   que las menciones se distingan de un vistazo. */
+
+/* ─── Ficha del profesor (modal) y listado del claustro ─────── */
+#profesor-modal .modal { max-width: 620px; }
+
+/* Ficha de asignatura: dificultad y descripción del plan, por modalidad. */
+
+.profesor-ficha-entry.is-focus {
+  background: var(--surface-hover);
+  border-left-color: var(--accent);
+}
+.profesor-ficha .dificultad-badge,
+.profesores-table .dificultad-badge { font-size: 0.68rem; }
+
+/* Aviso de que las opiniones que siguen son de ejemplo: se lee antes que ellas,
+   con el mismo tono de aviso que la banda de la muestra. */
+
+.profesores-search { max-width: 260px; }
+
+/* Pista de procedencia de los nombres: ni los del horario están inventados ni
+   los que faltan aquí son un error. Disponible en el panel de grupos y en la
+   pestaña de datos. */
+.profesores-hint,
+.group-config-hint {
+  font-size: 0.78rem;
+  color: var(--muted);
+  background: var(--bg-alt);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-md);
+  padding: 0.5rem 0.6rem;
+  margin-bottom: 0.6rem;
+}
+
+/* ─── Profesores propios: alta, importación y prompt ───────── */
+
+.profesores-ignore { margin: 0; }
+
+.profesores-status:empty { display: none; }
+
+/* Marca de las valoraciones propias: van por encima del catálogo. */
+.prof-own-badge {
+  margin-left: 0.4rem;
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.1rem 0.35rem;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: #fff;
+  vertical-align: middle;
+}
+
+.profesor-prompt-hint { font-size: 0.82rem; color: var(--text-light); margin: 0 0 0.6rem; }
+.profesor-prompt-text {
+  width: 100%;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.72rem;
+  line-height: 1.4;
+  background: var(--bg-alt);
+  color: var(--text);
+  resize: vertical;
+}
+
+.form-field textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: var(--focus-halo);
+}
+
+.form-error {
+  margin: 0.4rem 0 0;
+  padding: 0.5rem 0.6rem;
+  background: var(--danger-tint);
+  border: 1px solid var(--danger);
+  border-radius: var(--radius-sm);
+  color: var(--danger);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+.form-error[hidden] { display: none; }
+
+.modal-actions .btn-danger { margin-right: auto; }
+.modal-actions .btn[hidden] { display: none; }
+
+/* ─── Modal ────────────────────────────────────────────────── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: var(--z-modal);
+  padding: 1rem;
+}
+
+.modal-header h2 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: var(--primary);
+  border: none;
+  padding: 0;
+}
+
+/* ─── Share dialog (enlace cifrado #data=) ─────────────────── */
+.modal-overlay[hidden] { display: none; }
+
+.share-result[hidden] { display: none; }
+#share-link {
+  width: 100%;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+  background: var(--bg-alt);
+  color: var(--text);
+}
+
+/* ─── Form Fields ──────────────────────────────────────────── */
+
+.form-field input,
+.form-field select {
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+  transition: border var(--transition);
+}
+.form-field input:focus,
+.form-field select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: var(--focus-halo);
+}
+
+.text-muted {
+  color: var(--text-light);
+  font-size: 0.8rem;
+  font-style: italic;
+}
+
+/* ─── Modal Groups ─────────────────────────────────────────── */
+
+.modal-subgroup-header {
+  font-size: 0.8rem;
+  margin-bottom: 0.3rem;
+}
+
+/* ─── Tooltip ─────────────────────────────────────────────── */
+.tooltip {
+  position: fixed;
+  background: var(--primary-dark);
+  color: var(--text-inverse);
+  padding: 0.6rem 0.8rem;
+  border-radius: var(--radius);
+  font-size: 0.8rem;
+  max-width: 300px;
+  z-index: var(--z-tooltip);
+  pointer-events: none;
+  box-shadow: var(--shadow-lg);
+  line-height: 1.4;
+}
+
+.tooltip .tt-prof {
+  font-size: 0.7rem;
+  margin-top: 0.15rem;
+  font-style: italic;
+  opacity: 0.9;
+}
+.tooltip .tt-type {
+  font-size: 0.7rem;
+  opacity: 0.8;
+}
+
+/* ─── Toast ───────────────────────────────────────────────── */
+#toast-container {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: var(--z-toast);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.toast {
+  padding: 0.8rem 1.2rem;
+  border-radius: var(--radius);
+  color: var(--text-inverse);
+  font-size: 0.85rem;
+  box-shadow: var(--shadow-lg);
+  animation: slideIn 0.3s ease, fadeOut 0.3s ease 2.7s forwards;
+  max-width: 350px;
+}
+.toast.success { background: var(--success); }
+.toast.error { background: var(--danger); }
+.toast.info { background: var(--accent); }
+@keyframes slideIn {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+@keyframes fadeOut {
+  to { opacity: 0; transform: translateY(10px); }
+}
+
+/* ─── Footer ──────────────────────────────────────────────── */
+
+/* ─── Responsive ──────────────────────────────────────────── */
+@media (max-width: 768px) {
+
+  .panel-header { flex-direction: column; align-items: flex-start; }
+  
+  .summary-grid { grid-template-columns: 1fr 1fr; }
+
+  .group-config-item { flex: 1 1 100%; min-width: 0; }
+  .group-config-columns { flex-direction: column; gap: 0.3rem; }
+  .calendar-header-row { flex-wrap: wrap; gap: 0.5rem; }
+  .save-config-row { flex-direction: column; }
+  .saved-configs-table { font-size: 0.75rem; }
+  .saved-configs-table th, .saved-configs-table td { padding: 0.35rem 0.4rem; }
+  .saved-configs-table .col-turno { display: none; }
+  .saved-configs-table th[data-sort="turno"] { display: none; }
+  .block-filter-row { flex-direction: column; align-items: stretch; }
+  
+  .nav-tab { font-size: 0.85rem; padding: 0.6rem 1rem; }
+
+  .modal-session-row { flex-wrap: wrap; }
+  .manage-table { font-size: 0.75rem; }
+  .manage-table th, .manage-table td { padding: 0.4rem 0.5rem; }
+  .data-actions { flex-direction: column; }
+  .data-actions .btn { width: 100%; }
+
+  .saved-configs-header-actions { flex-wrap: wrap; }
+  .pagination { flex-wrap: wrap; gap: 0.5rem; font-size: 0.8rem; }
+  .saved-configs-toolbar { flex-wrap: wrap; }
+  #saved-configs-list { overflow-x: auto; }
+}
+
+.filter-select {
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 0.8rem;
+  margin-left: auto;
+}
+
+/* ─── Compare modal ─────────────────────────────────────── */
+
+.compare-side {
+  overflow-x: auto;
+  border-right: 1px solid var(--border);
+}
+.compare-side:last-child {
+  border-right: none;
+}
+.compare-label {
+  position: sticky;
+  top: 0;
+  background: var(--primary);
+  color: var(--text-inverse);
+  padding: 0.6rem 1rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-align: center;
+  z-index: 2;
+}
+
+.mini-calendar .cal-time {
+  font-size: 0.65rem;
+  min-height: 30px;
+}
+
+.mini-calendar .cal-event {
+  font-size: 0.55rem;
+  min-height: 14px;
+  padding: 1px 3px;
+}
+.mini-calendar .event-type {
+  display: none;
+}
+
+/* Botón flotante comparar */
+#btn-compare-floating {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: var(--z-toast);
+  box-shadow: var(--shadow-lg);
+  font-weight: 600;
+  padding: 0.7rem 1.2rem;
+}
+
+@media (max-width: 768px) {
+  
+  .compare-side { border-right: none; border-bottom: 1px solid var(--border); }
+  .compare-side:last-child { border-bottom: none; }
+  #btn-compare-floating { bottom: 1rem; right: 1rem; font-size: 0.85rem; }
+}
+
+@media (max-width: 480px) {
+  .tabs { flex-direction: column; }
+  .tab { text-align: center; }
+}
+
+/* ─── Panel de control unificado ──────────────────────────── */
+
+.control-panel-solver {
+  margin-top: 0.6rem;
+}
+
+.control-panel-block h3 {
+  font-size: 0.95rem;
+  color: var(--primary);
+  margin-bottom: 0.5rem;
+}
+
+/* ─── Solver / Generación de horarios ─────────────────────── */
+
+#solver-panel #solver-topk,
+#solver-panel #solver-max-subjects {
+  width: 5rem;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.solver-filter-row input[type="number"] {
+  width: 4rem;
+  padding: 0.3rem 0.4rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.solver-day-check {
+  font-size: 0.85rem;
+}
+/* «Ignorar profesores»: casilla de modo, con algo más de peso visual
+   que el resto de filtros porque cambia qué se genera y qué se muestra. */
+
+.solver-progress {
+  height: 8px;
+  width: 100%;
+  background: var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  margin-bottom: 0.5rem;
+}
+
+.solver-status {
+  font-size: 0.85rem;
+  color: var(--muted);
+  min-height: 1.1rem;
+}
+/* Mismo grupo por curso: las dos casillas se apilan para que la segunda, que
+   depende de la primera, quede debajo y se lea como su consecuencia. */
+
+.solver-same-group input:disabled,
+.solver-same-group:has(input:disabled) {
+  color: var(--muted);
+}
+/* Mensaje de la comprobación de viabilidad. Solo el bloqueo (no hay ninguna
+   combinación) se tiñe de aviso; el «no se pudo comprobar» se queda neutro. */
+.solver-feasibility {
+  font-size: 0.85rem;
+  color: var(--muted);
+  min-height: 1.1rem;
+}
+
+/* Solver: bloqueo de profesores */
+
+#solver-prof-search {
+  width: 100%;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-muted);
+  color: var(--text);
+  margin-bottom: 0.5rem;
+}
+
+/* Solver: select de preferencia */
+#solver-strategy {
+  padding: 0.3rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--text);
+}
+
+/* ─── Asistente de importación de catálogo ──────────────────── */
+#import-wizard-modal {
+  display: none;
+}
+#import-wizard-modal.wizard-open {
+  display: flex;
+}
+
+.wizard-step-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  color: var(--text-light);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.2rem 0.65rem;
+}
+
+.wizard-step-indicator.active {
+  border-color: var(--accent);
+  color: var(--primary);
+  background: rgba(0, 102, 204, 0.08);
+}
+
+.wizard-step-indicator.skipped {
+  opacity: 0.45;
+  text-decoration: line-through;
+}
+.wizard-panel {
+  display: none;
+}
+.wizard-panel.active {
+  display: block;
+}
+
+.wizard-panel textarea {
+  width: 100%;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8rem;
+  resize: vertical;
+  transition: border var(--transition);
+}
+.wizard-panel textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: var(--focus-halo);
+}
+
+.wizard-map-field select {
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 0.85rem;
+  background: var(--surface);
+  transition: border var(--transition);
+}
+.wizard-map-field select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: var(--focus-halo);
+}
+
+.wizard-sample table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.75rem;
+  margin-bottom: 0.4rem;
+}
+.wizard-sample th,
+.wizard-sample td {
+  border: 1px solid var(--border);
+  padding: 0.3rem 0.45rem;
+  text-align: left;
+  white-space: nowrap;
+}
+.wizard-sample th {
+  background: var(--bg);
+  font-weight: 600;
+}
+
+.wizard-errors th {
+  background: var(--bg);
+  font-weight: 600;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Dashboard de progreso — pestaña "Progreso"
+   Solo clases nuevas: reutiliza tokens existentes, .manage-table y
+   .empty-state. El color nunca es la única señal: cada barra y badge
+   va acompañado de texto con el dato.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ─── Barras por curso ───────────────────────────────────── */
+
+.progress-bar-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+  margin-bottom: 0.25rem;
+}
+
+/* Con ECTS en curso el bloque de cifras se apila: arriba lo superado y debajo
+   lo superado + en curso, en un tono más suave para que no compitan. */
+
+.progress-bar-meta-enrolled {
+  opacity: 0.7;
+}
+.progress-bar-track {
+  height: 14px;
+  width: 100%;
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+  /* Dos tramos (superado y en curso) se colocan uno junto al otro. */
+  display: flex;
+}
+.progress-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--success);
+  border-radius: 999px;
+  flex: 0 0 auto;
+  transition: width 0.15s linear;
+}
+/* El tramo en curso va rallado: distingue lo que se está cursando de lo ya
+   superado sin depender solo del color. */
+.progress-bar-fill-enrolled {
+  display: block;
+  height: 100%;
+  flex: 0 0 auto;
+  background: repeating-linear-gradient(45deg, var(--muted) 0 2px, var(--surface) 2px 8px);
+  transition: width 0.15s linear;
+}
+/* Con dos tramos, cada uno redondea solo su borde exterior y el interior queda
+   recto: así se tocan sin el hueco que dejarían dos esquinas curvas. */
+
+/* Fila agregada del plan: separada visualmente de los cursos. */
+
+.progress-bar-row.is-plan .progress-bar-fill {
+  background: var(--accent);
+}
+
+/* ─── Proyección ─────────────────────────────────────────── */
+.progress-projection-text {
+  font-size: 0.9rem;
+  color: var(--text);
+  background: var(--surface-muted);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-md);
+  padding: 0.6rem 0.8rem;
+  margin-bottom: 0.5rem;
+}
+
+/* ─── Tablas (asignaturas y equivalencias) ───────────────── */
+
+/* Separador de curso dentro de .manage-table: gana a .manage-table th. */
+.progress-table .progress-course-sep th {
+  background: var(--surface-muted);
+  color: var(--text);
+  text-align: left;
+  font-size: 0.8rem;
+  padding: 0.45rem 0.8rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.progress-status-select {
+  padding: 0.35rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.85rem;
+  transition: border-color var(--transition);
+}
+.progress-status-select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: var(--focus-halo);
+}
+.progress-status-select:disabled {
+  background: var(--surface-muted);
+  color: var(--muted);
+  cursor: not-allowed;
+}
+/* ─── Convalidaciones ─────────────────────────────────────── */
+/* La sección vive dentro de Progreso y se despliega con su botón: el
+   contenedor es el marco y el panel el bloque que se muestra u oculta. */
+.progress-convalidaciones {
+  margin-top: 1.25rem;
+  border-top: 1px solid var(--border);
+  padding-top: 0.35rem;
+}
+
+/* Campos del formulario: en dos columnos cuando hay sitio y apilados en
+   pantallas estrechas. Cada campo agrupa etiqueta, control y —si lo tiene— la
+   lista de lo ya añadido, para que la rejilla no separe el control de su
+   etiqueta. Se alinean arriba porque las listas de chips dan alturas distintas. */
+
+.convalidaciones-campos label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+  /* Dos líneas reservadas: así los controles de la misma fila quedan alineados
+     aunque una etiqueta larga ocupe más que las demás. */
+  min-height: 2.6em;
+}
+.convalidaciones-campos input,
+.convalidaciones-campos select {
+  width: 100%;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.85rem;
+}
+.convalidaciones-campos input:focus,
+.convalidaciones-campos select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: var(--focus-halo);
+}
+/* Créditos: cuando los suma la app el campo está bloqueado, y atenuado se lee
+   como «esto lo pone la aplicación, no lo escribas tú». */
+.convalidaciones-campos input.is-readonly,
+.convalidaciones-campos input[readonly] {
+  background: var(--surface-muted);
+  cursor: default;
+}
+/* Control + botón «Añadir» en la misma fila: el botón mete al control lo que
+   tenga dentro, así que se leen como una sola unidad. El input/select cede el
+   ancho (`min-width: 0`) para que el botón no se comprima. */
+
+.convalidaciones-anadir .btn {
+  flex: 0 0 auto;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+/* Lista de lo ya añadido (orígenes y destinos): chips con su botón de quitar.
+   Vacía no ocupa ni pinta nada, para que el formulario no salga con huecos. */
+
+/* El chip de créditos libres no es una asignatura: el borde discontinuo lo
+   distingue de un vistazo del resto de destinos. */
+
+/* El botón de quitar es una ✕ sin fondo: el borde del chip ya marca el grupo y
+   su `aria-label` dice qué quita. El foco visible lo pone el :focus-visible
+   global, pero aquí se refuerza en :hover para que sea un objetivo claro. */
+
+/* Botones de estado más pequeños que los de la fila: van en grupo. */
+.btn-small {
+  padding: 0.35rem 0.7rem;
+  font-size: 0.78rem;
+}
+/* El botón del estado actual se marca con borde y fondo: el color no es la
+   única señal — además lleva aria-pressed. */
+.btn-small.is-activo {
+  background: var(--primary);
+  color: var(--text-inverse);
+}
+/* Grupos de convalidaciones (pendientes / rechazadas / aprobadas). */
+
+/* Cada fila: tarjeta con borde y sombra suave, con los datos arriba y los
+   botones abajo. */
+
+.convalidaciones-fila-main {
+  display: grid;
+  gap: 0.2rem;
+  font-size: 0.85rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Destino fuera del catálogo: se marca con borde discontinuo y texto en un
+   tono de aviso, no solo con color. */
+
+/* La etiqueta de una asignatura convalidada: cuenta como superada sin tener
+   estado marcado a mano, así que sin explicarla parecería un error del cálculo. */
+
+/* ─── Suspensos ───────────────────────────────────────────── */
+/* El input de suspensos va junto al selector de estado: más estrecho y
+   alineado con él. */
+
+.progress-fails:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: var(--focus-halo);
+}
+.progress-fails:disabled {
+  background: var(--surface-muted);
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+/* ─── Backup / restore ────────────────────────────────────── */
+.progress-backup {
+  margin-top: 1.25rem;
+  border-top: 1px solid var(--border);
+  padding-top: 0.35rem;
+}
+
+/* Qué incluye el respaldo: la etiqueta y el desplegable van juntos para que el
+   texto se lea como parte del control. */
+
+.progress-backup-sections .filter-select {
+  padding: 0.3rem 0.5rem;
+}
+/* Altura reservada: sin ella, cada mensaje de estado desplaza la tabla. */
+
+/* ─── Accesibilidad ──────────────────────────────────────── */
+
+/* ─── Responsive ─────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .progress-bar-head {
+    flex-wrap: wrap;
+    gap: 0.2rem;
+  }
+}
+@media (max-width: 480px) {
+  .progress-bar-meta {
+    white-space: normal;
+  }
+  /* El botón «Añadir» cae debajo del control: en la misma fila no cabe el texto
+     que se está escribiendo en el origen. */
+  .convalidaciones-anadir {
+    flex-wrap: wrap;
+  }
+}

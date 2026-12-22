@@ -1,0 +1,2253 @@
+/* ═══════════════════════════════════════════════════════════════
+   /ugr · capa de la vista Horario
+
+   Solo los componentes de esta pantalla: selección de asignaturas, panel del
+   generador, calendario, configuración de grupos, acciones y configuraciones
+   guardadas. Se carga la última: estilos heredados → tokens → capa base →
+   esta. Todo el color entra por tokens; aquí no hay ni un literal de color.
+
+   Regla que explica media hoja: superficie plana, filete de 1 px, mono en las
+   cifras y en las micro-etiquetas, acento lima solo para la acción principal,
+   lo seleccionado y el estado activo. Radios: 6 superficies, 4 controles,
+   3 marcas, 999 únicamente en píldoras de estado.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ─── Selección de asignaturas ─────────────────────────────── */
+
+.course-group {
+  margin-bottom: 18px;
+}
+
+.course-group-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 6px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.course-group-header h3 {
+  margin: 0;
+  color: var(--text-light);
+}
+
+/* Botón sin clase `.btn` en el marcado: se viste aquí entero. */
+.course-group-header .btn-select-all {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 5px 10px;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font: 600 11px/1.2 var(--font-sans);
+  cursor: pointer;
+  transition: background var(--transition), border-color var(--transition), color var(--transition);
+}
+
+.course-group-header .btn-select-all:hover {
+  background: var(--bg-alt);
+  border-color: var(--text-light);
+}
+
+.course-group-header .btn-select-all:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.subjects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 6px;
+  align-items: stretch;
+}
+
+/* ─── Tarjeta de asignatura ────────────────────────────────── */
+/* Se lee como fila de panel: fondo, filete de 1 px y una franja de mención a
+   la izquierda (::before, más abajo). El estado no se pinta con relleno a
+   pantalla completa: borde y marca, que no cansan al recorrer 90 tarjetas. */
+.subject-card {
+  position: relative;
+  overflow: hidden;
+  padding: 7px 9px 7px 13px;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color var(--transition), background var(--transition);
+}
+
+.subject-card:hover {
+  border-color: var(--text-light);
+}
+
+.subject-card.selected {
+  background: var(--card-bg);
+  border-color: var(--accent);
+}
+
+/* El conflicto manda sobre lo seleccionado: conviene verlo aunque la materia
+   esté marcada. */
+.subject-card.has-conflict {
+  border-color: var(--danger);
+}
+
+.subject-card:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Franja de mención: 4 px pegados al borde izquierdo, con los radios de la
+   tarjeta para que no asome por la esquina redondeada. */
+.subject-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--mencion-comun);
+  border-radius: var(--radius) 0 0 var(--radius);
+}
+
+.subject-card.mencion-csi::before { background: var(--mencion-csi); }
+.subject-card.mencion-is::before { background: var(--mencion-is); }
+.subject-card.mencion-ti::before { background: var(--mencion-ti); }
+.subject-card.mencion-si::before { background: var(--mencion-si); }
+.subject-card.mencion-ic::before { background: var(--mencion-ic); }
+
+.subject-card .subject-code {
+  font: 600 10px/1.25 var(--font-mono);
+  letter-spacing: 0.06em;
+  color: var(--text);
+}
+
+.subject-card .subject-name {
+  margin: 1px 0 3px;
+  font: 12px/1.3 var(--font-sans);
+  color: var(--text);
+}
+
+.subject-card .subject-credits {
+  margin-top: 1px;
+  font: 600 9px/1.4 var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+.subject-etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 4px;
+  /* El indicador de seleccionado vive arriba a la derecha. */
+  padding-right: 22px;
+}
+
+.subject-tipo {
+  display: inline-flex;
+  align-items: center;
+  min-height: 16px;
+  padding: 0 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  font: 600 9px/1.4 var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+.subject-mencion {
+  display: inline-flex;
+  align-items: center;
+  min-height: 16px;
+  padding: 0 6px;
+  border-radius: var(--radius-pill);
+  font: 700 9px/1.4 var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  /* Los tokens de mención ya se invierten con el tema, así que la etiqueta
+     lleva el color de la superficie, no un blanco ni un negro fijos. */
+  background: var(--mencion-comun);
+  color: var(--bg);
+}
+
+.subject-card.mencion-csi .subject-mencion { background: var(--mencion-csi); }
+.subject-card.mencion-is .subject-mencion { background: var(--mencion-is); }
+.subject-card.mencion-ti .subject-mencion { background: var(--mencion-ti); }
+.subject-card.mencion-si .subject-mencion { background: var(--mencion-si); }
+.subject-card.mencion-ic .subject-mencion { background: var(--mencion-ic); }
+
+/* Una asignatura marcada como superada en Progreso: la tarjeta se tiñe y lleva
+   su etiqueta, pero ni se apaga ni se desmarca —sigue siendo seleccionable—.
+   El conflicto manda sobre el estado: es más urgente que «ya la aprobaste». */
+.subject-card.is-passed {
+  background: var(--success-tint);
+  border-color: var(--success);
+}
+
+.subject-card.is-passed.has-conflict {
+  border-color: var(--danger);
+}
+
+.subject-superada {
+  display: inline-flex;
+  align-items: center;
+  min-height: 16px;
+  padding: 0 6px;
+  border: 1px solid var(--success);
+  border-radius: var(--radius-pill);
+  font: 700 9px/1.4 var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--success);
+}
+
+/* Cifras y códigos de dificultad de la asignatura (T / P). Es un botón que
+   abre la ficha: se lee como dato, pero conserva el alto táctil. */
+.subject-card .subject-diff {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 24px;
+  padding: 1px 0;
+  background: none;
+  border: 0;
+  color: var(--text-light);
+  font: 700 10px/1.4 var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.subject-card .subject-diff:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.subject-diff-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  color: var(--text-light);
+}
+
+.subject-diff-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-pill);
+}
+
+/* Marca de selección: cuadrado pequeño; lleno de acento solo al marcar. */
+.subject-card .check-indicator {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-marca);
+  background: transparent;
+  color: var(--text-light);
+  font: 700 10px/1 var(--font-mono);
+}
+
+.subject-card .check-indicator.checked {
+  background: var(--accent-bg);
+  border-color: var(--accent-bg);
+  color: var(--on-accent);
+}
+
+/* Escala de dificultad: el punto lleva el tono vivo (el que se ve a 10 px),
+   y la regla nombra solo los puntos: la insignia tiene su propio par de
+   color y texto, y con un selector tan ancho se quedaba sin letra legible. */
+#view-horario .legend-dot.diff-cyan,
+#view-horario .subject-diff-dot.diff-cyan,
+#calendar .event-diff-dot.diff-cyan { background-color: var(--diff-cyan-vivo); }
+#view-horario .legend-dot.diff-verde,
+#view-horario .subject-diff-dot.diff-verde,
+#calendar .event-diff-dot.diff-verde { background-color: var(--diff-verde-vivo); }
+#view-horario .legend-dot.diff-amarillo,
+#view-horario .subject-diff-dot.diff-amarillo,
+#calendar .event-diff-dot.diff-amarillo { background-color: var(--diff-amarillo-vivo); }
+#view-horario .legend-dot.diff-naranja,
+#view-horario .subject-diff-dot.diff-naranja,
+#calendar .event-diff-dot.diff-naranja { background-color: var(--diff-naranja-vivo); }
+#view-horario .legend-dot.diff-rojo,
+#view-horario .subject-diff-dot.diff-rojo,
+#calendar .event-diff-dot.diff-rojo { background-color: var(--diff-rojo-vivo); }
+#view-horario .legend-dot.diff-negro,
+#view-horario .subject-diff-dot.diff-negro,
+#calendar .event-diff-dot.diff-negro { background-color: var(--diff-negro-vivo); }
+#view-horario .legend-dot.diff-gris,
+#view-horario .subject-diff-dot.diff-gris,
+#calendar .event-diff-dot.diff-gris { background-color: var(--diff-gris-vivo); }
+
+/* ─── Pie de paginación de las configuraciones ────────────── */
+/* Mismo pie que las tablas de Datos: «‹ Anterior · Página X de Y · Siguiente ›». */
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin-top: 12px;
+}
+
+.pagination .page-info {
+  font: 700 10px/1.4 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+/* ─── Generador + calendario, lado a lado ─────────────────── */
+/* La misma composición que el resto: el generador es un panel de mandos
+   estrecho y el calendario se queda con el ancho que sobra. */
+.horario-grid {
+  display: grid;
+  grid-template-columns: minmax(300px, 360px) minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+
+/* El generador acompaña mientras se recorre el calendario. */
+.horario-grid > #control-panel {
+  position: sticky;
+  top: 14px;
+}
+
+@media (max-width: 1100px) {
+  .horario-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .horario-grid > #control-panel {
+    position: static;
+  }
+}
+
+/* ─── Barra de mandos de la vista ──────────────────────────── */
+/* Cuatrimestre, mención y apellido dentro del panel de asignaturas: es la
+   fila de filtros de la lista que tiene debajo, no una pantalla aparte. */
+.horario-toolbar {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding-top: 10px;
+  margin-bottom: 12px;
+  border-top: 1px solid var(--border);
+}
+
+/* Las pestañas se alinean con los controles, no con sus rótulos. */
+.horario-toolbar .tabs {
+  margin-top: 20px;
+}
+
+/* El cuatrimestre se elige como en Progreso: botones con borde y el activo
+   relleno de acento, no una pestaña con filete inferior. */
+.horario-toolbar .tabs {
+  width: auto;
+  border-bottom: 0;
+}
+
+.horario-toolbar .tab {
+  margin: 0;
+  min-height: 32px;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-light);
+}
+
+.horario-toolbar .tab + .tab {
+  margin-left: 2px;
+}
+
+.horario-toolbar .tab.active {
+  background: var(--accent-bg);
+  border-color: var(--accent-bg);
+  color: var(--on-accent);
+}
+
+.horario-toolbar-fields {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 12px 20px;
+}
+
+.horario-toolbar-fields .config-field {
+  flex: 0 0 220px;
+}
+
+/* Sin menciones el módulo esconde el desplegable; su campo se va con él. */
+.horario-toolbar-fields .config-field:has(> select[hidden]) {
+  display: none;
+}
+
+/* El apellido no reparte subgrupos en la UGR: el campo vive en el marcado por
+   si la app cubre otras titulaciones, pero aquí no se enseña. `display: flex`
+   de `.config-field` gana al `[hidden]` del navegador, así que hace falta la
+   regla. */
+.horario-toolbar-fields .config-field[hidden] {
+  display: none;
+}
+
+/* ─── Panel del generador: cabecera y contadores ───────────── */
+
+.control-panel-header {
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.summary-bar {
+  font: 600 10px/1.5 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  font-variant-numeric: tabular-nums;
+}
+
+.summary-bar #selected-count,
+.summary-bar #total-subjects,
+.summary-bar #total-credits {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.credit-meta {
+  color: var(--success);
+  font-weight: 700;
+}
+
+.credit-meta.over {
+  color: var(--danger);
+}
+
+/* Sin `display`: el JS lo esconde con el atributo `hidden`. */
+.control-panel-empty {
+  padding: 12px;
+  background: transparent;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-sm);
+  font: 11px/1.5 var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--text-light);
+}
+
+/* ─── Panel del generador: barra de herramientas ───────────── */
+
+/* Sin filete propio: el único separador del panel es el de la cabecera. */
+.control-panel-solver {
+  padding-top: 10px;
+}
+
+/* #solver-panel es el contenedor de los filtros, las acciones y el progreso. */
+#solver-panel .solver-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 10px 0;
+  padding: 8px 10px;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+#solver-panel .solver-actions label {
+  font: 700 10px/1.4 var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+#solver-panel #solver-topk,
+#solver-panel #solver-max-subjects {
+  width: 5rem;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.solver-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-bottom: 8px;
+}
+
+.solver-filter-row label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  font: 11px/1.4 var(--font-mono);
+  letter-spacing: 0.04em;
+  color: var(--text-light);
+}
+
+.solver-filter-row input[type="number"] {
+  width: 4rem;
+  text-align: center;
+  font-family: var(--font-mono);
+}
+
+.solver-filter-label {
+  font: 700 10px/1.4 var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+/* Cambia qué se genera y qué se muestra, así que pesa más que el resto de
+   filtros sin salirse del vocabulario (mono, mayúsculas). */
+.solver-ignore-docents {
+  font-weight: 700;
+  color: var(--text);
+}.solver-same-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  font: 11px/1.4 var(--font-sans);
+  color: var(--text);
+}
+
+.solver-filter-row .solver-same-group {
+  flex-basis: 100%;
+}
+
+.solver-same-group:has(input:disabled) {
+  color: var(--text-light);
+}
+
+.solver-progress {
+  height: 6px;
+  margin-bottom: 8px;
+  background: var(--border);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+
+#solver-progress-fill {
+  height: 100%;
+  width: 0;
+  background: var(--accent-bg);
+  transition: width 0.15s linear;
+}
+
+.solver-status,
+.solver-feasibility {
+  margin: 0;
+  font: 11px/1.5 var(--font-mono);
+  letter-spacing: 0.04em;
+  color: var(--text-light);
+  font-variant-numeric: tabular-nums;
+}
+
+.solver-feasibility.is-blocking {
+  padding: 6px 8px;
+  background: var(--danger-tint);
+  border: 1px solid var(--danger);
+  border-radius: var(--radius-sm);
+  color: var(--danger);
+}
+
+/* Bloqueo de profesores: un cajón más dentro de la barra de filtros. Sin
+   filete superior: los separadores del panel se retiraron a propósito. */
+.solver-prof-block {
+  margin-top: 8px;
+  padding-top: 8px;
+}
+
+.solver-prof-body {
+  margin-top: 8px;
+  padding: 8px;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+#solver-prof-search {
+  width: 100%;
+  margin-bottom: 8px;
+  font-size: 12px;
+}
+
+.solver-prof-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.solver-prof-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  padding: 4px 6px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.solver-prof-item:hover {
+  background: var(--card-bg);
+}
+
+.solver-prof-diff {
+  flex: 0 0 auto;
+  width: 9px;
+  height: 9px;
+  border-radius: var(--radius-pill);
+}
+
+.solver-prof-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.solver-prof-meta {
+  flex: 0 0 auto;
+  font: 10px/1.4 var(--font-mono);
+  letter-spacing: 0.06em;
+  color: var(--text-light);
+  white-space: nowrap;
+}
+
+/* ─── Conflictos y resumen ─────────────────────────────────── */
+
+.control-panel-block {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+#conflicts-panel.has-conflicts h3 {
+  color: var(--danger);
+}
+
+.conflict-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 6px;
+  padding: 8px 10px;
+  background: var(--danger-tint);
+  border: 1px solid var(--border);
+  border-left: 2px solid var(--danger);
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--text);
+}
+
+.conflict-item:last-child {
+  margin-bottom: 0;
+}
+
+.conflict-icon {
+  flex: 0 0 auto;
+  color: var(--danger);
+  font: 700 12px/1.5 var(--font-mono);
+}
+
+.conflict-details {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.conflict-details strong {
+  color: var(--text);
+  font-weight: 700;
+}
+
+#conflicts-list .conflict-details span {
+  font: 10px/1.5 var(--font-mono);
+  letter-spacing: 0.06em;
+  color: var(--text-light);
+}
+
+#summary-content {
+  font-size: 11px;
+  color: var(--text);
+}
+
+/* Resumen compacto: las cuatro cifras en una línea, sin tarjetas. El turno y
+   los códigos de las asignaturas ya no se repiten aquí. */
+.summary-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 16px;
+  margin: 0;
+}
+
+.summary-stat {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  padding: 0;
+  background: none;
+}
+
+.summary-stat .stat-value {
+  font: 700 13px/1.3 var(--font-mono);
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.summary-stat .stat-label {
+  margin: 0;
+  font: 700 9px/1.3 var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+.turno-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  padding: 2px 10px;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  font: 700 10px/1.4 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+.turno-badge.mixed {
+  border-color: var(--warning);
+  color: var(--warning);
+}
+
+/* ─── Cabecera del calendario y controles de vista ─────────── */
+
+.calendar-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.calendar-header-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Botón de vista: el único que queda es «Compactar huecos». */
+.btn-view {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 6px 12px;
+  background: transparent;
+  border: 0;
+  color: var(--text-light);
+  font: 700 10px/1.4 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition);
+}
+
+.btn-view:hover {
+  background: var(--bg-alt);
+  color: var(--text);
+}
+
+.btn-view[aria-pressed="true"] {
+  background: var(--accent-bg);
+  color: var(--on-accent);
+}
+
+.btn-view:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+}
+
+#btn-view-compact {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-light);
+}
+
+#btn-view-compact:hover {
+  background: var(--bg-alt);
+  color: var(--text);
+}
+
+#btn-view-compact[aria-pressed="true"] {
+  background: var(--accent-bg);
+  border-color: var(--accent-bg);
+  color: var(--on-accent);
+}
+
+.btn-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 6px 12px;
+  background: transparent;
+  border: 1px solid var(--violet);
+  border-radius: var(--radius-sm);
+  color: var(--violet);
+  font: 700 10px/1.4 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition);
+}
+
+.btn-toggle:hover {
+  background: var(--bg-alt);
+}
+
+.btn-toggle.open {
+  background: var(--bg-alt);
+}
+
+.btn-toggle:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.btn-toggle .toggle-icon {
+  font-size: 9px;
+  line-height: 1;
+}
+
+/* ─── Configuración de grupos ──────────────────────────────── */
+
+#group-config {
+  margin-bottom: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.group-config-hint {
+  margin: 0 0 10px;
+  padding-left: 8px;
+  border-left: 2px solid var(--border);
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--text-light);
+}
+
+.group-config-grid {
+  display: flex;
+  gap: 8px;
+  padding-bottom: 4px;
+  overflow-x: auto;
+}
+
+.group-config-item {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 8px;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.group-config-item h3 {
+  margin: 0 0 6px;
+  font: 700 11px/1.4 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.group-config-columns {
+  display: flex;
+  gap: 8px;
+}
+
+.group-config-col {
+  flex: 1;
+  min-width: 0;
+}
+
+.group-config-col-label {
+  margin-bottom: 4px;
+  font: 700 9px/1.4 var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+.group-option {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  margin-bottom: 3px;
+  padding: 4px 6px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color var(--transition), background var(--transition);
+}
+
+.group-option:hover {
+  border-color: var(--text-light);
+}
+
+.group-option.selected {
+  background: var(--bg-alt);
+  border-color: var(--accent);
+}
+
+/* Turno preferente y subgrupo que toca por apellido: marcas de estado, cada
+   una con su token de estado. */
+.group-option.preferred {
+  border-left: 2px solid var(--success);
+}
+
+.group-option.preferred-practica {
+  border-left: 2px solid var(--warning);
+}
+
+.group-option .group-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.group-option .group-label {
+  font: 600 11px/1.3 var(--font-mono);
+  letter-spacing: 0.04em;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.group-option .group-schedule {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin-top: 2px;
+}
+
+.group-option .group-schedule .session {
+  display: inline-block;
+  padding: 1px 4px;
+  background: var(--bg);
+  border-radius: var(--radius-marca);
+  font: 600 9px/1.4 var(--font-mono);
+  letter-spacing: 0.04em;
+  color: var(--text-light);
+  white-space: nowrap;
+}
+
+.group-option .group-schedule .session.practice {
+  color: var(--violet);
+}
+
+.group-profesor {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  padding-top: 4px;
+  border-top: 1px solid var(--border);
+}
+
+.group-profesor .prof-name {
+  font-size: 11px;
+  color: var(--text);
+}
+
+/* Abre la ficha: se lee como texto enlazado, con alto táctil de control. */
+.group-profesor .prof-name-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-bottom: 1px dotted var(--border);
+  color: var(--text);
+  font: 500 11px/1.4 var(--font-sans);
+  text-align: left;
+  cursor: pointer;
+}
+
+/* Sin subrayado punteado bajo el nombre: el botón ya se reconoce por el
+   hover y la línea hacía que la tarjeta pareciera un formulario a medias. */
+.group-profesor .prof-name,
+.group-profesor .prof-name-btn {
+  border-bottom: 0;
+  text-decoration: none;
+}
+
+.group-profesor .prof-name-btn:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.group-profesor .prof-name-btn:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* La insignia de dificultad de esta vista es la misma que la de las tablas:
+   letra en el tono de la escala, relleno suave y filete del mismo color. Aquí
+   no se redefine: redefinirla con el id la dejaba con el fondo sólido del
+   `--diff-*` heredado, que es el «color más brillante» que se veía. */
+
+/* ─── Leyenda del calendario ───────────────────────────────── */
+
+.dificultad-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 0 0 10px;
+  padding: 8px 10px;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font: 10px/1.5 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+.legend-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dificultad-legend .legend-dot {
+  border: 0;
+  border-radius: var(--radius-pill);
+}
+
+.legend-dot {
+  flex: 0 0 auto;
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-pill);
+}
+
+.legend-conflict-swatch {
+  flex: 0 0 auto;
+  width: 14px;
+  height: 10px;
+  background: var(--danger-tint);
+  border: 1px solid var(--danger);
+  border-radius: var(--radius-marca);
+}
+
+/* Teoría y práctica se distinguen por el filete del evento, así que la leyenda
+   lo repite con el mismo código de color. */
+.legend-type-swatch {
+  flex: 0 0 auto;
+  width: 14px;
+  height: 10px;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-left: 2px solid var(--accent);
+  border-radius: var(--radius-marca);
+}
+
+.legend-type-swatch.is-practice {
+  border-left-color: var(--violet);
+}
+
+/* ─── Rejilla semanal ──────────────────────────────────────── */
+
+#calendar-wrapper {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Rejilla de datos: 6 columnas fijas (hora + 5 días). Los eventos se colocan
+   con `position: absolute` sobre su celda, así que la celda es el sistema de
+   referencia y la rejilla no se altera al pintarlos. */
+#calendar {
+  display: grid;
+  grid-template-columns: 64px repeat(5, 1fr);
+  min-width: 720px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+/* El JS puede ocultar la rejilla con el atributo `hidden`: sin este guardia,
+   el `display: grid` se lo comería. */
+#calendar[hidden] {
+  display: none;
+}
+
+#calendar .cal-header {
+  padding: 8px 6px;
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--text);
+  font: 700 10px/1.4 var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--text-light);
+}
+
+#calendar .cal-time {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 4px;
+  background: var(--bg-alt);
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  font: 600 10px/1.4 var(--font-mono);
+  letter-spacing: 0.04em;
+  color: var(--text-light);
+  font-variant-numeric: tabular-nums;
+}
+
+#calendar .cal-cell {
+  position: relative;
+  min-height: 44px;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+/* El marco del contenedor ya cierra la rejilla: sin esto, la última columna y
+   la última fila llevarían doble filete. */
+#calendar > :nth-child(6n) {
+  border-right: 0;
+}
+
+#calendar > :nth-last-child(-n + 6) {
+  border-bottom: 0;
+}
+
+/* Las horas de fuera del horario —anteriores a la primera clase y posteriores
+   a la última— no se pintan nunca: el JS les pone `cal-hour-empty`. Las celdas
+   siguen en el DOM, así que los eventos colocados no cambian de sitio. */
+#calendar .cal-hour-empty {
+  display: none;
+}
+
+/* «Compactar huecos» aprieta un paso más: retira también las horas vacías que
+   quedan en medio, que de fábrica se respetan como pausa entre asignaturas. */
+#calendar.is-compact .cal-hour-gap {
+  display: none;
+}
+
+/* Evento: bloque sobre `--bg-alt` con filete izquierdo de 2 px. El color del
+   filete marca la modalidad —acento en teoría, violeta en práctica—; el
+   conflicto lo pasa a rojo y lo tiñe. Va con el id delante porque el marcado
+   lleva `data-subject` y los estilos heredados pintaban un color distinto por
+   asignatura: aquí manda el tema. */
+#calendar .cal-event {
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 4px;
+  min-height: 18px;
+  padding: 2px 5px;
+  overflow: hidden;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-left: 2px solid var(--accent);
+  border-radius: var(--radius-marca);
+  color: var(--text);
+  font-size: 11px;
+  line-height: 1.15;
+  cursor: pointer;
+  transition: opacity var(--transition);
+}
+
+/* La práctica lleva el filete en violeta; el conflicto va después y manda. */
+#calendar .cal-event.is-practice {
+  border-left-color: var(--violet);
+}
+
+#calendar .cal-event:hover {
+  opacity: 0.9;
+  z-index: 10;
+}
+
+#calendar .cal-event:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 1px;
+  z-index: 20;
+}
+
+#calendar .cal-event .event-label {
+  font: 700 11px/1.2 var(--font-mono);
+  letter-spacing: 0.04em;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#calendar .cal-event .event-type {
+  font: 10px/1.2 var(--font-mono);
+  color: var(--text-light);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#calendar .event-diff-dot {
+  flex: 0 0 auto;
+  width: 9px;
+  height: 9px;
+  border-radius: var(--radius-pill);
+}
+
+#calendar .cal-event.conflict {
+  background: var(--danger-tint);
+  border-color: var(--danger);
+  border-left-color: var(--danger);
+  outline: 2px solid var(--danger);
+  outline-offset: -1px;
+  animation: cal-conflicto 1.6s ease-in-out infinite;
+}
+
+/* Pulso del conflicto: la leyenda lo anuncia como «borde rojo pulsante». */
+@keyframes cal-conflicto {
+  0%, 100% { outline-color: var(--danger); }
+  50% { outline-color: var(--bg-alt); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cal-event.conflict {
+    animation: none;
+  }
+}
+
+/* ─── Tooltip del evento ───────────────────────────────────── */
+/* El posicionamiento y el `display` los pone otro sitio (el JS mueve
+   `left`/`top` y alterna `style.display`): aquí solo el vestido. */
+.tooltip {
+  max-width: 300px;
+  padding: 8px 10px;
+  background: var(--card-bg);
+  border: 1px solid var(--text);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font: 11px/1.5 var(--font-mono);
+}
+
+.tooltip .tt-title {
+  margin-bottom: 4px;
+  font: 700 12px/1.4 var(--font-sans);
+  color: var(--text);
+}
+
+.tooltip .tt-prof,
+.tooltip .tt-type {
+  margin-top: 2px;
+  font-size: 10px;
+  color: var(--text-light);
+}
+
+/* Evento en conflicto: con qué solapa, en rojo y con el tramo de la otra
+   sesión. El filete lo separa del resto del tooltip. */
+.tooltip .tt-conflicts {
+  margin-top: 4px;
+  padding-top: 4px;
+  border-top: 1px solid var(--danger);
+  font-size: 10px;
+  line-height: 1.45;
+  color: var(--danger);
+}
+
+.tooltip .tt-conflicts strong {
+  font-weight: 700;
+}
+
+/* ─── Configuraciones guardadas ────────────────────────────── */
+
+.saved-configs-header-actions {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* Los botones de esta sección llegan como `.btn-sm` (28 px en la capa base):
+   aquí se les devuelve el alto táctil. */
+#saved-configs .btn {
+  min-height: 32px;
+}
+
+.save-config-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.save-config-row input {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+.saved-configs-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.saved-configs-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  color: var(--text);
+}
+
+/* Cabecera pegajosa: `src/ui/sticky-headers.js` marca la tabla larga
+   (`is-tall`) midiéndola, y la cabecera se pega a la ventana. El fondo tiene
+   que ser opaco para que las filas no se vean por debajo. */
+.saved-configs-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 8px 10px;
+  background: var(--bg-alt);
+  border-bottom: 1px solid var(--text);
+  font: 700 10px/1.4 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-align: left;
+  color: var(--text-light);
+  white-space: nowrap;
+  user-select: none;
+}
+
+.saved-configs-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: middle;
+  font-variant-numeric: tabular-nums;
+}
+
+.saved-configs-table tbody tr:hover {
+  background: var(--bg-alt);
+}
+
+.saved-configs-table th.sortable {
+  cursor: pointer;
+  transition: color var(--transition);
+}
+
+/* El texto de la cabecera ordenable es un botón real: mismo aspecto que el
+   `th`, pero enfocable y con Enter/Espacio. */
+.saved-configs-table .th-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.saved-configs-table .th-sort:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.saved-configs-table th.sortable:hover {
+  color: var(--text);
+}
+
+.saved-configs-table th.sort-active {
+  color: var(--accent);
+}
+
+.col-name {
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 600;
+}
+
+.config-excluded {
+  display: block;
+  margin-top: 2px;
+  font: 10px/1.5 var(--font-mono);
+  letter-spacing: 0.06em;
+  color: var(--text-light);
+}
+
+.col-count,
+.col-manana,
+.col-tarde,
+.col-prof,
+.col-deadhours,
+.col-freedays,
+.col-group {
+  text-align: center;
+  white-space: nowrap;
+}
+
+.col-manana { color: var(--warning); }
+.col-tarde { color: var(--violet); }
+.col-prof { color: var(--success); }
+.col-freedays { color: var(--text-light); }
+.col-turno { font-family: var(--font-mono); font-size: 11px; }
+
+.group-ok { color: var(--success); font-weight: 600; }
+.group-warn { color: var(--danger); font-weight: 600; }
+
+.col-actions-head {
+  text-align: right;
+}
+
+.col-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.col-fav-head {
+  width: 40px;
+  text-align: center;
+}
+
+.col-fav {
+  text-align: center;
+}
+
+.btn-fav {
+  display: inline-grid;
+  place-items: center;
+  min-width: 32px;
+  min-height: 32px;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--text-light);
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  transition: color var(--transition);
+}
+
+.btn-fav:hover {
+  color: var(--text);
+}
+
+.btn-fav.active {
+  color: var(--accent);
+}
+
+.btn-fav:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 10px 0;
+  font: 11px/1.5 var(--font-mono);
+  letter-spacing: 0.06em;
+  color: var(--text-light);
+}
+
+.page-info {
+  color: var(--text-light);
+}
+
+/* ─── Bloqueos ─────────────────────────────────────────────── */
+
+.block-filters-container {
+  margin-bottom: 10px;
+}
+
+.block-filters-body {
+  margin-top: 8px;
+  padding: 10px;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.block-filters-active {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.block-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 0 0 9px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font: 11px/1.4 var(--font-mono);
+  letter-spacing: 0.04em;
+  color: var(--text);
+}
+
+/* La × ocupa todo el alto del chip, así que el objetivo táctil es el chip
+   entero y no un carácter suelto. */
+.block-chip-remove {
+  align-self: stretch;
+  min-width: 26px;
+  padding: 0 6px;
+  background: transparent;
+  border: 0;
+  border-left: 1px solid var(--border);
+  color: var(--danger);
+  font: 700 13px/1 var(--font-mono);
+  cursor: pointer;
+}
+
+.block-chip-remove:hover {
+  background: var(--danger-tint);
+}
+
+.block-chip-remove:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+}
+
+.block-filters-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.block-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.block-filter-label {
+  min-width: 76px;
+  font: 700 10px/1.4 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+.block-filter-select {
+  font-size: 11px;
+}
+
+.block-filter-input {
+  width: 56px;
+  text-align: center;
+  font: 11px/1.4 var(--font-mono);
+}
+
+.day-filter-label {
+  font: 11px/1.4 var(--font-mono);
+  letter-spacing: 0.04em;
+  color: var(--text-light);
+}
+
+/* ─── Pantallas estrechas ──────────────────────────────────── */
+
+@media (max-width: 1100px) {
+  .subjects-grid {
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  }
+
+  #calendar {
+    grid-template-columns: 52px repeat(5, 1fr);
+  }
+
+  .saved-configs-table {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 768px) {
+  .subjects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .calendar-header-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .calendar-header-actions {
+    justify-content: flex-start;
+  }
+
+  /* La barra de filtros del panel de asignaturas se apila: pestañas en una
+     fila completa y los dos campos debajo, sin dejar una columna estrecha. */
+  .horario-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .horario-toolbar .tabs {
+    width: 100%;
+    flex-direction: row;
+    margin-top: 0;
+  }
+
+  .horario-toolbar .tab {
+    flex: 1 1 auto;
+    text-align: center;
+  }
+
+  .horario-toolbar-fields .config-field {
+    flex: 1 1 100%;
+  }
+
+  /* El grupo se apila: en una columna, la tira horizontal obligaría a
+     arrastrar para leer la tercera asignatura. */
+  .group-config-grid {
+    flex-direction: column;
+    overflow-x: visible;
+  }
+
+  #calendar {
+    grid-template-columns: 44px repeat(5, 1fr);
+    min-width: 600px;
+  }
+
+  .cal-event {
+    font-size: 10px;
+    padding: 2px 4px;
+  }
+
+  .cal-event .event-label {
+    font-size: 10px;
+  }
+
+
+  .block-filter-label {
+    min-width: 0;
+  }
+
+  .solver-filter-row {
+    gap: 6px 10px;
+  }
+}
+
+/* ─── Formulario del generador, en columna ─────────────────── */
+/* Rótulo arriba y control a lo ancho, como el panel de mandos del diseño: en
+   una columna de 360 px, una etiqueta y su campo en la misma línea dejan los
+   controles a 90 px y no se puede escribir. */
+#solver-panel .solver-filter-row {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+
+#solver-panel .solver-filter-row > label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 0;
+  font: 700 10px/1.4 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+/* Los campos de verdad van debajo del rótulo y ocupan el ancho. Las casillas
+   (días, mismo grupo) se quedan en su línea con su texto. */
+#solver-panel .solver-filter-row > label:not(.solver-day-check):not(.solver-same-group) {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+}
+
+/* Solo los campos de verdad: una casilla a lo ancho se come la línea. */
+#solver-panel .solver-filter-row > label input:not([type="checkbox"]),
+#solver-panel .solver-filter-row > label select {
+  width: 100%;
+}
+
+/* Días libres: píldoras que se encienden al marcarlas. La casilla nativa se
+   oculta pero sigue siendo el control —nombre accesible, teclado y lector de
+   pantalla intactos—; el clic en la píldora la marca. */
+#solver-panel .solver-filter-row:has(.solver-day-check) {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+/* El rótulo ocupa su línea y las píldoras van debajo. */
+#solver-panel .solver-filter-row:has(.solver-day-check) .solver-filter-label {
+  flex-basis: 100%;
+  margin-bottom: 2px;
+}
+
+#solver-panel .solver-filter-row > label.solver-day-check {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--bg-alt);
+  font: 600 11px/1.4 var(--font-sans);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color var(--transition), background var(--transition);
+}
+
+#solver-panel .solver-filter-row > label.solver-day-check:hover {
+  border-color: var(--text-light);
+}
+
+#solver-panel .solver-filter-row > label.solver-day-check:has(input:checked) {
+  background: var(--accent-bg);
+  border-color: var(--accent-bg);
+  color: var(--on-accent);
+}
+
+#solver-panel .solver-filter-row > label.solver-day-check:has(input:focus-visible) {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+#solver-panel .solver-filter-row > label.solver-day-check input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+#solver-panel .solver-filter-row > label.solver-same-group {
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 24px;
+  font: 12px/1.4 var(--font-sans);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text);
+}
+
+/* Las dos cifras y la acción, sin la caja que las enmarcaba. */
+#solver-panel .solver-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  margin: 14px 0 0;
+  padding: 0;
+  background: none;
+  border: 0;
+}
+
+#solver-panel .solver-actions label {
+  margin-top: 8px;
+  justify-content: flex-start;
+  text-align: left;
+}
+
+#solver-panel #solver-topk,
+#solver-panel #solver-max-subjects {
+  width: 100%;
+  text-align: left;
+}
+
+#solver-panel #btn-solver-generate {
+  width: 100%;
+  min-height: 40px;
+  margin-top: 12px;
+}
+
+/* Los campos cortos van en filas de dos o tres: así el panel pasa de una
+   columna larguísima a un formulario de dos alturas. */
+#solver-panel .solver-filter-row:has(#solver-max-days) {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  gap: 4px 10px;
+}
+
+#solver-panel .solver-filter-row:has(#solver-prefer-turno) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: end;
+  gap: 4px 10px;
+}
+
+/* El turno ocupa la fila entera; las dos horas van debajo, a la par. */
+#solver-panel .solver-filter-row:has(#solver-prefer-turno) > label:first-child {
+  grid-column: 1 / -1;
+}
+
+/* Las dos cifras, en la misma línea. */
+#solver-panel .solver-actions:has(#solver-topk) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: end;
+  gap: 2px 12px;
+}
+
+#solver-panel .solver-actions #btn-solver-generate,
+#solver-panel .solver-actions #btn-solver-cancel {
+  grid-column: 1 / -1;
+}
+
+#solver-panel .solver-actions label {
+  margin-top: 4px;
+}
+
+/* El aviso de «selecciona asignaturas» también pesa menos. */
+#control-panel .control-panel-empty {
+  margin: 6px 0;
+  padding: 0;
+  border: 0;
+  font-size: 11px;
+}
+
+/* Conflictos: filete de color cuando los hay, sin caja alrededor del vacío. */
+#conflicts-panel {
+  border: 0;
+  padding: 12px 0 0;
+  border-top: 1px solid var(--border);
+}
+
+/* Con muchas asignaturas los solapes se acumulan y empujaban el resumen y los
+   botones fuera de la vista: la lista se queda con un alto máximo y se recorre
+   por dentro. El `tabindex` lo pone el JS solo cuando hay algo que recorrer. */
+#conflicts-list {
+  max-height: min(240px, 40vh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: 4px;
+}
+
+/* Pie del scroll: cuántos solapes hay y el botón de la siguiente tanda. Va
+   fuera de `#conflicts-list` para verse sin bajar hasta el final. */
+.conflicts-more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin: 6px 0 0;
+  font: 700 10px/1.4 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+.conflicts-more[hidden] {
+  display: none;
+}
+
+/* Textos del panel de grupos que iban con color en línea —y no pasaban AA en
+   claro—: ahora salen de tokens. */
+#group-config .group-turno {
+  font-weight: 400;
+  font-size: 0.65rem;
+  color: var(--text-light);
+}
+
+#group-config .session-empty {
+  color: var(--text-light);
+}
+
+#group-config .group-auto {
+  font-size: 0.6rem;
+  color: var(--success);
+}
+
+/* ─── Configurar grupos: tarjetas legibles ──────────────────── */
+/* Radio a la izquierda alineado con el nombre, sin la línea que cruzaba la
+   tarjeta a su altura, y separación limpia entre franjas y profesor. */
+#group-config .group-option {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 8px;
+  padding: 8px 10px;
+}
+
+#group-config .group-option > input[type="radio"] {
+  margin-top: 3px;
+}
+
+#group-config .group-schedule {
+  border-bottom: 0;
+  padding-bottom: 6px;
+}
+
+#group-config .group-profesor {
+  margin-top: 0;
+}
+
+#group-config .group-config-item {
+  padding: 10px;
+}
+
+/* ─── Configurar grupos con varias asignaturas ──────────────── */
+/* Con cuatro materias a la vez, cada columna quedaba en 240 px y las
+   insignias de dificultad se salían por el borde. Ahora las tarjetas bajan de
+   fila cuando no caben y la insignia envuelve en vez de desbordar. */
+#group-config .group-config-grid {
+  flex-wrap: wrap;
+  overflow-x: visible;
+}
+
+#group-config .group-config-item {
+  flex: 1 1 240px;
+}
+
+#group-config .dificultad-badge {
+  max-width: 100%;
+  white-space: normal;
+}
+
+/* ─── Configurar grupos: techo y recorrido interno ─────────── */
+/* De fábrica el panel no tiene tope: con seis materias o menos —tres filas de
+   dos— se ve entero y el calendario sigue a la vista. A partir de siete se
+   recorre por dentro (`.is-long`), con un alto que mide el JS sobre la sexta
+   tarjeta: las seis primeras entran de un vistazo y el scroll empieza en la
+   séptima. Aquí solo queda el comportamiento, no la medida. */
+#group-config-content {
+  padding-right: 6px;
+}
+
+#group-config-content.is-long {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Un punto más densas las tarjetas de grupo, que con seis se nota. */
+#group-config .group-option {
+  padding: 6px 8px;
+}
+
+#group-config .group-schedule .session {
+  padding: 0 4px;
+  font-size: 9px;
+}
+
+/* ─── Cada grupo, en dos líneas ────────────────────────────── */
+/* Antes cada opción era una torre de cuatro bloques (grupo, horario, filete y
+   profesor) de ~180 px. Ahora: grupo y horario en la primera línea, profesor e
+   insignia en la segunda. */
+/* Las franjas, en su propia línea: en dos columnas se cortaban al llegar al
+   borde de la tarjeta. La tarjeta sigue siendo corta: rótulo, franjas y
+   profesor, con 2-3 px entre medias. */
+#group-config .group-info {
+  display: block;
+  min-width: 0;
+}
+
+#group-config .group-label {
+  grid-area: label;
+  white-space: nowrap;
+}
+
+#group-config .group-schedule {
+  display: flex;
+  flex-wrap: wrap;
+  min-width: 0;
+  gap: 3px;
+  margin: 2px 0;
+  padding: 0;
+  border: 0;
+}
+
+/* Las franjas tampoco pueden empujar el ancho: si no caben, envuelven. */
+#group-config .group-schedule .session {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+#group-config .group-option {
+  overflow: hidden;
+  padding: 6px 8px;
+}
+
+#group-config .group-profesor {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* El techo de arriba recorta para no empujar el calendario, y con él se corta
+   el globo del desplegable. Mientras hay uno abierto, el panel deja de
+   recortar y el globo flota sobre lo que tenga debajo; al cerrarse vuelve. */
+#group-config-content.is-dropdown-open {
+  overflow: visible;
+}
+
+/* ─── Cada grupo, en una línea que envuelve ─────────────────── */
+/* La información es la misma —grupo, turno, franjas, profesor e insignia— pero
+   deja de ser una torre de bloques: los cinco datos van seguidos y la línea
+   envuelve sola cuando no caben. */
+#group-config .group-option {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 8px;
+  padding: 4px 8px;
+}
+
+/* Con `contents`, el rótulo, las franjas y el profesor pasan a ser hijos de la
+   fila: así se colocan uno tras otro sin la caja intermedia. */
+#group-config .group-info {
+  display: contents;
+}
+
+#group-config .group-schedule {
+  display: flex;
+  flex-wrap: wrap;
+  min-width: 0;
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+#group-config .group-profesor {
+  flex: 1 1 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* ─── Un grupo, una línea ──────────────────────────────────── */
+/* Toda la información del grupo —letra, turno, franjas, profesor e insignia—
+   en una sola fila, en vez de una tarjeta de 100 px. Como la fila ya no pide
+   tanto alto, las asignaturas van de dos en dos: cada tarjeta se queda con
+   media fila menos el hueco del reparto. */
+#group-config .group-config-item {
+  flex: 1 1 calc(50% - 4px);
+  max-width: calc(50% - 4px);
+}
+
+#group-config .group-option {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px 8px;
+  padding: 4px 8px;
+  min-height: 32px;
+}
+
+#group-config .group-info {
+  display: contents;
+}
+
+#group-config .group-schedule {
+  display: flex;
+  flex-wrap: wrap;
+  min-width: 0;
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+#group-config .group-profesor {
+  flex: 1 1 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+#group-config .group-profesor .dificultad-badge {
+  margin-left: auto;
+}
+
+/* ─── Desplegable propio de grupo ──────────────────────────── */
+/* El botón resume el grupo elegido y, al pulsarlo, se abre un globo con las
+   mismas filas: letra, turno, franjas, profesor e insignia. */
+#group-config .group-picker {
+  position: relative;
+  margin: 0 0 6px;
+}
+
+/* La flecha va clavada en la esquina: como la fila envuelve, en el flujo caía
+   en una línea propia al final y dejaba un hueco muerto debajo del grupo. */
+#group-config .group-picker-btn {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 3px 8px;
+  width: 100%;
+  min-height: 32px;
+  padding: 6px 24px 6px 10px;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font: 12px/1.4 var(--font-sans);
+  text-align: left;
+  cursor: pointer;
+}
+
+#group-config .group-picker-btn:hover {
+  border-color: var(--text-light);
+}
+
+#group-config .group-picker-btn[aria-expanded="true"] {
+  border-color: var(--accent);
+}
+
+#group-config .group-picker-caret {
+  position: absolute;
+  top: 8px;
+  right: 9px;
+  flex: none;
+  color: var(--text-light);
+}
+
+/* El punto del botón imita al radio de la fila, en pequeño. */
+#group-config .group-picker-radio {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  background: var(--accent-bg);
+}
+
+#group-config .group-picker-vacio {
+  color: var(--text-light);
+}
+
+#group-config .group-list {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  max-height: 300px;
+  overflow-y: auto;
+  padding: 6px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+}
+
+/* El profesor dentro del botón: mismo aspecto que en la fila, con clase
+   propia para no confundirse con el bloque del profesor de la lista. */
+#group-config .group-picker-prof {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+#group-config .group-picker-prof .prof-name {
+  white-space: normal;
+}
+
+/* ─── Pantallas estrechas: una asignatura por fila ─────────── */
+/* Debajo de 768 px, dos tarjetas por fila dejan la teoría y las prácticas en
+   columnas de 150 px. El bloque se apila y la tarjeta pierde el reparto de
+   media fila. Va al final a propósito: esas dos reglas tienen la misma
+   especificidad que las de arriba y solo así las pisa. */
+@media (max-width: 768px) {
+  #group-config .group-config-item {
+    flex: 1 1 auto;
+    max-width: none;
+  }
+}

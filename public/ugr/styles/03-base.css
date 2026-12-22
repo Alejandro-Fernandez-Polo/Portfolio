@@ -1,0 +1,391 @@
+/* ═══════════════════════════════════════════════════════════════
+   /ugr · capa base del rediseño (tema oscuro ⇄ claro)
+
+   Se carga después de los estilos heredados y antes de las capas de vista.
+   Aquí viven las superficies, la tipografía y los controles que comparten las
+   tres pantallas; las capas de vista (calendario, datos, progreso, modales)
+   solo añaden lo suyo. Todo el color entra por tokens: si un token cambia de
+   tema, esta capa no se entera.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ─── Lienzo ──────────────────────────────────────────────── */
+body {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.5;
+  background-color: var(--bg);
+  /* Trama de puntos muy tenue: da textura de papel técnico sin costar una
+     imagen, y en los dos temas sale del token --dots. */
+  background-image: radial-gradient(var(--dots) 1px, transparent 1.4px);
+  background-size: 18px 18px;
+  color: var(--text);
+}
+
+::selection {
+  background: var(--accent-bg);
+  color: var(--on-accent);
+}
+
+/* ─── Cabecera ────────────────────────────────────────────── */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  padding: 11px 24px;
+  text-align: left;
+  background: var(--card-bg);
+  background-image: none;
+  color: var(--text);
+  border-bottom: 1px solid var(--border);
+  box-shadow: none;
+  /* Deliberadamente no es `sticky`: las tablas largas pegan su cabecera a la
+     ventana, y una barra fija encima se la comería. */
+}
+
+header h1 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: 0;
+}
+
+header p {
+  margin: 2px 0 0;
+  font-size: 11px;
+  color: var(--text-light);
+  opacity: 1;
+}
+
+.header-world {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+
+.world-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  font: 700 10px/1.4 var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  color: var(--text-light);
+}
+
+.world-badge[data-scope="sample"] {
+  background: var(--accent-bg);
+  border-color: var(--accent-bg);
+  color: var(--on-accent);
+}
+
+.theme-toggle { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-width: 96px; }
+.theme-toggle .theme-ico { font-size: 14px; line-height: 1; }
+
+/* ─── Navegación ──────────────────────────────────────────── */
+#main-nav {
+  display: flex;
+  justify-content: flex-start;
+  gap: 2px;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 20px;
+  background: transparent;
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-tab {
+  flex: 0 0 auto;
+  margin-bottom: -1px;
+  padding: 10px 12px;
+  min-height: 38px;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  font: 700 10px/1.4 var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  cursor: pointer;
+}
+
+.nav-tab:hover { color: var(--text); }
+
+.nav-tab.active {
+  color: var(--text);
+  border-bottom-color: var(--accent);
+  background: transparent;
+}
+
+/* ─── Avisos de mundo ─────────────────────────────────────── */
+.sample-banner {
+  max-width: 1440px;
+  margin: 12px auto 0;
+  padding: 8px 12px;
+  background: var(--warning-tint);
+  border: 1px solid var(--warning);
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  color: var(--text);
+}
+
+.sample-banner strong { color: var(--text); }
+
+.world-status {
+  max-width: 1440px;
+  margin: 8px auto 0;
+  padding: 0 20px;
+  font: 10px/1.5 var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+/* ─── Lienzo de contenido ─────────────────────────────────── */
+main {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 14px 20px 24px;
+}
+
+.panel {
+  padding: 14px;
+  margin-bottom: 14px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: none;
+}
+
+/* Título de panel: micro-etiqueta monoespaciada con su cuadradito de acento.
+   Es el mismo gesto en las tres pantallas, y el que da el aire de consola. */
+.panel h2 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 12px;
+  padding: 0;
+  border: 0;
+  font: 700 10px/1.4 var(--font-mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+.panel h2::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-marca);
+  background: var(--accent);
+}
+
+.panel h3 {
+  margin: 0 0 8px;
+  font: 700 10px/1.4 var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.panel-header h2 { margin: 0; }
+
+/* ─── Controles ───────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 6px 12px;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font: 600 12px/1.2 var(--font-sans);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background var(--transition), border-color var(--transition), color var(--transition);
+}
+
+.btn:hover:not(:disabled) { background: var(--bg-alt); border-color: var(--text-light); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.btn.btn-primary {
+  background: var(--accent-bg);
+  border-color: var(--accent-bg);
+  color: var(--on-accent);
+  font-weight: 700;
+}
+.btn.btn-primary:hover:not(:disabled) {
+  background: var(--accent-bg-hover);
+  border-color: var(--accent-bg-hover);
+  color: var(--on-accent);
+}
+
+.btn.btn-secondary { background: transparent; border-color: var(--border); color: var(--text); }
+.btn.btn-secondary:hover:not(:disabled) { background: var(--bg-alt); border-color: var(--text-light); }
+
+/* Peligro: filete y texto en rojo, relleno solo al pasar por encima. Un bloque
+   rojo sólido en una herramienta de estudio pide sangre donde no la hay. */
+.btn.btn-danger { background: transparent; border-color: var(--danger); color: var(--danger); }
+.btn.btn-danger:hover:not(:disabled) { background: var(--danger-tint); border-color: var(--danger); }
+
+.btn.btn-sm { min-height: 28px; padding: 4px 10px; font-size: 11px; }
+
+/* El JS esconde botones con el atributo `hidden`, y un `display` de autor lo
+   anula: sin esta regla, «Vaciar el progreso» o el filtro de mención se verían
+   siempre. Va con dos clases para ganar a `.btn` sin recurrir a `!important`. */
+.btn[hidden] { display: none; }
+
+input[type="text"],
+input[type="search"],
+input[type="number"],
+input[type="password"],
+input[type="email"],
+input[type="url"],
+select,
+textarea {
+  min-height: 32px;
+  padding: 6px 8px;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font: 13px/1.4 var(--font-sans);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+/* El anillo de foco lo pone la regla global `:focus-visible`; aquí solo se
+   tiñe el filete del campo, sin quitar ningún indicador. */
+input[type="text"]:focus,
+input[type="search"]:focus,
+input[type="number"]:focus,
+input[type="password"]:focus,
+input[type="email"]:focus,
+input[type="url"]:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--focus-ring);
+}
+
+input::placeholder,
+textarea::placeholder { color: var(--text-light); }
+
+input[type="checkbox"],
+input[type="radio"] { accent-color: var(--accent-bg); width: 15px; height: 15px; }
+
+.filter-select { min-height: 32px; font-size: 12px; }
+
+/* Campos etiquetados de la configuración y de los formularios. */
+
+.config-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
+.config-field label,
+.form-field label {
+  font: 700 10px/1.4 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+.config-field small,
+.form-hint {
+  font-size: 11px;
+  color: var(--text-light);
+}
+
+.config-field input,
+.config-field select { width: 100%; }
+
+/* ─── Pestañas (cuatrimestres y similares) ────────────────── */
+.tabs {
+  display: flex;
+  gap: 2px;
+  width: 100%;
+  border-bottom: 1px solid var(--border);
+}
+
+.tab {
+  margin-bottom: -1px;
+  padding: 8px 12px;
+  min-height: 34px;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  font: 700 10px/1.4 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  cursor: pointer;
+}
+
+.tab:hover { color: var(--text); }
+
+.tab.active {
+  color: var(--text);
+  border-bottom-color: var(--accent);
+  background: transparent;
+}
+
+/* ─── Estados vacíos y utilidades ─────────────────────────── */
+.empty-state {
+  margin: 0;
+  padding: 10px 0;
+  font-size: 12px;
+  color: var(--text-light);
+}
+
+.text-muted { color: var(--text-light); }
+
+/* ─── Movimiento reducido ─────────────────────────────────── */
+/* El calendario marca los conflictos con un pulso infinito y los toasts entran
+   deslizándose. Con `prefers-reduced-motion` se quedan quietos: es la excepción
+   justificada al `!important`, porque hay que ganar a duraciones arbitrarias. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ─── Pantallas estrechas ─────────────────────────────────── */
+@media (max-width: 768px) {
+  header { padding: 10px 14px; }
+  header h1 { font-size: 14px; }
+  #main-nav { padding: 0 12px; overflow-x: auto; }
+  main { padding: 12px 12px 20px; }
+  .panel { padding: 12px; }
+}

@@ -310,7 +310,7 @@ export function createCalendarView({
 
     const isConflict = conflictSet.has(`${entry.codigo}-${entry.dia}-${entry.inicio}`);
     // La modalidad se pinta con una clase: el filete izquierdo del evento es
-    // del acento en teoría y violeta en práctica (ver `styles.css`).
+    // del acento en teoría y violeta en práctica (ver `styles/04-horario.css`).
     const tipoClase = entry.tipo === 'Práctica' ? 'is-practice' : 'is-theory';
 
     const eventDiv = document.createElement('div');

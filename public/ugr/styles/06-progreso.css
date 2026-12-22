@@ -1,0 +1,1056 @@
+/* ═══════════════════════════════════════════════════════════════
+   /ugr · capa de vista: Progreso
+   Solo lo propio de esta pantalla (resumen, barras, tabla, convalidaciones
+   y backup). Se carga después de los tokens y de la capa base, y todo el
+   color entra por tokens: superficies planas de 1 px, sin sombras.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ─── Secciones: una tarjeta por bloque ───────────────────── */
+/* La vista ya no es una caja con filetes dentro: cada sección es su propia
+   superficie —borde de 1 px y radio— y lo que las separa es el aire. El panel
+   que las envuelve deja de pintarse para que no haya tarjeta dentro de tarjeta. */
+#progress-dashboard {
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+
+/* El selector de mención elegida es otro bloque: fila compacta con su
+   superficie, para que no quede suelto entre la banda y las tarjetas. Solo el
+   de arriba; el de la tabla vive dentro de su tarjeta. */
+#progress-dashboard > .progress-mencion-picker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0 0;
+  padding: 10px 14px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+#progress-dashboard > .progress-mencion-picker label {
+  margin: 0;
+}
+
+#progress-dashboard > .progress-mencion-picker select {
+  margin-left: 0;
+  width: auto;
+  min-width: 220px;
+  max-width: 320px;
+}
+
+/* El B1 es requisito del título, no una asignatura: comparte la fila con la
+   mención elegida y se separa a la derecha. */
+#progress-dashboard > .progress-mencion-picker .progress-b1 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 24px;
+  margin: 0 0 0 auto;
+  font: 12px/1.4 var(--font-sans);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text);
+  cursor: pointer;
+}
+
+#progress-dashboard > .progress-mencion-picker .progress-b1 input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--accent-bg);
+}
+
+.progress-b1-hint {
+  font-size: 11px;
+  color: var(--text-light);
+}
+
+/* ─── Textos de apoyo ─────────────────────────────────────── */
+.progress-hint {
+  margin: 6px 0 10px;
+  font-size: 12px;
+  color: var(--text-light);
+}
+
+.progress-hint strong {
+  color: var(--text);
+}
+
+/* El bloque de optativas puede pasarse del plan: se enseña el número real y el
+   exceso se avisa, sin teñir la tabla entera. */
+.progress-warn {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--warning);
+}
+
+.progress-credito-nota {
+  display: block;
+  margin: 2px 0 0;
+}
+
+/* La selección del horario en el panel de menciones: una línea, no una columna
+   más, que la tabla ya va justa de ancho. */
+.progress-mencion-sel {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--text-light);
+}
+
+.progress-mencion-sel.is-ok {
+  color: var(--success);
+}
+
+/* Aviso de solo lectura: filete y tinte de aviso, nunca un bloque de color
+   saturado, que en esta pantalla pediría más atención que los datos. */
+.progress-hint-warning {
+  margin: 8px 0 10px;
+  padding: 8px 10px;
+  background: var(--warning-tint);
+  border: 1px solid var(--warning);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+}
+
+/* Proyección y criterios: una cita al margen, no una caja. */
+.progress-projection-text {
+  margin: 4px 0 10px;
+  padding-left: 10px;
+  border-left: 2px solid var(--accent);
+  font-size: 13px;
+  color: var(--text);
+}
+
+.progress-criterios {
+  margin: 10px 0 0;
+  padding: 8px 0 0;
+  border-top: 1px dotted var(--border);
+}
+
+/* ─── Barras por curso ────────────────────────────────────── */
+.progress-bar-row {
+  margin-bottom: 12px;
+}
+
+.progress-bar-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin-bottom: 4px;
+}
+
+.progress-bar-title {
+  font: 600 12px/1.4 var(--font-sans);
+  color: var(--text);
+}
+
+/* Las cifras a la derecha, apiladas: primero lo superado y debajo lo que
+   suma lo que se está cursando, que no puede competir con el primer dato. */
+.progress-bar-metas {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex: 0 0 auto;
+  gap: 1px;
+}
+
+.progress-bar-meta {
+  font: 12px/1.4 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-light);
+  white-space: nowrap;
+}
+
+.progress-bar-meta-enrolled {
+  color: var(--violet);
+}
+
+/* Pista fina: es un dato de referencia, no un adorno. El relleno y el tramo
+   en curso llevan la anchura en línea desde el JS, así que aquí solo se
+   pinta el color: nada de anchos ni de `!important`. */
+.progress-bar-track {
+  display: flex;
+  height: 8px;
+  background: var(--border);
+  border-radius: var(--radius-marca);
+}
+
+/* El alto no se declara: la pista es flex y el tramo se estira con ella. Así
+   este fichero no toca ni el ancho (que va en línea) ni el alto de la barra. */
+.progress-bar-fill {
+  display: block;
+  flex: 0 0 auto;
+  background: var(--accent);
+  border-radius: var(--radius-marca);
+  transition: width 0.2s linear;
+}
+
+/* Lo matriculado va rayado además de en violeta: el color no es la única
+   señal, y la trama deja ver la pista por debajo. */
+.progress-bar-fill-enrolled {
+  display: block;
+  flex: 0 0 auto;
+  background: repeating-linear-gradient(45deg, var(--violet) 0 2px, transparent 2px 6px);
+  transition: width 0.2s linear;
+}
+
+/* Con dos tramos, cada uno redondea solo su borde exterior y el de dentro
+   queda recto: así se tocan sin el hueco que dejarían dos esquinas curvas. */
+.progress-bar-track.is-segmented .progress-bar-fill {
+  border-radius: var(--radius-marca) 0 0 var(--radius-marca);
+}
+
+.progress-bar-track.is-segmented .progress-bar-fill-enrolled {
+  border-radius: 0 var(--radius-marca) var(--radius-marca) 0;
+}
+
+/* Total del grado: se separa de los cursos con un filete y su título va en
+   acento, porque no es un curso más. */
+.progress-bar-row.is-plan {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.progress-bar-row.is-plan .progress-bar-title {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* ─── Filtros de la tabla ─────────────────────────────────── */
+/* Una fila de mandos encima de la tabla: curso siempre, mención si el plan la
+   trae, y el recuento a la derecha. Los desplegables van a su ancho, no a todo
+   el panel. */
+/* El `display` de la fila anularía el atributo `hidden` con el que el módulo
+   la esconde cuando no hay asignaturas. */
+.progress-subjects-toolbar[hidden] {
+  display: none;
+}
+
+.progress-subjects-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  margin: 0 0 10px;
+}
+
+.progress-subjects-toolbar .progress-mencion-picker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+
+.progress-subjects-toolbar .progress-mencion-picker label {
+  margin: 0;
+}
+
+/* ─── Ayuda de sección, al pasar por el título ────────────── */
+/* Vale para Menciones y para Convalidaciones: el párrafo sigue en el DOM (y en
+   el árbol de accesibilidad, como descripción del encabezado), pero no ocupa
+   sitio: se pinta encima del contenido al pasar el ratón por el título o al
+   enfocarlo con el tabulador. */
+#progress-menciones,
+.progress-convalidaciones {
+  position: relative;
+}
+
+#progress-menciones h3,
+.progress-convalidaciones h3 {
+  cursor: help;
+}
+
+#progress-menciones > .progress-projection-text,
+.progress-convalidaciones > .progress-projection-text {
+  position: absolute;
+  top: 34px;
+  left: 14px;
+  right: 14px;
+  z-index: 5;
+  margin: 0;
+  padding: 10px 12px;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-left: 2px solid var(--accent);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-lg);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+
+#progress-menciones h3:hover + .progress-projection-text,
+#progress-menciones h3:focus + .progress-projection-text,
+#progress-menciones h3:focus-visible + .progress-projection-text,
+.progress-convalidaciones h3:hover + .progress-projection-text,
+.progress-convalidaciones h3:focus + .progress-projection-text,
+.progress-convalidaciones h3:focus-visible + .progress-projection-text,
+/* Y se queda mientras el puntero está sobre el propio texto, para poder
+   leerlo o seleccionarlo sin que se cierre al salir del título. */
+#progress-menciones > .progress-projection-text:hover,
+.progress-convalidaciones > .progress-projection-text:hover {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ─── Selector de curso (una tabla a la vez) ───────────────── */
+/* Cada curso es un botón con su nombre y su avance; el elegido va relleno de
+   acento y debajo aparece su tabla. Cuatro botones, nunca cuatro tablas. */
+.progress-course-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 10px;
+}
+
+.progress-course-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 32px;
+  padding: 6px 12px;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-light);
+  font: 700 10px/1.4 var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.progress-course-title:hover {
+  border-color: var(--text-light);
+  color: var(--text);
+}
+
+.progress-course-title[aria-pressed="true"] {
+  background: var(--accent-bg);
+  border-color: var(--accent-bg);
+  color: var(--on-accent);
+}
+
+.progress-course-title span {
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  opacity: 0.75;
+}
+
+.progress-subjects-toolbar .progress-mencion-picker select {
+  width: auto;
+  min-width: 150px;
+  max-width: 260px;
+  margin-left: 0;
+}
+
+.progress-subjects-count {
+  margin-left: auto;
+  font: 10px/1.4 var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+/* ─── Menciones y filtro de la lista ──────────────────────── */
+/* Sin `display` propio a propósito: el contenedor del filtro y el propio
+   desplegable usan el atributo `hidden`, y una regla de layout lo anularía. */
+.progress-mencion-picker {
+  margin: 10px 0;
+}
+
+.progress-mencion-picker label {
+  display: block;
+  margin-bottom: 5px;
+  font: 700 10px/1.4 var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+.progress-mencion-picker select {
+  width: 100%;
+  max-width: 320px;
+}
+
+.progress-mencion-nombre {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--text-light);
+}
+
+/* Marca «elegida» y estado «obtenida»: la primera va rellena en acento
+   (con su `--on-accent` encima); la segunda, en verde y en mono. */
+.progress-mencion-elegida {
+  display: inline-block;
+  margin-left: 5px;
+  padding: 0 5px;
+  border-radius: var(--radius-marca);
+  background: var(--accent-bg);
+  color: var(--on-accent);
+  font: 700 9px/1.7 var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.progress-mencion-ok {
+  font: 700 11px/1.4 var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--success);
+}
+
+/* ─── Tabla de asignaturas ────────────────────────────────── */
+/* Las clases `td-codigo` y `td-tipo-*` son compartidas con la vista de
+   datos y viven en su capa: aquí no se tocan. */
+.progress-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.progress-table thead th {
+  padding: 7px 8px;
+  border-bottom: 1px solid var(--text);
+  background: var(--card-bg);
+  font: 700 10px/1.4 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-align: left;
+  white-space: nowrap;
+  color: var(--text-light);
+}
+
+.progress-table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+  color: var(--text);
+}
+
+.progress-table tbody th[scope="row"] {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--border);
+  font: 600 12px/1.4 var(--font-sans);
+  text-align: left;
+  color: var(--text);
+}
+
+.progress-table tbody tr:hover td,
+.progress-table tbody tr:hover th {
+  background: var(--bg-alt);
+}
+
+/* ─── Estado y suspensos ──────────────────────────────────── */
+.progress-status-cell {
+  white-space: nowrap;
+}
+
+.progress-status-select {
+  min-height: 32px;
+  max-width: 100%;
+  padding: 4px 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-alt);
+  color: var(--text);
+  font: 12px/1.3 var(--font-sans);
+}
+
+.progress-status-select:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.progress-status-select:disabled {
+  color: var(--text-light);
+  cursor: not-allowed;
+}
+
+/* El contador de suspensos es un número pequeño y mono: se lee como un dato
+   anotado al margen del estado, no como un campo más del formulario. */
+.progress-fails {
+  width: 4rem;
+  min-height: 32px;
+  margin-left: 6px;
+  padding: 4px 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-alt);
+  color: var(--text);
+  font: 12px/1.3 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.progress-fails:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.progress-fails:disabled {
+  color: var(--text-light);
+  cursor: not-allowed;
+}
+
+/* «convalidada»: marca pequeña, no botón. Va con el texto en `--text` y el
+   filete en violeta para no bajar el contraste de la etiqueta. */
+.progress-convalidada {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 5px;
+  border: 1px solid var(--violet);
+  border-radius: var(--radius-marca);
+  background: transparent;
+  color: var(--text);
+  font: 700 9px/1.8 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+/* ─── Convalidaciones: sección y formulario ───────────────── */
+.progress-convalidaciones {
+  margin-top: 14px;
+  padding: 14px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+/* El título de la tarjeta ya separa: el formulario va pegado a él. */
+.progress-convalidaciones-panel {
+  margin-top: 0;
+}
+
+/* Dos columnas para los campos; el botón de envío va debajo, a lo ancho de
+   las dos, para que no se lea como el campo de al lado. */
+.convalidaciones-campos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 18px;
+  align-items: start;
+}
+
+.convalidaciones-campo {
+  min-width: 0;
+}
+
+.convalidaciones-campos label {
+  display: block;
+  margin-bottom: 5px;
+  font: 700 10px/1.4 var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+.convalidaciones-campos input,
+.convalidaciones-campos select {
+  width: 100%;
+  min-height: 32px;
+}
+
+/* Créditos calculados por la app: el campo se lee como un resultado, no como
+   algo que se pueda escribir. Al salir de solo lectura (con «Créditos
+   libres» en la lista) recupera el aspecto normal del control. */
+.convalidaciones-campos input[readonly] {
+  border-style: dashed;
+  color: var(--text-light);
+  cursor: default;
+}
+
+.convalidaciones-campo .progress-hint {
+  margin: 5px 0 0;
+  font-size: 11px;
+}
+
+/* Control + botón «Añadir» forman una unidad: el control cede ancho y el
+   botón conserva su texto en una línea. */
+.convalidaciones-anadir {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+}
+
+.convalidaciones-anadir input,
+.convalidaciones-anadir select {
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+}
+
+.convalidaciones-anadir .btn {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.convalidaciones-campos > button[type="submit"] {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+
+/* ─── Convalidaciones: chips de orígenes y destinos ──────── */
+.convalidaciones-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 0;
+  list-style: none;
+}
+
+/* Vacía no ocupa ni pinta nada: el formulario no sale con huecos. */
+.convalidaciones-chips:empty {
+  display: none;
+}
+
+.convalidaciones-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  padding: 1px 2px 1px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-alt);
+  font-size: 12px;
+  color: var(--text);
+}
+
+.convalidaciones-chip-texto {
+  overflow-wrap: anywhere;
+}
+
+/* La ✕ hereda el tamaño del chip como diana: 24 px dentro de una fila de
+   ~26, así que el dedo acierta el botón y no el chip entero. */
+.convalidaciones-chip-quitar {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-marca);
+  background: transparent;
+  color: var(--text-light);
+  font: 400 15px/1 var(--font-sans);
+  cursor: pointer;
+}
+
+.convalidaciones-chip-quitar:hover {
+  background: var(--danger-tint);
+  color: var(--danger);
+}
+
+.convalidaciones-chip-quitar:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* «Créditos libres» no es una asignatura: filete discontinuo en violeta y
+   texto en el mismo tono, para no confundirlo con un destino del catálogo. */
+.convalidaciones-chip.is-libre {
+  border-style: dashed;
+  border-color: var(--violet);
+}
+
+.convalidaciones-chip.is-libre .convalidaciones-chip-texto {
+  color: var(--violet);
+}
+
+/* ─── Convalidaciones: grupos y filas ────────────────────── */
+.convalidaciones-grupo {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.convalidaciones-grupo h3 {
+  margin: 0 0 8px;
+  font: 700 10px/1.4 var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+.convalidaciones-fila {
+  margin-bottom: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-alt);
+}
+
+.convalidaciones-fila-main {
+  display: grid;
+  gap: 3px;
+  font-size: 12px;
+  color: var(--text);
+}
+
+/* Los rótulos («Origen:», «Destinos:», «Créditos:») son micro-etiquetas: en
+   mono y mayúsculas se separan del contenido sin necesidad de negrita. */
+.convalidaciones-fila-main strong {
+  font: 700 10px/1.5 var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+.convalidaciones-fila-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dotted var(--border);
+}
+
+/* Botones de estado de la fila: más bajos que los de la barra, pero sin
+   bajar de 32 px de alto, y con el estado actual marcado por tinte y filete
+   del tono (además de `aria-pressed`, así que el color no va solo). */
+.convalidaciones-fila-actions .btn-small {
+  min-height: 32px;
+  padding: 4px 10px;
+  font-size: 11px;
+}
+
+.convalidaciones-fila-actions .btn-small.is-activo {
+  font-weight: 700;
+}
+
+.convalidaciones-fila-actions .btn-small[data-estado="aprobada"].is-activo {
+  background: var(--success-tint);
+  border-color: var(--success);
+  color: var(--success);
+}
+
+.convalidaciones-fila-actions .btn-small[data-estado="rechazada"].is-activo {
+  background: var(--danger-tint);
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.convalidaciones-fila-actions .btn-small[data-estado="pendiente"].is-activo {
+  background: var(--warning-tint);
+  border-color: var(--warning);
+  color: var(--text);
+}
+
+/* Destino que ya no está en el catálogo activo: atenuado y con filete
+   discontinuo, que se lee como «esto no se puede contrastar». */
+.convalidaciones-destino.is-fuera {
+  padding: 0 4px;
+  border: 1px dashed var(--danger);
+  border-radius: var(--radius-marca);
+  color: var(--text-light);
+}
+
+/* ─── Backup ──────────────────────────────────────────────── */
+/* Bloque secundario: se separa con un filete discontinuo para que no se
+   confunda con la tabla ni con la sección de convalidaciones. */
+.progress-backup {
+  margin-top: 14px;
+  padding: 14px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.progress-backup h3 {
+  margin: 0 0 6px;
+  font: 700 10px/1.4 var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+.progress-backup .progress-hint {
+  font-size: 12px;
+  color: var(--text-light);
+}
+
+.progress-backup-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+}
+
+/* La etiqueta y el desplegable se leen como un solo control. */
+.progress-backup-sections {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 700 10px/1.4 var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+.progress-backup-sections .filter-select {
+  min-height: 32px;
+}
+
+/* Altura reservada: sin ella, cada mensaje de estado empuja la tabla. */
+#progress-backup-status {
+  min-height: 1.2em;
+}
+
+/* ─── Títulos internos ────────────────────────────────────── */
+/* Misma micro-etiqueta que los paneles: mono, mayúsculas y cuadradito de
+   acento. Así «Créditos del grado», «Menciones», «Por curso» y «Proyección
+   del plan» se leen como secciones y no como titulares que compiten. */
+#progress-dashboard h3 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 10px;
+  font: 700 10px/1.4 var(--font-mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+#progress-dashboard h3::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-marca);
+  background: var(--accent);
+}
+
+/* ─── Créditos del grado | menciones ───────────────────────── */
+/* Dos lecturas del mismo avance, en columnas y con el mismo filete que la
+   rejilla de abajo. Si no hay menciones (catálogo sin plan), la primera se
+   queda con todo el ancho en vez de dejar media pantalla vacía. */
+.progress-split {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 14px;
+  align-items: start;
+  margin-top: 14px;
+}
+
+/* Cada bloque es su propia superficie, con borde y radio: la separación la da
+   el aire entre tarjetas, no un filete dentro de una caja única. */
+.progress-split > * {
+  min-width: 0;
+  padding: 14px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+/* Un bloque sin contenido no deja una tarjeta vacía. */
+.progress-split > :empty {
+  display: none;
+}
+
+.progress-split:has(> :first-child:empty),
+.progress-split:has(> :last-child:empty) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* ─── Rejilla: por curso | asignaturas ─────────────────────── */
+/* Dos columnas separadas por un filete, sin tarjetas dentro de la tarjeta: el
+   panel ya es la superficie. La tabla se queda con el ancho que sobra. */
+.progress-grid {
+  display: grid;
+  grid-template-columns: minmax(220px, 300px) minmax(0, 1fr);
+  gap: 14px;
+  /* Cada columna mide lo suyo y es su propia tarjeta. */
+  align-items: start;
+  margin-top: 14px;
+}
+
+.progress-grid > * {
+  min-width: 0;
+  padding: 14px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+/* La tarjeta de barras acompaña a la tabla mientras se recorre: se pega a la
+   ventana y se suelta al final de la fila de la rejilla, que es tan alta como
+   la tabla. `align-items: start` (arriba) es lo que deja que viaje. */
+.progress-grid > :first-child {
+  position: sticky;
+  top: 14px;
+}
+
+/* ─── Banda de cabecera: la cifra del grado manda ─────────── */
+/* Una sola franja con el porcentaje grande y los totales en línea, separados
+   por filetes finos. Sustituye a la rejilla de cuatro tarjetas: con los mismos
+   datos, la vista se lee de un vistazo y no ocupa media pantalla. */
+.section-band {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 16px 32px;
+  margin: 0 0 10px;
+  padding: 0 0 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.section-band-figure {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 0;
+}
+
+.section-band-num {
+  font: 700 44px/0.9 var(--font-sans);
+  letter-spacing: -0.03em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.section-band-label {
+  font: 700 10px/1.6 var(--font-mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+.section-band-sub {
+  display: block;
+  color: var(--text-light);
+}
+
+.section-band-stats {
+  display: flex;
+  margin: 0 0 0 auto;
+}
+
+.section-band-stat {
+  padding: 0 18px;
+  border-left: 1px solid var(--border);
+}
+
+.section-band-stat:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.section-band-stat b {
+  display: block;
+  font: 700 20px/1.2 var(--font-mono);
+  letter-spacing: -0.02em;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.section-band-stat span {
+  display: block;
+  margin-top: 2px;
+  font: 10px/1.4 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+/* ─── Accesibilidad ───────────────────────────────────────── */
+/* Etiquetas de las tablas, de cada <select> de estado y del contador: se
+   ocultan a la vista sin quitarlas del árbol de accesibilidad. */
+.progress-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* El estado de la vista se gobierna con el atributo `hidden` (el botón de
+   vaciar, el filtro de mención, el panel de convalidaciones). Cualquier regla
+   de layout de otra capa con más alcance —`.btn` es `inline-flex`— deja el
+   atributo sin efecto, así que aquí se restablece: sin esto, elementos que el
+   JS oculta se verían. */
+#progress-dashboard [hidden] {
+  display: none;
+}
+
+/* ─── Pantallas medianas ──────────────────────────────────── */
+@media (max-width: 1100px) {
+  /* Apilado, la tarjeta de barras no tiene recorrido: no se pega. */
+  .progress-grid > :first-child {
+    position: static;
+  }
+
+  /* Créditos y menciones también se apilan. */
+  .progress-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Las dos columnas se apilan: la tabla necesita el ancho entero. */
+  .progress-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* El formulario de convalidaciones se apila: dos columnas estrechas
+     rompen las etiquetas largas. */
+  .convalidaciones-campos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ─── Pantallas estrechas ─────────────────────────────────── */
+@media (max-width: 768px) {
+  .section-band {
+    gap: 12px 20px;
+  }
+
+  .section-band-stats {
+    margin-left: 0;
+    flex-wrap: wrap;
+  }
+
+  .section-band-stat {
+    padding: 0 14px;
+  }
+
+  /* Una cifra por fila, separadas horizontalmente. */
+  /* Título y cifras en dos líneas: con la columna estrecha no caben al lado. */
+  .progress-bar-metas {
+    align-items: flex-start;
+  }
+
+  .progress-bar-meta {
+    white-space: normal;
+  }
+
+  /* El botón «Añadir» cae debajo del control: en una línea no cabe lo que se
+     está escribiendo. */
+  .convalidaciones-anadir {
+    flex-wrap: wrap;
+  }
+
+  .convalidaciones-anadir .btn {
+    flex: 1 1 auto;
+  }
+
+  .progress-backup-sections {
+    flex: 1 1 100%;
+  }
+}

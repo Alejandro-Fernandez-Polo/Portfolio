@@ -1,0 +1,905 @@
+/**
+ * Capa de componentes de la vista **Datos** de `/ugr`.
+ *
+ * Se carga DESPUÉS de la capa de tokens y del chrome base (panel, botones,
+ * controles y tablas genéricas): aquí solo se afina lo que es de esta vista
+ * (catálogo, tabla de asignaturas, claustro y las dos fichas). Lenguaje:
+ * consola editorial en oscuro, superficies planas, filetes de 1 px y acento
+ * lima reservado a acción principal, selección y estado activo.
+ *
+ * Nada de esta capa cambia el comportamiento: sin `!important`, sin tocar
+ * `display`/`overflow` de lo que el JS enseña u oculta, y sin interferir con
+ * la mecánica `is-tall` / `is-tall-scroll` de las cabeceras pegajosas.
+ */
+
+/* ─── Panel de catálogo y paquete cifrado ──────────────────── */
+
+/* ─── Tarjeta del catálogo ────────────────────────────────── */
+/* Tres bloques con título —catálogo en uso, añadir un catálogo y tus datos—
+   separados por filetes. Antes eran tres filas sin rótulo y no se sabía qué
+   hacía cada botón. */
+.catalog-block + .catalog-block {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.catalog-hint {
+  margin: -2px 0 10px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--text-light);
+}
+
+.catalog-hint a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Los dos menús de la cabecera: «Exportar» y «Importar», cada uno con sus
+   opciones. Antes eran cuatro botones sueltos y no se sabía cuál era cuál. */
+.catalog-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.action-menu {
+  position: relative;
+}
+
+.action-menu-list {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  min-width: 240px;
+  padding: 4px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  box-shadow: 6px 6px 0 var(--shadow);
+}
+
+.action-menu-list[hidden] {
+  display: none;
+}
+
+.action-menu-list button {
+  padding: 8px 10px;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font: 11px/1.4 var(--font-sans);
+  text-align: left;
+  cursor: pointer;
+}
+
+.action-menu-list button:hover {
+  background: var(--bg-alt);
+}
+
+.action-menu-list button:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+}
+
+.catalog-row {
+  display: grid;
+  grid-template-columns: minmax(0, 560px) auto;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px 20px;
+}
+
+.catalog-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1 1 320px;
+  min-width: 240px;
+}
+
+/* Micro-etiqueta: monoespaciada, mayúsculas y muy espaciada, como un rótulo
+   de consola. */
+.catalog-field label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+.catalog-field small {
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--text-light);
+}
+
+.package-status {
+  margin: 12px 0 0;
+  min-height: 1.2em;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-light);
+}
+
+/* El estado no se pinta vacío: sin mensaje no hay fila muerta. */
+#package-status:empty,
+#profesores-status:empty {
+  display: none;
+}
+
+.package-status.error {
+  color: var(--danger);
+}
+
+.package-status.ok {
+  color: var(--success);
+}
+
+/* La fila de datos va aparte y con el botón de peligro separado a la derecha:
+   exportar e importar son rutina, restaurar no. */
+.data-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.data-actions .btn:last-child {
+  margin-left: auto;
+}
+
+/* ─── Toolbars y acciones ──────────────────────────────────── */
+
+.data-actions,
+.profesores-actions,
+.manage-subjects-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.manage-subjects-actions {
+  margin-left: auto;
+}
+
+.profesores-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin-bottom: 10px;
+}
+
+/* Separador vertical fino entre acciones: filete de 1 px, sin cajas ni
+   sombras. Se mantiene al envolver, que es lo que pide el diseño. */
+.data-actions > * + *,
+.profesores-actions > * + *,
+.manage-subjects-actions > * + *,
+.profesores-toolbar > * + * {
+  padding-left: 8px;
+  border-left: 1px solid var(--border);
+}
+
+/* Objetivo táctil mínimo de 32 px en cualquier control de esta vista. */
+.data-actions .btn,
+.profesores-actions .btn,
+.manage-subjects-actions .btn {
+  min-height: 32px;
+  border-radius: var(--radius-sm);
+}
+
+
+.profesores-ignore {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  font-size: 12px;
+  color: var(--text-light);
+  cursor: pointer;
+}
+
+.profesores-ignore input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent-bg);
+}
+
+/* ─── Buscador y filtros ───────────────────────────────────── */
+
+#catalog-select,
+#package-password,
+#profesores-search,
+#manage-subjects-mencion {
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--card-bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1;
+}
+
+#catalog-select:disabled {
+  color: var(--text-light);
+}
+
+#package-password::placeholder,
+#profesores-search::placeholder {
+  color: var(--text-light);
+}
+
+#profesores-search {
+  width: 260px;
+  max-width: 100%;
+}
+
+/* Foco violeta, el del sistema de la app. */
+#catalog-select:focus-visible,
+#package-password:focus-visible,
+#profesores-search:focus-visible,
+#manage-subjects-mencion:focus-visible,
+.data-actions .btn:focus-visible,
+.profesores-actions .btn:focus-visible,
+.manage-subjects-actions .btn:focus-visible,
+.manage-table .btn:focus-visible,
+.prof-row-actions .btn:focus-visible,
+.ficha-name-btn:focus-visible,
+.prof-name-btn:focus-visible,
+.profesores-ignore input:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* ─── Tabla de gestión (asignaturas y claustro) ───────────── */
+
+/* Superficie plana con borde. No se toca `overflow` ni `max-height`: de eso
+   se encargan la capa base y sticky-headers.js (`is-tall` / `is-tall-scroll`). */
+.manage-table-wrapper {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: none;
+}
+
+.manage-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  background: var(--card-bg);
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Cabecera: rótulo monoespaciado sobre filete fuerte. Fondo opaco porque la
+   cabecera se queda pegada y las filas pasan por debajo. */
+/* Cabecera de fila (`th[scope="row"]`): la hoja vieja le daba el fondo sólido
+   de la cabecera de tabla, y ahí el texto del tema se queda ilegible. Va sobre
+   la superficie normal y se separa con el mismo filete que las celdas. */
+.manage-table tbody th {
+  padding: 8px 12px;
+  background: transparent;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.manage-table thead th {
+  padding: 10px 12px;
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--text);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-align: left;
+  white-space: nowrap;
+  color: var(--text-light);
+}
+
+.manage-table tbody td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.manage-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.manage-table tbody tr:hover td {
+  background: var(--bg-alt);
+}
+
+/* Códigos y cifras en monoespaciada. */
+.td-codigo,
+.profesor-ficha-code {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* El tinte de tipo es del token y cambia con el tema; la letra no se fija
+   clara para que siga leyéndose en los dos. */
+.td-tipo {
+  color: var(--text);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.td-tipo-comun-basica { background: var(--tipo-comun-basica); }
+.td-tipo-comun-obligatoria { background: var(--tipo-comun-obligatoria); }
+.td-tipo-comun-optativa { background: var(--tipo-comun-optativa); }
+.td-tipo-comun-tfg { background: var(--tipo-comun-tfg); }
+.td-tipo-csi-optativa { background: var(--tipo-csi-optativa); }
+.td-tipo-csi-obligatoria { background: var(--tipo-csi-obligatoria); }
+.td-tipo-is-optativa { background: var(--tipo-is-optativa); }
+.td-tipo-is-obligatoria { background: var(--tipo-is-obligatoria); }
+.td-tipo-ti-optativa { background: var(--tipo-ti-optativa); }
+.td-tipo-ti-obligatoria { background: var(--tipo-ti-obligatoria); }
+.td-tipo-si-optativa { background: var(--tipo-si-optativa); }
+.td-tipo-si-obligatoria { background: var(--tipo-si-obligatoria); }
+.td-tipo-ic-optativa { background: var(--tipo-ic-optativa); }
+.td-tipo-ic-obligatoria { background: var(--tipo-ic-obligatoria); }
+
+.td-tipo-vacio {
+  color: var(--text-light);
+}
+
+/* Marca pequeña, no píldora: radio de 3. */
+.td-solo-plan {
+  display: inline-block;
+  padding: 1px 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-marca);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--text-light);
+}
+
+.td-actions {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.td-actions .btn,
+.prof-row-actions .btn {
+  min-height: 32px;
+  padding: 0 8px;
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  vertical-align: middle;
+}
+
+.td-actions .btn + .btn {
+  margin-left: 4px;
+}
+
+/* El nombre de la fila es un botón que abre la ficha: se lee como texto, pero
+   conserva el objetivo táctil y el foco. */
+.ficha-name-btn,
+.prof-name-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ficha-name-btn:hover,
+.prof-name-btn:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ─── Listado de profesores ───────────────────────────────── */
+
+.profesores-hint {
+  margin: 0 0 10px;
+  padding: 10px 12px;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-light);
+}
+
+.profesores-hint strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.profesores-status {
+  margin: 0 0 10px;
+  font-size: 12px;
+  color: var(--text-light);
+}
+
+.profesores-status.is-error {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.profesores-vacio {
+  margin: 0;
+  padding: 20px 12px;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  font-size: 12px;
+  text-align: center;
+  color: var(--text-light);
+}
+
+.profesores-asignaturas {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-light);
+}
+
+/* Acciones de una valoración propia: una por destino, sin salirse de la
+   columna. */
+.prof-row-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Píldora de estado (única excepción al radio grande). */
+.prof-own-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-bg);
+  color: var(--on-accent);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+/* ─── Insignia de dificultad ──────────────────────────────── */
+
+/* Píldora con tinte: el tono de la escala va en la letra y, al 15 %, en el
+   fondo (sobre transparente, para que sirva igual sobre tabla y sobre ficha). */
+.dificultad-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  font-weight: 700;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.5;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.dificultad-badge.diff-cyan {
+  color: var(--diff-cyan);
+  background: color-mix(in srgb, var(--diff-cyan-vivo) 18%, transparent);
+  border-color: var(--diff-cyan);
+}
+
+.dificultad-badge.diff-verde {
+  color: var(--diff-verde);
+  background: color-mix(in srgb, var(--diff-verde-vivo) 18%, transparent);
+  border-color: var(--diff-verde);
+}
+
+.dificultad-badge.diff-amarillo {
+  color: var(--diff-amarillo);
+  background: color-mix(in srgb, var(--diff-amarillo-vivo) 18%, transparent);
+  border-color: var(--diff-amarillo);
+}
+
+.dificultad-badge.diff-naranja {
+  color: var(--diff-naranja);
+  background: color-mix(in srgb, var(--diff-naranja-vivo) 18%, transparent);
+  border-color: var(--diff-naranja);
+}
+
+.dificultad-badge.diff-rojo {
+  color: var(--diff-rojo);
+  background: color-mix(in srgb, var(--diff-rojo-vivo) 18%, transparent);
+  border-color: var(--diff-rojo);
+}
+
+.dificultad-badge.diff-negro {
+  color: var(--diff-negro);
+  background: color-mix(in srgb, var(--diff-negro-vivo) 18%, transparent);
+  border-color: var(--diff-negro);
+}
+
+.dificultad-badge.diff-gris {
+  color: var(--diff-gris);
+  background: color-mix(in srgb, var(--diff-gris-vivo) 18%, transparent);
+  border-color: var(--diff-gris);
+}
+
+/* ─── Ficha de profesor (modal) ────────────────────────────── */
+
+.profesor-ficha {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--text);
+}
+
+.profesor-ficha-entry {
+  padding: 12px 14px;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--border);
+  border-radius: var(--radius);
+}
+
+/* La entrada que abrió la ficha es la seleccionada: acento en el filete. */
+.profesor-ficha-entry.is-focus {
+  border-left-color: var(--accent);
+}
+
+.profesor-ficha-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+}
+
+.profesor-ficha-code {
+  padding: 1px 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-marca);
+  background: var(--card-bg);
+  font-size: 11px;
+  color: var(--text);
+}
+
+.profesor-ficha-subject {
+  font-size: 13px;
+  color: var(--text);
+}
+
+.profesor-ficha-modalidad,
+.asignatura-ficha-modalidad {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+.profesor-ficha-flag {
+  padding: 1px 5px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-marca);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+.profesor-ficha-plan {
+  margin-top: 6px;
+  font-size: 11px;
+  color: var(--text-light);
+}
+
+.profesor-ficha-razon,
+.profesor-ficha-opinion,
+.profesor-ficha-vacio {
+  margin: 8px 0 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.profesor-ficha-razon {
+  font-style: italic;
+  color: var(--text-light);
+}
+
+.profesor-ficha-opinion {
+  padding-left: 10px;
+  border-left: 2px solid var(--border);
+  color: var(--text);
+}
+
+.profesor-ficha-vacio {
+  color: var(--text-light);
+}
+
+.profesor-ficha-aviso {
+  margin: 0;
+  padding: 10px 12px;
+  background: var(--warning-tint);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--warning);
+  border-radius: var(--radius);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.profesor-ficha-aviso strong {
+  color: var(--text);
+}
+
+.profesor-ficha-comentarios {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.profesor-ficha-comentarios li + li {
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+}
+
+.profesor-ficha-comentario-meta {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+.profesor-ficha-comentario-texto {
+  font-size: 12.5px;
+  color: var(--text);
+}
+
+/* ─── Ficha de asignatura (modal) ─────────────────────────── */
+
+.asignatura-ficha {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--text);
+}
+
+.asignatura-ficha-meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--text-light);
+}
+
+.asignatura-ficha-plan {
+  font-size: 11px;
+  color: var(--text-light);
+}
+
+/* Rótulo de sección con filete inferior. */
+.asignatura-ficha-sub {
+  margin-top: 10px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+.asignatura-ficha-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.asignatura-ficha-row.is-block {
+  display: block;
+}
+
+.asignatura-ficha-texto {
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--text);
+}
+
+.asignatura-ficha-vacio {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--text-light);
+}
+
+/* ─── Responsive ──────────────────────────────────────────── */
+
+/* ─── Paginación de las tablas ────────────────────────────── */
+/* Pie con «‹ Anterior», el recuento y «Siguiente ›»: las tablas largas se
+   recorren de 10 en 10 en vez de tener que bajar por 197 filas. */
+.table-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin-top: 12px;
+}
+
+.table-pagination-info {
+  font: 700 10px/1.4 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+.table-pagination .btn {
+  min-width: 96px;
+}
+
+/* ─── El tipo, como etiqueta ──────────────────────────────── */
+/* El tinte va en la píldora y no en la celda: una franja de color de punta a
+   punta pesa más que el dato y compite con el estado, que es lo que se toca. */
+.manage-table .td-tipo {
+  background: transparent;
+}
+
+.manage-table .tipo-pill {
+  display: inline-block;
+  max-width: 100%;
+  padding: 2px 9px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  color: var(--text);
+  font: 700 10px/1.6 var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  /* «Obligatoria de Rama · Mención CSI» no cabe en la columna: la etiqueta
+     envuelve en dos líneas en vez de desbordar sobre la celda de al lado. */
+  white-space: normal;
+}
+
+.manage-table .tipo-pill-vacio {
+  color: var(--text-light);
+}
+
+.manage-table .td-tipo-comun-basica .tipo-pill { background: var(--tipo-comun-basica); }
+.manage-table .td-tipo-comun-obligatoria .tipo-pill { background: var(--tipo-comun-obligatoria); }
+.manage-table .td-tipo-comun-optativa .tipo-pill { background: var(--tipo-comun-optativa); }
+.manage-table .td-tipo-comun-tfg .tipo-pill { background: var(--tipo-comun-tfg); }
+.manage-table .td-tipo-csi-optativa .tipo-pill { background: var(--tipo-csi-optativa); }
+.manage-table .td-tipo-csi-obligatoria .tipo-pill { background: var(--tipo-csi-obligatoria); }
+.manage-table .td-tipo-is-optativa .tipo-pill { background: var(--tipo-is-optativa); }
+.manage-table .td-tipo-is-obligatoria .tipo-pill { background: var(--tipo-is-obligatoria); }
+.manage-table .td-tipo-ti-optativa .tipo-pill { background: var(--tipo-ti-optativa); }
+.manage-table .td-tipo-ti-obligatoria .tipo-pill { background: var(--tipo-ti-obligatoria); }
+.manage-table .td-tipo-si-optativa .tipo-pill { background: var(--tipo-si-optativa); }
+.manage-table .td-tipo-si-obligatoria .tipo-pill { background: var(--tipo-si-obligatoria); }
+.manage-table .td-tipo-ic-optativa .tipo-pill { background: var(--tipo-ic-optativa); }
+.manage-table .td-tipo-ic-obligatoria .tipo-pill { background: var(--tipo-ic-obligatoria); }
+.manage-table .td-tipo-plan .tipo-pill { background: var(--bg-alt); }
+
+
+@media (max-width: 900px) {
+  .catalog-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .data-actions .btn:last-child {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 1100px) {
+  .manage-table thead th,
+  .manage-table tbody td {
+    padding: 8px 10px;
+  }
+
+  .manage-table thead th {
+    letter-spacing: 0.1em;
+  }
+
+  #profesores-search {
+    width: 220px;
+  }
+
+  .td-actions .btn,
+  .prof-row-actions .btn {
+    padding: 0 6px;
+  }
+}
+
+@media (max-width: 768px) {
+  .catalog-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .catalog-field {
+    flex: 0 0 auto;
+    min-width: 0;
+  }
+
+  .data-actions,
+  .manage-subjects-actions,
+  .profesores-actions {
+    justify-content: flex-start;
+  }
+
+  .profesores-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  /* Al apilar, el separador vertical deja de tener sentido. */
+  .profesores-toolbar > * + * {
+    padding-top: 8px;
+    padding-left: 0;
+    border-top: 1px solid var(--border);
+    border-left: 0;
+  }
+
+  .data-actions .btn {
+    flex: 1 1 auto;
+    justify-content: center;
+    text-align: center;
+  }
+
+  #profesores-search {
+    width: 100%;
+  }
+
+  .td-actions {
+    white-space: normal;
+  }
+
+  .td-actions .btn,
+  .prof-row-actions .btn {
+    margin-top: 2px;
+  }
+
+  .profesor-ficha,
+  .asignatura-ficha {
+    font-size: 12.5px;
+  }
+}
