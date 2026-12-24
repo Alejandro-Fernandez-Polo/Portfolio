@@ -3,6 +3,7 @@ import {
   gestionvehiculos,
   proyectosdaw,
   proyectosreact,
+  ugrhorario,
 } from "../assets/images/index.js"
 
 /**
@@ -34,5 +35,12 @@ export const projects = [
     img: proyectosreact,
     technology: "React, Flask, Node.js, MongoDB, MySQL, Docker",
     link: "https://github.com/Alejandro-Fernandez-Polo/Learn_React",
+  },
+  {
+    id: "ugr",
+    img: ugrhorario,
+    technology: "JavaScript, HTML, CSS, IndexedDB",
+    link: "/ugr",
+    live: true,
   },
 ]

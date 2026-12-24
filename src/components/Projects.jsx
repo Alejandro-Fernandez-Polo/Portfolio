@@ -19,7 +19,7 @@ const loopLength = carouselProjects.length
  * Renderiza un proyecto; el id del array también identifica sus traducciones.
  * @param {object} props Datos de tarjeta y consulta de idioma.
  * @param {(key: string) => string} props.t Consulta de traducciones del namespace `projects`.
- * @param {{ id: string, img: string, technology: string, link: string }} props.project Datos del proyecto.
+ * @param {{ id: string, img: string, technology: string, link: string, live?: boolean }} props.project Datos del proyecto.
  * @param {boolean} [props.featured=false] Indica si es la tarjeta destacada fija.
  * @returns {import("react").JSX.Element} Tarjeta enlazada al proyecto.
  */
@@ -39,7 +39,7 @@ function ProjectCard({ t, project, featured = false }) {
           {project.technology}
         </p>
         <a className="proj-link mono" href={project.link} target="_blank" rel="noreferrer">
-          {t("viewcode")}&nbsp;↗
+          {t(project.live ? "livedemo" : "viewcode")}&nbsp;↗
         </a>
       </div>
     </article>
@@ -135,25 +135,36 @@ export default function Projects() {
     document.addEventListener("visibilitychange", onVisibility)
 
     // El arrastre usa pointer events para funcionar tanto con dedo como con ratón.
+    // No se captura el puntero hasta que el gesto supera un umbral: capturarlo en
+    // `pointerdown` redirige el clic al viewport y las tarjetas dejan de enlazar.
+    let pointerId = null
     let startX = 0
     let dx = 0
     let dragging = false
     const onPointerDown = (event) => {
-      dragging = true
+      if (event.pointerType === "mouse" && event.button !== 0) return
+      pointerId = event.pointerId
       startX = event.clientX
       dx = 0
+      dragging = false
       track.style.transition = "none"
-      viewport.setPointerCapture?.(event.pointerId)
     }
     const onPointerMove = (event) => {
-      if (!dragging) return
+      if (event.pointerId !== pointerId) return
       dx = event.clientX - startX
+      if (!dragging && Math.abs(dx) > 6) {
+        dragging = true
+        viewport.setPointerCapture?.(event.pointerId)
+      }
+      if (!dragging) return
       track.style.transform = `translateX(${-index * step() + dx}px)`
     }
-    const onPointerUp = () => {
+    const onPointerUp = (event) => {
+      if (event.pointerId !== pointerId) return
+      pointerId = null
+      track.style.transition = ""
       if (!dragging) return
       dragging = false
-      track.style.transition = ""
       if (dx < -40) go(1)
       else if (dx > 40) go(-1)
       else place(true)

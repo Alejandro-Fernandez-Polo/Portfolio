@@ -18,6 +18,10 @@
     "name": "React Practice Projects",
     "description": "Interactive apps focused on component-driven development, state management, and responsive UI, showcasing my hands-on experience with the React ecosystem."
   },
+  "ugr": {
+    "name": "UGR Schedule Planner",
+    "description": "Schedule planner for the University of Granada Computer Engineering degree. Generates conflict-free timetables, compares configurations, and tracks the credits still needed for the 240 ECTS."
+  },
   "made": "Made with: ",
   "viewcode": "View Code",
   "livedemo": "Live Demo",

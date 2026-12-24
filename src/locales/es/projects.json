@@ -18,6 +18,10 @@
     "name": "Proyectos de Práctica en React",
     "description": "Aplicaciones interactivas centradas en componentes, gestión de estado e interfaces responsivas que consolidan mi aprendizaje y habilidades en el ecosistema React."
   },
+  "ugr": {
+    "name": "UGR Horario",
+    "description": "Planificador de horarios para el Grado en Ingeniería Informática de la UGR. Genera combinaciones sin solapes, compara configuraciones y calcula los créditos que faltan para los 240 ECTS."
+  },
   "made": "Hecho con: ",
   "viewcode": "Ver el código",
   "livedemo": "Demo en vivo",
